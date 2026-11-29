@@ -26,7 +26,7 @@ def segment(path):
             L.append([s,e,int(xs[0])+x0])
         ys=np.array([l[0] for l in L],float);xs=np.array([l[2] for l in L],float)
         r=np.array([xs[i]-np.median(xs[max(0,i-6):i+7]) for i in range(len(L))])
-        starts=[i for i in range(1,len(L)) if r[i]<-8]
+        starts=[i for i in range(0,len(L)) if r[i]<-8]   # line 0 is text too (the running head is above the crop)
         res.append(dict(x0=x0,x1=x1,lines=L,starts=starts))
     return W,H,gx,res
 if __name__=='__main__':
