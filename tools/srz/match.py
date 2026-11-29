@@ -7,14 +7,27 @@ def nz(s):
 def ocr(im,box):
     x0,y0,x1,y1=box;cr=im.crop(box).resize(((x1-x0)*2,(y1-y0)*2));cr.save('/tmp/l.png')
     return subprocess.run(['tesseract','/tmp/l.png','-','-l','rus','--psm','7'],capture_output=True,text=True).stdout.strip()
+def split(im,c,line,L):
+    # A 'line' much taller than usual is two printed lines run together (titla/superscripts bridge the gap):
+    # cut it at the lightest row and keep the outdented half, i.e. the headword line.
+    import numpy as np
+    y0,y1,x=line[0],line[1],line[2]; hs=sorted(l[1]-l[0] for l in L); m=hs[len(hs)//2]
+    if y1-y0 <= 1.6*m: return y0,y1,x
+    a=np.asarray(im.crop((c['x0'],y0,c['x1'],y1)))<128; p=a.sum(1); h=len(p)
+    lo,hi=int(h*.3),int(h*.7); cut=lo+int(np.argmin(p[lo:hi]))
+    def left(b):
+        cols=np.where(b.any(0))[0]; return c['x0']+int(cols[0]) if len(cols) else 10**6
+    lt,lb=left(a[:cut]),left(a[cut:])
+    return (y0+cut,y1,lb) if lb<=lt else (y0,y0+cut,lt)
 def page(path,scan,names):
     W,H,gx,R=seg.segment(path);im=Image.open(path).convert('L');K=1000/W
     blocks=[]
     for ci,c in enumerate(R):
         L=c['lines'];st=c['starts'];bot=L[-1][1]
+        SP={i:split(im,c,L[i],L) for i in st}   # (top, bottom, left) of the headword line itself
         for k,i in enumerate(st):
-            s=L[i][0];e=L[st[k+1]][0]-2 if k+1<len(st) else bot+3
-            blocks.append(dict(col=ci,y0=s-8,y1=e,x0=c['x0']-4,x1=c['x1']+2,head=ocr(im,(L[i][2]-3,L[i][0]-3,c['x1'],L[i][1]+3))))
+            t,b,x=SP[i];s=t;e=SP[st[k+1]][0]-2 if k+1<len(st) else bot+3
+            blocks.append(dict(col=ci,y0=s-8,y1=e,x0=c['x0']-4,x1=c['x1']+2,head=ocr(im,(x-3,t-3,c['x1'],b+3))))
         # lines before first start in column = continuation
         if not st and len(L)>1: blocks.append(dict(col=ci,y0=L[1][0]-4,y1=bot+3,x0=c['x0']-4,x1=c['x1']+2,head='',cont=1))   # whole column runs on
         if st and st[0]>1: blocks.insert(len(blocks)-len(st),dict(col=ci,y0=L[1][0]-4,y1=L[st[0]][0]-2,x0=c['x0']-4,x1=c['x1']+2,head='',cont=1))

@@ -12,3 +12,4 @@ Source: the three 300 dpi PDFs (vol. I А–К, II Л–П, III Р–Ѣ). PDF pa
 - 2026-11-28: neighbour checks in `align.py`/`relax.py` use anchors of the same part only (the index interleaves supplement and main volumes alphabetically): 32112 entries.
 - `relax.py write 0.55` (sample 20/20 correct): 33682 entries.
 - Columns without any entry start (a long entry running through a whole column) were dropped from the fragments (e.g. богъ lacked col. 138): `match.py` fixed, `fixfull.py` patches cached blocks. 33678 entries.
+- 2026-11-29: a detected line much taller than usual is two printed lines run together (titla bridge the gap); `match.split` cuts it and keeps the outdented half, so the headword is read and the fragment starts on it (e.g. плескати). Pipeline `all.sh` = strict, align, relax 0.55, shared (defpass/swap tried, ~15% wrong, left out): 35127 entries; sample 23/24 correct.
