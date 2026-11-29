@@ -43,7 +43,7 @@ def page(s):
         cache.clear(); cache[s] = Image.open(f).convert('L')
         for g in glob.glob(pre + '-*.png'): os.unlink(g)
     return cache[s]
-mp = []; per = 60
+mp = []; per = 120
 for k in range(0, len(cands), per):
     tiles = []
     for s, x, y, w, h in cands[k:k + per]:
