@@ -4,6 +4,7 @@ python3 align.py write 0.5 | tail -1
 python3 relax.py write 0.55 | tail -1
 python3 shared.py write | tail -1
 python3 parent.py write | tail -1
+python3 wordpass.py write | tail -1
 #python3 defpass.py write 0.6 | tail -1
 #python3 defpass.py write 0.8 free | tail -1
 #python3 swap.py write | tail -1
