@@ -78,6 +78,9 @@ def sim(n, b):
     T = toks(b['head']); nn = ' '.join(nz(n).split()); k = len(nn.split()); best = 0
     for j in range(min(len(T), 4)):
         best = max(best, difflib.SequenceMatcher(None, nn, ' '.join(T[j:j + k])).ratio() - 0.15 * j)
+    # headwords are set in capitals; a lowercase start is a sense or phrase inside an entry ('или при отрицаніи')
+    w = re.sub(r'[^\w]', '', (b['head'] or '').strip().lstrip('*').split(' ')[0]) if b.get('head') else ''
+    if len(w) >= 2 and sum(c.islower() for c in w) > 0.6 * len(w): best -= 0.12
     return best
 
 CMAP = {int(k): v for k, v in json.load(open('colmap.json')).items()} if os.path.exists('colmap.json') else {}

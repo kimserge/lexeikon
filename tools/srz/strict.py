@@ -5,8 +5,13 @@ from run import sim, toks, key, cols
 from match import nz
 REPO = '/home/claude/lexeikon'
 FIRST = {1: 1012, 2: 2018, 3: 3004}
-d = json.loads(subprocess.run(['git', '-C', REPO, 'show', 'b3952b0:data/srz.json'], capture_output=True, text=True).stdout)
+d = json.load(open(REPO + '/data/srz.json')) if os.environ.get('CUR') else json.loads(subprocess.run(['git', '-C', REPO, 'show', 'b3952b0:data/srz.json'], capture_output=True, text=True).stdout)
 rows = [l.rstrip('\n').split('\t') for l in open('srz.tsv')]
+if not os.environ.get('CUR'):          # the old hand-run А fragments are redone with the current blocks too
+    for i, e in enumerate(d['entries']):
+        m = re.search(r'\x12([^;\x13]*)', e[1])
+        if m and (1012 <= int(m.group(1)[1:5]) <= 1028 or (rows[i][0][:1] == 'А' and int(m.group(1)[1:5]) <= 1030)):
+            e[1] = re.sub(r'\x0b[^\x0b]*\x0c\x12[^\x13]*\x13', '\x0bСрезн. I\x0c\x14%s\x15' % (rows[i][4] if rows[i][4].isdigit() else m.group(1)[1:5]), e[1])
 P = {int(os.path.basename(f)[:-5]): json.load(open(f)) for f in glob.glob('g/[0-9][0-9][0-9][0-9].json')}
 def ok(n, b, sc):
     T = toks(b['head']); a = nz(n).replace(' ', '')

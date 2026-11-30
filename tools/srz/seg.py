@@ -27,6 +27,12 @@ def segment(path):
         ys=np.array([l[0] for l in L],float);xs=np.array([l[2] for l in L],float)
         r=np.array([xs[i]-np.median(xs[max(0,i-6):i+7]) for i in range(len(L))])
         starts=[i for i in range(0,len(L)) if r[i]<-8]   # line 0 is text too (the running head is above the crop)
+        # runs of one-line entries ('X — см. Y.') have no outdent against their neighbours: a line at the column's
+        # margin starts an entry when ordinary lines of the column are indented (local skew allowed via a window)
+        for i in range(len(L)):
+            w=xs[max(0,i-12):i+13]; m=np.percentile(w,10); ind=np.median(w)
+            if ind-m>12 and xs[i]<=m+4 and i not in starts: starts.append(i)
+        starts.sort()
         res.append(dict(x0=x0,x1=x1,lines=L,starts=starts))
     return W,H,gx,res
 if __name__=='__main__':
