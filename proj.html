@@ -216,7 +216,7 @@ body.edmk .mkb{z-index:70}
   <dt data-t="cr_contact"></dt><dd><a id="mail" href="#" data-t="cr_mail"></a><span class="mnote" data-t="mnote"></span></dd>
  </dl>
  <p class="yrs" id="pverF"></p>
- <p class="yrs">© 2005–2026 LexEikôn · Sergey Kim · v5.22 <span class="oldv">(<a href="v1.64/">v1</a> · <a href="v2/">v2</a> · <a href="v3/">v3</a> · <a href="v4/">v4</a> · <a href="./"><b>v5</b></a>)</span></p>
+ <p class="yrs">© 2005–2026 LexEikôn · Sergey Kim · <span id="mver">v5.129</span> <span class="oldv">(<a href="v1.64/">v1</a> · <a href="v2/">v2</a> · <a href="v3/">v3</a> · <a href="v4/">v4</a> · <a href="./"><b>v5</b></a>)</span></p>
 </div></footer>
 
 <div class="ov" id="ed" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="edT">
@@ -232,7 +232,7 @@ body.edmk .mkb{z-index:70}
 <script>
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 /* version of the user-dictionaries interface (proj.html); raise it with every change to this page */
-const PV='1.0';
+const PV='1.1';
 const LORD=['syr','gez','ka','grc','la','hy','ar','cop'],RTL=new Set(['syr','ar']);
 const LN={ru:{syr:'Сирийский',gez:'Эфиопский (геэз)',ka:'Грузинский',grc:'Греческий',la:'Латинский',hy:'Армянский',ar:'Арабский',cop:'Коптский'},
  en:{syr:'Syriac',gez:'Ethiopic (Geʿez)',ka:'Georgian',grc:'Greek',la:'Latin',hy:'Armenian',ar:'Arabic',cop:'Coptic'},
@@ -577,6 +577,8 @@ async function route(){if(!auth){show('auth');return}const h=location.hash;
 addEventListener('popstate',route);
 $('#hupd').onclick=async()=>{$('#hupd').classList.add('busy');try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('lexeikon-v')).map(k=>caches.delete(k)))}}catch(e){}try{const rs=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];await Promise.all(rs.map(r=>r.update().catch(()=>{})))}catch(e){}location.reload()};
 setMode(false);i18n();route();
+/* main-app version in the footer: always taken from the current index.html */
+getJ('index.html',1).then(t=>{const m=t&&t.match(/Sergey Kim · (v\d+\.\d+)/);if(m)$('#mver').textContent=m[1]});
 </script>
 </body>
 </html>
