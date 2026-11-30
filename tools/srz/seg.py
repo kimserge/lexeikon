@@ -11,9 +11,15 @@ def segment(path):
     rr=[(run(x),x) for x in range(int(W*.42),int(W*.58))]
     gx=max(rr)[1]
     res=[]
+    # text starts right under the running head (its height varies from page to page): first full-width line
+    rf=d[:,int(W*.01):int(W*.99)].sum(1);top=int(H*.085);y=int(H*.01)
+    while y<int(H*.12) and rf[y]<=10: y+=1
+    if y<int(H*.12):
+        while y<int(H*.14) and rf[y]>3: y+=1
+        if y<int(H*.14): top=y+2
     for x0,x1 in [(int(W*.008),gx-4),(gx+12,int(W*.992))]:
         rs=d[:,x0:x1].sum(1);lines=[];inl=False
-        for y in range(int(H*.085),int(H*.985)):
+        for y in range(top,int(H*.985)):
             if rs[y]>3 and not inl: inl=True;s=y
             elif rs[y]<=3 and inl:
                 inl=False
