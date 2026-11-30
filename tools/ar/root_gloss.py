@@ -6,6 +6,7 @@ Priority: the root verb (data/lem/ar.json "r") and other verb forms of the root,
 then the first noun/adjective entry with a real definition (prefixed by the word).
 """
 import json, re, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
 D = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 L = json.load(open(f'{D}/lane.json', encoding='utf8'))['entries']
 A = json.load(open(f'{D}/lem/ar.json', encoding='utf8'))
@@ -28,8 +29,9 @@ BAD = re.compile(r'^(see|and |or |inf\.? ?n|pl\.|dual|fem|a dial|a dialectal|a w
 EN = re.compile(r'(?<![\w-])(?:He|She|It|They|A|An|The|To|Any|[A-Z][a-z]{3,}ing|[A-Z][a-z]{2,})\b[^\u0600-\u06FF]*')
 JUNK = re.compile(r'^(?:You say|It is said|One says|Secondly|In the Kur|But|Hence|Also|And|Or|See|Thus|So|This|That|When|If|As|Accord|Respecting|Some|Others|Freytag|Golius|Lth|Fr|Mtr|Kull|Aboo|Ibn|El-|Er-|Es-|En-|Et-|Esh-|Ez-|Ed-|Ex|Q|TA|IAar|Az|Msb|Mgh|Sgh|Ks|Th|AHeyth|ISk|ISd|IKtt|IF|Bd|Jel|Kh|T|S|M|K|A|L)\b')
 OKW = set('it him her man god sun sea way war ill bad old new dry low hot wet fat ate ran sat lay cut hit dug dog put see set cry eye ear arm leg day run lie die sky air oil egg ink fly cow ox ape bow tie sew dye mix rub dig ask beg owe pay buy sow eat lot top end'.split())
-def senses(txt):
-    """First definition(s) in the entry -> at most two short senses."""
+SUBJ_LINE = False
+def senses(txt, lim=2):
+    """First definition(s) in the text -> at most `lim` short senses."""
     c = txt[:3000].replace('[', ' ').replace(']', ' ')
     c = re.sub(r'\x0b.*?\x0c', '', c, flags=re.S)
     c = re.sub(r'[\x02\x03\u2063\u2197↗*]', '', c)
@@ -49,12 +51,23 @@ def senses(txt):
         if len(x) < 4 or JUNK.match(x) or not re.search(r'[a-z]{3}', x): continue
         if re.search(r'\d|\bsays?\b|observes|complement|disallowed|\bMF\b|\bEyn\b|\bwife\b|\bKur\b|&c|\bthee\b|\bthou\b|\bthy\b|Mo.allakah|\bshall\b|\bwill\b|archangel|\bverse\b|\bpoet\b|trad', x): continue
         if out and (x.startswith(out[0][:12]) or len(x.split()[-1]) < 3): continue
+        if lim == 1 and not re.match(r'(?:He|She|It|They)\b', x) and SUBJ_LINE: pass
         if out and not re.match(r'(?:He|She|It|They)\b|[a-z]', x): continue
         if len(x) > 56: x = x[:54].rsplit(' ', 1)[0].rstrip(',') + '…'
         if x not in out: out.append(x)
-        if len(out) == 2: break
+        if len(out) == lim: break
     if not out: return ''
+    if lim == 1: return out[0]
     return '; '.join(out) if len(out) > 1 and len(out[0]) + len(out[1]) < 70 else out[0]
+
+def senses_all(txt, n=6):
+    """One short sense from each Lane paragraph (= numbered meaning)."""
+    out = []
+    for line in re.split(r'\n|\s--\s--\s', txt[:12000]):
+        x = senses(line, 1)
+        if x and x not in out: out.append(x)
+        if len(out) == n: break
+    return '; '.join(out)
 
 by = {}
 for e in L:
@@ -73,14 +86,16 @@ for r in roots:
     order = sorted(E, key=lambda x: (0 if x[2] == 'I' else 1 if x[0] == rv else 2 if x[2] else 3 if is_verb(x[0]) else 4, RN.get(x[2], 99)))
     g = ''
     for w, t, fm in order:
-        x = senses(t)
+        x = senses_all(t)
         if x:
             g = x if fm == 'I' or w == rv else f'{w} {x}'
             break
     if not g and rv and HW.get(rv):
-        x = senses(HW[rv])
+        x = senses_all(HW[rv])
         if x: g = x
-    if g: res[r] = g
+    if g:
+        from infinitive import convert
+        res[r] = convert(g)
     else: miss.append(r)
 
 json.dump(res, open(f'{D}/lem/ar-rg.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
