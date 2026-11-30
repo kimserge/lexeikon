@@ -73,7 +73,11 @@ a{color:var(--lap)}.hidden{display:none!important}
 .ct tr:hover td{background:var(--card)}.ct .ar{text-align:end}.ct .lm{color:var(--mut)}.ct .x{color:var(--mut);font:14px 'Noto Sans',sans-serif}
 /* on-screen keyboard */
 .kb{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(1180px,100vw);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-bottom:0;background:var(--card);border-radius:14px 14px 0 0;z-index:12;box-shadow:0 -8px 30px rgb(0 0 0/.18)}
-.kb .kh{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin-bottom:6px}
+.kb .kh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:6px}
+.kb .mv{display:flex;gap:6px}.kb .mv button{min-width:52px;min-height:36px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.kb button.down,.keys button:active,.kb .mv button:active{background:var(--line)}
+.kb{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#ed textarea[data-f=t]{min-height:0;resize:vertical;line-height:1.4}
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
 .keys button{min-height:36px;padding:0;font:19px/1 var(--lex);border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
 .keys button.fn{font:13px 'Noto Sans',sans-serif;color:var(--mut);grid-column:span 2}
@@ -148,7 +152,7 @@ a{color:var(--lap)}.hidden{display:none!important}
  <h2 id="edT" data-t="card" style="margin-top:0"></h2>
  <div id="sides"></div>
  <div class="btns"><button class="btn" id="addB" data-t="addB"></button></div>
- <div class="btns" style="padding-right:44px"><button class="btn pri" id="edClose" data-t="close"></button><span class="msg" id="edMsg"></span></div>
+ <div class="btns" style="padding-right:44px"><button class="btn pri" id="edClose" data-t="close"></button><button class="btn" id="edCancel" type="button" data-t="cancel"></button><span class="msg" id="edMsg"></span></div>
  <button class="trash" id="edDel" type="button"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <div class="kb" id="kb" hidden></div>
 </div></div>
@@ -306,7 +310,7 @@ async function suggest(i){const S=i===-1?edCard.a:edCard.b[i],L=i===-1?pLa(cur):
 /* ---- card editor ---- */
 const kbIco='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 function sideHtml(S,i){const L=i===-1?pLa(cur):pLb(cur),dir=RTL.has(L)?'rtl':'ltr',k=KEYS[L]?`<button type="button" class="kbb" data-kb="${L}" title="${esc(I.kbd)}" aria-label="${esc(I.kbd)}">${kbIco}</button>`:'';
-  const inp=(f,lab,x)=>`<div class="${x||''}"><label>${esc(lab)}</label><div class="fld"><input type="text" data-f="${f}" lang="${L}" dir="${f==='f'||f==='l'?dir:'auto'}" value="${esc(S[f])}" autocomplete="off" spellcheck="false" ${f==='s'?`placeholder="${esc(I.srcPh)}"`:''}>${f==='f'||f==='l'?k:''}</div></div>`;
+  const inp=(f,lab,x)=>f==='t'?`<div class="${x||''}"><label>${esc(lab)}</label><div class="fld"><textarea data-f="t" rows="7" dir="auto" autocomplete="off" spellcheck="false">${esc(S.t)}</textarea></div></div>`:`<div class="${x||''}"><label>${esc(lab)}</label><div class="fld"><input type="text" data-f="${f}" lang="${L}" dir="${f==='f'||f==='l'?dir:'auto'}" value="${esc(S[f])}" autocomplete="off" spellcheck="false" ${f==='s'?`placeholder="${esc(I.srcPh)}"`:''}>${f==='f'||f==='l'?k:''}</div></div>`;
   return `<div class="side ${i===-1?'a':'b'}" data-i="${i}"><div class="gh"><h3>${esc(lname(L))}${i>=0?' · '+esc(I.equiv)+' '+(i+1):''}</h3>${i>=0&&edCard.b.length>1?`<button type="button" class="lnk red" data-rm="${i}">×</button>`:''}</div>
    <div class="g2">${inp('f',I.form)}${inp('l',I.lemma)}<div class="full"><div class="sugs" data-i="${i}"></div></div>${inp('s',I.src)}${inp('t',I.tr+' ('+(TLN[cur.tl]||cur.tl)+')')}</div></div>`}
 function renderSides(){if(!edCard.b.length)edCard.b.push({f:'',l:'',s:'',t:''});$('#sides').innerHTML=sideHtml(edCard.a,-1)+edCard.b.map((b,i)=>sideHtml(b,i)).join('');$('#addB').disabled=edCard.b.length>=3;suggest(-1);edCard.b.forEach((_,i)=>suggest(i))}
@@ -319,21 +323,23 @@ document.addEventListener('focusin',e=>{const x=e.target;if($('#kb').hidden||x.c
   if(kbFld(x)){kbT=x;kbL=x.lang;renderKb();markKb();return}
   if(x.matches('input,textarea,select,[contenteditable]')){$('#kb').hidden=true;markKb()}});
 $('#sides').addEventListener('focusin',e=>{if(e.target.matches('input[data-f]'))kbT=e.target});
+$('#sides').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('textarea[data-f=t]'))e.preventDefault()});
 $('#sides').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){const so=sideOf(b);so[1].l=b.dataset.l;so[1]._typing=false;b.closest('.side').querySelector('[data-f=l]').value=b.dataset.l;suggest(so[0]);return}
   const r=e.target.closest('[data-rm]');if(r){edCard.b.splice(+r.dataset.rm,1);renderSides();return}
   const k=e.target.closest('[data-kb]');if(k){const inp=k.parentNode.querySelector('input');kbT=inp;if(!$('#kb').hidden&&kbL===k.dataset.kb){$('#kb').hidden=true;markKb();return}kbL=k.dataset.kb;gezBase=null;$('#kb').hidden=false;inp.blur();inp.inputMode='none';renderKb();markKb();inp.focus({preventScroll:true});kbScroll()}});
 function kbScroll(){requestAnimationFrame(()=>{if(!kbT)return;const r=kbT.getBoundingClientRect(),kh=$('#kb').getBoundingClientRect().top;if(r.bottom>kh-60||r.top<0)$('#ed').scrollBy({top:r.bottom-(kh-90),behavior:'smooth'})})}
 $('#addB').onclick=()=>{if(edCard.b.length<3){edCard.b.push({f:'',l:'',s:'',t:''});renderSides();$('#sides').lastElementChild.querySelector('input').focus()}};
 function openCard(c){const d=cdata(c?c.data:null);edCard={id:c?c.id:null,a:{...{f:'',l:'',s:'',t:''},...d.a},b:(d.b||[]).map(x=>({...{f:'',l:'',s:'',t:''},...x}))};
-  $('#edMsg').textContent='';$('#edDel').classList.toggle('hidden',!c);$('#kb').hidden=true;renderSides();$('#ed').hidden=false;$('#ed').scrollTop=0;$('#sides').querySelector('input').focus()}
+  $('#edMsg').textContent='';$('#edDel').classList.toggle('hidden',!c);$('#edCancel').classList.toggle('hidden',!!c);$('#kb').hidden=true;renderSides();$('#ed').hidden=false;$('#ed').scrollTop=0;$('#sides').querySelector('input').focus()}
 $('#addCard').onclick=()=>openCard(null);
-async function closeCard(){const cl=x=>({f:(x.f||'').trim(),l:(x.l||'').trim(),s:(x.s||'').trim(),t:(x.t||'').trim()}),d={a:cl(edCard.a),b:edCard.b.map(cl).filter(x=>x.f||x.l||x.s||x.t)};
+async function closeCard(){const cl=x=>({f:(x.f||'').trim(),l:(x.l||'').trim(),s:(x.s||'').trim(),t:(x.t||'').replace(/\s*\n\s*/g,' ').trim()}),d={a:cl(edCard.a),b:edCard.b.map(cl).filter(x=>x.f||x.l||x.s||x.t)};
   if(!edCard.id&&!d.a.f&&!d.a.l&&!d.b.length){$('#ed').hidden=true;return}
   $('#edMsg').className='msg';$('#edMsg').textContent=I.saving;
   try{const k=edCard.id?await api(`/projects/${cur.id}/cards/${edCard.id}`,{method:'PUT',body:d}):await api(`/projects/${cur.id}/cards`,{method:'POST',body:d});
     const i=cards.findIndex(x=>x.id===k.id);if(i>=0)cards[i]=k;else cards.push(k);cur.updated=new Date().toISOString();cur.n=cards.length;$('#ed').hidden=true;renderProj()}
   catch(e){$('#edMsg').className='msg err';$('#edMsg').textContent=e.message}}
 $('#edClose').onclick=closeCard;
+$('#edCancel').onclick=()=>{$('#kb').hidden=true;$('#ed').hidden=true};
 $('#ed').onclick=e=>{if(e.target.id==='ed')closeCard()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ed').hidden)closeCard()});
 $('#edDel').onclick=async()=>{if(!confirm(I.surec))return;try{await api(`/projects/${cur.id}/cards/${edCard.id}`,{method:'DELETE'});cards=cards.filter(k=>k.id!==edCard.id);cur.updated=new Date().toISOString();cur.n=cards.length;$('#ed').hidden=true;renderProj()}catch(e){$('#edMsg').className='msg err';$('#edMsg').textContent=e.message}};
@@ -341,7 +347,7 @@ $('#edDel').onclick=async()=>{if(!confirm(I.surec))return;try{await api(`/projec
 /* ---- on-screen keyboard ---- */
 let kbT=null,kbL='grc',gezBase=null;
 function markKb(){document.querySelectorAll('input[data-f]').forEach(x=>{x.inputMode=(!$('#kb').hidden&&x===kbT)?'none':''});document.querySelectorAll('.kbb').forEach(b=>b.classList.toggle('on',!$('#kb').hidden&&b.dataset.kb===kbL&&b.parentNode.querySelector('input')===kbT))}
-function renderKb(){const k=$('#kb');if(k.hidden)return;let h=`<div class="kh"><span>${esc(I.kbd)} · ${esc(lname(kbL))}</span><button type="button" class="lnk" data-kx="1">${esc(I.kbClose)}</button></div>`;
+function renderKb(){const k=$('#kb');if(k.hidden)return;let h=`<div class="kh"><span>${esc(I.kbd)} · ${esc(lname(kbL))}</span><span class="mv" dir="ltr"><button type="button" data-mv="L" aria-label="←">◀</button><button type="button" data-mv="R" aria-label="→">▶</button></span><button type="button" class="lnk" data-kx="1">${esc(I.kbClose)}</button></div>`;
   if(kbL==='gez'&&gezBase!=null)h+=`<div class="keys forms">${[0,1,2,3,4,5,6,7].map(o=>`<button data-c="${String.fromCharCode(gezBase+o)}">${String.fromCharCode(gezBase+o)}</button>`).join('')}</div>`;
   if(DIA[kbL])h+=`<div class="keys forms dia">${DIA[kbL].map(c=>`<button data-c="${c}">◌${c}</button>`).join('')}</div>`;
   h+=`<div class="keys">${KEYS[kbL].split(' ').map(c=>`<button ${kbL==='gez'?'data-g':'data-c'}="${c}">${c}</button>`).join('')}<button class="fn" data-c=" ">${esc(I.space)}</button><button class="fn" data-bs="1">⌫</button></div>`;
@@ -349,12 +355,22 @@ function renderKb(){const k=$('#kb');if(k.hidden)return;let h=`<div class="kh"><
 function kbInput(){kbT.dispatchEvent(new Event('input',{bubbles:true}))}
 function insert(c){const q=kbT;if(!q)return;const a=q.selectionStart??q.value.length,b=q.selectionEnd??a;q.value=(q.value.slice(0,a)+c+q.value.slice(b)).normalize('NFC');const p=Math.min(q.value.length,a+c.length);q.setSelectionRange(p,p);kbInput()}
 function backspace(){const q=kbT;if(!q)return;const a=q.selectionStart??q.value.length,b=q.selectionEnd??a;if(a!==b){q.value=q.value.slice(0,a)+q.value.slice(b);q.setSelectionRange(a,a)}else if(a>0){const s=[...q.value.slice(0,a)];s.pop();const p=s.join('');q.value=p+q.value.slice(a);q.setSelectionRange(p.length,p.length)}kbInput()}
+function caret(d){const q=kbT;if(!q)return;const v=q.value,rtl=(q.dir||getComputedStyle(q).direction)==='rtl',fw=(d==='R')!==rtl;let a=fw?(q.selectionEnd??v.length):(q.selectionStart??v.length);
+  if(q.selectionStart===q.selectionEnd){if(fw){if(a<v.length){a+=v.codePointAt(a)>0xffff?2:1;while(a<v.length&&/\p{M}/u.test(v[a]))a++}}else if(a>0){while(a>0&&/\p{M}/u.test(v[a-1]))a--;if(a>0)a-=(a>1&&/[\udc00-\udfff]/.test(v[a-1]))?2:1}}
+  q.setSelectionRange(a,a)}
+let kbTouch=null,kbTouchT=0;
+$('#kb').addEventListener('touchstart',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();kbTouch=b;b.classList.add('down')},{passive:false});
+$('#kb').addEventListener('touchmove',e=>{const t=e.touches[0],el=t&&document.elementFromPoint(t.clientX,t.clientY);if(kbTouch&&(!el||el.closest('button')!==kbTouch)){kbTouch.classList.remove('down');kbTouch=null}},{passive:true});
+$('#kb').addEventListener('touchend',e=>{const b=kbTouch;kbTouch=null;if(!b)return;e.preventDefault();b.classList.remove('down');kbTouchT=Date.now();kbAct(b)},{passive:false});
+$('#kb').addEventListener('touchcancel',()=>{if(kbTouch)kbTouch.classList.remove('down');kbTouch=null});
 $('#kb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
-$('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Date.now()-kbTouchT<600)return;kbAct(b)});
+function kbAct(b){
+  if(b.dataset.mv){caret(b.dataset.mv);return}
   if(b.dataset.kx){$('#kb').hidden=true;markKb();return}
   if(b.dataset.g){const x=b.dataset.g.charCodeAt(0);if(gezBase===x)insert(b.dataset.g);gezBase=x;renderKb();return}
   if(b.dataset.bs){backspace();return}
-  if(b.dataset.c!=null){if(DIA[kbL]&&DIA[kbL].includes(b.dataset.c)){const q=kbT,a=q.selectionStart??q.value.length,pre=q.value.slice(0,a).normalize('NFD');q.value=(pre+b.dataset.c).normalize('NFC')+q.value.slice(a);const p=(pre+b.dataset.c).normalize('NFC').length;q.setSelectionRange(p,p);kbInput()}else insert(b.dataset.c)}});
+  if(b.dataset.c!=null){if(DIA[kbL]&&DIA[kbL].includes(b.dataset.c)){const q=kbT,a=q.selectionStart??q.value.length,pre=q.value.slice(0,a).normalize('NFD');q.value=(pre+b.dataset.c).normalize('NFC')+q.value.slice(a);const p=(pre+b.dataset.c).normalize('NFC').length;q.setSelectionRange(p,p);kbInput()}else insert(b.dataset.c)}}
 /* ---- start ---- */
 function go(h,replace){if(h==='#')h=location.pathname+location.search;if(replace)history.replaceState(null,'',h);else history.pushState(null,'',h);route()}
 async function route(){if(!auth){show('auth');return}const h=location.hash;
