@@ -79,7 +79,80 @@ def gline(s, lang):
 
 SENSE = re.compile(r'(?:^|(?<=[;\s]))(\d+[a-z]?)\)\s')
 
+BOOKS = ('Mt', 'Mk', 'Lk', 'Jh')
+def refkeys(txt, book=None):
+    """[(book,ch,v)], last book"""
+    keys = []
+    for m in re.finditer(r'\b(Mt|Mk|Lk|Jh)\b|(?<![\d,])(\d+),(\d+[a-dEM]*(?:\.\d+[a-dEM]*)*)', txt):
+        if m.group(1): book = m.group(1); continue
+        if not book: continue
+        for v in m.group(3).split('.'):
+            vv = re.match(r'\d+', v)
+            if vv: keys.append((book, int(m.group(2)), int(vv.group(0)), v))
+    return keys, book
+
+def topsplit(s):
+    out, depth, cur = [], 0, ''
+    for ch in s:
+        if ch in '(«[': depth += 1
+        elif ch in ')»]': depth = max(0, depth - 1)
+        if ch == ';' and depth == 0: out.append(cur); cur = ''
+        else: cur += ch
+    if cur.strip(): out.append(cur)
+    return out
+
+def allocate(forms, refmap, default):
+    """split untagged forms into chunks and assign each to a sense by its references"""
+    chunks = []
+    for seg in topsplit(forms):
+        bare = re.sub(r'\b(?:Mt|Mk|Lk|Jh)\b|[\d,.a-dEM\s]', '', seg)
+        if chunks and not bare: chunks[-1] += ';' + seg
+        else: chunks.append(seg)
+    res, book = [], None
+    for c in chunks:
+        keys, book2 = refkeys(c, book)
+        senses = [refmap.get(k[:3], default) for k in keys] or [default]
+        if len(set(senses)) == 1:
+            res.append((senses[0], c.strip()))
+        else:
+            m = re.search(r'\b(?:Mt|Mk|Lk|Jh)\b|(?<![\d,])\d+,\d', c)
+            prefix = c[:m.start()].strip() if m else c.strip()
+            groups = {}
+            for k, sn in zip(keys, senses):
+                groups.setdefault(sn, []).append(k)
+            for sn, ks in groups.items():
+                parts_, lastb, lastc = [], None, None
+                for b_, c_, v_, raw in ks:
+                    if b_ == lastb and c_ == lastc: parts_[-1] += '.' + raw
+                    elif b_ == lastb: parts_.append('; %d,%s' % (c_, raw))
+                    else: parts_.append(' %s %d,%s' % (b_, c_, raw))
+                    lastb, lastc = b_, c_
+                refs = ''.join(parts_).strip()
+                res.append((sn, (prefix + ' ' + refs).strip()))
+        book = book2
+    return res
+
 def regroup(lines):
+    if any(re.match(r'G#[^ ]*\{', l) for l in lines):
+        refmap, default, out = {}, None, []
+        for l in lines:
+            m = re.match(r'G#([^ {*]+)(\*)?(?:\{([^}]*)\})? (.*)', l)
+            if m:
+                tag = m.group(1)
+                if m.group(2): default = tag
+                if m.group(3):
+                    for k in refkeys(m.group(3))[0]: refmap[k[:3]] = tag
+                out.append('G#' + tag + ' ' + m.group(4))
+            elif l.startswith('F ') and ' | ' in l and not SENSE.search(l.split(' | ', 1)[1]):
+                lab, forms = l[2:].split(' | ', 1)
+                for sn, txt in allocate(forms, refmap, default):
+                    out.append('F ' + lab + ' | ' + sn + ') ' + txt + ';')
+            else:
+                out.append(l)
+        lines = out
+    return regroup0(lines)
+
+def regroup0(lines):
     """G#n lines are sense headers; numbered chunks 'n) ...' in later F lines are moved under them."""
     if not any(l.startswith('G#') for l in lines): return lines
     head, order, secs, tail, cur = [], [], {}, [], None
@@ -142,6 +215,14 @@ XREF = re.compile(r'^(?:\[?\s*(?:↗|cf\.?\s*`[^`]+`\s*↗)|\[↗)')
 def build(block):
     lines = block.strip('\n').split('\n')
     lines = lines[:1] + regroup(lines[1:])
+    merged = []
+    for l in lines:
+        if merged and l.startswith('F ') and merged[-1].startswith('F ') and ' | ' in l and ' | ' in merged[-1] \
+                and l.split(' | ', 1)[0] == merged[-1].split(' | ', 1)[0]:
+            merged[-1] = merged[-1].rstrip().rstrip(';') + '; ' + l.split(' | ', 1)[1]
+        else:
+            merged.append(l)
+    lines = merged
     body_ = lines[1:]
     if any(l[:1] in 'HF' for l in body_):
         xr = [l for l in body_ if l.startswith('G ') and XREF.match(l[2:].strip())]
