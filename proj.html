@@ -232,7 +232,7 @@ body.edmk .mkb{z-index:70}
 <script>
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 /* version of the user-dictionaries interface (proj.html); raise it with every change to this page */
-const PV='1.1';
+const PV='1.2';
 const LORD=['syr','gez','ka','grc','la','hy','ar','cop'],RTL=new Set(['syr','ar']);
 const LN={ru:{syr:'Сирийский',gez:'Эфиопский (геэз)',ka:'Грузинский',grc:'Греческий',la:'Латинский',hy:'Армянский',ar:'Арабский',cop:'Коптский'},
  en:{syr:'Syriac',gez:'Ethiopic (Geʿez)',ka:'Georgian',grc:'Greek',la:'Latin',hy:'Armenian',ar:'Arabic',cop:'Coptic'},
@@ -374,7 +374,7 @@ async function suggest(i){const S=i===-1?edCard.a:edCard.b[i],L=i===-1?pLa(cur):
 /* ---- card editor ---- */
 const kbIco='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 function sideHtml(S,i){const L=i===-1?pLa(cur):pLb(cur),dir=RTL.has(L)?'rtl':'ltr',k=KBL[L]?`<button type="button" class="kbb" data-kb="${L}" title="${esc(I.kbd)}" aria-label="${esc(I.kbd)}">${kbIco}</button>`:'';
-  const inp=(f,lab,x)=>f==='t'?`<div class="${x||''}"><label>${esc(lab)}</label><div class="fld"><textarea data-f="t" rows="7" dir="auto" autocomplete="off" spellcheck="false">${esc(S.t)}</textarea></div></div>`:`<div class="${x||''}"><label>${esc(lab)}</label><div class="fld"><input type="text" data-f="${f}" lang="${L}" dir="${f==='f'||f==='l'?dir:'auto'}" ${COARSE&&(f==='f'||f==='l')&&KBL[L]?'inputmode="none"':''} value="${esc(S[f])}" autocomplete="off" spellcheck="false" ${f==='s'?`placeholder="${esc(I.srcPh)}"`:''}>${f==='f'||f==='l'?k:''}</div></div>`;
+  const inp=(f,lab,x)=>`<div class="${x||''}"><label>${esc(lab)}</label><div class="fld"><input type="text" data-f="${f}" lang="${L}" dir="${f==='f'||f==='l'?dir:'auto'}" ${COARSE&&(f==='f'||f==='l')&&KBL[L]?'inputmode="none"':''} value="${esc(S[f])}" autocomplete="off" spellcheck="false" ${f==='s'?`placeholder="${esc(I.srcPh)}"`:''}>${f==='f'||f==='l'?k:''}</div></div>`;
   return `<div class="side ${i===-1?'a':'b'}" data-i="${i}"><div class="gh"><h3>${esc(lname(L))}${i>=0?' · '+esc(I.equiv)+' '+(i+1):''}</h3>${i>=0&&edCard.b.length>1?`<button type="button" class="lnk red" data-rm="${i}">×</button>`:''}</div>
    <div class="g2">${inp('f',I.form)}${inp('l',I.lemma)}<div class="full"><div class="sugs" data-i="${i}"></div></div>${inp('s',I.src)}${inp('t',I.tr+' ('+(TLN[cur.tl]||cur.tl)+')')}</div></div>`}
 function renderSides(){if(!edCard.b.length)edCard.b.push({f:'',l:'',s:'',t:''});$('#sides').innerHTML=sideHtml(edCard.a,-1)+edCard.b.map((b,i)=>sideHtml(b,i)).join('');$('#addB').disabled=edCard.b.length>=3;suggest(-1);edCard.b.forEach((_,i)=>suggest(i))}
