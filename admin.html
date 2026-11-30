@@ -49,6 +49,7 @@ a{color:var(--lap)}.hidden{display:none!important}
 .unote{border-left:3px solid var(--lap);padding:4px 10px;margin:8px 0;font-size:14px}
 </style>
 <link rel="stylesheet" href="ekb.css">
+<style>.legb{all:unset;cursor:pointer;padding:0 4px;border:1px solid var(--line);border-radius:6px;font-family:var(--lex);color:var(--lap)}.legb:hover{border-color:var(--lap)}</style>
 </head>
 <body>
 <header class="top"><h1><a href="./">LexEikôn</a> · <span data-t="title"></span></h1>
@@ -171,11 +172,14 @@ function ePreview(id){const e=EALL.find(x=>x.id===id);if(!e)return;ecur=e;eRende
    <label>${esc(I.e_diff)}</label><div class="ecmp" id="eDf" dir="ltr">${eDfHtml(e.okey,e.head,om,nm)}</div>
    <details><summary class="meta">${esc(I.e_orig)}</summary><div class="ecmp" dir="ltr">${esc(om)}</div></details>
    <label for="eH">${esc(I.e_head)}</label><div class="fld"><input type="text" id="eH" dir="${['syr','ar','he'].includes(EL)?'rtl':'auto'}" lang="${esc(EL)}" ${ET?'inputmode="none"':''} value="${esc(e.head)}">${KB}</div>
-   <label for="eT">${esc(I.e_text)}</label><div class="fld"><textarea id="eT" class="big" dir="ltr" lang="${esc(EL)}" ${ET?'inputmode="none"':''} spellcheck="false">${esc(nm)}</textarea>${KB.replace('class="kbb"','class="kbb ta"')}</div><p class="meta">${esc(I.e_leg)}</p>
+   <label for="eT">${esc(I.e_text)}</label><div class="fld"><textarea id="eT" class="big" dir="ltr" lang="${esc(EL)}" ${ET?'inputmode="none"':''} spellcheck="false">${esc(nm)}</textarea>${KB.replace('class="kbb"','class="kbb ta"')}</div><p class="meta">${legBtns(I.e_leg)}</p>
    <label for="eN">${esc(I.note)}</label><textarea id="eN">${esc(e.anote||'')}</textarea>
    `;const ub=()=>{const b=$('#eAcc');if(b&&done)b.disabled=$('#eH').value.trim()===e.head&&edFromMark($('#eT').value)+eTail(e.text)[1]===e.text};['#eH','#eT'].forEach(x=>$(x).addEventListener('input',ub));ub();
   const fit=()=>{const t=$('#eT');t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'},df=()=>{$('#eDf').innerHTML=eDfHtml(e.okey,$('#eH').value.trim(),om,$('#eT').value)};
   ['#eH','#eT'].forEach(x=>$(x).addEventListener('input',df));$('#eT').addEventListener('input',fit);fit()}
+function legBtns(leg){return esc(leg).replace(/(\{…\}|\[\[…\]\]|⟨…⟩|⟦…⟧)/g,m=>`<button type="button" class="legb" data-lo="${m.slice(0,m.indexOf('…'))}" data-lz="${m.slice(m.indexOf('…')+1)}">${m}</button>`)}
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.legb'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.legb');if(!b)return;const q=$('#eT');if(!q||typeof brWrap!=='function')return;KT=q;q.focus({preventScroll:true});brWrap(b.dataset.lo,b.dataset.lz);q.dispatchEvent(new Event('input',{bubbles:true}))});
 function eDfHtml(ok,h,om,nm){return (h!==ok?`<del>${esc(ok)}</del><ins>${esc(h)}</ins>\n`:'')+eDiff(om,nm)}
 $('#etabs').onclick=async e=>{const b=e.target.closest('[data-tab]');if(b){etab=b.dataset.tab;ls.set('lexa_etab',etab);await eFetch();eRender()}};
 $('#elist').onclick=async e=>{const li=e.target.closest('[data-e]');if(!li)return;const id=+li.dataset.e;await eFetch();eRender();ePreview(id)};
