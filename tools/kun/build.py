@@ -158,7 +158,8 @@ def build(block):
             elif t == 'G': out.append(greek_lines(gline(body, lang)))
             elif t == 'F':
                 lab, forms = body.split(' | ', 1)
-                out.append('\x04\u2060\x02' + lab.strip() + ':\x03 ' + auto(forms.strip()) + '\x05')
+                lab = re.sub(r"\[(ē|ēr|ēn|ein|en|em|es|ēk'|ic'ē|kayr|ēi)\]", lambda m: '[' + tr(m.group(1)) + ']', lab.strip())
+                out.append('\x04\u2060\x02' + lab + ':\x03 ' + auto(forms.strip()) + '\x05')
             elif t == '#' or not l.strip(): continue
             else: raise ValueError('bad line: ' + l)
         out.append('\n\x0bp. ' + page + '\x0c')
