@@ -27,12 +27,13 @@ def segment(path):
         L=[]
         for s,e in lines:
             cs=d[s:e,x0:x1].sum(0)
-            # the column rule: a thin solid stroke at the left edge followed by a gap (a bold letter stem has no gap)
+            # the column rule (it can lean into the column): thin solid strokes in the first 14 px are not text
             k=0
-            while k<8 and cs[k]==0: k+=1
-            w=0
-            while k+w<len(cs) and cs[k+w]>=0.8*(e-s): w+=1
-            if 0<w<=4 and k+w+2<len(cs) and cs[k+w]==0 and cs[k+w+1]==0: cs[:k+w]=0
+            while k<12:
+                w=0
+                while k+w<len(cs) and cs[k+w]>=0.4*(e-s): w+=1
+                if 0<w<=4: cs[max(0,k-1):k+w+1]=0
+                k+=max(w,1)
             xs=np.where(cs>2)[0]
             if not len(xs):continue
             if xs[-1]-xs[0]<60:continue   # skip tiny (signature marks)
