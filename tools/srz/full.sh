@@ -17,3 +17,4 @@ python3 orphans.py write | tail -1
 python3 newfilter.py write | tail -1
 python3 homorder.py write | tail -1
 python3 manual.py
+python3 greek.py
