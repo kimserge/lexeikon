@@ -53,7 +53,7 @@ def tr(s):
 def ns(m, g=1):  # nomen sacrum
     return ''.join(c + '\u0305' for c in tr(m.group(g)).upper())
 
-PROT = re.compile(r"«(.*?)»|~([^~]+)~|(\[[a-z]{0,2}zu\])|\b((?:Mt|Mk|Lk|Jh)\.?)(?=[\s\d])|"
+PROT = re.compile(r"«(.*?)»|~([^~]+)~|(\[[a-z]{0,2}zu\])|('[A-Z]\.)|\b((?:Mt|Mk|Lk|Jh)\.?)(?=[\s\d])|"
                   r"(\d[\d,.\-–]*[a-d]?(?:[EM]|mg)*(?:\.\d+[a-d]?(?:[EM]|mg)*)*(?:\.[a-d])*)|\b([MED])(?=\s*[:\]/)])|(\bsec\.m\.)")
 
 def auto(s):
@@ -77,8 +77,75 @@ def gline(s, lang):
     s = re.sub(r'_([^_]+)_', '\x02\\1\x03', s)
     return s
 
+SENSE = re.compile(r'(?:^|(?<=[;\s]))(\d+[a-z]?)\)\s')
+
+def regroup(lines):
+    """G#n lines are sense headers; numbered chunks 'n) ...' in later F lines are moved under them."""
+    if not any(l.startswith('G#') for l in lines): return lines
+    head, order, secs, tail, cur = [], [], {}, [], None
+    for l in lines:
+        if l.startswith('G#'):
+            tag, rest = l[2:].split(' ', 1)
+            cur = tag; order.append(tag); secs[tag] = ['G ' + rest]
+        elif l.startswith('F ') and any(l2.startswith('G#') for l2 in lines) and cur is not None and SENSE.search(l.split(' | ', 1)[1] if ' | ' in l else ''):
+            lab, forms = l[2:].split(' | ', 1)
+            parts = SENSE.split(forms)
+            pre = parts[0].strip()
+            if pre: tail.append('F ' + lab + ' | ' + pre)
+            for i in range(1, len(parts), 2):
+                t, txt = parts[i], parts[i+1].strip()
+                key = t if t in secs else t.rstrip('abcdefgh')
+                if key not in secs: secs.setdefault(key, []); order.append(key) if key not in order else None
+                secs[key].append('F ' + lab + ' | ' + txt)
+        elif cur is None: head.append(l)
+        elif l.startswith('F '): secs[cur].append(l)
+        else: secs[cur].append(l)
+    out = head[:]
+    for t in order: out += secs[t]
+    return out + tail
+
+GK = '\u0370-\u03FF\u1F00-\u1FFF'
+REFS = r'(?:(?:Mt|Mk|Lk|Jh)\b|\d|ua\.?|uam\.?|\[D\]|[ ,.;a-dEM])+'
+def greek_lines(t):
+    """gloss, GREEK.  -> gloss.\nGREEK ;  GREEK: refs; GREEK: refs -> one per line, refs grey (\x0b..\x0c)"""
+    G = '[' + GK + ']'
+    NUM = r'\d(?:[\d,.a-dEM]*[\da-dEM])?(?![\da-dEM]|[.,][\da-d])'
+    BR = r'(?:Mt|Mk|Lk|Jh) ' + NUM
+    RF = r'(?:nur )?' + BR + r'(?:;? (?:' + BR + r'|' + NUM + r'))*(?: uam?\.)?'
+    RFS = RF + r'(?!:)'
+    ST = r'(?:^|(?<=[;,] )|(?<=[^.]\. ))'
+    GT = r'(?:(?:ὁ|ἡ|τὸ|τὰ|οἱ|αἱ) )?' + G + '[' + GK + r' \-/]*?' + G + '|' + G
+    # Künzle's 'refs: GREEK' -> 'GREEK: refs'
+    t = re.sub(ST + r'(' + RF + r'): (' + GT + r')(?=;|\.(?!\.)|$| \x27|,(?! ?' + G + r'))', lambda m: m.group(2) + ': ' + m.group(1), t)
+    sp = re.compile(ST + r'((?:' + GT + r'): ' + RFS + r')')
+    if sp.search(t):
+        parts = sp.split(t)
+        out = []
+        for i, ptx in enumerate(parts):
+            if i % 2 == 1:
+                g, r = ptx.split(': ', 1)
+                out.append('\n' + g + ': \x0b' + r + '\x0c')
+            else:
+                x = ptx.strip(' ;,.') if i else ptx.rstrip(' ;,')
+                out.append(('\n' + x) if (i and x) else x)
+        t = ''.join(out).lstrip('\n')
+        t = re.sub(r'\n+', '\n', t)
+        k = t.find('\n')
+        if k > 0 and t[k-1] not in '.:\x0c' and re.match(G, t[k+1:k+2] or ' '): t = t[:k] + '.' + t[k:]
+    m = re.match(r'^(.*?[^ ,]), ((?:(?:ὁ|ἡ|τὸ|τὰ|οἱ|αἱ) )?[(' + GK + r'][' + GK + r' ,\-()/.]*?)(\.?)( *\[.*)?$', t)
+    if m and not re.search(G, m.group(1)) and '`' not in m.group(2) and '\n' not in t:
+        t = m.group(1).rstrip('.') + '.\n' + m.group(2).rstrip(' ,.') + '.' + (m.group(4) or '')
+    return t
+
+XREF = re.compile(r'^(?:\[?\s*(?:↗|cf\.?\s*`[^`]+`\s*↗)|\[↗)')
+
 def build(block):
     lines = block.strip('\n').split('\n')
+    lines = lines[:1] + regroup(lines[1:])
+    body_ = lines[1:]
+    if any(l[:1] in 'HF' for l in body_):
+        xr = [l for l in body_ if l.startswith('G ') and XREF.match(l[2:].strip())]
+        lines = lines[:1] + [l for l in body_ if l not in xr] + xr
     hw_t, page = [x.strip() for x in lines[0][1:].split('|')]
     hw = auto(hw_t)
     has_pair = any('{' in l and '|' in l for l in lines[1:] if l[:1] == 'G')
@@ -88,13 +155,13 @@ def build(block):
         for l in lines[1:]:
             t, body = l[:1], l[2:]
             if t == 'H': out.append(auto(body))
-            elif t == 'G': out.append(gline(body, lang))
+            elif t == 'G': out.append(greek_lines(gline(body, lang)))
             elif t == 'F':
                 lab, forms = body.split(' | ', 1)
                 out.append('\x04\u2060\x02' + lab.strip() + ':\x03 ' + auto(forms.strip()) + '\x05')
             elif t == '#' or not l.strip(): continue
             else: raise ValueError('bad line: ' + l)
-        out.append('\x0bp. ' + page + '\x0c')
+        out.append('\n\x0bp. ' + page + '\x0c')
         res[lang] = '\n'.join(out)
     if has_pair:
         return [hw, res['fr'], None, {'pair': ['Fr', 'De'], 'de': res['de'], 'bo': res['bo']}]
