@@ -50,7 +50,8 @@ def prep(scan):
 def okhead(h):
     # a real entry start: headword (OCR often reads small caps as lowercase) followed by '—', '=' or ':';
     # false starts are run-on lines beginning with a dash, or short scraps
-    h = h.strip(); t = re.split(r'[\s,—=-]+', h)[0] if h else ''
+    h = h.strip().lstrip('‘’\'"`,.*«»„“”|^:;! ').strip() if h else ''          # OCR noise before the headword
+    t = re.split(r'[\s,—=-]+', h)[0] if h else ''
     if not t or h[:1] in '—-–': return False
     if len(t) >= 2 and sum(c.isupper() for c in t) >= len(t) * 0.6: return True
     return len(t) >= 3 and bool(re.search(r'[—=:]', h[:60]))

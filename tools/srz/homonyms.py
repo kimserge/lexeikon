@@ -28,7 +28,14 @@ for (hw, r), L in groups.items():
             if b.get('cont') or k in owned: continue
             T = toks(b['head'])
             if T and difflib.SequenceMatcher(None, nn, T[0]).ratio() >= 0.85 and (s, bi) > (s0, -1): free.append((s, bi, k))
-    for i, (s, bi, k) in zip(sorted(L)[1:], free):
+    pairs = list(zip(sorted(L)[1:], free))
+    if not free:                       # the earlier homonym may be the free block right before (OCR spoilt its head)
+        bk = [(s, bi) for s in P for bi, b in enumerate(P[s]) if key(s, b) == r.split(';')[0]]
+        if bk:
+            s1, b1 = bk[0]
+            if b1 > 0 and not P[s1][b1 - 1].get('cont') and key(s1, P[s1][b1 - 1]) not in owned and P[s1][b1 - 1]['col'] == P[s1][b1]['col']:
+                pairs = [(sorted(L)[0], (s1, b1 - 1, key(s1, P[s1][b1 - 1])))]
+    for i, (s, bi, k) in pairs:
         segs = [k]; m = ix[(s, bi)] + 1
         while m < len(allo) and P[allo[m][0]][allo[m][1]].get('cont') and allo[m][0] - s <= 1:
             segs.append(key(allo[m][0], P[allo[m][0]][allo[m][1]])); m += 1
