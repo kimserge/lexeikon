@@ -7,6 +7,17 @@ D = json.load(open(REPO + '/data/srz.json')); d = D['entries']
 P = {int(os.path.basename(f)[:-5]): json.load(open(f)) for f in glob.glob('g/[0-9][0-9][0-9][0-9].json')}
 allo = [(s, bi) for s in sorted(P) for bi in range(len(P[s]))]
 ix = {key(s, P[s][bi]): n for n, (s, bi) in enumerate(allo)}
+REFLINE = re.compile(r'^\W*(Ср|См|Ср\.|См\.)[\s.:]', re.I)
+rowsx = [l.rstrip('\n').split('\t') for l in open('srz.tsv')]
+bykey = {key(s, b): b for s in P for b in P[s]}
+nfix = 0
+for i, e in enumerate(d):              # 'Ср. ...' / 'См. ...' lines (etymology, references) never start an entry
+    m = re.search(r'\x12([^;\x13]*)', e[1])
+    if m and m.group(1) in bykey and REFLINE.match(bykey[m.group(1)]['head'] or ''):
+        v = int(m.group(1)[1:5]) // 1000; lab = 'Срезн. Доп.' if int(m.group(1)[1:5]) >= 3848 else 'Срезн. ' + ['', 'I', 'II', 'III'][v]
+        sc = rowsx[i][4] if rowsx[i][4].isdigit() else m.group(1)[1:5]
+        e[1] = re.sub(r'\x0b[^\x0b\x0c]*\x0c\x12[^\x13]*\x13', '\x0b%s\x0c\x14%s\x15' % (lab, sc), e[1]); nfix += 1
+print('reference lines released', nfix)
 starts = {}                       # block index -> True if some fragment begins inside it
 refs = {}
 for i, e in enumerate(d):
@@ -36,7 +47,7 @@ def realstart(s, b, own=''):
 def belongs(b, hw):
     # a sense line ('— ...') or a phrase that repeats the entry's headword ('дьржати гнѣвъ' under ГНѢВЪ)
     h = b['head'].strip()
-    if h[:1] in '—-–': return True
+    if h[:1] in '—-–' or REFLINE.match(h): return True
     n = nz(hw).replace(' ', '')
     for t in [t for t in re.split(r'[^\w]+', h) if len(t) >= 3][:3]:
         if t[:1].islower() and difflib.SequenceMatcher(None, n, nz(t)).ratio() >= 0.7: return True
@@ -44,7 +55,11 @@ def belongs(b, hw):
 ext = {}
 for i, segs in refs.items():
     last = segs[-1]; hw = rows[i][0]
-    if last not in ix: continue                   # fragment ends inside a block (split): leave it
+    if last not in ix:                            # fragment begun inside a block (split): if it runs to that block's end, go on from the block
+        sc, bb = last.split(':'); sc = int(sc[1:]); x0, y0, x1, y1 = [int(v) for v in bb.split(',')]
+        hit = [key(sc, b) for b in P.get(sc, []) if abs(round(b['x0'] * K) - x0) <= 2 and abs(round(b['y1'] * K) - y1) <= 2]
+        if not hit: continue
+        last = hit[0]
     n = ix[last] + 1; add = []
     while n < len(allo) and n not in starts:
         s, bi = allo[n]
