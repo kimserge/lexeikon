@@ -17,7 +17,7 @@ def segment(path):
     if y<int(H*.12):
         while y<int(H*.14) and rf[y]>3: y+=1
         if y<int(H*.14): top=y+2
-    for x0,x1 in [(int(W*.008),gx-4),(gx+12,int(W*.992))]:
+    for x0,x1 in [(int(W*.008),gx-4),(gx+5,int(W*.992))]:
         rs=d[:,x0:x1].sum(1);lines=[];inl=False
         for y in range(top,int(H*.985)):
             if rs[y]>3 and not inl: inl=True;s=y
@@ -26,7 +26,14 @@ def segment(path):
                 if y-s>6: lines.append([s,y])
         L=[]
         for s,e in lines:
-            xs=np.where(d[s:e,x0:x1].sum(0)>2)[0]
+            cs=d[s:e,x0:x1].sum(0)
+            # the column rule: a thin solid stroke at the left edge followed by a gap (a bold letter stem has no gap)
+            k=0
+            while k<8 and cs[k]==0: k+=1
+            w=0
+            while k+w<len(cs) and cs[k+w]>=0.8*(e-s): w+=1
+            if 0<w<=4 and k+w+2<len(cs) and cs[k+w]==0 and cs[k+w+1]==0: cs[:k+w]=0
+            xs=np.where(cs>2)[0]
             if not len(xs):continue
             if xs[-1]-xs[0]<60:continue   # skip tiny (signature marks)
             L.append([s,e,int(xs[0])+x0])

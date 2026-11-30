@@ -14,8 +14,8 @@ if not os.environ.get('CUR'):          # the old hand-run А fragments are redon
             e[1] = re.sub(r'\x0b[^\x0b]*\x0c\x12[^\x13]*\x13', '\x0bСрезн. I\x0c\x14%s\x15' % (rows[i][4] if rows[i][4].isdigit() else m.group(1)[1:5]), e[1])
 P = {int(os.path.basename(f)[:-5]): json.load(open(f)) for f in glob.glob('g/[0-9][0-9][0-9][0-9].json')}
 def ok(n, b, sc):
-    T = toks(b['head']); a = nz(n).replace(' ', '')
-    return sc >= 0.72 and T and T[0][:2] == a[:2]
+    a = nz(n).replace(' ', '')
+    return sc >= 0.72 and any(toks(h) and toks(h)[0][:2] == a[:2] for h in run.heads(b))
 cand = []
 for i, r in enumerate(rows):
     if '\x12' in d['entries'][i][1] or not r[4].isdigit(): continue

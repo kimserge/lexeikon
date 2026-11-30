@@ -63,9 +63,9 @@ def blocks(scan):
     B, _ = match.page(g, scan, [])
     M = []
     for b in B:
-        if not b.get('cont') and not okhead(b['head']) and M and M[-1]['col'] == b['col']:
+        if not b.get('cont') and not any(okhead(h) for h in heads(b)) and M and M[-1]['col'] == b['col']:
             M[-1]['y1'] = b['y1']; continue
-        if not b.get('cont') and not okhead(b['head']) and not M: b['cont'] = 1
+        if not b.get('cont') and not any(okhead(h) for h in heads(b)) and not M: b['cont'] = 1
         M.append(b)
     json.dump(M, open(cache, 'w'), ensure_ascii=False)
     return scan, M
@@ -75,7 +75,11 @@ def toks(h):
     h = re.split(r'\s[—-]|\s=|=', h)[0] if h else ''
     return [t for t in re.split(r'[\s,;:.()]+', nz(h)) if t]
 
+def heads(b):
+    return [h for h in (b.get('head'), b.get('head2')) if h]
+
 def sim(n, b):
+    if b.get('head2'): return max(sim(n, dict(head=h)) for h in heads(b))
     T = toks(b['head']); nn = ' '.join(nz(n).split()); k = len(nn.split()); best = 0
     for j in range(min(len(T), 4)):
         best = max(best, difflib.SequenceMatcher(None, nn, ' '.join(T[j:j + k])).ratio() - 0.15 * j)

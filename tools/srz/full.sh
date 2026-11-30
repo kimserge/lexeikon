@@ -1,5 +1,6 @@
 set -e
 python3 fixfull.py
+python3 dashmerge.py
 bash all.sh | grep -E "total|new"
 python3 tkpass.py write /home/claude/work/tkx/ex | tail -1
 python3 tkpass.py write /home/claude/work/tkx2/ex | tail -1

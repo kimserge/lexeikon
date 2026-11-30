@@ -27,7 +27,7 @@ def page(path,scan,names):
         SP={i:split(im,c,L[i],L) for i in st}   # (top, bottom, left) of the headword line itself
         for k,i in enumerate(st):
             t,b,x=SP[i];s=t;e=SP[st[k+1]][0]-2 if k+1<len(st) else bot+3
-            blocks.append(dict(col=ci,y0=s-8,y1=e,x0=c['x0']-4,x1=c['x1']+2,head=ocr(im,(x-3,t-3,c['x1'],b+3))))
+            blocks.append(dict(col=ci,y0=s-8,y1=e,x0=c['x0']-4,x1=c['x1']+2,head=ocr(im,(max(x-10,c['x0']-2),t-3,c['x1'],b+3)),head2=ocr(im,(x+1,t-3,c['x1'],b+3))))   # tesseract is fickle at the left edge: read twice
         # lines before first start in column = continuation
         if not st and len(L)>1: blocks.append(dict(col=ci,y0=L[0][0]-4,y1=bot+3,x0=c['x0']-4,x1=c['x1']+2,head='',cont=1))   # whole column runs on
         if st and st[0]>0: blocks.insert(len(blocks)-len(st),dict(col=ci,y0=L[0][0]-4,y1=L[st[0]][0]-2,x0=c['x0']-4,x1=c['x1']+2,head='',cont=1))

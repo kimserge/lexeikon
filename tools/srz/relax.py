@@ -27,7 +27,7 @@ for i, r in enumerate(rows):
             if b.get('cont'): continue
             q = pos[(s, bi)]
             if q in used or not (lo < q < hi) or abs(q - (lo if lo >= 0 else q)) > 60: continue
-            T = toks(b['head'])
+            T = max((toks(h) for h in [b.get('head'), b.get('head2')] if h), key=lambda T: bool(T) and T[0][:1] == n[:1], default=[])
             if not T: continue
             x = sim(r[0], b) - (0 if s == pg else 0.08)
             if x < 0.55 and abs(len(T[0]) - len(n)) > 2: continue   # weak match: lengths must agree
