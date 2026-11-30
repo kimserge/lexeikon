@@ -453,7 +453,7 @@ body[data-tk=ru] .l:has(>.tk-ka):not(:has(>.tk-ru)):not(:has(>.sn)),body[data-tk
       <dt data-i18n="cr_contact"></dt><dd><a id="mail" href="#" data-i18n="cr_mail"></a></dd>
     </dl></div>
     <div class="fpj"><h2 data-i18n="pj_h" style="white-space:pre-line"></h2><a class="pjb" href="proj.html"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10M10 8h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pj_b"></span></a><p class="pjn" data-i18n="pj_n"></p><h2 class="offh" data-i18n="offh"></h2><p class="offl"><button type="button" class="upd" id="offB"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="offT"></span></button></p></div></div>
-    <p class="yrs">© 2005–2026 LexEikôn · Sergey Kim · v5.131 <button type="button" id="upd" class="upd" data-i18n-aria="upd"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="upd"></span></button> <span class="oldv">(<a href="v1.64/">v1</a> · <a href="v2/">v2</a> · <a href="v3/">v3</a> · <a href="v4/">v4</a> · <b>v5</b>)</span></p>
+    <p class="yrs">© 2005–2026 LexEikôn · Sergey Kim · v5.132 <button type="button" id="upd" class="upd" data-i18n-aria="upd"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="upd"></span></button> <span class="oldv">(<a href="v1.64/">v1</a> · <a href="v2/">v2</a> · <a href="v3/">v3</a> · <a href="v4/">v4</a> · <b>v5</b>)</span></p>
   </div>
   <div class="vis" id="vis" hidden><button type="button" id="visB" aria-expanded="false" aria-controls="visP"><span data-i18n="vis_tab"></span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="visP" hidden></div></div>
 </footer>
@@ -1759,8 +1759,10 @@ function pscToggle(b){const ln=b.closest('.l')||b;let v=ln.nextElementSibling;if
 let EAUTH=null;try{EAUTH=JSON.parse(localStorage.getItem('lexp_auth'))}catch(e){}const EDITS={};
 const edOk=d=>!!(EAUTH&&EAUTH.token&&d&&((/^b-/.test(d.id)&&!d.user)||/^e-/.test(d.base||'')));
 const EDT=[['\x02','{'],['\x03','}'],['\x04','[['],['\x05',']]'],['\x0e','⟨'],['\x0f','⟩'],['\x0b','⟦'],['\x0c','⟧'],['\x06','⁅'],['\x07','⁆'],['\x10','⦃'],['\x11','⦄']];
-function edToMark(raw){let s=String(raw).replace(/\\|\[\[|\]\]|[{}⟨⟩⟦⟧⁅⁆⦃⦄]/g,m=>'\\'+m);for(const [c,t] of EDT)s=s.split(c).join(t);return s}
-function edFromMark(m){const T=Object.fromEntries(EDT.map(([c,t])=>[t,c]));return String(m).replace(/\\(\\|\[\[|\]\]|[{}⟨⟩⟦⟧⁅⁆⦃⦄])|\[\[|\]\]|[{}⟨⟩⟦⟧⁅⁆⦃⦄]/g,(x,e)=>e!==undefined?e:T[x])}
+function edToMark(raw){let s=String(raw).replace(/\\|\[\[|\]\]|[{}⟨⟩⟦⟧⁅⁆⦃⦄]/g,m=>'\\'+m);for(const [c,t] of EDT)s=s.split(c).join(t);
+  /* a comma or semicolon after a RTL word gets an invisible LRM, so that lists like ܐܶܒ̈ܶܐ, ܐܶܒ̈ܒܶܐ keep the printed left-to-right order in the editor; removed again on save */
+  return s.replace(/([\p{Script=Syriac}\p{Script=Arabic}\p{Script=Hebrew}]\p{M}*)([,;])(?!\u200E)/gu,'$1$2\u200E')}
+function edFromMark(m){const T=Object.fromEntries(EDT.map(([c,t])=>[t,c]));return String(m).replace(/([,;])\u200E/g,'$1').replace(/\\(\\|\[\[|\]\]|[{}⟨⟩⟦⟧⁅⁆⦃⦄])|\[\[|\]\]|[{}⟨⟩⟦⟧⁅⁆⦃⦄]/g,(x,e)=>e!==undefined?e:T[x])}
 async function eApi(path,opt={}){const r=await fetch(PAPI+path,{...opt,headers:{'Content-Type':'application/json',Authorization:'Bearer '+EAUTH.token},body:opt.body?JSON.stringify(opt.body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
 let edCur=null;
 let edKF=null,kbHome=null;
