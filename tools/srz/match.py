@@ -14,9 +14,19 @@ def split(im,c,line,L):
     y0,y1,x=line[0],line[1],line[2]; hs=sorted(l[1]-l[0] for l in L); m=hs[len(hs)//2]
     if y1-y0 <= 1.6*m: return y0,y1,x
     a=np.asarray(im.crop((c['x0'],y0,c['x1'],y1)))<128; p=a.sum(1); h=len(p)
+    def left(b):   # first ink column, ignoring the (leaning) column rule: thin solid strokes at the very edge
+        cs=b.sum(0).astype(float); k=0
+        while k<14:
+            w=0
+            while k+w<len(cs) and cs[k+w]>=0.4*len(b): w+=1
+            if 0<w<=4: cs[max(0,k-1):k+w+1]=0
+            k+=max(w,1)
+        cols=np.where(cs>1)[0]; return c['x0']+int(cols[0]) if len(cols) else 10**6
+    if h > 2.4*m:   # three or more lines run together: peel off the first printed line if it is the outdented one
+        lo,hi=int(.6*m),int(1.4*m); cut=lo+int(np.argmin(p[lo:hi]))
+        lt,lb=left(a[:cut]),left(a[cut:])
+        if lt<=lb-8: return y0,y0+cut,lt
     lo,hi=int(h*.3),int(h*.7); cut=lo+int(np.argmin(p[lo:hi]))
-    def left(b):
-        cols=np.where(b.any(0))[0]; return c['x0']+int(cols[0]) if len(cols) else 10**6
     lt,lb=left(a[:cut]),left(a[cut:])
     return (y0+cut,y1,lb) if lb<=lt else (y0,y0+cut,lt)
 def page(path,scan,names):
