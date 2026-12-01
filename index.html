@@ -375,6 +375,7 @@ body[data-tk=ru] .tk-ka,body[data-tk=ka] .tk-ru{display:none}
 body[data-tk=both] .tk-ru{color:var(--trg)}
 body[data-tk=ka] .tkb .ka,body[data-tk=ru] .tkb .ru,body[data-tk=both] .tkb .ka,body[data-tk=both] .tkb .ru{color:var(--trg);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 body[data-tk=ru] .l:has(>.tk-ka):not(:has(>.tk-ru)):not(:has(>.sn)),body[data-tk=ka] .l:has(>.tk-ru):not(:has(>.tk-ka)):not(:has(>.sn)){display:none}
+.kpan{padding:6px 12px 9px;margin:.7em 0 .5em}.kpan .l.kf{display:block;margin:.35em 0 0}.klab{display:block;font:italic 500 13px 'Noto Sans',sans-serif;color:light-dark(#854f0b,#fac775);overflow-wrap:anywhere}@media(min-width:640px){.kpan{display:grid;grid-template-columns:fit-content(9.5em) 1fr;column-gap:.85em;row-gap:.4em;padding:8px 12px 9px}.kpan .l.kf{display:contents}.klab{padding-top:.22em}}.kfx{font-family:'Noto Sans Armenian','Noto Sans',sans-serif;font-size:15px;line-height:1.55}.kloc,.kvar,.kn{font-family:'Noto Sans','Noto Sans Armenian',sans-serif;font-size:12.5px;color:light-dark(#7d828b,#8f959f)}.kloc{margin-inline-start:.25em}.kvar,.kn{font-style:normal}.ksep{color:light-dark(#b9a98a,#6b5d42)}.kfx:not(.kall) .kh{display:none}.kplus{margin-inline-start:.4em;font:600 12px 'Noto Sans',sans-serif;color:var(--lap);background:color-mix(in srgb,var(--lap) 12%,transparent);border:0;border-radius:8px;padding:1px 8px;cursor:pointer}.kall .kplus{display:none}.sn.kch{display:inline-block;min-width:1.4em;text-align:center;padding:0 6px;border-radius:8px;background:color-mix(in srgb,var(--lap) 14%,transparent);margin-inline-end:.3em}.l.kg{font-family:'Noto Serif',serif;color:light-dark(#3b5b8a,#9fbbe0)}
 </style>
 </head>
 <body>
@@ -1224,6 +1225,22 @@ const RTLRUN=new RegExp('(?:'+RTLW+'|'+RTLM+')+(?:\\s+(?:'+RTLW+'|'+RTLM+')+)*',
 function bidiIso(h){return h.split(/(<[^>]*>)/).map(p=>p[0]==='<'?p:p.replace(RTLRUN,'<bdi>$&</bdi>')).join('')}
 function formatDef(raw,L,hw,noRoot){const _r=formatDef1(raw,L,hw,noRoot).replace(/\uE036/g,'<span class="tk tk-ka">').replace(/\uE038/g,'<span class="tk tk-ru">').replace(/[\uE037\uE039]/g,'</span>');return /^(syr|he|arc|ar)$/.test(L)?bidiIso(_r):_r}
 function formatDef1(raw,L,hw,noRoot){if(L==='hy'||L==='cop')return pua(formatDef0(raw,L,hw,noRoot).replace(/\uE000/g,'<b class="fm">').replace(/\uE001/g,'</b>').replace(/[\uE030\uE032\uE034]/g,c=>`<span class="tl tl-${({'\uE030':'en','\uE032':'fr','\uE034':'de'})[c]}">`).replace(/[\uE031\uE033\uE035]/g,'</span>'));if(L!=='ar')return pua(formatDef0(raw,L,hw,noRoot));return formatDef0(raw&&arForms(raw),L,hw,noRoot).replace(//g,'<b class="fm">').replace(//g,'</b>')}
+function kunForm(lab,body){body=body.replace(/[\x06\x07]/g,'');const parts=[];let d=0,cur='';
+  for(const ch of body){if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d=Math.max(0,d-1);if(ch===';'&&!d){parts.push(cur);cur=''}else cur+=ch}
+  if(cur.replace(/[\s.]/g,''))parts.push(cur);
+  const LOC=/(?:\b(?:Mt|Mk|Lk|Jh)\.?\s*)?\b\d{1,2},\d{1,2}(?:[a-dEM]|mg|[աբգդ])*(?:[.\-–]\d{1,2}(?:[a-dEM]|mg|[աբգդ])*)*(?:\.[a-dաբգդ])*(?:\s*\[[´`']\])?/g;
+  const att=t=>{t=t.trim();if(!t)return '';
+    t=t.replace(/\((?:M|E|mg|D|Θ)[^()]*(?:\([^()]*\)[^()]*)*\)/g,m=>'\x16'+m+'\x17');
+    t=t.replace(/\[[^\[\]]*\]/g,m=>'\x18'+m+'\x19');
+    t=t.replace(LOC,m=>'\x1a'+m.replace(/(Mt|Mk|Lk|Jh)(\.?)\s+/g,'$1$2 ')+'\x1b').replace(/\x1b(;?\s*)\x1a/g,'$1');
+    return t.replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x0b/g,'<span class="mo">').replace(/\x0c/g,'</span>')
+      .replace(/\x16/g,'<span class="kvar">').replace(/\x17/g,'</span>').replace(/\x18/g,'<span class="kn">').replace(/\x19/g,'</span>')
+      .replace(/\x1a/g,'<span class="kloc">').replace(/\x1b/g,'</span>').replace(/[\x00-\x08\x0e-\x1f]/g,'')};
+  const P=[],LO=/^\s*(?:(?:Mt|Mk|Lk|Jh)\.?\s*)?\d{1,2},[\d,.\-–a-dEMաբգդ]*(?:\s+(?:(?:Mt|Mk|Lk|Jh)\.?\s*)?\d{1,2},[\d,.\-–a-dEMաբգդ]*)*\s*$/;for(const x of parts){if(P.length&&LO.test(x))P[P.length-1]+=';'+x;else P.push(x)}
+  const A=P.map(att).filter(Boolean),K=6,V=A.length>K+1?4:A.length;
+  let h=A.slice(0,V).map(x=>'<span class="ka">'+x+'</span>').join('<span class="ksep">; </span>');
+  if(V<A.length)h+='<span class="kh"><span class="ksep">; </span>'+A.slice(V).map(x=>'<span class="ka">'+x+'</span>').join('<span class="ksep">; </span>')+'</span><button class="kplus" type="button">+'+(A.length-V)+'</button>';
+  return '<span class="l kf"><span class="klab">'+lab.replace(/[\x00-\x1f]/g,'')+'</span><span class="kfx">'+h+'</span></span>'}
 function formatDef0(raw,L,hw,noRoot){
   if(!raw)return '—';
   const lines=[];let src=String(raw);
@@ -1280,6 +1297,12 @@ function formatDef0(raw,L,hw,noRoot){
     }
     if(FMD==='b-lane'&&li>0&&!/\x0b√/.test(l)&&l.trim())cls+=' lb';
     if(FMD==='b-kac'&&/^\s*—\s*/.test(l)){l=l.replace(/^\s*—\s*/,'');cls+=' lb'}
+    if(FMD==='b-kun'){const fm=l.match(/^\s*\x04⁠\x02([^\x03]*?)\x03\s*([\s\S]*?)\x05?\s*$/);
+      if(fm){const cp0=(cfb?'':'<div class="fpan kpan">');cfb=1;return cp0+kunForm(fm[1].replace(/:\s*$/,''),fm[2])}
+      if(cfb){cpanS='</div>';cfb=0}
+      l=l.replace(/^((?:<b class="sn">[^<]*<\/b>\s*)?)((?:(?:Mt|Mk|Lk|Jh)\.?\s*\d[\d,.\-–a-dEM]*(?:[;\s]+\d[\d,.\-–a-dEM]*)*[;\s]*)+(?:\[[^\]]*\])?)(:)/,'$1\x0b$2\x0c$3');
+      if(/^\s*<b class="sn">/.test(l))l=l.replace('<b class="sn">','<b class="sn kch">');
+      else if(li>0&&/[Ͱ-Ͽἀ-῿]/.test(l)&&!/[Ա-և]/.test(l)&&!/[A-Za-zäöüé]{3,}/.test(l.replace(/\x0b[^\x0c]*\x0c/g,'')))cls+=' kg'}
     if(FMD==='b-crum'&&li>0){const CP='[Ⲁ-⳿Ϣ-ϯ̀-ͯ~˜︧︤︥︦\ue0b0\ue0b2]',IND=n=>n<=0?'':[' si',' si2',' si3',' si4'][Math.min(n,4)-1],LV=c=>c===3?2:c?1:0;
       const bold=t=>{const g=t.replace(/\x02[^\x03]*\x03/g,m=>'\x01'.repeat(m.length)),k=g.search(/[A-Za-z]{3,}|\(/);const a=k<0?t:t.slice(0,k);return a.replace(new RegExp(CP+'+(?:[-.†⸗¹²³⁴⁵]+'+CP+'*)*[-.†⸗¹²³⁴⁵]*','g'),'<b class="fm">$&</b>')+(k<0?'':t.slice(k))};
       if(/^\x0bCrum \d/.test(l)){cls=' crp';csub=0;cA=0;if(cfb){cpanS='</div>';cfb=0}}
@@ -1810,6 +1833,7 @@ async function loadEdits(){if(!EAUTH||!EAUTH.token)return;let L;try{L=await eApi
   refresh()}
 document.addEventListener('click',e=>{const b=e.target.closest('.edb');if(!b)return;e.stopPropagation();e.preventDefault();const h=b.closest('.hit'),d=h&&dicts.find(x=>x.id===h.dataset.d);if(d)edOpen(d,+h.dataset.i)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#edp')&&!$('#edp').hidden)edClose()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.kplus');if(!b)return;e.stopPropagation();e.preventDefault();b.parentNode.classList.add('kall')},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.psc');if(b&&!b.closest('#pop')){e.stopPropagation();e.preventDefault();pscToggle(b)}},true);document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.psc');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pscToggle(b)}});
 $('#jmp').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)jmpGo(b.dataset.j)});
 {let js=null;$('#jmp').addEventListener('touchstart',e=>{const t=e.touches[0];js=[t.clientX,t.clientY,e.target.closest('[data-j]')]},{passive:true});
