@@ -376,6 +376,7 @@ body[data-tk=both] .tk-ru{color:var(--trg)}
 body[data-tk=ka] .tkb .ka,body[data-tk=ru] .tkb .ru,body[data-tk=both] .tkb .ka,body[data-tk=both] .tkb .ru{color:var(--trg);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 body[data-tk=ru] .l:has(>.tk-ka):not(:has(>.tk-ru)):not(:has(>.sn)),body[data-tk=ka] .l:has(>.tk-ru):not(:has(>.tk-ka)):not(:has(>.sn)){display:none}
 .kpan{padding:6px 12px 9px;margin:.7em 0 .5em}.kpan .l.kf{display:block;margin:.35em 0 0}.klab{display:block;font:italic 500 13px 'Noto Sans',sans-serif;color:light-dark(#854f0b,#fac775);overflow-wrap:anywhere}@media(min-width:640px){.kpan{display:grid;grid-template-columns:fit-content(9.5em) 1fr;column-gap:.85em;row-gap:.4em;padding:8px 12px 9px}.kpan .l.kf{display:contents}.klab{padding-top:.22em}}.kfx{font-family:'Noto Sans Armenian','Noto Sans',sans-serif;font-size:15px;line-height:1.55}.kloc,.kvar,.kn{font-family:'Noto Sans','Noto Sans Armenian',sans-serif;font-size:12.5px;color:light-dark(#7d828b,#8f959f)}.kloc{margin-inline-start:.25em}.kvar,.kn{font-style:normal}.ksep{color:light-dark(#b9a98a,#6b5d42)}.kfx:not(.kall) .kh{display:none}.kplus{margin-inline-start:.4em;font:600 12px 'Noto Sans',sans-serif;color:var(--lap);background:color-mix(in srgb,var(--lap) 12%,transparent);border:0;border-radius:8px;padding:1px 8px;cursor:pointer}.kall .kplus{display:none}.sn.kch{display:inline-block;min-width:1.4em;text-align:center;padding:0 6px;border-radius:8px;background:color-mix(in srgb,var(--lap) 14%,transparent);margin-inline-end:.3em}.l.kg{font-family:'Noto Serif',serif;color:light-dark(#3b5b8a,#9fbbe0)}
+.l.kex{display:block;position:relative;padding-inline-start:1.1em;margin-top:.3em}.l.kex::before{content:'•';position:absolute;inset-inline-start:.25em;color:color-mix(in srgb,var(--lap) 70%,transparent)}.l.kex.ksub{padding-inline-start:2.1em;margin-top:.15em}.l.kex.ksub::before{content:'◦';inset-inline-start:1.2em}.l.kex .mo{font:12.5px 'Noto Sans',sans-serif}
 </style>
 </head>
 <body>
@@ -1257,6 +1258,7 @@ function formatDef0(raw,L,hw,noRoot){
   if(L==='gez')src=src.replace(/([;:])((?:\x05)?)[ \t]+(?=[\u1200-\u137F])/g,(m,p,x,o,str)=>{let d=0;for(const ch of str.slice(0,o)){if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d=Math.max(0,d-1)}if(d)return m;if(/^[\u1200-\u137F]+፡\s*(?:,|\x02|$)/.test(str.slice(o+m.length)))return /^\s*$/.test(str.slice(0,o))?'':p+x+'\n';return p+x+'\n\x01'});
   if(L==='syr')src=src.replace(/(\.)((?:[ \t]|\x05)+)((?:\x02[^\x03]*\x03\s*)*)(?=[\u0710-\u074F])/g,(m,a,w,b,o,str)=>{let d=0;for(const ch of str.slice(0,o)){if(ch==='(')d++;else if(ch===')')d=Math.max(0,d-1)}return d?m:a+(w.includes('\x05')?'\x05':'')+'\n'+b});
   if(L==='ka'||L==='hy')src=src.replace(/\x04([^\x05]*)\x05/g,(m,t)=>{if(t.includes('\u2060'))return m;let r='',gap='';for(const part of t.split(/(\x06[^\x07]*\x07)/)){if(part.startsWith('\x06')){if(r&&/[A-Za-zА-Яа-яЁё]{2}|[а-яё]/.test(gap.replace(/\x02[^\x03]*\x03/g,'').replace(/\([^()]*\)/g,'')))r=r.replace(/\s+$/,'')+'\n';r+=part;gap=''}else{r+=part;gap+=part}}return '\x04'+r+'\x05'});
+  if(FMD==='b-kun')src=src.split('\n').map(ln=>/^\s*\x04/.test(ln)?ln:((r,o)=>r.replace(/;\s+(?=(?:cf\.\s*)?(?:Mt|Mk|Lk|Jh)\.?\s*\d{1,2},[\d,.\-–a-dEM]*(?:\s+(?:(?:Mt|Mk|Lk|Jh)\.?\s*)?\d{1,2},[\d,.\-–a-dEM]*)*:)/g,(m,k)=>k<25?m:';\n\x1c'))(ln)).join('\n');
   for(const line of src.split('\n')){
     let h=esc(line),out='',dep=0,last=0,m,n=0;
     const re=/(^|\s)(?:-\s+)?(\d{1,2})([).])(?=\s|$)/g;
@@ -1300,9 +1302,12 @@ function formatDef0(raw,L,hw,noRoot){
     if(FMD==='b-kun'){const fm=l.match(/^\s*\x04⁠\x02([^\x03]*?)\x03\s*([\s\S]*?)\x05?\s*$/);
       if(fm){const cp0=(cfb?'':'<div class="fpan kpan">');cfb=1;return cp0+kunForm(fm[1].replace(/:\s*$/,''),fm[2])}
       if(cfb){cpanS='</div>';cfb=0}
-      l=l.replace(/^((?:<b class="sn">[^<]*<\/b>\s*)?)((?:(?:Mt|Mk|Lk|Jh)\.?\s*\d[\d,.\-–a-dEM]*(?:[;\s]+\d[\d,.\-–a-dEM]*)*[;\s]*)+(?:\[[^\]]*\])?)(:)/,'$1\x0b$2\x0c$3');
       if(/^\s*<b class="sn">/.test(l))l=l.replace('<b class="sn">','<b class="sn kch">');
-      else if(li>0&&/[Ͱ-Ͽἀ-῿]/.test(l)&&!/[Ա-և]/.test(l)&&!/[A-Za-zäöüé]{3,}/.test(l.replace(/\x0b[^\x0c]*\x0c/g,'')))cls+=' kg'}
+      else if(li>0&&/[Ͱ-Ͽἀ-῿]/.test(l)&&!/[Ա-և]/.test(l)&&!/[A-Za-zäöüé]{3,}/.test(l.replace(/\x0b[^\x0c]*\x0c/g,'')))cls+=' kg'
+      else if(l.startsWith('\x1c')||li>=2&&!/^\s*\x0bp\.\s/.test(l)&&/^\s*(?:(?:cf\.\s*)?(?:Mt|Mk|Lk|Jh)\b|-?[\u0531-\u0587(]|[\u0370-\u03FF\u1F00-\u1FFF][^:]{0,40}:|[A-Za-zäöüé][^:\x0b]{0,40}:)/.test(l)){
+        if(l.startsWith('\x1c')){l=l.slice(1);cls+=' kex ksub'}else cls+=' kex';
+        const LX=/(?:\b(?:Mt|Mk|Lk|Jh)\.?\s*)?\b\d{1,2},\d{1,2}[\da-dEM.,\-–]*(?:(?:\s+|;\s*)(?:(?:Mt|Mk|Lk|Jh)\.?\s*)?\d{1,2},\d{1,2}[\da-dEM.,\-–]*)*(?:\s+ua\.)?/g;
+        l=l.split(/(\x0b[^\x0c]*\x0c)/).map(x=>x[0]==='\x0b'?x:x.replace(LX,m=>'\x0b'+m.replace(/(Mt|Mk|Lk|Jh)(\.?)\s+/g,'$1$2\u00a0')+'\x0c')).join('')}}
     if(FMD==='b-crum'&&li>0){const CP='[Ⲁ-⳿Ϣ-ϯ̀-ͯ~˜︧︤︥︦\ue0b0\ue0b2]',IND=n=>n<=0?'':[' si',' si2',' si3',' si4'][Math.min(n,4)-1],LV=c=>c===3?2:c?1:0;
       const bold=t=>{const g=t.replace(/\x02[^\x03]*\x03/g,m=>'\x01'.repeat(m.length)),k=g.search(/[A-Za-z]{3,}|\(/);const a=k<0?t:t.slice(0,k);return a.replace(new RegExp(CP+'+(?:[-.†⸗¹²³⁴⁵]+'+CP+'*)*[-.†⸗¹²³⁴⁵]*','g'),'<b class="fm">$&</b>')+(k<0?'':t.slice(k))};
       if(/^\x0bCrum \d/.test(l)){cls=' crp';csub=0;cA=0;if(cfb){cpanS='</div>';cfb=0}}
