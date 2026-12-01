@@ -15,6 +15,17 @@ Model
                                               kun:variant "M: …" for manuscript readings
   vartrans:Translation (blank node)           Greek equivalents (@grc) of a sense
   rdfs:seeAlso                                ↗ cross references
+  Free lines inside a sense are typed by kunstruct.classify():
+    nuance       -> sub-sense <…/s{n}.{j}> (skos:broader the sense, skos:definition = Künzle's gloss),
+                    listed as lexicog:subComponent of the sense's lexicog:LexicographicComponent;
+                    examples as frac:Attestation (also lexicog:usageExample on the component)
+    construction -> synsem:SyntacticFrame <…/frame{j}> (entry synsem:synBehavior), gloss, attestations;
+                    an Armenian multi-word pattern is also an ontolex:MultiwordExpression <…/mwe{j}>
+                    with decomp:subterm the entry
+    translation  -> vartrans:Translation to the Greek lexical entry (@grc), gloss and attestations
+    note         -> skos:note
+  Frequencies '(30×)' -> frac:frequency [ a frac:CorpusFrequency ; rdf:value 30 ; frac:corpus <…/corpus/NT-Gospels> ];
+  manuscript readings '(M: …)' -> frac:attestation [ frac:quotation … ; frac:observedIn <…/witness/M> ].
 """
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -26,6 +37,9 @@ PFX = """@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
 @prefix frac: <http://www.w3.org/ns/lemon/frac#> .
+@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
+@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .
+@prefix decomp: <http://www.w3.org/ns/lemon/decomp#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -80,14 +94,15 @@ def entry_ttl(e, keys):
         if x['to'] in keys.values() or True:
             t.append(f'  rdfs:seeAlso {iri(key(x["to"]))} ;')
     senses = e.get('senses') or []
-    general = {'n': '0', 'def': e.get('def'), 'greek': e.get('greek', []), 'forms': e.get('forms', [])}
-    if not senses or general['forms'] or general['greek'] or general['def']:
+    general = {'n': '0', 'def': e.get('def'), 'greek': e.get('greek', []), 'forms': e.get('forms', []),
+               'items': e.get('items', [])}
+    if not senses or general['forms'] or general['greek'] or general['def'] or general['items']:
         senses = [general] + senses
     fi = 0
     body = []
     trans = []
     for s in senses:
-        if s['n'] == '0' and not (s.get('def') or s.get('greek') or s.get('forms')):
+        if s['n'] == '0' and not (s.get('def') or s.get('greek') or s.get('forms') or s.get('items')):
             continue
         sid = iri(k, 's' + s['n'])
         t.append(f'  ontolex:sense {sid} ;')
@@ -103,12 +118,17 @@ def entry_ttl(e, keys):
                 st += [f'  skos:definition {lit(d["fr"])} ;']
         for n in s.get('notes', []):
             st += note(n)
+        if s.get('items'):
+            ist, ibody, itrans = items_ttl(k, sid, s['n'], s['items'], E)
+            st += ist; body += ibody; trans += itrans
+            if ibody:
+                t.extend(x for x in ibody_entry_links(ibody))
         for g in s.get('greek', []):
             for item, cnt in greek_items(g['gr']):
                 tr = (f'[ a vartrans:Translation ; vartrans:source {sid} ;\n  vartrans:target [ a ontolex:LexicalSense ; '
                       f'ontolex:isSenseOf [ a ontolex:LexicalEntry ; rdfs:label {lit(item, "grc")} ] ]')
                 if cnt:
-                    tr += f' ;\n  kun:frequency {cnt}'
+                    tr += f' ;\n  frac:frequency [ a frac:CorpusFrequency ; rdf:value {cnt} ; frac:corpus <{BASE}/corpus/NT-Gospels> ]'
                 for l in g.get('loci', []):
                     tr += f' ;\n  frac:locus {lit(l)}'
                 trans.append(tr + ' ] .\n')
@@ -139,7 +159,8 @@ def entry_ttl(e, keys):
                 for l in a.get('loci', []):
                     at += f' ; frac:locus {lit(l)}'
                 for v in a.get('var', []):
-                    at += f' ; kun:variant {lit(v["ms"] + ": " + v["text"])}'
+                    at += (f' ; frac:attestation [ a frac:Attestation ; frac:quotation {lit(v["text"], "xcl")} ;'
+                           f' frac:observedIn <{BASE}/witness/{v["ms"].replace(".", "_")}> ]')
                 if a.get('note'):
                     at += f' ; skos:note {lit(a["note"])}'
                 for x in a.get('xref', []):
@@ -150,6 +171,100 @@ def entry_ttl(e, keys):
     out += body
     out += trans
     return '\n'.join(out)
+
+
+def gloss_lits(it):
+    g = '; '.join(it.get('gloss') or [])
+    gd = '; '.join(it.get('gloss_de') or []) if it.get('gloss_de') else None
+    if not g:
+        return ''
+    if gd and gd != g:
+        return f'{lit(g, "fr")} , {lit(gd, "de")}'
+    return lit(g)
+
+
+def att_of(it):
+    a = '[ a frac:Attestation'
+    if it.get('text'):
+        a += f' ; frac:quotation {lit(it["text"], "xcl")}'
+    for l in it.get('loci', []):
+        a += f' ; frac:locus {lit(l)}'
+    return a + ' ]'
+
+
+def ibody_entry_links(body):
+    """entry-level triples for frames / multiword expressions created by items_ttl"""
+    for b in body:
+        m = re.match(r'(<[^>]+/frame[^>]+>) a synsem:SyntacticFrame', b)
+        if m:
+            yield f'  synsem:synBehavior {m.group(1)} ;'
+
+
+def items_ttl(k, sid, n, items, E):
+    """typed free lines of one sense -> (sense lines, extra blocks, translation blocks)"""
+    st, body, trans = [], [], []
+    comp = iri(k, 'c' + n)
+    subs = []
+    flat = []
+    for it in items:
+        flat.append(it)
+        for sb in it.get('sub', []):
+            sb.setdefault('type', it['type'])
+            if it['type'] == 'translation' and 'gr' not in sb and it.get('gr'):
+                sb['gr'] = it['gr']
+            flat.append(sb)
+    j = 0
+    for it in flat:
+        j += 1
+        ty = it['type']
+        gl = gloss_lits(it)
+        if ty == 'note':
+            st.append(f'  skos:note {lit(it["raw"])} ;')
+        elif ty == 'nuance':
+            ns = iri(k, f's{n}.{j}')
+            subs.append(iri(k, f'c{n}.{j}'))
+            b = [f'{ns} a ontolex:LexicalSense ;', f'  ontolex:isSenseOf {E} ;', f'  skos:broader {sid} ;']
+            if gl:
+                b.append(f'  skos:definition {gl} ;')
+            if it.get('text') or it.get('loci'):
+                b.append(f'  frac:attestation {att_of(it)} ;')
+            body.append(close(b))
+            c = [f'{iri(k, f"c{n}.{j}")} a lexicog:LexicographicComponent ;', f'  lexicog:describes {ns} ;']
+            if it.get('text'):
+                c.append(f'  lexicog:usageExample [ rdf:value {lit(it["text"], "xcl")} ] ;')
+            body.append(close(c))
+        elif ty == 'construction':
+            fid = iri(k, f'frame{n}.{j}')
+            pat = it.get('pattern', '')
+            b = [f'{fid} a synsem:SyntacticFrame ;', f'  rdfs:label {lit(pat)} ;', f'  kun:inSense {sid} ;']
+            if gl:
+                b.append(f'  skos:definition {gl} ;')
+            if it.get('text') or it.get('loci'):
+                b.append(f'  frac:attestation {att_of(it)} ;')
+            body.append(close(b))
+            if S.ARM.search(pat) and ' ' in pat.strip() and '+' not in pat and '...' not in pat and '..' not in pat:
+                mw = iri(k, f'mwe{n}.{j}')
+                m = [f'{mw} a ontolex:MultiwordExpression ;',
+                     f'  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep {lit(pat, "xcl")} ] ;',
+                     f'  decomp:subterm {E} ;', f'  synsem:synBehavior {fid} ;']
+                if gl:
+                    m.append(f'  ontolex:sense [ a ontolex:LexicalSense ; skos:definition {gl} ] ;')
+                body.append(close(m))
+        elif ty == 'translation':
+            gr = it.get('gr') or ''
+            tr = f'[ a vartrans:Translation ; vartrans:source {sid}'
+            if gr:
+                tg = f'[ a ontolex:LexicalSense ; ontolex:isSenseOf [ a ontolex:LexicalEntry ; rdfs:label {lit(gr, "grc")} ]'
+                if gl:
+                    tg += f' ; skos:definition {gl}'
+                tr += f' ;\n  vartrans:target {tg} ]'
+            if it.get('text') or it.get('loci'):
+                tr += f' ;\n  frac:attestation {att_of(it)}'
+            trans.append(tr + ' ] .\n')
+    if subs:
+        body.append(close([f'{comp} a lexicog:LexicographicComponent ;', f'  lexicog:describes {sid} ;']
+                          + [f'  lexicog:subComponent {c} ;' for c in subs]))
+    return st, body, trans
 
 
 def greek_items(gr):

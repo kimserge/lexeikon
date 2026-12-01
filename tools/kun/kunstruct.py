@@ -175,6 +175,101 @@ def xrefs_of(s):
     return out
 
 
+# ---- typing of the free lines inside a sense ---------------------------------
+# nuance       'Lk 5,18: դնել առաջի նորա = θεῖναι… '(einen Kranken) vor ihn hinlegen''
+#              or 'hinausgehen, ausgehen: ἐξέρχομαι: Lk 1,22'  (gloss before the colon)
+# construction 'դնեմ ի սիրտս …', 'Mit doppeltem acc.: …', 'դնեմ…ընդ + istr.: …'
+# translation  'ἐπιτίθημι: Mk 3,16: …' and every line after '- autres verbes grecs …'
+# note         anything else
+# The same rules are mirrored in index.html (kunItem) for display.
+LOCPFX = re.compile(r'^\s*(?:cf\.\s*)?((?:' + BOOK + r'\.?\s*)?\d{1,2},[\d,.\-–a-dEMաբգդ]*(?:(?:\s+|;\s*)(?:' + BOOK +
+                    r'\.?\s*)?\d{1,2},[\d,.\-–a-dEMաբգդ]*)*(?:\s+ua\.)?(?:\s*\[[^\]]*\])?)\s*:\s*')
+GRKMODE = re.compile(r'^\s*-?\s*(?:autres verbes grecs|andere griech)', re.I)
+GRKHEAD = re.compile(r'^\s*([Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿\s,\-.()]{0,60}?)\s*[:;]\s*')
+GRAMW = re.compile(r'(?:^|\s)(?:\+|mit|avec|sans|ohne|nur|übertr|acc|dat|gen|istr|abl|loc|inf|coni|ptz|pass|abs)\b', re.I)
+SUBSPLIT = re.compile(r'(?:;|,?\s+cf\.)\s+(?=(?:cf\.\s*)?' + BOOK + r'\.?\s*\d{1,2},[\d,.\-–a-dEM]*(?:\s+(?:' + BOOK +
+                      r'\.?\s*)?\d{1,2},[\d,.\-–a-dEM]*)*\s*:)')
+QOPEN = r"(?:(?<=^)|(?<=[\s(\[=,:;]))'"
+QUOTE = re.compile(QOPEN + r"(?=\S)(.+?)(?<=\S)'(?=$|[\s,.;:)\]!?])")
+
+
+def glosses(s):
+    """-> (text without top-level '…' glosses, [glosses])"""
+    g = [m.group(1) for m in QUOTE.finditer(s)]
+    t = QUOTE.sub('', s)
+    t = re.sub(r'\s+([,.;])', r'\1', re.sub(r'\s{2,}', ' ', t)).strip(' ,;')
+    return t, g
+
+
+def split_sub(line):
+    parts = SUBSPLIT.split(line)
+    return [parts[0]] + [p for p in parts[1:]]
+
+
+def classify(fr, greek_mode=False):
+    """one free line (control chars removed) -> item dict"""
+    t = fr.strip()
+    it = {'raw': t}
+    t = re.sub(r'^-\s+', '', t)
+    if t.startswith('['):
+        it['type'] = 'note'
+        return it
+    m = LOCPFX.match(t)
+    if greek_mode or (GRKHEAD.match(t) and not ARM.search(GRKHEAD.match(t).group(1))):
+        h = GRKHEAD.match(t)
+        if h:
+            it.update(type='translation', gr=h.group(1).strip(' ,'))
+            t = t[h.end():]
+        else:
+            it['type'] = 'translation'
+        m = LOCPFX.match(t)
+    elif m:
+        it['type'] = 'nuance'
+    else:
+        head = t.split(':', 1)[0] if ':' in t else ''
+        if head and len(head) <= 70 and not re.search(r'\d,\d', head) and (ARM.search(head) or GRAMW.search(head)):
+            it.update(type='construction', pattern=head.strip())
+            t = t[len(head) + 1:]
+        elif ARM.match(t.lstrip('-( ')) and "'" in t:
+            k = t.find(" '")
+            gk = GRK.search(t)
+            k = min(x for x in (k if k > 0 else 10**6, gk.start() if gk else 10**6))
+            if k < 10**6:
+                it.update(type='construction', pattern=t[:k].strip())
+                t = t[k:]
+            else:
+                it['type'] = 'note'
+        elif head and 4 <= len(head) <= 60 and head.count('(') == head.count(')') and not ARM.search(head) \
+                and not re.search(r'\d', head) and re.match(r'[A-Za-zÀ-ÿ(]', head) \
+                and (ARM.search(t) or GRK.search(t) or LOCPFX.match(t[len(head) + 1:] + ':')):
+            it.update(type='nuance', gloss_head=head.strip())
+            t = t[len(head) + 1:]
+        else:
+            it['type'] = 'note'
+            return it
+        m = LOCPFX.match(t)
+    if m:
+        it['loci'] = expand_loci(m.group(1))[0]
+        t = t[m.end():]
+    t = re.sub(r'^[\s:]+', '', t)
+    text, gl = glosses(t)
+    text = re.sub(r'^[\s:]+', '', text)
+    if text and LOCPFX.match(text + ':') and not ARM.search(text) and not GRK.search(text):
+        it.setdefault('loci', expand_loci(text)[0]); text = ''
+    gh = it.pop('gloss_head', None)
+    if gh is not None:
+        gl = [gh] + gl
+    if gl:
+        it['gloss'] = gl
+    if text:
+        it['text'] = text
+    if 'loci' not in it:
+        l2, _ = expand_loci(text)
+        if l2 and re.search(r'\d,\d[\d,.a-dEM\s;–\-]*(?:ua\.)?\s*\.?$', text):
+            it['loci'] = l2
+    return it
+
+
 def struct_entry(i, e):
     hw, fr = e[0], e[1]
     de = (e[3] or {}).get('de') if len(e) > 3 and isinstance(e[3], dict) else None
@@ -187,6 +282,7 @@ def struct_entry(i, e):
     ent = {'id': i, 'hw': hw, 'header': clean(frl[0]), 'page': page,
            'notes': [], 'greek': [], 'xrefs': [], 'senses': []}
     cur = None     # current sense dict or None (= general part)
+    gmode = [False]
 
     def tgt():
         return cur if cur is not None else ent
@@ -206,6 +302,7 @@ def struct_entry(i, e):
                    'def': {'fr': clean(ln_fr[m.end():]), 'de': clean(ln_de[md.end():] if md else ln_de)},
                    'notes': [], 'greek': [], 'forms': []}
             ent['senses'].append(cur)
+            gmode[0] = False
             continue
         if XREF_ONLY.match(ln_fr):
             ent['xrefs'] += [x for x in xrefs_of(ln_fr) if x not in ent['xrefs']]
@@ -216,18 +313,34 @@ def struct_entry(i, e):
         if g:
             tgt()['greek'].append(g)
             continue
-        note = {'fr': clean(ln_fr)}
-        if ln_de != ln_fr:
-            note['de'] = clean(ln_de)
-        tgt()['notes'].append(note)
+        if GRKMODE.match(clean(ln_fr)):
+            gmode[0] = True
+            continue
+        sf, sd = split_sub(clean(ln_fr)), split_sub(clean(ln_de))
+        if len(sd) != len(sf):
+            sd = sf
+        prev = None
+        for k, (pf, pd) in enumerate(zip(sf, sd)):
+            it = classify(pf, gmode[0])
+            if pd != pf:
+                itd = classify(pd, gmode[0])
+                if itd.get('gloss') != it.get('gloss'):
+                    it['gloss_de'] = itd.get('gloss')
+                it['raw_de'] = pd
+            if k == 0:
+                tgt().setdefault('items', []).append(it)
+                prev = it
+            else:
+                prev.setdefault('sub', []).append(it)
     # first general note = definition when there are no senses
-    if not ent['senses'] and ent['notes']:
-        ent['def'] = ent['notes'].pop(0)
+    if not ent['senses'] and ent.get('items'):
+        d0 = ent['items'].pop(0)
+        ent['def'] = {'fr': d0['raw'], **({'de': d0['raw_de']} if d0.get('raw_de') else {})}
     for s in ent['senses']:
-        for k in ('notes', 'greek', 'forms'):
-            if not s[k]: del s[k]
-    for k in ('notes', 'greek', 'xrefs', 'senses'):
-        if not ent[k]: del ent[k]
+        for k in ('notes', 'greek', 'forms', 'items'):
+            if not s.get(k): s.pop(k, None)
+    for k in ('notes', 'greek', 'xrefs', 'senses', 'items'):
+        if not ent.get(k): ent.pop(k, None)
     return ent
 
 
