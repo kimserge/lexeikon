@@ -222,7 +222,8 @@ body[data-tl=en] .tlb .en,body[data-tl=fr] .tlb .fr,body[data-tl=de] .tlb .de{co
 .tro:empty{display:none}
 .gr{font-family:'Noto Sans',sans-serif;font-size:.92em;font-style:italic;font-weight:300;color:light-dark(#1f5fbf,#8ab8ff)}
 .cpy.itm{color:var(--rub)}
-.def .et{color:var(--mut);font:italic 300 .86em/1.5 'Noto Sans',sans-serif}
+.def .gq{color:var(--mut);font-family:'Noto Sans',sans-serif;font-size:.92em}
+.et{color:var(--mut);font:italic 300 .86em/1.5 'Noto Sans',sans-serif}
 .def .et .ex{font-style:italic}
 .def .et .nl{font-style:normal;font-weight:400;font-family:var(--lex)}
 .sn{font-weight:700;color:var(--lap);font-family:'Noto Sans',sans-serif;font-size:.9em}
@@ -1035,7 +1036,7 @@ async function loadUserDicts(){
   loadEdits();
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
-const BUILTIN=['syr','brk','cos','ka','kac','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot'],BVER=164;const LAZY={lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const BUILTIN=['syr','brk','cos','ka','kac','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot'],BVER=165;const LAZY={lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1264,7 +1265,7 @@ function formatDef0(raw,L,hw,noRoot){
     else if(!cls&&/^[A-H]\)\s/.test(l)){cls=' s';l=l.replace(/^([A-H]\))\s/,'<b class="sn">$1</b> ')}
     if(cls===' s2 sa')sub=true;else if(cls===' s'||cls===' s2'||cls===' s3')sub=false;else if(sub&&!/^\x0b/.test(l))cls+=' si';
     if(L==='gez'&&!noRoot&&li===0&&l.length<40&&!/[ሀ-፿\x02-\x07]/.test(l)&&/[a-zʾʿḥḫṣśṭḍ']/.test(l)){return ''}
-    if(l.startsWith('\x01')){l=l.slice(1);if(!ex&&!g){return `<span class="l x"><span class="ex">${l.replace(/[\u1200-\u137F][\u1200-\u137F፡\s]*[\u1200-\u137F፡]|[\u1200-\u137F]/g,'\x06$&\x07').replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>')}</span></span>`}}
+    if(l.startsWith('\x01')){l=l.slice(1);if(!ex&&!g){return `<span class="l x"><span class="ex">${l.replace(/[\u1200-\u137F][\u1200-\u137F፡\s]*[\u1200-\u137F፡]|[\u1200-\u137F]/g,'\x06$&\x07').replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>').replace(/\uE040/g,'<span class="gq">').replace(/\uE041/g,'</span>')}</span></span>`}}
     if(/^@\s*/.test(l)){cls=' f';l=l.replace(/^@\s*(.*)$/,'<b class="fm">$1</b>')}
     if(L==='syr'){const SY='[\\u0700-\\u074F\\u0300-\\u036F]+';
       const rx=new RegExp('^((?:\\x02[^\\x03]*\\x03\\s*)*)('+SY+'(?:\\s+(?:sive|et|vel|aut)\\s+'+SY+')*)');
@@ -1304,14 +1305,14 @@ function formatDef0(raw,L,hw,noRoot){
     if(l.indexOf('(?Lê)')>=0)l=l.replace(/\(\?Lê\)/g,'(?<sup class="le">Lê</sup>)');
     if(/\x14/.test(l))l=l.replace(/\x0b([^\x0c]*)\x0c\x14(\d+)\x15/g,'<a class="mo srzs" href="https://oldrusdict.ru/images/$2.jpg" target="_blank" rel="noopener">$1 · скан ↗</a>');
     if(/\x12/.test(l))l=l.replace(/\x0b([^\x0c]*)\x0c\x12([^\x13]*)\x13/g,(m,a,sc)=>'<span class="mo psc" role="button" tabindex="0" data-s="'+sc+'">'+a+'</span>').replace(/\x12[^\x13]*\x13/g,'');
-    l=pre+l.replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0b/g,'<span class="mo">').replace(/\x0c/g,'</span>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>')+(ex?'</span>':'')+(g?'</i>':'')+(et?'</span>':'');
+    l=pre+l.replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0b/g,'<span class="mo">').replace(/\x0c/g,'</span>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>').replace(/\uE040/g,'<span class="gq">').replace(/\uE041/g,'</span>')+(ex?'</span>':'')+(g?'</i>':'')+(et?'</span>':'');
     if(L==='syr')l=l.replace(/<span class="ex">([\s\S]*?)<\/span>/g,(m,t)=>'<span class="ex">'+t.replace(/[\u0700-\u074F](?:[\u0700-\u074F\u0300-\u036F\s]*[\u0700-\u074F\u0300-\u036F])?/g,'<b class="exb">$&</b>')+'</span>');
     const cp0=cpanS;cpanS='';return cp0+`<span class="l${cls}">${l.trim()?l:'&nbsp;'}</span>`;
   }).join('')+(cfb?'</div>':'');
 }
 const GLOSS={'b-srz':'ru','b-crum':'en','b-bar':'ru','b-bailly':'fr','b-lane':'en','b-psm':'en','b-graf':'de','b-brk':'la','b-ml':'en','b-kun':'fr de','b-che':'la','b-agwb':'de','b-cos':'fr','b-ccl':'en de fr','b-dil':'la','b-gez':'la','b-grc':'ru','b-hy':'en','b-heb':'en','b-hyf':'fr','b-dyach':'ru','b-ka':'ru','b-kac':'ru','b-la':'ru','b-laen':'en','b-lafr':'fr','b-lade':'de','b-mis':'la','b-rai':'it','b-syr':'la'};
 const LATDEF=new Set(['b-syr','b-brk','b-gez','b-dil','b-mis','b-che']);
-const plain=s=>String(s||'').replace(/\x12[^\x13]*\x13/g,'').replace(/\uE030([^\uE031]*)\uE031\uE032([^\uE033]*)\uE033\uE034([^\uE035]*)\uE035/g,(m,a,b,c)=>({en:a,fr:b,de:c})[document.body.dataset.tl]||a).replace(/\uE036([^\uE037]*)\uE037/g,(m,a)=>document.body.dataset.tk==='ru'?'':a).replace(/\uE038([^\uE039]*)\uE039/g,(m,a)=>document.body.dataset.tk==='ka'?'':a).replace(/\uE010[0-2]/g,'').replace(/[\x02-\x07\x0b\x0c\u2060\u2063\uE000-\uE013]/g,'').replace(/^[ \t]*—[ \t]*$\n?/gm,'');
+const plain=s=>String(s||'').replace(/\x12[^\x13]*\x13/g,'').replace(/\uE030([^\uE031]*)\uE031\uE032([^\uE033]*)\uE033\uE034([^\uE035]*)\uE035/g,(m,a,b,c)=>({en:a,fr:b,de:c})[document.body.dataset.tl]||a).replace(/\uE036([^\uE037]*)\uE037/g,(m,a)=>document.body.dataset.tk==='ru'?'':a).replace(/\uE038([^\uE039]*)\uE039/g,(m,a)=>document.body.dataset.tk==='ka'?'':a).replace(/\uE010[0-2]/g,'').replace(/[\x02-\x07\x0b\x0c\u2060\u2063\uE000-\uE013\uE040\uE041]/g,'').replace(/^[ \t]*—[ \t]*$\n?/gm,'');
 
 /* ---------- UI rendering ---------- */
 function langsPresent(){const s=new Set();for(const d of dicts){if(d.lang==='mix')d.entries.forEach(e=>s.add(e[2]));else s.add(d.lang)}return Object.keys(LANGS).filter(k=>s.has(k))}
