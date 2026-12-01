@@ -20,7 +20,7 @@ import json, re, sys, os, unicodedata, difflib
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'data')
-KA = re.compile(r'[Ⴀ-ჿ]+(?:-[Ⴀ-ჿ]+)*')
+KA = re.compile(r'[\u10a0-\u10ff\u0302]+(?:-[\u10a0-\u10ff\u0302]+)*')   # \u0302: უ̂ of the book
 ETY = re.compile(r'\b(arm|pers|per|gr|lat|hébr|ar|arab|turc|tat)\.\s*')
 ETYL = {'arm': 'hy', 'pers': 'fa', 'per': 'fa', 'ar': 'ar', 'gr': 'grc', 'lat': 'la', 'hébr': 'he', 'arab': 'ar', 'turc': 'tr', 'tat': 'tt'}
 POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
@@ -192,7 +192,7 @@ def card(b, lang):
 
 # ---------- proofreading against b-kac and b-agwb ----------
 def norm(w):
-    w = unicodedata.normalize('NFC', w).replace('ჳ', 'ვ').replace('ჲ', 'ი').replace('ჱ', 'ეი').replace('ჵ', 'ო')
+    w = unicodedata.normalize('NFC', w).replace('უ\u0302', 'ვ').replace('ჳ', 'ვ').replace('ჲ', 'ი').replace('ჱ', 'ეი').replace('ჵ', 'ო')
     return w.replace('-', '')
 
 

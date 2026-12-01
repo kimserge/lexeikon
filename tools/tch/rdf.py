@@ -51,7 +51,7 @@ POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb',
        'v. tr.': 'verb', 'n. s. act.': 'noun', 'inter': 'interjection', 'inter.': 'interjection', 'int.': 'interjection', 'prép.': 'preposition', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb'}
 # v. a./v. act. = transitive, v. n. = intransitive, v. r. = reflexive (kept as tch:posLabel)
 BOOKS = {'Marc.': 'Mk', 'Matth.': 'Mt', 'Luc.': 'Lk', 'Joan.': 'Jh', 'Ps.': 'Ps'}
-KA = re.compile(r'[\u10a0-\u10ff]+(?:-[\u10a0-\u10ff]+)*')
+KA = re.compile(r'[\u10a0-\u10ff\u0302]+(?:-[\u10a0-\u10ff\u0302]+)*')   # \u0302: უ̂ of the book
 
 
 def lit(s, lang=None):
