@@ -1,0 +1,565 @@
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix frac: <http://www.w3.org/ns/lemon/frac#> .
+@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
+@prefix decomp: <http://www.w3.org/ns/lemon/decomp#> .
+@prefix ety: <http://lari-datasets.ilc.cnr.it/lemonEty#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix tch: <https://kimserge.github.io/lexeikon/lod/tch/vocab#> .
+
+<https://kimserge.github.io/lexeikon/lod/tch> a lime:Lexicon ;
+  lime:language "ka" ;
+  dct:language <http://lexvo.org/id/iso639-3/kat> , <http://lexvo.org/id/iso639-3/rus> , <http://lexvo.org/id/iso639-3/fra> ;
+  dct:title "Грузинско-русско-французскій словарь / Dictionnaire géorgien-russe-français"@fr ;
+  dct:creator "Давид Чубинов (Dawith Tchoubinof)" ;
+  dct:publisher "Санктпетербургъ: Императорская Академія Наукъ, 1840" ;
+  dct:source "OCR LexEikôn (scan: Google Books)" ;
+  dct:rights "public domain" ;
+  lime:lexicalEntries 26 ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ა-3> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზანა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბანოზი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბარგება> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბარვა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბბა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბბატი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბბატობა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბგა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბდარი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბედი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარობა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბეკამაქი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბერტყა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბეჩხარი> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბეწულა> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბზინდა-1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბზინდა-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/აბი> .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/ა-3> a ontolex:LexicalEntry ;
+  rdfs:label "ა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ა"@ka ] ;
+  tch:header "ა" ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 1–2" ;
+  tch:homonymNumber 3 ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0001.webp#xywh=592,1368,478,82> ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,202,460,142> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/ა> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ა-3/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ა-3/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "сокращеніе третьяго лица глагола существительнаго ვარ, вмѣсто არს, напр."@ru , "abréviation de la troisième personne du verbe substantif ვარ, au lieu de არს, p. e."@fr ;
+  lexicog:usageExample [ rdf:value "ქალაქი-ა"@ka ; tch:insteadOf "ქალაქი არის"@ka ; skos:definition "городъ (есть)"@ru , "c'est une ville"@fr ] ;
+  lexicog:usageExample [ rdf:value "ცივი-ა"@ka ; tch:insteadOf "ცივი არის"@ka ; skos:definition "холоденъ (есть)"@ru , "il est froid"@fr ] .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბა> a ontolex:LexicalEntry ;
+  rdfs:label "აბა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბა"@ka ] ;
+  tch:header "აბა (arm. ապա), interj. pop." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:interjection ;
+  tch:posLabel "interj. pop." ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბა> ; ety:etySource [ a ety:Etymon ; rdfs:label "ապա"@hy ; tch:langLabel "arm." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,350,460,59> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/აბა> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/აბა-ჲ> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "ну, нука!"@ru , "eh bien, allons!"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზანა> a ontolex:LexicalEntry ;
+  rdfs:label "აბაზანა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბაზანა"@ka ] ;
+  tch:header "აბაზანა (pers. ابزن), n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზანა> ; ety:etySource [ a ety:Etymon ; rdfs:label "ابزن"@fa ; tch:langLabel "pers." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,413,460,34> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბაზანა> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზანა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზანა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "ванна"@ru , "baignoire"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზი> a ontolex:LexicalEntry ;
+  rdfs:label "აბაზი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბაზი"@ka ] ;
+  tch:header "აბაზი, plur. აბაზები (pers. عباسی), n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზი/f1> ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზი> ; ety:etySource [ a ety:Etymon ; rdfs:label "عباسی"@fa ; tch:langLabel "pers." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,451,460,152> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბაზი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზი/f1> a ontolex:Form ;
+  ontolex:writtenRep "აბაზები"@ka ;
+  lexinfo:number lexinfo:plural .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "абасы, персидскія серебреныя деньги, составляющія 20 копѣекъ нашихъ"@ru , "abassi, monnaie persane d'argent, de la valeur de 20 copeks ou centimes"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი> a ontolex:LexicalEntry ;
+  rdfs:label "აბაზიანი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბაზიანი"@ka ] ;
+  tch:header "აბაზიანი, აბაზებიანი, აბაზიანები, n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/f2> ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,611,460,145> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/f1> a ontolex:Form ;
+  ontolex:writtenRep "აბაზებიანი"@ka ;
+  tch:label "variant" .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/f2> a ontolex:Form ;
+  ontolex:writtenRep "აბაზიანები"@ka ;
+  tch:label "variant" .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "ნახევარაბაზიანი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნახევარაბაზიანი"@ka ] ;
+  tch:derivedFrom <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/mwe1/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/mwe1/s1> a ontolex:LexicalSense ;
+  skos:definition "гривенникъ"@ru , "pièce de dix copeks d'argent (40 cop.)"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "20 копѣйшникъ серебра, двугривенникъ"@ru , "pièce de 20 copeks d'argent (80 c.)"@fr ;
+  lexicog:usageExample [ rdf:value "ნახევარაბაზიანი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/აბაზიანი/mwe1> ] .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება> a ontolex:LexicalEntry ;
+  rdfs:label "აბანაკება"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბანაკება"@ka ] ;
+  tch:header "აბანაკება" ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,758,460,228> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბანაკება> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f5> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f6> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f1> a ontolex:Form ;
+  ontolex:writtenRep "ავჰბანაკებ"@ka ;
+  tch:label "v. act." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f2> a ontolex:Form ;
+  ontolex:writtenRep "ავაბანაკებ"@ka ;
+  tch:label "v. act." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f3> a ontolex:Form ;
+  ontolex:writtenRep "აბანაკებული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "переселенный"@ru , "transporté, transféré ailleurs"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s1> a ontolex:LexicalSense ;
+  tch:senseNumber "1" ;
+  skos:definition "переселять"@ru , "transporter, transférer en un autre lieu"@fr ;
+  tch:posLabel "v. act." ;
+  tch:formsAsPrinted "ავჰბანაკებ, ავაბანაკებ"@ka .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f4> a ontolex:Form ;
+  ontolex:writtenRep "ავიბანაკებ"@ka ;
+  tch:label "v. r." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f5> a ontolex:Form ;
+  ontolex:writtenRep "ავიბანაკები"@ka ;
+  tch:label "v. r." ;
+  tch:abbreviatedAs "— ბი"@ka ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/f6> a ontolex:Form ;
+  ontolex:writtenRep "ავებანაკები"@ka ;
+  tch:label "v. r." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანაკება/s2> a ontolex:LexicalSense ;
+  tch:senseNumber "2" ;
+  skos:definition "снять станъ, переходить, переселяться станомъ"@ru , "lever le camp, se transporter d'un lieu dans un autre avec ses tentes"@fr ;
+  tch:posLabel "v. r." ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Chawth. 73" ] ;
+  tch:formsAsPrinted "ავიბანაკებ, — ბი, ავებანაკები"@ka .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანო> a ontolex:LexicalEntry ;
+  rdfs:label "აბანო"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბანო"@ka ] ;
+  tch:header "აბანო (gr. βαλαν-εῖον, lat. bal-neum), n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო> ; ety:etySource [ a ety:Etymon ; rdfs:label "βαλαν-εῖον"@grc ; tch:langLabel "gr." ] ] ] ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო> ; ety:etySource [ a ety:Etymon ; rdfs:label "bal-neum"@la ; tch:langLabel "lat." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,994,460,145> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბანო> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/აბანო-ჲ> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/mwe1> a ontolex:MultiwordExpression ;
+  rdfs:label "სახალხო აბანო"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სახალხო აბანო"@ka ] ;
+  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/mwe1/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/mwe1/s1> a ontolex:LexicalSense ;
+  skos:definition "баня торговая"@ru , "bain public"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/mwe2> a ontolex:MultiwordExpression ;
+  rdfs:label "აბანოს ჭია"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბანოს ჭია"@ka ] ;
+  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/mwe2/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/mwe2/s1> a ontolex:LexicalSense ;
+  skos:definition "тараканъ"@ru , "crelat, ravet, grosse blatte (blatta orientalis)"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "баня"@ru , "bain"@fr ;
+  lexicog:usageExample [ rdf:value "სახალხო აბანო"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/mwe1> ] ;
+  lexicog:usageExample [ rdf:value "აბანოს ჭია"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/აბანო/mwe2> ] .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანოზი> a ontolex:LexicalEntry ;
+  rdfs:label "აბანოზი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბანოზი"@ka ] ;
+  tch:header "აბანოზი (pers. ابنوس), n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბანოზი> ; ety:etySource [ a ety:Etymon ; rdfs:label "ابنوس"@fa ; tch:langLabel "pers." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,1139,460,67> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბანოზი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბანოზი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბანოზი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "Эбеновое дерево"@ru , "ébène (arbre à bois dur et noir; ebenus)"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბარგება> a ontolex:LexicalEntry ;
+  rdfs:label "აბარგება"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბარგება"@ka ] ;
+  tch:header "აბარგება (ავიბარგები), v. n." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  tch:posLabel "v. n." ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბარგება/f1> ;
+  tch:formsAsPrinted "ავიბარგები"@ka ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,1207,460,118> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბარგება/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბარგება/f1> a ontolex:Form ;
+  ontolex:writtenRep "ავიბარგები"@ka ;
+  tch:label "v. n." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბარგება/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "переноситься, перебираться; переѣзжать изъ дому, выбираться"@ru , "se transporter d'un endroit à un autre; déménager, déloger"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბარვა> a ontolex:LexicalEntry ;
+  rdfs:label "აბარვა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბარვა"@ka ] ;
+  tch:header "აბარვა (ავჰბარავ), v. a." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  tch:posLabel "v. a." ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბარვა/f1> ;
+  tch:formsAsPrinted "ავჰბარავ"@ka ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=143,1327,460,62> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბარვა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბარვა/f1> a ontolex:Form ;
+  ontolex:writtenRep "ავჰბარავ"@ka ;
+  tch:label "v. a." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბარვა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "вскапывать, взрывать"@ru , "effondrer, bêcher"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბბა> a ontolex:LexicalEntry ;
+  rdfs:label "აბბა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბბა"@ka ] ;
+  tch:header "აბბა, ამბა (hébr. אבא)" ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბბა/f1> ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბბა> ; ety:etySource [ a ety:Etymon ; rdfs:label "אבא"@he ; tch:langLabel "hébr." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,198,460,66> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბბა> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/ამბა> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/აბბა-ჲ> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ამბა-ჲ> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბბა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბბა/f1> a ontolex:Form ;
+  ontolex:writtenRep "ამბა"@ka ;
+  tch:label "variant" .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბბა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "отецъ"@ru , "abbé, père"@fr ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Mk 14,36" ; tch:locusAsPrinted "Marc. XIV, 36" ] .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბბატი> a ontolex:LexicalEntry ;
+  rdfs:label "აბბატი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბბატი"@ka ] ;
+  tch:header "აბბატი, n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,257,460,37> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბბატი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბბატი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბბატი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "аббатъ"@ru , "abbé"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბბატობა> a ontolex:LexicalEntry ;
+  rdfs:label "აბბატობა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბბატობა"@ka ] ;
+  tch:header "აბბატობა, n. act." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. act." ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,288,460,37> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბბატობა> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბბატობა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბბატობა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "аббатство"@ru , "être abbé"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბგა> a ontolex:LexicalEntry ;
+  rdfs:label "აბგა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბგა"@ka ] ;
+  tch:header "აბგა (pers. حبکه), n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბგა> ; ety:etySource [ a ety:Etymon ; rdfs:label "حبکه"@fa ; tch:langLabel "pers." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,319,460,70> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბგა> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბგა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბგა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "небольшая переметная сумка"@ru , "petite sacoche de cavalier"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბდარი> a ontolex:LexicalEntry ;
+  rdfs:label "აბდარი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბდარი"@ka ] ;
+  tch:header "აბდარი (pers. ابدار), n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბდარი> ; ety:etySource [ a ety:Etymon ; rdfs:label "ابدار"@fa ; tch:langLabel "pers." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,391,460,180> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბდარი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბდარი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბდარი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "абдаръ, Оберъ-Шенкъ; смотритель надъ водоносами и профосами"@ru , "abdar, grand-échanson; chef des porteurs d'eau, et des prévots ou valets d'armée qui nettoient les immondices dans le camp"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება> a ontolex:LexicalEntry ;
+  rdfs:label "აბებრება"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბებრება"@ka ] ;
+  tch:header "აბებრება (აბებრდების), v. n." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  tch:posLabel "v. n." ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება/f1> ;
+  tch:formsAsPrinted "აბებრდების"@ka ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,571,460,82> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბებრება> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება/f2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება/f1> a ontolex:Form ;
+  ontolex:writtenRep "აბებრდების"@ka ;
+  tch:label "v. n." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება/f2> a ontolex:Form ;
+  ontolex:writtenRep "აბებრებული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "опухлый"@ru , "enflé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბებრება/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "пухнуть"@ru , "enfler, se tuméfier"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბედი> a ontolex:LexicalEntry ;
+  rdfs:label "აბედი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბედი"@ka ] ;
+  tch:header "აბედი (arm. աբեթ), n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბედი> ; ety:etySource [ a ety:Etymon ; rdfs:label "աբեթ"@hy ; tch:langLabel "arm." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,661,460,34> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბედი> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/აბედ-ი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბედი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბედი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "трутъ"@ru , "amadou"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი> a ontolex:LexicalEntry ;
+  rdfs:label "აბეზარი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბეზარი"@ka ] ;
+  tch:header "აბეზარი" ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,691,460,193> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბეზარი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი/s1> a ontolex:LexicalSense ;
+  tch:senseNumber "1" ;
+  skos:definition "докучливый, безотвязный, несносный; безпокойный"@ru , "importun, insupportable, révoltant; inquiet"@fr ;
+  tch:posLabel "adj." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი/mwe1> a ontolex:MultiwordExpression ;
+  rdfs:label "აბეზარს მოყვანს"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბეზარს მოყვანს"@ka ] ;
+  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი/mwe1/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი/mwe1/s1> a ontolex:LexicalSense ;
+  skos:definition "надоѣдать, причинять, наносить кому скуку"@ru , "causer du chagrin, de l'ennui"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი/s2> a ontolex:LexicalSense ;
+  tch:senseNumber "2" ;
+  skos:definition "надоѣдало"@ru , "ce qui cause de l'ennui"@fr ;
+  tch:posLabel "n. s." ;
+  lexicog:usageExample [ rdf:value "აბეზარს მოყვანს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარი/mwe1> ] .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარობა> a ontolex:LexicalEntry ;
+  rdfs:label "აბეზარობა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბეზარობა"@ka ] ;
+  tch:header "აბეზარობა, აბეზრობა, n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარობა/f1> ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,888,460,61> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/აბეზრობა-ჲ> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარობა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარობა/f1> a ontolex:Form ;
+  ontolex:writtenRep "აბეზრობა"@ka ;
+  tch:label "variant" .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეზარობა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "скука, грусть; отвращеніе"@ru , "ennui, chagrin; dégoût"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეკამაქი> a ontolex:LexicalEntry ;
+  rdfs:label "აბეკამაქი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბეკამაქი"@ka ] ;
+  tch:header "აბეკამაქი, n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,950,460,54> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბეკამაქი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბეკამაქი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეკამაქი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "травникъ, спиртъ изъ травъ"@ru , "l'eau-de-vie faite avec des herbes"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბერტყა> a ontolex:LexicalEntry ;
+  rdfs:label "აბერტყა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბერტყა"@ka ] ;
+  tch:header "აბერტყა (ავბერტყ, — ტყავ), v. a." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  tch:posLabel "v. a." ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბერტყა/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/აბერტყა/f2> ;
+  tch:formsAsPrinted "ავბერტყ, — ტყავ"@ka ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,1012,460,83> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბერტყა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბერტყა/f1> a ontolex:Form ;
+  ontolex:writtenRep "ავბერტყ"@ka ;
+  tch:label "v. a." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბერტყა/f2> a ontolex:Form ;
+  ontolex:writtenRep "ავბერტყავ"@ka ;
+  tch:label "v. a." ;
+  tch:abbreviatedAs "— ტყავ"@ka .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბერტყა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "встряхивать, вытряхивать, вытрясать"@ru , "secouer dehors ou en l'air"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეჩხარი> a ontolex:LexicalEntry ;
+  rdfs:label "აბეჩხარი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბეჩხარი"@ka ] ;
+  tch:header "აბეჩხარი, n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,1102,460,60> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბეჩხარი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბეჩხარი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეჩხარი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "запущенный, необработанный виноградникъ"@ru , "vigne délaissée"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეწულა> a ontolex:LexicalEntry ;
+  rdfs:label "აბეწულა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბეწულა"@ka ] ;
+  tch:header "აბეწულა, n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,1163,460,60> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბეწულა> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბეწულა/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბეწულა/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "нѣкоторая трава"@ru , "nom de plante"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბზინდა-1> a ontolex:LexicalEntry ;
+  rdfs:label "აბზინდა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბზინდა"@ka ] ;
+  tch:header "აბზინდა, n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  tch:homonymNumber 1 ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,1222,460,60> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბზინდა> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბზინდა-1/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბზინდა-1/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "полынь трава"@ru , "absinthe (artemisia absintium)"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბზინდა-2> a ontolex:LexicalEntry ;
+  rdfs:label "აბზინდა"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბზინდა"@ka ] ;
+  tch:header "აბზინდა, n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  tch:homonymNumber 2 ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,1280,460,60> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბზინდა> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბზინდა-2/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბზინდა-2/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "пряжка, застежка"@ru , "boucle, agraffe, attache"@fr .
+
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბი> a ontolex:LexicalEntry ;
+  rdfs:label "აბი"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "აბი"@ka ] ;
+  tch:header "აბი (pers. حبّ), n. s." ;
+  dct:bibliographicCitation "Tchoubinof 1840, p. 2" ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  tch:posLabel "n. s." ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/tch/e/აბი> ; ety:etySource [ a ety:Etymon ; rdfs:label "حبّ"@fa ; tch:langLabel "pers." ] ] ] ;
+  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0002.webp#xywh=618,1346,460,41> ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/აბი> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/აბი/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/აბი/s0> a ontolex:LexicalSense ;
+  tch:senseNumber "0" ;
+  skos:definition "пилюля"@ru , "pillule"@fr .

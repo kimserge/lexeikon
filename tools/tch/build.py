@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""Tchoubinof 1840 (b-tch): build cards from page sources (tools/tch/src/pNNN.txt),
+merge them into data/tch.json and the structured model data/tch-struct.json
+(input of tools/tch/rdf.py), and print a proofreading report against
+b-kac (Чубинашвили 1887) and b-agwb (AGWB).
+
+Source format (blocks separated by blank lines; '#' = comment):
+  = <headword> | <page or page–page>     '2.აბზინდა' = homonym 2 (LexEikôn numbering)
+  H <header>                 headword, variants, (etymology), grammatical label
+  G <gloss>                  general gloss (sense 0)
+  G#n <gloss>                numbered sense n; may start with (forms) and _label_
+  X <Georgian> | {ru|fr}     phrase / example with translation (under the last G)
+  F <label> | <form> | {ru|fr}   derived form (p. p. …) with translation (under the last G)
+  R <↗ …>                    cross reference of the book (bottom of the card)
+Inline: {ru|fr} = Russian/French pair, _…_ = label (grey italic), [[…]] = locus (grey).
+
+usage: build.py [-n] src/p002.txt [...]   (-n: dry run, print cards and report only)
+"""
+import json, re, sys, os, unicodedata, difflib
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+DATA = os.path.join(ROOT, 'data')
+KA = re.compile(r'[Ⴀ-ჿ]+(?:-[Ⴀ-ჿ]+)*')
+ETY = re.compile(r'\b(arm|pers|gr|lat|hébr|arab|turc|tat)\.\s*')
+ETYL = {'arm': 'hy', 'pers': 'fa', 'gr': 'grc', 'lat': 'la', 'hébr': 'he', 'arab': 'ar', 'turc': 'tr', 'tat': 'tt'}
+POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
+       'v. n.': 'verb', 'v. r.': 'verb', 'interj.': 'interjection', 'interj. pop.': 'interjection',
+       'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition'}
+
+
+def pair(s, lang):
+    def f(m):
+        ru, fr = m.group(1), m.group(2)
+        return {'ru': ru, 'fr': fr, 'bo': ru + ' / ' + fr}[lang]
+    return re.sub(r'\{([^{}|]*)\|([^{}]*)\}', f, s)
+
+
+def mark(s, lang):
+    s = pair(s, lang)
+    s = re.sub(r'_([^_]+)_', '\x02\\1\x03', s)
+    s = re.sub(r'\[\[([^\]]+)\]\]', '\x0b\\1\x0c', s)
+    return s
+
+
+def plain(s):
+    return re.sub(r'\[\[([^\]]+)\]\]', r'\1', re.sub(r'_([^_]+)_', r'\1', s))
+
+
+def parse(path):
+    blocks, cur = [], None
+    for ln in open(path, encoding='utf-8'):
+        ln = ln.rstrip('\n')
+        if not ln.strip() or ln.startswith('#'):
+            continue
+        tag, _, rest = ln.partition(' ')
+        if tag == '=':
+            hw, _, pg = rest.partition('|')
+            a, _, b = pg.strip().partition('–')
+            cur = {'hw': hw.strip(), 'page': [int(a), int(b or a)], 'lines': []}
+            blocks.append(cur)
+        else:
+            cur['lines'].append((tag, rest))
+    return blocks
+
+
+def forms_of(raw):
+    """'ავიბანაკებ, — ბი, ავებანაკები' -> [{'ka': 'ავიბანაკებ'}, {'ka': 'ავიბანაკები', 'abbr': '— ბი'}, …]
+    Chubinov's '— X' replaces the end of the preceding form from the last occurrence of X's first letter."""
+    out = []
+    for part in [x.strip() for x in raw.split(',') if x.strip()]:
+        m = re.match(r'^[—–-]\s*([\u10a0-\u10ff]+)$', part)
+        if m and out:
+            prev, x = out[-1]['ka'], m.group(1)
+            i = prev.rfind(x[0])
+            out.append({'ka': (prev[:i] if i >= 0 else prev) + x, 'abbr': part})
+        else:
+            out += [{'ka': w} for w in KA.findall(part)]
+    return out
+
+
+def labels(s):
+    return [m.strip() for m in re.findall(r'_([^_]+)_', s)]
+
+
+def etyma(h):
+    out = []
+    for m in re.finditer(r'\(([^()]*\b(?:arm|pers|gr|lat|hébr|arab|turc|tat)\.[^()]*)\)', h):
+        parts = ETY.split(m.group(1))
+        for i in range(1, len(parts) - 1, 2):
+            out.append({'lang': ETYL[parts[i]], 'abbr': parts[i] + '.', 'form': parts[i + 1].strip(' ,')})
+    return out
+
+
+def struct(b):
+    hw = re.sub(r'^\d+\.', '', b['hw'])
+    e = {'hw': b['hw'], 'lemma': hw, 'page': b['page'], 'senses': [], 'xrefs': [], 'scan': SCAN.get(b['hw'], [])}
+    for tag, rest in b['lines']:
+        if tag == 'H':
+            e['header'] = plain(rest)
+            head = re.sub(r'\([^()]*\)', '', rest)
+            e['variants'] = [w for w in KA.findall(head) if w != hw]
+            lb = labels(rest)
+            e['plural'] = [w for w in KA.findall(rest.split('_plur._')[1].split('(')[0])] if '_plur._' in rest else []
+            e['variants'] = [w for w in e['variants'] if w not in e['plural']]
+            e['pos'] = [x for x in lb if x in POS]
+            e['etym'] = etyma(rest)
+            fm = re.search(r'\(([^()]*)\)', rest)
+            e['forms'] = forms_of(fm.group(1)) if fm and not ETY.search(fm.group(1)) else []
+            e['forms_raw'] = fm.group(1) if fm and not ETY.search(fm.group(1)) else ''
+        elif tag.startswith('G'):
+            n = tag[2:] if tag.startswith('G#') else '0'
+            fm = re.match(r'(?:_[^_]+_\s*)*\(([^()]*)\),?\s*', rest)
+            s = {'n': n, 'raw': rest, 'pos': [x for x in labels(rest) if x in POS],
+                 'forms_raw': fm.group(1) if fm else '', 'forms': forms_of(fm.group(1)) if fm else [],
+                 'def': {}, 'loci': re.findall(r'\[\[([^\]]+)\]\]', rest), 'ex': [], 'der': []}
+            body = re.sub(r'\[\[[^\]]+\]\]', '', rest[fm.end():] if fm else rest)
+            body = re.sub(r'_[^_]+_', '', body).strip(' .:')
+            for lang in ('ru', 'fr'):
+                d = pair(body, lang).strip(' :')
+                if d.endswith('.') and len(re.split(r'[\s.]+', d.rstrip('.'))[-1]) > 4:
+                    d = d[:-1]   # sentence period, not an abbreviation (напр., p. e.)
+                s['def'][lang] = d
+            e['senses'].append(s)
+        elif tag == 'X':
+            ka, _, g = rest.partition(' | ')
+            e['senses'][-1]['ex'].append({'ka': ka.strip(), 'ru': pair(g.strip(), 'ru'), 'fr': pair(g.strip(), 'fr'),
+                                          'ka_ru': pair(ka.strip(), 'ru'), 'ka_fr': pair(ka.strip(), 'fr')})
+        elif tag == 'F':
+            lab, form, g = [x.strip() for x in rest.split('|', 2)]
+            e['senses'][-1]['der'].append({'label': lab, 'ka': form, 'ru': pair(g, 'ru'), 'fr': pair(g, 'fr')})
+        elif tag == 'R':
+            e['xrefs'] += [x.strip() for x in rest.replace('↗', '').split(',') if x.strip()]
+    return e
+
+
+SCAN = {}
+for _f in sorted(__import__('glob').glob(os.path.join(os.path.dirname(__file__), 'scan', 't*.json'))):
+    for _k, _v in json.load(open(_f, encoding='utf-8')).items():
+        SCAN.setdefault(_k, []).extend(_v)
+
+
+def card(b, lang):
+    """Card text. Lines: header; POS label alone (shown as a chip, as in Crum); glosses / numbered senses;
+    U+2063 + phrase ‘gloss’ (phrases and derived forms, Künzle's constructions); ↗; page + scan."""
+    out = []
+    for tag, rest in b['lines']:
+        if tag == 'H':
+            # etymology -> its own grey span (\x0e…\x0f, etymon in \x10…\x11); POS -> chip line (as in Crum)
+            ety = []
+            def cut(m):
+                ety.append(re.sub(r'((?:arm|pers|gr|lat|hébr|arab|turc|tat)\.)\s*([^,]+)',
+                                  lambda n: n.group(1) + ' \x10' + n.group(2).strip() + '\x11', m.group(1)))
+                return ''
+            h = re.sub(r'\s*\(([^()]*\b(?:arm|pers|gr|lat|hébr|arab|turc|tat)\.[^()]*)\)', cut, rest)
+            m = re.search(r',?\s*((?:_[^_]+_\s*)+)$', h)
+            pos = ''
+            if m and all(x in POS for x in labels(m.group(1))):
+                h, pos = h[:m.start()], m.group(1).strip()
+            out.append(mark(h.strip().rstrip(','), lang))
+            tail = ' '.join(x for x in [mark(pos, lang) if pos else '', ('\x0e' + '; '.join(ety) + '\x0f') if ety else ''] if x)
+            if tail:
+                out.append(tail)
+        elif tag.startswith('G'):
+            n = tag[2:] if tag.startswith('G#') else ''
+            out.append((n + ') ' if n else '') + mark(rest, lang))
+        elif tag == 'X':
+            ka, _, g = rest.partition(' | ')
+            out.append(f'\u2063{mark(ka.strip(), lang)} ‘{mark(g.strip(), lang)}’')
+        elif tag == 'F':
+            lab, form, g = [x.strip() for x in rest.split('|', 2)]
+            out.append(f'\u2063\x02{lab}\x03 {form} ‘{mark(g, lang)}’')
+    xr = [rest for tag, rest in b['lines'] if tag == 'R']
+    out += xr
+    a, c = b['page']
+    sc = ';'.join(SCAN.get(b['hw'], []))   # scan fragments (tools/tch/scan.py), as for Payne Smith
+    out += ['', '\x0bp. ' + (str(a) if a == c else f'{a}–{c}') + '\x0c' + (f'\x12{sc}\x13' if sc else '')]
+    return '\n'.join(out)
+
+
+# ---------- proofreading against b-kac and b-agwb ----------
+def norm(w):
+    w = unicodedata.normalize('NFC', w).replace('ჳ', 'ვ').replace('ჲ', 'ი').replace('ჱ', 'ეი').replace('ჵ', 'ო')
+    return w.replace('-', '')
+
+
+def agwb_key(h):
+    """AGWB lemma 'აბანო-ჲ' -> 'აბანო', 'აბედ-ი' -> 'აბედი' (citation form of Chubinov)"""
+    h = h.split(',')[0].strip()
+    h = re.sub(r'-ჲ$', '', h)
+    return norm(h)
+
+
+def refs():
+    R = {}
+    for k in ('kac', 'agwb', 'ka'):
+        E = json.load(open(os.path.join(DATA, k + '.json'), encoding='utf-8'))['entries']
+        hw = {}
+        for e in E:
+            key = agwb_key(e[0]) if k == 'agwb' else norm(re.sub(r'^\d+\.', '', e[0]))
+            hw.setdefault(key, []).append(e[0])
+        toks = set()
+        for e in E:
+            toks.update(agwb_key(w) if k == 'agwb' else norm(w) for w in KA.findall(e[0] + ' ' + (e[1] or '')))
+        R[k] = (hw, toks)
+    R['_all'] = sorted(set().union(*(R[k][1] for k in ('kac', 'agwb', 'ka'))))
+    return R
+
+
+def check(e, R):
+    cands = [norm(w) for w in [e['lemma']] + e.get('variants', [])]
+    res = {k: [h for c in cands for h in R[k][0].get(c, [])] for k in ('kac', 'agwb')}
+    res['unknown'] = []
+    words = set()
+    for w in KA.findall(e.get('header', '')):
+        words.add(w)
+    for s in e['senses']:
+        words.update(f['ka'] for f in s['forms'])
+    for f in e.get('forms', []):
+        words.add(f['ka'])
+        for x in s['ex']:
+            words.update(KA.findall(x['ka']))
+        for d in s['der']:
+            words.add(d['ka'])
+    for w in sorted(words):
+        n = norm(w)
+        if not any(n in R[k][1] or n in R[k][0] for k in ('kac', 'agwb', 'ka')):
+            res['unknown'].append(w)
+            near = difflib.get_close_matches(n, [t for t in R['_all'] if t[:2] == n[:2]], 2, 0.85)
+            if near:
+                res.setdefault('near', {})[w] = near
+    return res
+
+
+def main(argv):
+    dry = '-n' in argv
+    files = [a for a in argv if a != '-n']
+    blocks = [b for f in files for b in parse(f if os.path.isabs(f) else os.path.join(os.path.dirname(__file__), f)
+                                               if not os.path.exists(f) else f)]
+    R = refs()
+    entries, model, report = [], [], []
+    for b in blocks:
+        e = struct(b)
+        e['check'] = check(e, R)
+        ru, fr, bo = card(b, 'ru'), card(b, 'fr'), card(b, 'bo')
+        entries.append([b['hw'], ru, None, {'pair': ['Ru', 'Fr'], 'de': fr, 'bo': bo}])
+        model.append(e)
+        c = e['check']
+        report.append(f"{b['hw']:<18} kac:{'+' if c['kac'] else '−'}  agwb:{'+' if c['agwb'] else '−'}"
+                      + (f"  ? {', '.join(w + ('≈' + '/'.join(c['near'][w]) if w in c.get('near', {}) else '') for w in c['unknown'])}"
+                         if c['unknown'] else ''))
+    if dry:
+        for x in entries:
+            print('────', x[0]); print(x[3]['bo'].replace('\x0b', '‹').replace('\x0c', '›')
+                                    .replace('\x02', '').replace('\x03', '').replace('\x04⁠', '  ').replace('\x05', ''))
+    print('\n'.join(report))
+    if dry:
+        return
+    jp, sp = os.path.join(DATA, 'tch.json'), os.path.join(DATA, 'tch-struct.json')
+    D = json.load(open(jp, encoding='utf-8')) if os.path.exists(jp) else {
+        'id': 'b-tch', 'name': 'Чубинов / Tchoubinof 1840 (груз.–рус.–фр.)', 'lang': 'ka', 'entries': []}
+    S = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else []
+    new = {(e['hw'], tuple(e['page'])) for e in model}
+    keep = [i for i, s in enumerate(S) if (s['hw'], tuple(s['page'])) not in new]
+    D['entries'] = [D['entries'][i] for i in keep] + entries
+    S = [S[i] for i in keep] + model
+    order = sorted(range(len(S)), key=lambda i: (S[i]['page'][0], i))
+    D['entries'] = [D['entries'][i] for i in order]
+    S = [S[i] for i in order]
+    json.dump(D, open(jp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(S, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'{len(entries)} entries -> data/tch.json ({len(D["entries"])} total), data/tch-struct.json')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
