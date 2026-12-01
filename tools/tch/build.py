@@ -21,11 +21,12 @@ import json, re, sys, os, unicodedata, difflib
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'data')
 KA = re.compile(r'[Ⴀ-ჿ]+(?:-[Ⴀ-ჿ]+)*')
-ETY = re.compile(r'\b(arm|pers|gr|lat|hébr|arab|turc|tat)\.\s*')
-ETYL = {'arm': 'hy', 'pers': 'fa', 'gr': 'grc', 'lat': 'la', 'hébr': 'he', 'arab': 'ar', 'turc': 'tr', 'tat': 'tt'}
+ETY = re.compile(r'\b(arm|pers|per|gr|lat|hébr|ar|arab|turc|tat)\.\s*')
+ETYL = {'arm': 'hy', 'pers': 'fa', 'per': 'fa', 'ar': 'ar', 'gr': 'grc', 'lat': 'la', 'hébr': 'he', 'arab': 'ar', 'turc': 'tr', 'tat': 'tt'}
 POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
        'v. n.': 'verb', 'v. r.': 'verb', 'interj.': 'interjection', 'interj. pop.': 'interjection',
-       'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition'}
+       'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition',
+       'v. tr.': 'verb', 'n. s. act.': 'noun', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb'}   # 'v. r. et p.', 'v. n. et r.'
 
 
 def pair(s, lang):
@@ -82,12 +83,21 @@ def labels(s):
     return [m.strip() for m in re.findall(r'_([^_]+)_', s)]
 
 
+def pos_ok(lb):
+    return all(x.strip() in POS for x in lb.split(' et '))
+
+
 def etyma(h):
     out = []
-    for m in re.finditer(r'\(([^()]*\b(?:arm|pers|gr|lat|hébr|arab|turc|tat)\.[^()]*)\)', h):
+    for m in re.finditer(r'\{\{(\w+)\.\s*([^\s]+)', h):   # {{ar. عدل Justitia …}}: first etymon
+        if m.group(1) in ETYL:
+            out.append({'lang': ETYL[m.group(1)], 'abbr': m.group(1) + '.', 'form': m.group(2)})
+    h = re.sub(r'\{\{.*?\}\}', '', h)
+    for m in re.finditer(r'\(([^()]*\b(?:arm|pers|per|gr|lat|hébr|ar|arab|turc|tat)\.[^()]*)\)', h):
         parts = ETY.split(m.group(1))
         for i in range(1, len(parts) - 1, 2):
-            out.append({'lang': ETYL[parts[i]], 'abbr': parts[i] + '.', 'form': parts[i + 1].strip(' ,')})
+            if parts[i + 1].strip(' ,'):
+                out.append({'lang': ETYL[parts[i]], 'abbr': parts[i] + '.', 'form': parts[i + 1].strip(' ,')})
     return out
 
 
@@ -96,13 +106,13 @@ def struct(b):
     e = {'hw': b['hw'], 'lemma': hw, 'page': b['page'], 'senses': [], 'xrefs': [], 'scan': SCAN.get(b['hw'], [])}
     for tag, rest in b['lines']:
         if tag == 'H':
-            e['header'] = plain(rest)
-            head = re.sub(r'\([^()]*\)', '', rest)
+            e['header'] = plain(re.sub(r'\{\{(.*?)\}\}', r'(\1)', rest))
+            head = re.sub(r'\([^()]*\)|\{\{.*?\}\}', '', rest)
             e['variants'] = [w for w in KA.findall(head) if w != hw]
             lb = labels(rest)
             e['plural'] = [w for w in KA.findall(rest.split('_plur._')[1].split('(')[0])] if '_plur._' in rest else []
             e['variants'] = [w for w in e['variants'] if w not in e['plural']]
-            e['pos'] = [x for x in lb if x in POS]
+            e['pos'] = [y.strip() for x in lb if pos_ok(x) for y in x.split(' et ')]
             e['etym'] = etyma(rest)
             fm = re.search(r'\(([^()]*)\)', rest)
             e['forms'] = forms_of(fm.group(1)) if fm and not ETY.search(fm.group(1)) else []
@@ -110,7 +120,7 @@ def struct(b):
         elif tag.startswith('G'):
             n = tag[2:] if tag.startswith('G#') else '0'
             fm = re.match(r'(?:_[^_]+_\s*)*\(([^()]*)\),?\s*', rest)
-            s = {'n': n, 'raw': rest, 'pos': [x for x in labels(rest) if x in POS],
+            s = {'n': n, 'raw': rest, 'pos': [y.strip() for x in labels(rest) if pos_ok(x) for y in x.split(' et ')],
                  'forms_raw': fm.group(1) if fm else '', 'forms': forms_of(fm.group(1)) if fm else [],
                  'def': {}, 'loci': re.findall(r'\[\[([^\]]+)\]\]', rest), 'ex': [], 'der': []}
             body = re.sub(r'\[\[[^\]]+\]\]', '', rest[fm.end():] if fm else rest)
@@ -148,13 +158,14 @@ def card(b, lang):
             # etymology -> its own grey span (\x0e…\x0f, etymon in \x10…\x11); POS -> chip line (as in Crum)
             ety = []
             def cut(m):
-                ety.append(re.sub(r'((?:arm|pers|gr|lat|hébr|arab|turc|tat)\.)\s*([^,]+)',
-                                  lambda n: n.group(1) + ' \x10' + n.group(2).strip() + '\x11', m.group(1)))
+                ety.append(re.sub(r'((?:arm|pers|per|gr|lat|hébr|ar|arab|turc|tat)\.)\s*([^,]+?)(?=\s+(?:arm|pers|per|gr|lat|hébr|ar|arab|turc|tat)\.|,|$)',
+                                  lambda n: n.group(1) + ' \x10' + n.group(2).strip() + '\x11' if n.group(2).strip() else n.group(1), m.group(1)))
                 return ''
-            h = re.sub(r'\s*\(([^()]*\b(?:arm|pers|gr|lat|hébr|arab|turc|tat)\.[^()]*)\)', cut, rest)
+            h = re.sub(r'\s*\{\{(.*?)\}\}', lambda m: ety.append(re.sub(r'([\u0590-\u06ff][\u0590-\u06ff ]*[\u0590-\u06ff]|[\u0590-\u06ff])', '\x10\\1\x11', m.group(1))) or '', rest)
+            h = re.sub(r'\s*\(([^()]*\b(?:arm|pers|per|gr|lat|hébr|ar|arab|turc|tat)\.[^()]*)\)', cut, h)
             m = re.search(r',?\s*((?:_[^_]+_\s*)+)$', h)
             pos = ''
-            if m and all(x in POS for x in labels(m.group(1))):
+            if m and all(pos_ok(x) for x in labels(m.group(1))):
                 h, pos = h[:m.start()], m.group(1).strip()
             out.append(mark(h.strip().rstrip(','), lang))
             tail = ' '.join(x for x in [mark(pos, lang) if pos else '', ('\x0e' + '; '.join(ety) + '\x0f') if ety else ''] if x)
@@ -162,10 +173,12 @@ def card(b, lang):
                 out.append(tail)
         elif tag.startswith('G'):
             n = tag[2:] if tag.startswith('G#') else ''
+            rest = re.sub(r'\}\.(?=\s*(?:\[\[|$))', '}', rest)   # no full stop after a gloss (the card is a list)
             out.append((n + ') ' if n else '') + mark(rest, lang))
         elif tag == 'X':
             ka, _, g = rest.partition(' | ')
-            out.append(f'\u2063{mark(ka.strip(), lang)} ‘{mark(g.strip(), lang)}’')
+            loc = ' '.join(re.findall(r'\[\[[^\]]+\]\]', g)); g = re.sub(r'\s*\[\[[^\]]+\]\]', '', g)
+            out.append(f'\u2063{mark(ka.strip(), lang)} ‘{mark(g.strip(), lang)}’' + (' ' + mark(loc, lang) if loc else ''))
         elif tag == 'F':
             lab, form, g = [x.strip() for x in rest.split('|', 2)]
             out.append(f'\u2063\x02{lab}\x03 {form} ‘{mark(g, lang)}’')

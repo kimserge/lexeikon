@@ -49,8 +49,21 @@ def runs(mask, gap):
 
 
 def lines_of(a, x0, x1):
-    on = a[:, x0:x1].sum(1) > 3
-    return [(s, e + 1) for s, e in runs(on, 1) if e - s > 25]
+    prof = a[:, x0:x1].sum(1)
+    ls = [(s, e + 1) for s, e in runs(prof > 3, 1) if e - s > 25]
+    if not ls:
+        return ls
+    med = float(np.median([e - s for s, e in ls]))
+    out = []
+    def split(s, e):   # touching lines (descenders on ascenders): cut at the thinnest row
+        if e - s < 1.6 * med:
+            out.append((s, e)); return
+        m0, m1 = s + int(.6 * med), e - int(.6 * med)
+        k = m0 + int(np.argmin(prof[m0:m1])) if m1 > m0 else (s + e) // 2
+        split(s, k); split(k, e)
+    for s, e in ls:
+        split(s, e)
+    return out
 
 
 def segment(im):
@@ -62,27 +75,47 @@ def segment(im):
     cols = sorted((int(x0), int(x1)) for x0, x1 in cols)
     full = lines_of(a, cols[0][0], cols[1][1])
     top = [e for s_, e in full if e < H * .13 and e - s_ > 50]   # thin rules/specks are not text
-    head = max(top) + 20 if top else 0   # running head, page number, marks above them
+    head = max(top) + 20 if top else 0
     frags = []
-    for x0, x1 in cols:
+    for ci, (x0, x1) in enumerate(cols):
+        lo = max(cols[ci - 1][1] + 25 if ci else 0, x0 - 140)   # look left for hanging heads, not into the other column
         ls = [(s, e) for s, e in lines_of(a, x0 + 5, x1) if s > head]
-        # drop a centred signature / page number at the foot of the column
-        while ls:
+        while ls:   # drop a centred signature / page number at the foot of the column
             s, e = ls[-1]
             xs = np.where(a[s:e, x0:x1].any(0))[0]
-            if e - s < 80 and xs[-1] - xs[0] < (x1 - x0) * .15:
+            if e - s < 130 and xs[-1] - xs[0] < (x1 - x0) * .15:   # page number, signature «1*»
                 ls.pop()
             else:
                 break
-        groups = []
+        if not ls:
+            continue
+        # left edge of each line (ignoring specks), then the slanted line of the heads:
+        # heads and indented lines lie on two parallel lines HANG px apart (scans can be skewed)
+        L, Y = [], []
         for s, e in ls:
-            new = a[s:e, x0 - 5:x0 + HANG].sum() > THR
+            prof = np.convolve(a[s:e, lo:x1].sum(0), np.ones(25), 'same')   # thin pencil marks do not count
+            xs = np.where(prof > 120)[0]
+            L.append(lo + xs[0] if len(xs) else x0); Y.append((s + e) / 2)
+        L, Y = np.array(L, float), np.array(Y, float)
+        best = None
+        for sl in np.linspace(-.03, .03, 121):
+            r = L - sl * Y
+            for q in np.sort(r)[:6]:
+                cost = np.minimum(np.abs(r - q), np.abs(r - q - HANG - 5)).clip(0, 60).sum()
+                if best is None or cost < best[0]:
+                    best = (cost, sl, q)
+        _, sl, q = best
+        groups = []
+        for (s, e), y in zip(ls, Y):
+            hx = int(q + sl * y)
+            new = a[s:e, hx - 15:hx + 65].sum() > THR
             if new or not groups:
                 groups.append({'new': bool(new), 'lines': []})
             groups[-1]['lines'].append((s, e))
+        xl = int(min(q + sl * ls[0][0], q + sl * ls[-1][1]))
         for g in groups:
             y0, y1 = g['lines'][0][0], g['lines'][-1][1]
-            frags.append({'new': g['new'], 'box': (x0 - PAD - 10, y0 - PAD, x1 + PAD, y1 + PAD)})
+            frags.append({'new': g['new'], 'box': (xl - PAD - 10, y0 - PAD, x1 + PAD, y1 + PAD)})
     return W, frags
 
 
@@ -111,26 +144,34 @@ def main(argv):
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
             os.path.join(ROOT, 'data', 'tch-scan', tag + '.webp'), 'WEBP', quality=60, method=6)
         B = blocks_for(page)
-        # a continuation fragment (no hanging head) belongs to an entry begun on an earlier page
+        # entries = fragments with a hanging head; a fragment without one continues the previous entry
+        # (next column) or an entry begun on an earlier page
+        ents, pre = [], []
+        for f in frags:
+            if f['new']:
+                ents.append([f])
+            elif ents:
+                ents[-1].append(f)
+            else:
+                pre.append(f)
         cont = [b for b in B if b['page'][0] < page]
         starts = [b for b in B if b['page'][0] == page]
-        fc = [f for f in frags if not f['new']][:1] if frags and not frags[0]['new'] else []
-        fn = [f for f in frags if f['new']]
         pairs = []
-        if cont and fc:
-            pairs.append((cont[0], fc[0]))
-        if len(fn) == len(starts):
-            pairs += list(zip(starts, fn))
-        elif len(fn) > len(starts):
-            print(f'p. {page}: {len(fn)} entries on the page, {len(starts)} in the sources — aligned to the end')
-            pairs += list(zip(starts, fn[len(fn) - len(starts):]))
+        if cont and pre:
+            pairs.append((cont[0], pre))
+        if len(ents) == len(starts):
+            pairs += list(zip(starts, ents))
+        elif len(ents) > len(starts):
+            print(f'p. {page}: {len(ents)} entries on the page, {len(starts)} in the sources — aligned to the end')
+            pairs += list(zip(starts, ents[len(ents) - len(starts):]))
         else:
-            print(f'p. {page}: only {len(fn)} entries found for {len(starts)} sources — check the scan'); continue
+            print(f'p. {page}: only {len(ents)} entries found for {len(starts)} sources — check the scan'); continue
         out = {}
-        for b, f in pairs:
-            x0, y0, x1, y1 = f['box']
-            k = lambda v: max(0, round(v * 1000 / W))
-            out.setdefault(b['hw'], []).append(f'{tag}:{k(x0)},{k(y0)},{k(x1)},{k(y1)}')
+        k = lambda v: max(0, round(v * 1000 / W))
+        for b, fs in pairs:
+            for f in fs:
+                x0, y0, x1, y1 = f['box']
+                out.setdefault(b['hw'], []).append(f'{tag}:{k(x0)},{k(y0)},{k(x1)},{k(y1)}')
         man = os.path.join(os.path.dirname(__file__), 'scan', 'manual.json')
         if os.path.exists(man):   # hand-set boxes win: {"3.ა": ["t0001:…"]}, used for irregular pages
             for hw, segs in json.load(open(man, encoding='utf-8')).items():

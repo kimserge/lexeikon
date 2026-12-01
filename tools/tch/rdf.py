@@ -47,7 +47,8 @@ PFX = """@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 """
 POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
        'v. n.': 'verb', 'v. r.': 'verb', 'interj.': 'interjection', 'interj. pop.': 'interjection',
-       'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition'}
+       'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition',
+       'v. tr.': 'verb', 'n. s. act.': 'noun', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb'}
 # v. a./v. act. = transitive, v. n. = intransitive, v. r. = reflexive (kept as tch:posLabel)
 BOOKS = {'Marc.': 'Mk', 'Matth.': 'Mt', 'Luc.': 'Lk', 'Joan.': 'Jh', 'Ps.': 'Ps'}
 KA = re.compile(r'[\u10a0-\u10ff]+(?:-[\u10a0-\u10ff]+)*')
