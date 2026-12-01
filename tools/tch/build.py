@@ -26,7 +26,7 @@ ETYL = {'arm': 'hy', 'pers': 'fa', 'per': 'fa', 'ar': 'ar', 'gr': 'grc', 'lat': 
 POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
        'v. n.': 'verb', 'v. r.': 'verb', 'interj.': 'interjection', 'interj. pop.': 'interjection',
        'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition',
-       'v. tr.': 'verb', 'n. s. act.': 'noun', 'inter': 'interjection', 'inter.': 'interjection', 'int.': 'interjection', 'prép.': 'preposition', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb'}   # 'v. r. et p.', 'v. n. et r.'
+       'v. tr.': 'verb', 'n. s. act.': 'noun', 'inter': 'interjection', 'inter.': 'interjection', 'int.': 'interjection', 'prép.': 'preposition', 'conj.': 'conjunction', 'v.': 'verb', 'n. a.': 'verb', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb'}   # 'v. r. et p.', 'v. n. et r.'
 
 
 def pair(s, lang):
@@ -234,10 +234,10 @@ def check(e, R):
     words = set()
     for w in KA.findall(e.get('header', '')):
         words.add(w)
-    for s in e['senses']:
-        words.update(f['ka'] for f in s['forms'])
     for f in e.get('forms', []):
         words.add(f['ka'])
+    for s in e['senses']:
+        words.update(f['ka'] for f in s['forms'])
         for x in s['ex']:
             words.update(KA.findall(x['ka']))
         for d in s['der']:
