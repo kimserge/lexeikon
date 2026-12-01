@@ -1348,7 +1348,7 @@ function formatDef0(raw,L,hw,noRoot){
       if(cfb){cpanS='</div>';cfb=0}
       if(/^\s*<b class="sn">/.test(l)){l=l.replace('<b class="sn">','<b class="sn kch">');kgm=0;const r=kunSense(l);if(r){const cp0=kfl()+cpanS;cpanS='';return cp0+r}}
       else if(li>0&&(kb.nu||kb.co||kb.tr||kb.pre)&&/[Ͱ-Ͽἀ-῿]/.test(l)&&!/[Ա-և]/.test(l)&&!/[A-Za-zäöüé]{3,}/.test(l.replace(/\x0b[^\x0c]*\x0c/g,''))){const r=kunItem(l.replace(/[\x0b\x0c]/g,''),1);kla='tr';kb.tr+='<span class="l kit kt-tr">'+r.h+'</span>';const cp0=cpanS;cpanS='';return cp0}
-      else if(li>0&&/[Ͱ-Ͽἀ-῿]/.test(l)&&!/[Ա-և]/.test(l)&&!/[A-Za-zäöüé]{3,}/.test(l.replace(/\x0b[^\x0c]*\x0c/g,'')))cls+=' kg';if(/ kg/.test(cls)){const m=l.replace(/[\x0b\x0c]/g,'').match(/^\s*([^:]+?)\s*:\s*(.+?)\.?\s*$/);if(m&&/\d,\d/.test(m[2])&&!/\d,\d/.test(m[1])){const cp0=cpanS;cpanS='';return cp0+kunGrow(m[1],m[2])}}
+      else if(li>0&&/[Ͱ-Ͽἀ-῿]/.test(l)&&!/[Ա-և]/.test(l)&&!/[A-Za-zäöüé]{3,}/.test(l.replace(/\x0b[^\x0c]*\x0c/g,''))){cls+=' kg';{const m=l.replace(/[\x0b\x0c]/g,'').match(/^\s*([^:]+?)\s*:\s*(.+?)\.?\s*$/);if(m&&/\d,\d/.test(m[2])&&!/\d,\d/.test(m[1])){const cp0=cpanS;cpanS='';return cp0+kunGrow(m[1],m[2])}}}
       else if(/^\s*-?\s*(?:autres verbes grecs|andere griech)/i.test(l)){kgm=1;return ''}
       else if(/^\s*(?:en locutions|in Wendungen|in Verbindungen|locutions)\b/i.test(l)){const cp0=kfl()+cpanS;cpanS='';return cp0+'<span class="l ksec kloch">'+l.replace(/[\x00-\x1f]/g,'')+'</span>'}
       else if(li>0&&/↗/.test(l)&&/^(?:\s*[^\s,;:'↗=]+(?:\s[^\s,;:'↗=]+)?\s*↗\.?[\s,;]*)+$/.test(l)){const cp0=kfl()+cpanS;cpanS='';return cp0+'<span class="l kxr">'+l.trim()+'</span>'}
