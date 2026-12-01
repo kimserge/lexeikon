@@ -87,6 +87,14 @@ def pos_ok(lb):
     return all(x.strip() in POS for x in lb.split(' et '))
 
 
+def script_lang(form, lang):
+    """the etymon's script wins over the book's label (ამაო: «ar.» before Armenian ամայի)"""
+    if re.search(r'[\u0531-\u0587]', form): return 'hy'
+    if re.search(r'[\u0370-\u03ff\u1f00-\u1fff]', form): return 'grc'
+    if re.search(r'[\u0590-\u05ff]', form): return 'he'
+    return lang
+
+
 def etyma(h):
     out = []
     for m in re.finditer(r'\{\{(\w+)\.\s*([^\s]+)', h):   # {{ar. عدل Justitia …}}: first etymon
@@ -97,7 +105,7 @@ def etyma(h):
         parts = ETY.split(m.group(1))
         for i in range(1, len(parts) - 1, 2):
             if parts[i + 1].strip(' ,'):
-                out.append({'lang': ETYL[parts[i]], 'abbr': parts[i] + '.', 'form': parts[i + 1].strip(' ,')})
+                out.append({'lang': script_lang(parts[i + 1], ETYL[parts[i]]), 'abbr': parts[i] + '.', 'form': parts[i + 1].strip(' ,')})
     return out
 
 
