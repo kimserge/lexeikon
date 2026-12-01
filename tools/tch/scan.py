@@ -25,7 +25,7 @@ OFFSET = 18          # PDF page = book page + 18
 DPI = 600
 PAD = 14             # px at 600 dpi around a fragment
 HANG = 90            # hanging indent, px at 600 dpi
-THR = 300            # ink (px) in the hanging band that marks a new entry
+THR = 800            # ink (px) in the hanging band that marks a new entry (specks and marks stay below)
 
 
 def render(pdf, page):
@@ -56,7 +56,7 @@ def lines_of(a, x0, x1):
     med = float(np.median([e - s for s, e in ls]))
     out = []
     def split(s, e):   # touching lines (descenders on ascenders): cut at the thinnest row
-        if e - s < 1.6 * med:
+        if e - s < 1.45 * med:
             out.append((s, e)); return
         m0, m1 = s + int(.6 * med), e - int(.6 * med)
         k = m0 + int(np.argmin(prof[m0:m1])) if m1 > m0 else (s + e) // 2
@@ -105,17 +105,11 @@ def segment(im):
                 if best is None or cost < best[0]:
                     best = (cost, sl, q)
         _, sl, q = best
-        groups = []
+        xl = int(min(q + sl * ls[0][0], q + sl * ls[-1][1]))
         for (s, e), y in zip(ls, Y):
             hx = int(q + sl * y)
-            new = a[s:e, hx - 15:hx + 65].sum() > THR
-            if new or not groups:
-                groups.append({'new': bool(new), 'lines': []})
-            groups[-1]['lines'].append((s, e))
-        xl = int(min(q + sl * ls[0][0], q + sl * ls[-1][1]))
-        for g in groups:
-            y0, y1 = g['lines'][0][0], g['lines'][-1][1]
-            frags.append({'new': g['new'], 'box': (xl - PAD - 10, y0 - PAD, x1 + PAD, y1 + PAD)})
+            frags.append({'col': ci, 's': int(s), 'e': int(e), 'score': int(a[s:e, hx - 15:hx + 65].sum()),
+                          'box': (xl - PAD - 10, int(s) - PAD, x1 + PAD, int(e) + PAD)})
     return W, frags
 
 
@@ -144,16 +138,42 @@ def main(argv):
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
             os.path.join(ROOT, 'data', 'tch-scan', tag + '.webp'), 'WEBP', quality=60, method=6)
         B = blocks_for(page)
-        # entries = fragments with a hanging head; a fragment without one continues the previous entry
-        # (next column) or an entry begun on an earlier page
+        cont = [b for b in B if b['page'][0] < page]
+        starts = [b for b in B if b['page'][0] == page]
+        # the sources say how many entries begin on the page: the lines with the strongest hanging
+        # heads are taken as their first lines (robust against specks, marks and faint heads)
+        n = len(starts)
+        cand = sorted(range(len(frags)), key=lambda i: -frags[i]['score'])
+        heads = set(i for i in cand[:n] if frags[i]['score'] > THR // 2)
+        if len(frags) > n and frags[cand[n]]['score'] > THR and n:
+            print(f'p. {page}: line {cand[n]} also looks like a head (score {frags[cand[n]]["score"]}) — check the sources')
         ents, pre = [], []
-        for f in frags:
-            if f['new']:
-                ents.append([f])
-            elif ents:
-                ents[-1].append(f)
+        for i, f in enumerate(frags):
+            if i in heads:
+                ents.append([[f]])
             else:
-                pre.append(f)
+                tgt = ents[-1] if ents else None
+                if tgt is None:
+                    pre.append(f); continue
+                last = tgt[-1][-1]
+                if last['col'] == f['col']:
+                    tgt[-1].append(f)
+                else:
+                    tgt.append([f])
+        def boxes(groups):   # one box per column piece
+            out = []
+            for g in groups:
+                x0, _, x1, _ = g[0]['box']
+                out.append({'box': (x0, g[0]['box'][1], x1, g[-1]['box'][3])})
+            return out
+        pre_g = []
+        for f in pre:
+            if pre_g and pre_g[-1][-1]['col'] == f['col']:
+                pre_g[-1].append(f)
+            else:
+                pre_g.append([f])
+        ents = [boxes(e) for e in ents]
+        pre = boxes(pre_g)
         cont = [b for b in B if b['page'][0] < page]
         starts = [b for b in B if b['page'][0] == page]
         pairs = []

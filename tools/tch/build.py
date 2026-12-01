@@ -26,7 +26,7 @@ ETYL = {'arm': 'hy', 'pers': 'fa', 'per': 'fa', 'ar': 'ar', 'gr': 'grc', 'lat': 
 POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
        'v. n.': 'verb', 'v. r.': 'verb', 'interj.': 'interjection', 'interj. pop.': 'interjection',
        'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition',
-       'v. tr.': 'verb', 'n. s. act.': 'noun', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb'}   # 'v. r. et p.', 'v. n. et r.'
+       'v. tr.': 'verb', 'n. s. act.': 'noun', 'inter': 'interjection', 'inter.': 'interjection', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb'}   # 'v. r. et p.', 'v. n. et r.'
 
 
 def pair(s, lang):
@@ -139,7 +139,7 @@ def struct(b):
             lab, form, g = [x.strip() for x in rest.split('|', 2)]
             e['senses'][-1]['der'].append({'label': lab, 'ka': form, 'ru': pair(g, 'ru'), 'fr': pair(g, 'fr')})
         elif tag == 'R':
-            e['xrefs'] += [x.strip() for x in rest.replace('↗', '').split(',') if x.strip()]
+            e['xrefs'] += [x.strip() for x in re.sub(r'\[\[[^\]]*\]\]', '', rest).replace('↗', '').split(',') if x.strip()]
     return e
 
 
@@ -182,7 +182,7 @@ def card(b, lang):
         elif tag == 'F':
             lab, form, g = [x.strip() for x in rest.split('|', 2)]
             out.append(f'\u2063\x02{lab}\x03 {form} ‘{mark(g, lang)}’')
-    xr = [rest for tag, rest in b['lines'] if tag == 'R']
+    xr = [mark(rest, lang) for tag, rest in b['lines'] if tag == 'R']
     out += xr
     a, c = b['page']
     sc = ';'.join(SCAN.get(b['hw'], []))   # scan fragments (tools/tch/scan.py), as for Payne Smith
