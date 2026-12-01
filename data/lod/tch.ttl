@@ -96,7 +96,7 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ადამიანი> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ადამიერი> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ადგენა> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილი> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილის-აღწერა> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილის-აღმწერელი> ;
@@ -2015,28 +2015,27 @@
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0005.webp#xywh=92,210,473,35> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/tch/e/აღდგენა> .
 
-<https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ> a ontolex:LexicalEntry ;
-  rdfs:label "ადგილ"@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ადგილ"@ka ] ;
-  tch:header "ადგილ, adv." ;
+<https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ> a ontolex:LexicalEntry ;
+  rdfs:label "ადგიდ"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ადგიდ"@ka ] ;
+  tch:header "ადგიდ, adv." ;
   dct:bibliographicCitation "Tchoubinof 1840, p. 5" ;
   lexinfo:partOfSpeech lexinfo:adverb ;
   tch:posLabel "adv." ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0005.webp#xywh=92,242,473,86> ;
-  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ადგილ> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ/s0> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ/mwe1> a ontolex:LexicalEntry ;
-  rdfs:label "ადგილადმდე"@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ადგილადმდე"@ka ] ;
-  tch:derivedFrom <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ/mwe1/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "ადგიდადმდე"@ka ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ადგიდადმდე"@ka ] ;
+  tch:derivedFrom <https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ/mwe1/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "до мѣста [[Gen. XIII, 4]]"@ru , "jusqu'au lieu [[Gen. XIII, 4]]"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
   skos:definition "на мѣсто"@ru , "dans le lieu"@fr ;
   frac:attestation [ a frac:Attestation ; frac:locus "Ose, V, 15" ] ;
-  lexicog:usageExample [ rdf:value "ადგილადმდე"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილ/mwe1> ] .
+  lexicog:usageExample [ rdf:value "ადგიდადმდე"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ადგიდ/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ადგილი> a ontolex:LexicalEntry ;
   rdfs:label "ადგილი"@ka ;
