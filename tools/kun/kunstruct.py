@@ -270,6 +270,43 @@ def classify(fr, greek_mode=False):
     return it
 
 
+def sense_pattern(d):
+    """'անկեալ դնի [..] 'gloss', Mk 7,30: βεβλημένος.., Lk 16,20: ..' -> {pattern, pnote, xref_note, gloss, greek[], note}"""
+    t = d.strip()
+    if not re.match(r'[Ա-և(]', t):
+        return None
+    q = re.search(r"(?:^|(?<=[\s(\[=,:;]))'(?=\S)", t)
+    c = re.search(r':\s', t)
+    ks = [m.start() for m in (q, c) if m]
+    if not ks:
+        return None
+    k = min(ks)
+    pat, rest = t[:k].rstrip(' :'), t[k:].lstrip(' :')
+    out = {}
+    xr = re.findall(r'\[((?:cf\.|↗)[^\]]*)\]', pat)
+    if xr:
+        out['xref_note'] = '; '.join(xr)
+        pat = re.sub(r'\s*\[(?:cf\.|↗)[^\]]*\]', '', pat)
+    cut = re.search(r'\s(?:↗|nur\b|vs\.)', pat)
+    if cut:
+        out['pnote'] = pat[cut.start():].strip(); pat = pat[:cut.start()]
+    out['pattern'] = pat.strip()
+    g = re.match(r"^'(.+?)'(?=$|[\s,.;:)\]])", rest)
+    if g:
+        out['gloss'] = g.group(1); rest = rest[g.end():]
+    rest = rest.lstrip(' ,.;')
+    note = []
+    for p in (re.split(r',\s*(?=' + BOOK + r'\.?\s*\d)', rest) if rest else []):
+        r = re.match(r'^\s*(' + BOOK + r'\.?\s*[\d,.\-–a-dEM; ]+?)\s*:\s*(.+?)[\s,.;]*$', p)
+        if r and GRK.search(r.group(2)) and not ARM.search(r.group(2)):
+            out.setdefault('greek', []).append({'gr': r.group(2), 'loci': expand_loci(r.group(1))[0], 'raw': p.strip()})
+        else:
+            note.append(p.strip())
+    if note:
+        out['note'] = ' '.join(note)
+    return out
+
+
 def struct_entry(i, e):
     hw, fr = e[0], e[1]
     de = (e[3] or {}).get('de') if len(e) > 3 and isinstance(e[3], dict) else None
@@ -301,6 +338,10 @@ def struct_entry(i, e):
             cur = {'n': m.group(1),
                    'def': {'fr': clean(ln_fr[m.end():]), 'de': clean(ln_de[md.end():] if md else ln_de)},
                    'notes': [], 'greek': [], 'forms': []}
+            sp = sense_pattern(cur['def']['fr'])
+            if sp:
+                cur.update({k2: v for k2, v in sp.items() if k2 != 'greek'})
+                cur['greek'] += sp.get('greek', [])
             ent['senses'].append(cur)
             gmode[0] = False
             continue

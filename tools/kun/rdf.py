@@ -118,6 +118,13 @@ def entry_ttl(e, keys):
                 st += [f'  skos:definition {lit(d["fr"])} ;']
         for n in s.get('notes', []):
             st += note(n)
+        if s.get('pattern'):
+            it0 = {'type': 'construction', 'pattern': s['pattern'], 'raw': s['pattern']}
+            if s.get('gloss'):
+                it0['gloss'] = [s['gloss']]
+            _, pb, _ = items_ttl(k, sid, s['n'] + 'p', [it0], E)
+            body += pb
+            t.extend(ibody_entry_links(pb))
         if s.get('items'):
             ist, ibody, itrans = items_ttl(k, sid, s['n'], s['items'], E)
             st += ist; body += ibody; trans += itrans
