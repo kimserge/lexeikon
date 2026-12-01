@@ -290,11 +290,20 @@ def sense_pattern(d):
     cut = re.search(r'\s(?:↗|nur\b|vs\.)', pat)
     if cut:
         out['pnote'] = pat[cut.start():].strip(); pat = pat[:cut.start()]
+    if out.get('pnote'):
+        e = re.search(r'\s*=\s*([Ͱ-Ͽἀ-῿][^Ա-և]*)$', out['pnote'])
+        if e:
+            out.setdefault('greek', []).append({'gr': e.group(1).strip(), 'loci': [], 'raw': e.group(1).strip()})
+            out['pnote'] = out['pnote'][:e.start()].strip()
     out['pattern'] = pat.strip()
     g = re.match(r"^'(.+?)'(?=$|[\s,.;:)\]])", rest)
     if g:
         out['gloss'] = g.group(1); rest = rest[g.end():]
     rest = rest.lstrip(' ,.;')
+    xr2 = re.findall(r'\[((?:cf\.|↗)(?:[^\[\]]|\[[^\]]*\])*)\]', rest)
+    if xr2:
+        out['xref_note'] = '; '.join(([out['xref_note']] if out.get('xref_note') else []) + xr2)
+        rest = re.sub(r'\s*\[(?:cf\.|↗)(?:[^\[\]]|\[[^\]]*\])*\]', '', rest).strip()
     note = []
     for p in (re.split(r',\s*(?=' + BOOK + r'\.?\s*\d)', rest) if rest else []):
         r = re.match(r'^\s*(' + BOOK + r'\.?\s*[\d,.\-–a-dEM; ]+?)\s*:\s*(.+?)[\s,.;]*$', p)
