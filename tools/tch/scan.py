@@ -14,7 +14,8 @@ For each book page N (PDF page N+18):
 build.py appends the fragments to the page line of each card: \\x0bp. 2\\x0c\\x12t0002:…;t0002:…\\x13.
 If the page holds more entries than the sources (pilot: page 1 = introduction to ა), the sources are
 aligned to the end of the page; a mismatch is reported, nothing is guessed silently.
-Irregular pages: boxes in tools/tch/scan/manual.json replace the automatic ones for that page.
+Run-in entries (`S inline` in the source, printed without a hanging head) share the fragment
+of the preceding entry. Irregular pages: boxes in tools/tch/scan/manual.json replace the automatic ones for that page.
 """
 import json, os, re, subprocess, sys, tempfile
 import numpy as np
@@ -139,7 +140,8 @@ def main(argv):
             os.path.join(ROOT, 'data', 'tch-scan', tag + '.webp'), 'WEBP', quality=60, method=6)
         B = blocks_for(page)
         cont = [b for b in B if b['page'][0] < page]
-        starts = [b for b in B if b['page'][0] == page]
+        inline = lambda b: ('S', 'inline') in b['lines']   # printed without hanging head (run-in entry)
+        starts = [b for b in B if b['page'][0] == page and not inline(b)]
         # the sources say how many entries begin on the page: the lines with the strongest hanging
         # heads are taken as their first lines (robust against specks, marks and faint heads)
         n = len(starts)
@@ -174,8 +176,6 @@ def main(argv):
                 pre_g.append([f])
         ents = [boxes(e) for e in ents]
         pre = boxes(pre_g)
-        cont = [b for b in B if b['page'][0] < page]
-        starts = [b for b in B if b['page'][0] == page]
         pairs = []
         if cont and pre:
             pairs.append((cont[0], pre))
@@ -186,6 +186,14 @@ def main(argv):
             pairs += list(zip(starts, ents[len(ents) - len(starts):]))
         else:
             print(f'p. {page}: only {len(ents)} entries found for {len(starts)} sources — check the scan'); continue
+        # a run-in entry shares the fragment of the entry it is printed in
+        allp = [b for b in B if b['page'][0] == page]
+        for j, b in enumerate(allp):
+            if inline(b) and j:
+                prev = allp[j - 1]
+                for pb, fs in list(pairs):
+                    if pb is prev:
+                        pairs.append((b, fs))
         out = {}
         k = lambda v: max(0, round(v * 1000 / W))
         for b, fs in pairs:
