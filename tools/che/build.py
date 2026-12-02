@@ -93,6 +93,8 @@ def head_and_gloss(toks):
             items[-1]['label'] = POST[v]
         elif k == 'txt' and not re.search(r'[^\s,]', v):
             pass
+        elif k == 'lab' and v in ('it.', 'also'):   # item «also»: it. جَوْهَر n. unit. جَوْهَرَة margarita
+            pass
         else:
             break
         i += 1
