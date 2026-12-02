@@ -43,40 +43,51 @@ def load(args, page):
     return Image.open(os.path.join(args[args.index('--img') + 1], name.format(page + off))).convert('L')
 
 
-def segment(im):
-    """Payne Smith prints entries flush left, separated by a wider gap (no hanging indent):
-    a line opens an entry when the white band above it is wider than between lines of one entry.
-    Columns: the emptiest vertical band in the middle of the page (the gutter is narrow)."""
-    a = np.array(im) < 128
+def segment(im, skew=True):
+    """Payne Smith: the first line of an entry is indented (a paragraph), continuation lines are flush
+    left. Columns are split at the gutter (least ink in the middle; the thin rule is often skewed); the running head (catchwords and page
+    number) is dropped. Returns frags with score = indent of the line in px."""
+    a = np.array(im.convert('L')) < 140
     H, W = a.shape
-    body = a[int(H * .2):int(H * .85)]
-    xs = np.where(body.sum(0) > body.shape[0] * .01)[0]
+    pr = np.convolve(a[int(H * .12):int(H * .9)].sum(0), np.ones(41), 'same')
+    m0, m1 = int(W * .35), int(W * .65)
+    rule = m0 + int(np.argmin(pr[m0:m1]))                          # the gutter with its thin rule: least ink
+    body = a[int(H * .15):int(H * .9)]
+    xs = np.where(np.convolve(body.sum(0), np.ones(9), 'same') > body.shape[0] * .02)[0]
+    xs = xs[(xs > W * .03) & (xs < W * .95)]                        # dark scan edges are not text
     L0, R0 = int(xs[0]), int(xs[-1])
-    prof = np.convolve(body.sum(0), np.ones(31), 'same')
-    m0, m1 = L0 + (R0 - L0) * 2 // 5, L0 + (R0 - L0) * 3 // 5
-    g = m0 + int(np.argmin(prof[m0:m1]))
-    cols = [(L0, g - 15), (g + 15, R0)]
-    full = T.lines_of(a, cols[0][0], cols[1][1])
-    top = [e for s_, e in full if e < H * .13 and e - s_ > 50]
-    head = max(top) + 20 if top else 0
+    cols = [(L0, rule - 25), (rule + 25, R0)]           # keep clear of the (slightly slanted) rule
+    full = T.lines_of(a, L0, R0)
+    head = int(H * .085)                                            # running head: catchwords and page number
     frags = []
     for ci, (x0, x1) in enumerate(cols):
-        ls = [(s, e) for s, e in T.lines_of(a, x0, x1) if s > head]
-        while ls:                        # page number / signature at the foot
-            s, e = ls[-1]
-            xx = np.where(a[s:e, x0:x1].any(0))[0]
-            if xx[-1] - xx[0] < (x1 - x0) * .15:
-                ls.pop()
-            else:
-                break
+        ls = [(s, e) for s, e in T.lines_of(a, x0, x1) if s > head and e < H * .93 and e - s > 12]
         if not ls:
             continue
-        gaps = [ls[k][0] - ls[k - 1][1] for k in range(1, len(ls))]
-        med = float(np.median(gaps)) if gaps else 0
-        for k, (s, e) in enumerate(ls):
-            gp = gaps[k - 1] if k else med * 1.5     # top of a column: undecided, the count of entries decides
-            frags.append({'col': ci, 's': int(s), 'e': int(e), 'score': int(1000 * gp / max(med, 1)),
-                          'box': (x0 - T.PAD, int(s) - T.PAD, x1 + T.PAD, int(e) + T.PAD)})
+        left = []
+        for s, e in ls:
+            pr = np.convolve(a[s:e, x0:x1].sum(0), np.ones(5), 'same')
+            q = np.where(pr > 2)[0]
+            left.append(x0 + int(q[0]) if len(q) else x1)
+        # skewed scans: the flush-left lines lie on a slanted line, the first lines of entries IND px
+        # to the right of it (as tools/tch/scan.py does for hanging heads)
+        L, Y = np.array(left, float), np.array([(s + e) / 2 for s, e in ls], float)
+        IND = 0.019 * W
+        best = None
+        for sl in (np.linspace(-.04, .04, 161) if skew else [0.0]):
+            r = L - sl * Y
+            for q in np.sort(r)[:8]:
+                cost = np.minimum(np.abs(r - q), np.abs(r - q - IND)).clip(0, 25).sum()
+                if best is None or cost < best[0]:
+                    best = (cost, sl, q)
+        _, sl, q = best
+        margin = q + sl * Y
+        lo, hi = max(0, x0 - 20), min(W, x1 + 20)                    # the text may touch the gutter band
+        ink = np.where(np.convolve(a[ls[0][0]:ls[-1][1], lo:hi].sum(0), np.ones(5), 'same') > 3)[0]
+        bx0, bx1 = (lo + int(ink[0]), lo + int(ink[-1])) if len(ink) else (x0, x1)
+        for (s, e), lx, mg in zip(ls, left, margin):
+            frags.append({'col': ci, 's': int(s), 'e': int(e), 'score': int(lx - mg),
+                          'box': (bx0 - 8, int(s) - 6, bx1 + 8, int(e) + 6)})
     return W, frags
 
 
@@ -87,22 +98,74 @@ def blocks_for(page):
     return out
 
 
+def align(frags, sizes, cont):
+    """Choose the first lines of the entries among the indented lines so that the number of lines of
+    each entry fits the length of its source text (dynamic programming). -> (cost, [indices])"""
+    n, N = len(sizes), len(frags)
+    cand = [i for i, f in enumerate(frags) if f['score'] > 12]
+    if not cont and 0 not in cand:
+        cand = [0] + cand
+    if len(cand) < n or n == 0:
+        return None
+    rate = (N - (0 if not cont else 1)) / sum(sizes)              # lines per character on this page
+    exp = [max(1.0, s * rate) for s in sizes]
+    INF = float('inf')
+    # D[k][j]: best cost with entry k starting at cand[j]
+    D = [[INF] * len(cand) for _ in range(n)]
+    P = [[-1] * len(cand) for _ in range(n)]
+    for j, c in enumerate(cand):
+        if cont or c == 0:
+            D[0][j] = (0 if cont else 0) + (3 if (not cont and c) else 0) - frags[c]['score'] / 400
+    for k in range(1, n):
+        for j in range(k, len(cand)):
+            for i in range(k - 1, j):
+                if D[k - 1][i] == INF:
+                    continue
+                got = cand[j] - cand[i]
+                c = D[k - 1][i] + (got - exp[k - 1]) ** 2 / (exp[k - 1] + 1) - frags[cand[j]]['score'] / 400
+                if c < D[k][j]:
+                    D[k][j], P[k][j] = c, i
+    best, bj = INF, -1
+    for j in range(n - 1, len(cand)):
+        if D[n - 1][j] < INF:
+            got = N - cand[j]
+            c = D[n - 1][j] + (got - exp[-1]) ** 2 / (exp[-1] + 1)
+            if c < best:
+                best, bj = c, j
+    if bj < 0:
+        return None
+    sel, j = [], bj
+    for k in range(n - 1, -1, -1):
+        sel.append(cand[j]); j = P[k][j]
+    return best, sel[::-1]
+
+
 def cut(args, page):
     im0 = load(args, page)
     if '--webp' not in args:
         w = 1200
         im0.resize((w, round(im0.height * w / im0.width)), Image.LANCZOS).save(
             os.path.join(ROOT, 'data', 'psm-scan', f'p{page:04d}.webp'), 'WEBP', quality=60, method=6)
-    im = im0.resize((TARGET_W, round(im0.height * TARGET_W / im0.width)), Image.BILINEAR)
-    W, frags = segment(im)
     B = blocks_for(page)
     cont = [b for b in B if b['page'][0] < page]
     starts = [b for b in B if b['page'][0] == page]
     n = len(starts)
-    cand = sorted(range(len(frags)), key=lambda i: -frags[i]['score'])
-    heads = set(cand[:n])
-    if len(frags) > n and n and frags[cand[n]]['score'] > 1300 and frags[cand[n - 1]]['score'] - frags[cand[n]]['score'] < 150:
-        print(f'p. {page}: line {cand[n]} is close to a head (score {frags[cand[n]]["score"]}) — check the sources')
+    def size(b):                      # printed length of an entry ~ characters of its source
+        return sum(len(re.sub(r'_|\{\{|\}\}', '', r)) + (4 if t == 'X' else 0)
+                   for t, r in b['lines'] if t in ('H', 'P', 'X', 'R') or t.startswith('G')) + 6
+    best = None
+    for skew in (False, True):      # straight scans: margin = a vertical line; skewed: a slanted one
+        W, fr = segment(im0, skew)
+        res = align(fr, [size(b) for b in starts], bool(cont))
+        if res and (best is None or res[0] < best[0]):
+            best = (res[0], W, fr, res[1])
+    if best is None:
+        print(f'p. {page}: fewer indented lines than entries in the sources — set boxes in scan/manual.json')
+        return None
+    cost, W, frags, heads = best
+    heads = set(heads)
+    if cost > 1.2 * max(n, 1):
+        print(f'p. {page}: weak alignment (cost {cost:.1f} for {n} entries) — check the boxes')
     ents, pre = [], []
     for i, f in enumerate(frags):
         if i in heads:

@@ -128,7 +128,7 @@ def card(b):
             out.append(' '.join(x for x in [mark(lb), ('\x0e\x10' + ', '.join(ety) + '\x11\x0f') if ety else ''] if x))
         elif tag.startswith('G'):
             stem = tag[2:].replace('\u00a0', ' ') if tag.startswith('G#') else ''
-            txt = mark(rest).rstrip()
+            txt = re.sub(r'^[.;,]\s+', '', mark(rest).rstrip())
             txt = re.sub(r'(?<=[a-z\)])[;,]$', '', txt)          # the card is a list: no trailing ; or ,
             if txt.endswith('.') and re.search(r'[a-z]{4,}\.$', txt):
                 txt = txt[:-1]                                     # sentence period, not an abbreviation (&c., pl.)
@@ -180,7 +180,7 @@ def main(argv):
     for b in blocks:
         e = struct(b)
         txt = card(b)
-        entries.append([b['hw'], txt, 'syr'])
+        entries.append([re.sub(r'^\d+\.', '', b['hw']), txt, 'syr'])   # homonym numbers stay in the model and RDF
         model.append(e)
         if K is not None:
             c = check(e, b, K)          # report only: Sokoloff data never goes into the repository
@@ -200,7 +200,7 @@ def main(argv):
     D = json.load(open(jp, encoding='utf-8'))
     S = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else []
     new = {(e['hw'], tuple(e['page'])) for e in model}
-    if S:
+    if S and len(new) < len(S):
         keep = [i for i, s in enumerate(S) if (s['hw'], tuple(s['page'])) not in new]
         D['entries'] = [D['entries'][i] for i in keep] + entries
         S = [S[i] for i in keep] + model
