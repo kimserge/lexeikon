@@ -217,7 +217,9 @@ def parse(text):
                   else:
                       sense('')['def'].append(gloss) if gloss else None
                   continue
-              if ' ' in items[0]['ar'] and len(items) == 1 and (gloss or srefs and pi == len(parts) - 1):
+              if len(items) == 1 and (' ' in items[0]['ar'] and gloss or not gloss and pi == len(parts) - 1 and
+                                       not (li == 0 and first_seg and not R['lemma']) and
+                                       any(r.startswith('Ch.') for r in srefs)):   # passage of the Chrestomathy = example
                   ctx = {'sense': cur_sense['id']} if cur_sense else \
                       {'form': R['forms'].index(cur_form) + 1} if cur_form is not None else \
                       {'sense': 's-' + stem if stem else 's0'}
@@ -256,6 +258,8 @@ def parse(text):
               if stem:
                   cur_sense = None
             if srefs:   # جَهْدَهُمْ, Ch. 246, 14: the passage of the Chrestomathy where the word occurs
+                if len(R['phrases']) > nph and not R['phrases'][-1].get('gloss'):
+                    R['phrases'][-1]['example'] = 1
                 tgt = R['phrases'][-1] if len(R['phrases']) > nph else R['forms'][-1] if len(R['forms']) > nf else \
                     cur_sense
                 if tgt is not None:

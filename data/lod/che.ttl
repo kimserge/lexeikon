@@ -3728,8 +3728,7 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أمر/f5> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أمر/f6> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أمر/f7> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أمر/f8> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أمر/f9> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أمر/f8> .
 <https://kimserge.github.io/lexeikon/lod/che/e/أمر/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "أَمِيرُ المُؤْمِنِينَ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "أَمِيرُ المُؤْمِنِينَ"@ar ] ;
@@ -3738,8 +3737,15 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/أمر/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/أمر/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "fidelium princeps, titulus Chalifarum"@la , "prince of the faithful, title of the Caliphs"@en .
+<https://kimserge.github.io/lexeikon/lod/che/e/أمر/mwe2> a ontolex:LexicalEntry ;
+  rdfs:label "أَمَّارَة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "أَمَّارَة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/أمر> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 205, x" .
 <https://kimserge.github.io/lexeikon/lod/che/e/أمر/s0> a ontolex:LexicalSense ;
-  skos:definition "imperavit (c. بِ r.)"@la , "to command (c. بِ r.)"@en .
+  skos:definition "imperavit (c. بِ r.)"@la , "to command (c. بِ r.)"@en ;
+  lexicog:usageExample [ rdf:value "أَمَّارَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/أمر/mwe2> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/أمر/s-IV> a ontolex:LexicalSense ;
   skos:definition "id"@la , "id"@en ;
   che:stem "IV" .
@@ -3778,9 +3784,6 @@
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/أمر/f7> .
-<https://kimserge.github.io/lexeikon/lod/che/e/أمر/f9> a ontolex:Form ;
-  ontolex:writtenRep "أَمَّارَة"@ar ;
-  che:reference "Ch. 205, x" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/امرء> a ontolex:LexicalEntry ;
   rdfs:label "امرء"@ar ;
@@ -4811,8 +4814,7 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بدر/f3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بدر/f4> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بدر/f5> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بدر/f6> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بدر/f7> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بدر/f6> .
 <https://kimserge.github.io/lexeikon/lod/che/e/بدر/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "بَدْر تَمّ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "بَدْر تَمّ"@ar ] ;
@@ -4821,8 +4823,15 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/بدر/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/بدر/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "luna plena"@la , "full moon"@en .
+<https://kimserge.github.io/lexeikon/lod/che/e/بدر/mwe2> a ontolex:LexicalEntry ;
+  rdfs:label "بَدْرَة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "بَدْرَة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/بدر> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 288, 16" .
 <https://kimserge.github.io/lexeikon/lod/che/e/بدر/s0> a ontolex:LexicalSense ;
-  skos:definition "prævenit"@la , "to anticipate"@en .
+  skos:definition "prævenit"@la , "to anticipate"@en ;
+  lexicog:usageExample [ rdf:value "بَدْرَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/بدر/mwe2> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/بدر/s-III> a ontolex:LexicalSense ;
   skos:definition "VIII festinavit"@la , "VIII to hasten"@en ;
   che:stem "III" .
@@ -4850,9 +4859,6 @@
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/بدر/f5> .
-<https://kimserge.github.io/lexeikon/lod/che/e/بدر/f7> a ontolex:Form ;
-  ontolex:writtenRep "بَدْرَة"@ar ;
-  che:reference "Ch. 288, 16" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/بدع> a ontolex:LexicalEntry ;
   rdfs:label "بدع"@ar ;
@@ -5423,15 +5429,20 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بشر/f2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بشر/f3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بشر/f4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بشر/f5> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بشر/f6> .
-<https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe1> a ontolex:MultiwordExpression ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بشر/f5> .
+<https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "بَشَرِيّ"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "بَشَرِيّ"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/بشر> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 188, d" .
+<https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe2> a ontolex:MultiwordExpression ;
   rdfs:label "اِبْن البَشَر"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اِبْن البَشَر"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/بشر> ;
   che:exampleOfTheBook true ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe1/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe2/s1> .
+<https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "filius hominis"@la , "son of man"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/بشر/s-II> a ontolex:LexicalSense ;
   skos:definition "nuntiavit; prædicavit"@la , "to announce; to preach"@en ;
@@ -5454,10 +5465,8 @@
 <https://kimserge.github.io/lexeikon/lod/che/e/بشر/f5> a ontolex:Form ;
   ontolex:writtenRep "بَشَر"@ar ;
   che:gloss "homines"@la , "human beings"@en ;
-  che:usageExample [ rdf:value "اِبْن البَشَر"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe1> ] .
-<https://kimserge.github.io/lexeikon/lod/che/e/بشر/f6> a ontolex:Form ;
-  ontolex:writtenRep "بَشَرِيّ"@ar ;
-  che:reference "Ch. 188, d" .
+  che:usageExample [ rdf:value "بَشَرِيّ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe1> ] ;
+  che:usageExample [ rdf:value "اِبْن البَشَر"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/بشر/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/بصّ> a ontolex:LexicalEntry ;
   rdfs:label "بَصَّ"@ar ;
@@ -8163,8 +8172,7 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/f3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/f4> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/f5> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/f6> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/f7> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/f6> .
 <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "اِثْنَا عَشَرَ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اِثْنَا عَشَرَ"@ar ] ;
@@ -8180,8 +8188,15 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/mwe2/s1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "feria secunda"@la , "Monday"@en .
+<https://kimserge.github.io/lexeikon/lod/che/e/ثنى/mwe3> a ontolex:LexicalEntry ;
+  rdfs:label "مَثَانِي"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مَثَانِي"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/ثنى> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 288, 27" .
 <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/s0> a ontolex:LexicalSense ;
-  skos:definition "inclinavit"@la , "to bend"@en .
+  skos:definition "inclinavit"@la , "to bend"@en ;
+  lexicog:usageExample [ rdf:value "مَثَانِي"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/mwe3> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/s-IV> a ontolex:LexicalSense ;
   skos:definition "laudavit (c. عَلَى)"@la , "to praise (c. عَلَى)"@en ;
   che:stem "IV" .
@@ -8215,9 +8230,6 @@
   che:gloss "secundus"@la , "second"@en ;
   che:usageExample [ rdf:value "اِثْنَا عَشَرَ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/mwe1> ] ;
   che:usageExample [ rdf:value "يَوْمُ الاِثْنَيْنِ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/ثنى/mwe2> ] .
-<https://kimserge.github.io/lexeikon/lod/che/e/ثنى/f7> a ontolex:Form ;
-  ontolex:writtenRep "مَثَانِي"@ar ;
-  che:reference "Ch. 288, 27" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/ثاب> a ontolex:LexicalEntry ;
   rdfs:label "ثَابَ"@ar ;
@@ -8374,21 +8386,24 @@
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c425.webp#xywh=512,1214,440,94> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/جبل/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جبل/f1> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جبل/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جبل/f3> .
-<https://kimserge.github.io/lexeikon/lod/che/e/جبل/s0> a ontolex:LexicalSense ;
-  skos:definition "formavit, creavit"@la , "to form, to create"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/جبل/f1> a ontolex:Form ;
-  ontolex:writtenRep "مَجْبُول"@ar ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جبل/f2> .
+<https://kimserge.github.io/lexeikon/lod/che/e/جبل/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "مَجْبُول"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مَجْبُول"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/جبل> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 213, 5" .
-<https://kimserge.github.io/lexeikon/lod/che/e/جبل/f2> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/جبل/s0> a ontolex:LexicalSense ;
+  skos:definition "formavit, creavit"@la , "to form, to create"@en ;
+  lexicog:usageExample [ rdf:value "مَجْبُول"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/جبل/mwe1> ] .
+<https://kimserge.github.io/lexeikon/lod/che/e/جبل/f1> a ontolex:Form ;
   ontolex:writtenRep "جَبَل"@ar ;
   che:gloss "mons"@la , "mountain"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/جبل/f3> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/جبل/f2> a ontolex:Form ;
   ontolex:writtenRep "جِبَال"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/جبل/f2> .
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/جبل/f1> .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/جبن> a ontolex:LexicalEntry ;
   rdfs:label "جَبُنَ"@ar ;
@@ -9135,14 +9150,17 @@
   lexinfo:partOfSpeech lexinfo:verb ;
   che:reference "Ch. 205, d" ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c426.webp#xywh=607,998,544,68> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/جعجع/s-II> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جعجع/f1> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/جعجع/s-II> .
+<https://kimserge.github.io/lexeikon/lod/che/e/جعجع/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "جَعْجَعَة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "جَعْجَعَة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/جعجع> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 205, d" .
 <https://kimserge.github.io/lexeikon/lod/che/e/جعجع/s-II> a ontolex:LexicalSense ;
   skos:definition "in terra præ dolore se conjecit"@la , "to throw oneself on the ground from pain"@en ;
-  che:stem "II" .
-<https://kimserge.github.io/lexeikon/lod/che/e/جعجع/f1> a ontolex:Form ;
-  ontolex:writtenRep "جَعْجَعَة"@ar ;
-  che:reference "Ch. 205, d" .
+  che:stem "II" ;
+  lexicog:usageExample [ rdf:value "جَعْجَعَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/جعجع/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/جعف> a ontolex:LexicalEntry ;
   rdfs:label "جَعَفَ"@ar ;
@@ -9812,8 +9830,13 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهد/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهد/f2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهد/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهد/f4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهد/f5> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهد/f4> .
+<https://kimserge.github.io/lexeikon/lod/che/e/جهد/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "جَهْدَهُمْ"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "جَهْدَهُمْ"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/جهد> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 246, 14" .
 <https://kimserge.github.io/lexeikon/lod/che/e/جهد/s0> a ontolex:LexicalSense ;
   skos:definition "conatus est, diligentia usus est"@la , "to strive, to be diligent"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/جهد/s-III> a ontolex:LexicalSense ;
@@ -9838,10 +9861,8 @@
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/جهد/s-III> .
 <https://kimserge.github.io/lexeikon/lod/che/e/جهد/f4> a ontolex:Form ;
   ontolex:writtenRep "جَهْد"@ar ;
-  che:gloss "opera; diligentia"@la , "effort; diligence"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/جهد/f5> a ontolex:Form ;
-  ontolex:writtenRep "جَهْدَهُمْ"@ar ;
-  che:reference "Ch. 246, 14" .
+  che:gloss "opera; diligentia"@la , "effort; diligence"@en ;
+  che:usageExample [ rdf:value "جَهْدَهُمْ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/جهد/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/جهر> a ontolex:LexicalEntry ;
   rdfs:label "جَهْر"@ar ;
@@ -9903,10 +9924,16 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهل/f2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهل/f3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهل/f4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهل/f5> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهل/f6> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جهل/f5> .
+<https://kimserge.github.io/lexeikon/lod/che/e/جهل/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "جَاهِلِيَّة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "جَاهِلِيَّة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/جهل> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 212, 30" .
 <https://kimserge.github.io/lexeikon/lod/che/e/جهل/s0> a ontolex:LexicalSense ;
-  skos:definition "nescivit, ignoravit; stultus fuit"@la , "not to know, to be ignorant; to be foolish"@en .
+  skos:definition "nescivit, ignoravit; stultus fuit"@la , "not to know, to be ignorant; to be foolish"@en ;
+  lexicog:usageExample [ rdf:value "جَاهِلِيَّة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/جهل/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/جهل/f1> a ontolex:Form ;
   ontolex:writtenRep "جَهْلًا"@ar ;
   che:label "masdar" ;
@@ -9928,9 +9955,6 @@
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/جهل/f3> .
-<https://kimserge.github.io/lexeikon/lod/che/e/جهل/f6> a ontolex:Form ;
-  ontolex:writtenRep "جَاهِلِيَّة"@ar ;
-  che:reference "Ch. 212, 30" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/جهم> a ontolex:LexicalEntry ;
   rdfs:label "جهم"@ar ;
@@ -10282,19 +10306,22 @@
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c428.webp#xywh=167,961,480,103> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/جوي/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جوي/f1> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جوي/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جوي/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/جوي/f2> .
+<https://kimserge.github.io/lexeikon/lod/che/e/جوي/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "مَجْوِيّ"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مَجْوِيّ"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/جوي> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 209, 7" .
 <https://kimserge.github.io/lexeikon/lod/che/e/جوي/s0> a ontolex:LexicalSense ;
-  skos:definition "corrupta fuit aqua"@la , "to be fouled of water"@en .
+  skos:definition "corrupta fuit aqua"@la , "to be fouled of water"@en ;
+  lexicog:usageExample [ rdf:value "مَجْوِيّ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/جوي/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/جوي/f1> a ontolex:Form ;
   ontolex:writtenRep "جَوًى"@ar ;
   che:gloss "mœror, angor animi"@la , "grief, anguish of mind"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/جوي/f2> a ontolex:Form ;
   ontolex:writtenRep "جَوّ"@ar ;
   che:gloss "aer; firmamentum"@la , "air; firmament"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/جوي/f3> a ontolex:Form ;
-  ontolex:writtenRep "مَجْوِيّ"@ar ;
-  che:reference "Ch. 209, 7" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/جاح-2> a ontolex:LexicalEntry ;
   rdfs:label "جَيْحَان"@ar ;
@@ -11300,9 +11327,19 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f6> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f7> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f8> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f9> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f10> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f11> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f9> .
+<https://kimserge.github.io/lexeikon/lod/che/e/حرم/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "مَحْرُوم"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مَحْرُوم"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/حرم> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 209, 47" .
+<https://kimserge.github.io/lexeikon/lod/che/e/حرم/mwe2> a ontolex:LexicalEntry ;
+  rdfs:label "الحَرَمَان"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "الحَرَمَان"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/حرم> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 290, 12" .
 <https://kimserge.github.io/lexeikon/lod/che/e/حرم/s0> a ontolex:LexicalSense ;
   skos:definition "rem alicui denegavit, eum re privavit (c. dupl. acc.)"@la , "to deny something to someone, to deprive him of it (c. dupl. acc.)"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/حرم/s-II> a ontolex:LexicalSense ;
@@ -11314,39 +11351,35 @@
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/حرم/s0> .
 <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f2> a ontolex:Form ;
   ontolex:writtenRep "حَرُمَ"@ar ;
-  che:gloss "illicita fuit res"@la , "of a thing to be forbidden"@en .
+  che:gloss "illicita fuit res"@la , "of a thing to be forbidden"@en ;
+  che:usageExample [ rdf:value "مَحْرُوم"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/حرم/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f3> a ontolex:Form ;
-  ontolex:writtenRep "مَحْرُوم"@ar ;
-  che:reference "Ch. 209, 47" .
-<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f4> a ontolex:Form ;
   ontolex:writtenRep "حَرَام"@ar ;
   che:gloss "illicitus, injustus; res injusta"@la , "forbidden, unjust; an unjust thing"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f5> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f4> a ontolex:Form ;
   ontolex:writtenRep "حَرَم"@ar ;
-  che:gloss "sacer; locus sacer"@la , "sacred; sacred place"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f6> a ontolex:Form ;
+  che:gloss "sacer; locus sacer"@la , "sacred; sacred place"@en ;
+  che:usageExample [ rdf:value "الحَرَمَان"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/حرم/mwe2> ] .
+<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f5> a ontolex:Form ;
   ontolex:writtenRep "حَرَام"@ar ;
   che:label "et" ;
   che:gloss "sacer; locus sacer"@la , "sacred; sacred place"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f7> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f6> a ontolex:Form ;
   ontolex:writtenRep "حُرُم"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f6> .
-<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f8> a ontolex:Form ;
-  ontolex:writtenRep "الحَرَمَان"@ar ;
-  che:reference "Ch. 290, 12" .
-<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f9> a ontolex:Form ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f5> .
+<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f7> a ontolex:Form ;
   ontolex:writtenRep "حَرَامِيّ"@ar ;
   che:gloss "illicite agens; vulg. fur"@la , "acting unlawfully; vulg. thief"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f10> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f8> a ontolex:Form ;
   ontolex:writtenRep "حُرْمَة"@ar ;
   che:gloss "quod violari nequit; jus"@la , "what may not be violated; right"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f11> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/حرم/f9> a ontolex:Form ;
   ontolex:writtenRep "حُرُمَات"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f10> .
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/حرم/f8> .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/حرى> a ontolex:LexicalEntry ;
   rdfs:label "حرى"@ar ;
@@ -11790,17 +11823,20 @@
   che:reference "Ch. 206, a" ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c430.webp#xywh=151,610,449,94> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/حصل/s0> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حصل/f1> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حصل/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حصل/f1> .
+<https://kimserge.github.io/lexeikon/lod/che/e/حصل/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "حَوْصَلَة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "حَوْصَلَة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/حصل> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 206, a" .
 <https://kimserge.github.io/lexeikon/lod/che/e/حصل/s0> a ontolex:LexicalSense ;
-  skos:definition "exstitit, contigit; obtinuit (c. عَلَى); rem acquisivit"@la , "to come about, to happen; to obtain (c. عَلَى); to acquire a thing"@en .
+  skos:definition "exstitit, contigit; obtinuit (c. عَلَى); rem acquisivit"@la , "to come about, to happen; to obtain (c. عَلَى); to acquire a thing"@en ;
+  lexicog:usageExample [ rdf:value "حَوْصَلَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/حصل/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/حصل/f1> a ontolex:Form ;
   ontolex:writtenRep "حُصُولًا"@ar ;
   che:label "masdar" ;
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/حصل/s0> .
-<https://kimserge.github.io/lexeikon/lod/che/e/حصل/f2> a ontolex:Form ;
-  ontolex:writtenRep "حَوْصَلَة"@ar ;
-  che:reference "Ch. 206, a" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/حصن> a ontolex:LexicalEntry ;
   rdfs:label "حصن"@ar ;
@@ -11950,13 +11986,16 @@
   che:imperfectVowel "i" ;
   che:reference "Ch. 203, a" ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c430.webp#xywh=151,1151,449,66> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/حطم/s0> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/حطم/f1> .
-<https://kimserge.github.io/lexeikon/lod/che/e/حطم/s0> a ontolex:LexicalSense ;
-  skos:definition "II comminuit, contrivit"@la , "II to smash, to crush"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/حطم/f1> a ontolex:Form ;
-  ontolex:writtenRep "حُطَمَة"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/حطم/s0> .
+<https://kimserge.github.io/lexeikon/lod/che/e/حطم/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "حُطَمَة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "حُطَمَة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/حطم> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 203, a" .
+<https://kimserge.github.io/lexeikon/lod/che/e/حطم/s0> a ontolex:LexicalSense ;
+  skos:definition "II comminuit, contrivit"@la , "II to smash, to crush"@en ;
+  lexicog:usageExample [ rdf:value "حُطَمَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/حطم/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/حظّ> a ontolex:LexicalEntry ;
   rdfs:label "حَظّ"@ar ;
@@ -14578,6 +14617,7 @@
   rdfs:label "بَرْق خُلَّب"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "بَرْق خُلَّب"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/خلب> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 205, u" .
 <https://kimserge.github.io/lexeikon/lod/che/e/خلب/s0> a ontolex:LexicalSense ;
   skos:definition "decepit"@la , "to deceive"@en ;
@@ -16095,11 +16135,17 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/دمى/s-IV> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دمى/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دمى/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دمى/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دمى/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دمى/f3> .
+<https://kimserge.github.io/lexeikon/lod/che/e/دمى/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "دُمْيَة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "دُمْيَة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/دمى> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 206, a" .
 <https://kimserge.github.io/lexeikon/lod/che/e/دمى/s-IV> a ontolex:LexicalSense ;
   skos:definition "vulneravit, sanguinem effudit"@la , "to wound, to shed blood"@en ;
-  che:stem "IV" .
+  che:stem "IV" ;
+  lexicog:usageExample [ rdf:value "دُمْيَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/دمى/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/دمى/f1> a ontolex:Form ;
   ontolex:writtenRep "دَم"@ar ;
   che:gloss "sanguis"@la , "blood"@en .
@@ -16111,9 +16157,6 @@
 <https://kimserge.github.io/lexeikon/lod/che/e/دمى/f3> a ontolex:Form ;
   ontolex:writtenRep "دَمَوِيّ"@ar ;
   che:gloss "sanguineus"@la , "bloody"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/دمى/f4> a ontolex:Form ;
-  ontolex:writtenRep "دُمْيَة"@ar ;
-  che:reference "Ch. 206, a" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/دنر> a ontolex:LexicalEntry ;
   rdfs:label "دِينَار"@ar ;
@@ -16195,10 +16238,16 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/دهر/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دهر/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دهر/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دهر/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دهر/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/دهر/f3> .
+<https://kimserge.github.io/lexeikon/lod/che/e/دهر/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "الدَّاهِرِين"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "الدَّاهِرِين"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/دهر> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 180, d" .
 <https://kimserge.github.io/lexeikon/lod/che/e/دهر/s0> a ontolex:LexicalSense ;
-  skos:definition "sæculum"@la , "age"@en .
+  skos:definition "sæculum"@la , "age"@en ;
+  lexicog:usageExample [ rdf:value "الدَّاهِرِين"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/دهر/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/دهر/f1> a ontolex:Form ;
   ontolex:writtenRep "دُهُور"@ar ;
   che:label "pl." ;
@@ -16206,11 +16255,8 @@
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/دهر> ;
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/دهر/s0> .
 <https://kimserge.github.io/lexeikon/lod/che/e/دهر/f2> a ontolex:Form ;
-  ontolex:writtenRep "الدَّاهِرِين"@ar ;
-  che:reference "Ch. 180, d" .
-<https://kimserge.github.io/lexeikon/lod/che/e/دهر/f3> a ontolex:Form ;
   ontolex:writtenRep "أَهْلُ الدَّهْر"@ar .
-<https://kimserge.github.io/lexeikon/lod/che/e/دهر/f4> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/دهر/f3> a ontolex:Form ;
   ontolex:writtenRep "دَهْرِيَّة"@ar ;
   che:label "et" ;
   che:reference "Ch. 231, 1" .
@@ -17294,6 +17340,7 @@
   rdfs:label "ذَات اليَمِين"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ذَات اليَمِين"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/ذو> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 199, d" .
 <https://kimserge.github.io/lexeikon/lod/che/e/ذو/s0> a ontolex:LexicalSense ;
   skos:definition "possessor, not. d"@la , "possessor, note d"@en ;
@@ -17461,6 +17508,7 @@
   rdfs:label "رَأْس المَال"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "رَأْس المَال"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/رأس> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 249, 2" .
 <https://kimserge.github.io/lexeikon/lod/che/e/رأس/s0> a ontolex:LexicalSense ;
   skos:definition "caput; dux, princeps; it promontorium"@la , "head; leader, chief; also promontory"@en ;
@@ -17544,6 +17592,7 @@
   rdfs:label "مَنْ تُرَى"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مَنْ تُرَى"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/رأى> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 194, f" .
 <https://kimserge.github.io/lexeikon/lod/che/e/رأى/s0> a ontolex:LexicalSense ;
   skos:definition "(Syn. XXIV)"@la , "(Syn. XXIV)"@en .
@@ -18090,10 +18139,16 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/رجم/s-II> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/رجم/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/رجم/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/رجم/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/رجم/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/رجم/f3> .
+<https://kimserge.github.io/lexeikon/lod/che/e/رجم/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "رَجِيم"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "رَجِيم"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/رجم> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 198, c" .
 <https://kimserge.github.io/lexeikon/lod/che/e/رجم/s0> a ontolex:LexicalSense ;
-  skos:definition "lapidavit"@la , "to stone"@en .
+  skos:definition "lapidavit"@la , "to stone"@en ;
+  lexicog:usageExample [ rdf:value "رَجِيم"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/رجم/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/رجم/s-II> a ontolex:LexicalSense ;
   skos:definition "conjecit"@la , "to conjecture"@en ;
   che:stem "II" .
@@ -18108,9 +18163,6 @@
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/رجم/f2> .
-<https://kimserge.github.io/lexeikon/lod/che/e/رجم/f4> a ontolex:Form ;
-  ontolex:writtenRep "رَجِيم"@ar ;
-  che:reference "Ch. 198, c" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/رجا> a ontolex:LexicalEntry ;
   rdfs:label "رَجَا"@ar ;
@@ -22367,10 +22419,16 @@
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c443.webp#xywh=491,1021,444,100> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/سعر/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/سعر/f1> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/سعر/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/سعر/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/سعر/f2> .
+<https://kimserge.github.io/lexeikon/lod/che/e/سعر/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "سَاعُور"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "سَاعُور"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/سعر> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 243, 5" .
 <https://kimserge.github.io/lexeikon/lod/che/e/سعر/s0> a ontolex:LexicalSense ;
-  skos:definition "IV ignem accendit"@la , "IV to kindle a fire"@en .
+  skos:definition "IV ignem accendit"@la , "IV to kindle a fire"@en ;
+  lexicog:usageExample [ rdf:value "سَاعُور"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/سعر/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/سعر/f1> a ontolex:Form ;
   ontolex:writtenRep "سِعْر"@ar ;
   che:gloss "pretium mercis"@la , "price of goods"@en .
@@ -22379,9 +22437,6 @@
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/سعر/f1> .
-<https://kimserge.github.io/lexeikon/lod/che/e/سعر/f3> a ontolex:Form ;
-  ontolex:writtenRep "سَاعُور"@ar ;
-  che:reference "Ch. 243, 5" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/سعل> a ontolex:LexicalEntry ;
   rdfs:label "سُعَال"@ar ;
@@ -23981,11 +24036,13 @@
   rdfs:label "اِبْن سَاعَة"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اِبْن سَاعَة"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/ساع> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 204, x" .
 <https://kimserge.github.io/lexeikon/lod/che/e/ساع/mwe2> a ontolex:MultiwordExpression ;
   rdfs:label "مِنْ سَاعَتِهِ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مِنْ سَاعَتِهِ"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/ساع> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 191, b" .
 <https://kimserge.github.io/lexeikon/lod/che/e/ساع/s0> a ontolex:LexicalSense ;
   skos:definition "hora; hora novissima"@la , "hour; the last hour"@en ;
@@ -27243,6 +27300,7 @@
   rdfs:label "ذَات الصَّفَا"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ذَات الصَّفَا"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/صفا> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 256, 1" .
 <https://kimserge.github.io/lexeikon/lod/che/e/صفا/s0> a ontolex:LexicalSense ;
   skos:definition "purus, genuinus fuit, limpida fuit aqua"@la , "to be pure, genuine, to be clear of water"@en .
@@ -28605,6 +28663,7 @@
   rdfs:label "جَار مَضَنَّة"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "جَار مَضَنَّة"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/ضنّ> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 298, 3" .
 <https://kimserge.github.io/lexeikon/lod/che/e/ضنّ/s0> a ontolex:LexicalSense ;
   skos:definition "avarus fuit, rem caute custodivit (c. ب r.)"@la , "to be miserly, to guard a thing jealously (c. ب r.)"@en ;
@@ -29609,12 +29668,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/طاع/s-X> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/طاع/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/طاع/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/طاع/f3> .
-<https://kimserge.github.io/lexeikon/lod/che/e/طاع/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "سَمْعًا وَطَاعَةً"@ar ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "سَمْعًا وَطَاعَةً"@ar ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/طاع> ;
-  che:reference "Gr. 155, 3°" .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/طاع/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/طاع/f4> .
 <https://kimserge.github.io/lexeikon/lod/che/e/طاع/s-III> a ontolex:LexicalSense ;
   skos:definition "alicui obtemperavit, morem gessit (c. acc. p.)"@la , "to obey someone, to comply (c. acc. p.)"@en ;
   che:stem "III" .
@@ -29634,8 +29689,10 @@
   che:gloss "sponte"@la , "willingly"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/طاع/f3> a ontolex:Form ;
   ontolex:writtenRep "طَاعَة"@ar ;
-  che:gloss "obedientia, subjectio"@la , "obedience, submission"@en ;
-  che:usageExample [ rdf:value "سَمْعًا وَطَاعَةً"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/طاع/mwe1> ] .
+  che:gloss "obedientia, subjectio"@la , "obedience, submission"@en .
+<https://kimserge.github.io/lexeikon/lod/che/e/طاع/f4> a ontolex:Form ;
+  ontolex:writtenRep "سَمْعًا وَطَاعَةً"@ar ;
+  che:reference "Gr. 155, 3°" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/طاف> a ontolex:LexicalEntry ;
   rdfs:label "طَافَ"@ar ;
@@ -29700,6 +29757,7 @@
   rdfs:label "اليَد الطُّولَى"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اليَد الطُّولَى"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/طال> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 271, 3" .
 <https://kimserge.github.io/lexeikon/lod/che/e/طال/s0> a ontolex:LexicalSense ;
   skos:definition "longus, altus fuit; diuturnus fuit; altum esse vidit; alqm longitudine et per extens. virtute, liberalitate superavit"@la , "to be long, tall; to last long; to see to be high; to surpass someone in height and by extension in virtue, generosity"@en .
@@ -30010,10 +30068,16 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/s-II> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/f3> .
+<https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "ظُلَّة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ظُلَّة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 188, c" .
 <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/s0> a ontolex:LexicalSense ;
-  skos:definition "remansit; perrexit"@la , "to remain; to continue"@en .
+  skos:definition "remansit; perrexit"@la , "to remain; to continue"@en ;
+  lexicog:usageExample [ rdf:value "ظُلَّة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/s-II> a ontolex:LexicalSense ;
   skos:definition "IV obumbravit"@la , "IV to overshadow"@en ;
   che:stem "II" .
@@ -30028,9 +30092,6 @@
 <https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/f3> a ontolex:Form ;
   ontolex:writtenRep "ظَلِيل"@ar ;
   che:gloss "umbrosus"@la , "shady"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/ظلّ/f4> a ontolex:Form ;
-  ontolex:writtenRep "ظُلَّة"@ar ;
-  che:reference "Ch. 188, c" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/ظلم> a ontolex:LexicalEntry ;
   rdfs:label "ظَلَمَ"@ar ;
@@ -30238,8 +30299,7 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عبد/f4> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عبد/f5> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عبد/f6> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عبد/f7> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عبد/f8> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عبد/f7> .
 <https://kimserge.github.io/lexeikon/lod/che/e/عبد/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "عِبَادَة الآلِهَة"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "عِبَادَة الآلِهَة"@ar ] ;
@@ -30247,6 +30307,12 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/عبد/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/عبد/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "idololatria"@la , "idolatry"@en .
+<https://kimserge.github.io/lexeikon/lod/che/e/عبد/mwe2> a ontolex:LexicalEntry ;
+  rdfs:label "عِبَادِيّ"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "عِبَادِيّ"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/عبد> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 260, 10" .
 <https://kimserge.github.io/lexeikon/lod/che/e/عبد/s0> a ontolex:LexicalSense ;
   skos:definition "Deum coluit"@la , "to worship God"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/عبد/s-V> a ontolex:LexicalSense ;
@@ -30283,10 +30349,8 @@
   ontolex:writtenRep "عِبَاد"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:gloss "Dei servus"@la , "servant of God"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/عبد/f8> a ontolex:Form ;
-  ontolex:writtenRep "عِبَادِيّ"@ar ;
-  che:reference "Ch. 260, 10" .
+  che:gloss "Dei servus"@la , "servant of God"@en ;
+  che:usageExample [ rdf:value "عِبَادِيّ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/عبد/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/عبر> a ontolex:LexicalEntry ;
   rdfs:label "عَبَرَ"@ar ;
@@ -31081,8 +31145,7 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عرض/f3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عرض/f4> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عرض/f5> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عرض/f6> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عرض/f7> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عرض/f6> .
 <https://kimserge.github.io/lexeikon/lod/che/e/عرض/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "يَوْم العَرْض"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "يَوْم العَرْض"@ar ] ;
@@ -31090,8 +31153,15 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/عرض/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/عرض/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "dies judicii"@la , "Day of Judgement"@en .
+<https://kimserge.github.io/lexeikon/lod/che/e/عرض/mwe2> a ontolex:LexicalEntry ;
+  rdfs:label "العَارِضَان"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "العَارِضَان"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/عرض> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 269, 4" .
 <https://kimserge.github.io/lexeikon/lod/che/e/عرض/s0> a ontolex:LexicalSense ;
-  skos:definition "rem alicui proposuit (c. على); exposuit rem; accidit, contigit; supervenit"@la , "to set a thing before someone (c. على); to set forth a thing; to happen, to befall; to come upon"@en .
+  skos:definition "rem alicui proposuit (c. على); exposuit rem; accidit, contigit; supervenit"@la , "to set a thing before someone (c. على); to set forth a thing; to happen, to befall; to come upon"@en ;
+  lexicog:usageExample [ rdf:value "العَارِضَان"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/عرض/mwe2> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/عرض/s-II> a ontolex:LexicalSense ;
   skos:definition "rem in compensationem obtulit (c. ب r.)"@la , "to offer a thing in compensation (c. ب r.)"@en ;
   che:stem "II" .
@@ -31126,9 +31196,6 @@
   ontolex:writtenRep "عَرِيض"@ar ;
   che:gloss "latus; largus"@la , "broad; ample"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/عرض/f6> a ontolex:Form ;
-  ontolex:writtenRep "العَارِضَان"@ar ;
-  che:reference "Ch. 269, 4" .
-<https://kimserge.github.io/lexeikon/lod/che/e/عرض/f7> a ontolex:Form ;
   ontolex:writtenRep "مَعْرِض"@ar ;
   che:gloss "expositio"@la , "exposition"@en .
 
@@ -31399,8 +31466,13 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/عزل/s0> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/عزل/s-V> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/عزل/s-VIII> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عزل/f1> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عزل/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عزل/f1> .
+<https://kimserge.github.io/lexeikon/lod/che/e/عزل/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "مُعْتَزِلِيّ"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مُعْتَزِلِيّ"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/عزل> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 243, a" .
 <https://kimserge.github.io/lexeikon/lod/che/e/عزل/s0> a ontolex:LexicalSense ;
   skos:definition "alqm a munere semovit (c. عن r.)"@la , "to remove someone from office (c. عن r.)"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/عزل/s-V> a ontolex:LexicalSense ;
@@ -31408,15 +31480,12 @@
   che:stem "V" .
 <https://kimserge.github.io/lexeikon/lod/che/e/عزل/s-VIII> a ontolex:LexicalSense ;
   skos:definition "recessit a, abstinuit"@la , "to withdraw from, to abstain"@en ;
-  che:stem "VIII" .
+  che:stem "VIII" ;
+  lexicog:usageExample [ rdf:value "مُعْتَزِلِيّ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/عزل/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/عزل/f1> a ontolex:Form ;
   ontolex:writtenRep "مُتَعَزَّل"@ar ;
   che:gloss "effugium"@la , "retreat"@en ;
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/عزل/s-V> .
-<https://kimserge.github.io/lexeikon/lod/che/e/عزل/f2> a ontolex:Form ;
-  ontolex:writtenRep "مُعْتَزِلِيّ"@ar ;
-  che:reference "Ch. 243, a" ;
-  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/عزل/s-VIII> .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/عزم> a ontolex:LexicalEntry ;
   rdfs:label "عَزَمَ"@ar ;
@@ -32664,6 +32733,7 @@
   rdfs:label "عَلَيْكَ بِ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "عَلَيْكَ بِ"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/علا> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 220, 3" .
 <https://kimserge.github.io/lexeikon/lod/che/e/علا/s0> a ontolex:LexicalSense ;
   skos:definition "altus fuit; ascendit locum conscendit (c. acc.); dominatus est (c. على); erexit (c. ب)"@la , "to be high; to go up, to climb a place (c. acc.); to rule (c. على); to raise (c. ب)"@en ;
@@ -33310,6 +33380,7 @@
   rdfs:label "عَهْدِي بِهِ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "عَهْدِي بِهِ"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/عهد> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 293, 16" .
 <https://kimserge.github.io/lexeikon/lod/che/e/عهد/mwe2> a ontolex:MultiwordExpression ;
   rdfs:label "عَلَى عَهْدِهِ"@ar ;
@@ -33414,10 +33485,16 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f5> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f6> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f5> .
+<https://kimserge.github.io/lexeikon/lod/che/e/عاد/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "عَوْد"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "عَوْد"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/عاد> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 207, b" .
 <https://kimserge.github.io/lexeikon/lod/che/e/عاد/s0> a ontolex:LexicalSense ;
-  skos:definition "rediit; ægrum visitavit"@la , "to return; to visit a sick person"@en .
+  skos:definition "rediit; ægrum visitavit"@la , "to return; to visit a sick person"@en ;
+  lexicog:usageExample [ rdf:value "عَوْد"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/عاد/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/عاد/s-II> a ontolex:LexicalSense ;
   skos:definition "assuefecit"@la , "to accustom"@en ;
   che:stem "II" .
@@ -33434,24 +33511,21 @@
   skos:definition "alqm redire, sermonem iterare jussit"@la , "to order someone to return, to repeat what he said"@en ;
   che:stem "X" .
 <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f1> a ontolex:Form ;
-  ontolex:writtenRep "عَوْد"@ar ;
-  che:reference "Ch. 207, b" .
-<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f2> a ontolex:Form ;
   ontolex:writtenRep "عَوْدَة"@ar ;
   che:gloss "regressus"@la , "return"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f3> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f2> a ontolex:Form ;
   ontolex:writtenRep "عَادَة"@ar ;
   che:gloss "consuetudo"@la , "custom"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f4> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f3> a ontolex:Form ;
   ontolex:writtenRep "عِيد"@ar ;
   che:gloss "festum"@la , "feast"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f5> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f4> a ontolex:Form ;
   ontolex:writtenRep "أَعْيَاد"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f4> ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/عاد/f3> ;
   che:reference "Ch. 194, a" .
-<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f6> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/عاد/f5> a ontolex:Form ;
   ontolex:writtenRep "مَعَاد"@ar ;
   che:gloss "reditus; dies judicii; resurrectio"@la , "return; Day of Judgement; resurrection"@en .
 
@@ -33969,6 +34043,7 @@
   rdfs:label "الرَّائِح وَالغَادِي"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "الرَّائِح وَالغَادِي"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/غدا> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 282, 4" .
 <https://kimserge.github.io/lexeikon/lod/che/e/غدا/mwe2> a ontolex:MultiwordExpression ;
   rdfs:label "بَعْدَ غَدٍ"@ar ;
@@ -34300,17 +34375,20 @@
   che:reference "Ch. 280, 4" ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c460.webp#xywh=151,214,450,124> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/غرى/s-II> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/غرى/s-IV> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/غرى/f1> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/غرى/s-IV> .
+<https://kimserge.github.io/lexeikon/lod/che/e/غرى/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "غَرِيَّان"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "غَرِيَّان"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/غرى> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 280, 4" .
 <https://kimserge.github.io/lexeikon/lod/che/e/غرى/s-II> a ontolex:LexicalSense ;
   skos:definition "linivit, inunxit"@la , "to smear, to anoint"@en ;
-  che:stem "II" .
+  che:stem "II" ;
+  lexicog:usageExample [ rdf:value "غَرِيَّان"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/غرى/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/غرى/s-IV> a ontolex:LexicalSense ;
   skos:definition "excitavit, inimicitias movit alicujus in alium (c. acc. et ب p.)"@la , "to incite, to stir up enmity of one person against another (c. acc. and ب p.)"@en ;
   che:stem "IV" .
-<https://kimserge.github.io/lexeikon/lod/che/e/غرى/f1> a ontolex:Form ;
-  ontolex:writtenRep "غَرِيَّان"@ar ;
-  che:reference "Ch. 280, 4" .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/غزر> a ontolex:LexicalEntry ;
   rdfs:label "غَزِير"@ar ;
@@ -36931,13 +37009,16 @@
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 463" ;
   che:reference "Ch. 290, 30" ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c463.webp#xywh=457,1046,442,65> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/فقه/s0> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/فقه/f1> .
-<https://kimserge.github.io/lexeikon/lod/che/e/فقه/s0> a ontolex:LexicalSense ;
-  skos:definition "scientia juris"@la , "jurisprudence"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/فقه/f1> a ontolex:Form ;
-  ontolex:writtenRep "مُسْتَفْقِهَة"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/فقه/s0> .
+<https://kimserge.github.io/lexeikon/lod/che/e/فقه/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "مُسْتَفْقِهَة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مُسْتَفْقِهَة"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/فقه> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 290, 30" .
+<https://kimserge.github.io/lexeikon/lod/che/e/فقه/s0> a ontolex:LexicalSense ;
+  skos:definition "scientia juris"@la , "jurisprudence"@en ;
+  lexicog:usageExample [ rdf:value "مُسْتَفْقِهَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/فقه/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/فكّ> a ontolex:LexicalEntry ;
   rdfs:label "فَكَّ"@ar ;
@@ -39630,6 +39711,7 @@
   rdfs:label "أَبُو قَلَمُون"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "أَبُو قَلَمُون"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/قلم> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 287, 18" .
 <https://kimserge.github.io/lexeikon/lod/che/e/قلم/s0> a ontolex:LexicalSense ;
   skos:definition "calamus"@la , "reed pen"@en ;
@@ -42960,6 +43042,7 @@
   rdfs:label "أَبَيْتَ اللَّعْنَ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "أَبَيْتَ اللَّعْنَ"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/لعن> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 294, 3" .
 <https://kimserge.github.io/lexeikon/lod/che/e/لعن/s0> a ontolex:LexicalSense ;
   skos:definition "maledixit"@la , "to curse"@en ;
@@ -43207,6 +43290,7 @@
   rdfs:label "لَمَّا أَنْ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "لَمَّا أَنْ"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/لم> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 189, a" .
 <https://kimserge.github.io/lexeikon/lod/che/e/لم/s0> a ontolex:LexicalSense ;
   skos:definition "non; it. لَمَّا quando, cùm"@la , "not; also لَمَّا when"@en ;
@@ -43705,6 +43789,7 @@
   rdfs:label "إِذَا مَا"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "إِذَا مَا"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/ما> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 189, e" .
 <https://kimserge.github.io/lexeikon/lod/che/e/ما/s0> a ontolex:LexicalSense ;
   skos:definition "non, et 150; pron. relat. quid, quod"@la , "not, and 150; rel. pron. what, which"@en ;
@@ -43960,6 +44045,7 @@
   rdfs:label "مَدّ النَّهَار"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مَدّ النَّهَار"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/مدّ> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 293, 16" .
 <https://kimserge.github.io/lexeikon/lod/che/e/مدّ/s0> a ontolex:LexicalSense ;
   skos:definition "II extendit"@la , "II to stretch out"@en .
@@ -47441,8 +47527,13 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/نفق/s0> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/نفق/s-III> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/نفق/s-IV> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/نفق/f1> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/نفق/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/نفق/f1> .
+<https://kimserge.github.io/lexeikon/lod/che/e/نفق/mwe1> a ontolex:LexicalEntry ;
+  rdfs:label "مُنَافِق"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مُنَافِق"@ar ] ;
+  che:derivedFrom <https://kimserge.github.io/lexeikon/lod/che/e/نفق> ;
+  che:exampleOfTheBook true ;
+  che:reference "Ch. 185, c" .
 <https://kimserge.github.io/lexeikon/lod/che/e/نفق/s0> a ontolex:LexicalSense ;
   skos:definition "mercatoribus frequens fuit mercatus; consumpta fuit res"@la , "to be crowded with merchants of a market; to be used up of a thing"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/نفق/s-III> a ontolex:LexicalSense ;
@@ -47454,11 +47545,8 @@
 <https://kimserge.github.io/lexeikon/lod/che/e/نفق/f1> a ontolex:Form ;
   ontolex:writtenRep "نِفَاق"@ar ;
   che:gloss "hypocrisis"@la , "hypocrisy"@en ;
-  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/نفق/s-III> .
-<https://kimserge.github.io/lexeikon/lod/che/e/نفق/f2> a ontolex:Form ;
-  ontolex:writtenRep "مُنَافِق"@ar ;
-  che:reference "Ch. 185, c" ;
-  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/نفق/s-III> .
+  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/نفق/s-III> ;
+  che:usageExample [ rdf:value "مُنَافِق"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/نفق/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/نفى> a ontolex:LexicalEntry ;
   rdfs:label "نَفَى"@ar ;
@@ -47492,6 +47580,7 @@
   rdfs:label "مَيْمُون نَقِيبَة"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مَيْمُون نَقِيبَة"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/نقب> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 300, 13" .
 <https://kimserge.github.io/lexeikon/lod/che/e/نقب/s0> a ontolex:LexicalSense ;
   skos:definition "perforavit"@la , "to bore through"@en .
@@ -51619,6 +51708,7 @@
   rdfs:label "عَلَى الوَنَى"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "عَلَى الوَنَى"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/ونى> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 291, 6" .
 <https://kimserge.github.io/lexeikon/lod/che/e/ونى/s0> a ontolex:LexicalSense ;
   skos:definition "VI lassus fuit, languit, munus neglexit (c. في r.)"@la , "VI to be weary, to flag, to neglect a duty (c. في r.)"@en .
@@ -51885,6 +51975,7 @@
   rdfs:label "اليَد الطُّولَى"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اليَد الطُّولَى"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/يدى> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 271, 8" .
 <https://kimserge.github.io/lexeikon/lod/che/e/يدى/mwe2> a ontolex:MultiwordExpression ;
   rdfs:label "يَدِي بِيَدِكَ"@ar ;
@@ -52167,6 +52258,7 @@
   rdfs:label "يَوْمًا بِيَوْم"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "يَوْمًا بِيَوْم"@ar ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/يام> ;
+  che:exampleOfTheBook true ;
   che:reference "Ch. 180, c" .
 <https://kimserge.github.io/lexeikon/lod/che/e/يام/s0> a ontolex:LexicalSense ;
   skos:definition "dies; dies celeber, prælium"@la , "day; famous day, battle"@en ;
