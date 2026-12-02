@@ -3,6 +3,7 @@
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
 @prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
 @prefix decomp: <http://www.w3.org/ns/lemon/decomp#> .
+@prefix ety: <http://lari-datasets.ilc.cnr.it/lemonEty#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -3887,7 +3888,8 @@
   che:gloss "securitas; depositum"@la , "security; deposit"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/أمن/f8> a ontolex:Form ;
   ontolex:writtenRep "آمِين"@ar ;
-  che:gloss "heb. Amen"@la , "heb. Amen"@en .
+  che:gloss "Amen"@la , "Amen"@en ;
+  ety:etymology [ a ety:Etymology ; rdfs:comment "heb."@la ; che:etymonLanguage "he" ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/أمى> a ontolex:LexicalEntry ;
   rdfs:label "أَمَة"@ar ;
@@ -7519,10 +7521,11 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "تِنِّين"@ar ] ;
   che:header "تنّ"@ar ;
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 425" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "cognate" ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/تنّ> ; ety:etySource [ a ety:Etymon ; rdfs:label "תנין"@he ] ] ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "cognate" ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/تنّ> ; ety:etySource [ a ety:Etymon ; rdfs:label "ܬܢܝܢܳܐ"@syc ] ] ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "cognate" ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/تنّ> ; ety:etySource [ a ety:Etymon ; rdfs:label "ܬܢܢ"@syc ; che:isRoot true ; skos:definition "fumavit"@la ] ] ; rdfs:comment "cfr. heb. תנין et syr. ܬܢܝܢܳܐ a rad. ܬܢܢ fumavit"@la ] ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c425.webp#xywh=53,106,458,89> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/تنّ/s0> .
 <https://kimserge.github.io/lexeikon/lod/che/e/تنّ/s0> a ontolex:LexicalSense ;
-  skos:definition "cete, draco, cfr. heb. תנין et syr. ܬܢܝܢܳܐ a rad. ܬܢܢ fumavit"@la , "sea monster, dragon, cf. Heb. תנין and Syr. ܬܢܝܢܳܐ from the root ܬܢܢ to smoke"@en .
+  skos:definition "cete, draco"@la , "sea monster, dragon"@en .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/تنر> a ontolex:LexicalEntry ;
   rdfs:label "تَنُّور"@ar ;
@@ -9981,10 +9984,11 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "جَهَنَّم"@ar ] ;
   che:header "جهن"@ar ;
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 427" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/جهن> ; ety:etySource [ a ety:Etymon ; rdfs:label "גי בני הנם"@he ; skos:definition "vallis filiorum Hinnom ubi pueri cremabantur idolis"@la ] ] ; rdfs:comment "ex heb. גי בני הנם vallis filiorum Hinnom ubi pueri cremabantur idolis"@la ] ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c427.webp#xywh=540,1127,416,104> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/جهن/s0> .
 <https://kimserge.github.io/lexeikon/lod/che/e/جهن/s0> a ontolex:LexicalSense ;
-  skos:definition "Gehenna, ex heb. גי בני הנם vallis filiorum Hinnom ubi pueri cremabantur idolis"@la , "Gehenna, from Heb. גי בני הנם valley of the sons of Hinnom where children were burned to idols"@en .
+  skos:definition "Gehenna"@la , "Gehenna"@en .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/جهة> a ontolex:LexicalEntry ;
   rdfs:label "جهة"@ar ;
@@ -15712,11 +15716,12 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "دِرْهَم"@ar ] ;
   che:header "درهم"@ar ;
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 435" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/درهم> ; ety:etySource [ a ety:Etymon ; rdfs:label "δραχμή"@grc ] ] ; rdfs:comment "(δραχμή)"@la ] ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c435.webp#xywh=54,95,451,71> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/درهم/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/درهم/f1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/درهم/s0> a ontolex:LexicalSense ;
-  skos:definition "(δραχμή) drachma; per extens. pecunia"@la , "(δραχμή) drachma; by extension money"@en .
+  skos:definition "drachma; per extens. pecunia"@la , "drachma; by extension money"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/درهم/f1> a ontolex:Form ;
   ontolex:writtenRep "دَرَاهِم"@ar ;
   che:label "pl." ;
@@ -20822,11 +20827,12 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "زُنَّار"@ar ] ;
   che:header "زنر"@ar ;
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 441" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/زنر> ; ety:etySource [ a ety:Etymon ; rdfs:label "ζωνάριον"@grc ] ] ; rdfs:comment "vox gr. (ζωνάριον)"@la ] ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c441.webp#xywh=497,734,446,78> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/زنر/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/زنر/f1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/زنر/s0> a ontolex:LexicalSense ;
-  skos:definition "vox gr. (ζωνάριον) cingulum"@la , "Greek word (ζωνάριον) girdle"@en .
+  skos:definition "cingulum"@la , "girdle"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/زنر/f1> a ontolex:Form ;
   ontolex:writtenRep "زَنَانِير"@ar ;
   che:label "pl." ;
@@ -23047,7 +23053,8 @@
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/سلح/s0> .
 <https://kimserge.github.io/lexeikon/lod/che/e/سلح/f2> a ontolex:Form ;
   ontolex:writtenRep "سِلِّيح"@ar ;
-  che:gloss "v. syr. ܫܠܝܚܐ Apostolus"@la , "Syriac word ܫܠܝܚܐ Apostle"@en .
+  che:gloss "Apostolus"@la , "Apostle"@en ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/سلح/f2> ; ety:etySource [ a ety:Etymon ; rdfs:label "ܫܠܝܚܐ"@syc ] ] ; rdfs:comment "v. syr. ܫܠܝܚܐ"@la ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/سلحف> a ontolex:LexicalEntry ;
   rdfs:label "سُلَحْفَاة"@ar ;
@@ -33266,11 +33273,12 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "عَنْز"@ar ] ;
   che:header "عنز"@ar ;
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 458" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/عنز> ; ety:etySource [ a ety:Etymon ; rdfs:label "ܥܙܐ"@syc ] ] ; rdfs:comment "syr. ܥܙܐ"@la ] ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c458.webp#xywh=149,1265,448,71> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/عنز/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/عنز/f1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/عنز/s0> a ontolex:LexicalSense ;
-  skos:definition "capra, syr. ܥܙܐ"@la , "she-goat, Syr. ܥܙܐ"@en .
+  skos:definition "capra"@la , "she-goat"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/عنز/f1> a ontolex:Form ;
   ontolex:writtenRep "عَنْزَة"@ar ;
   che:label "n. unit." ;
@@ -38807,13 +38815,14 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "قِسِّيس"@ar ] ;
   che:header "قسّ"@ar ;
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 466" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/قسّ> ; ety:etySource [ a ety:Etymon ; rdfs:label "ܩܫܝܫܐ"@syc ] ] ; rdfs:comment "ex syr. ܩܫܝܫܐ"@la ] ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c466.webp#xywh=164,1472,448,41> ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c466.webp#xywh=619,54,532,83> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/قسّ/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قسّ/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قسّ/f2> .
 <https://kimserge.github.io/lexeikon/lod/che/e/قسّ/s0> a ontolex:LexicalSense ;
-  skos:definition "ex syr. ܩܫܝܫܐ, senex; presbyter"@la , "from Syr. ܩܫܝܫܐ, old man; priest"@en .
+  skos:definition "senex; presbyter"@la , "old man; priest"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/قسّ/f1> a ontolex:Form ;
   ontolex:writtenRep "قَسّ"@ar ;
   che:label "et" ;
@@ -39938,11 +39947,12 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "قِنْدِيل"@ar ] ;
   che:header "قندل"@ar ;
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 467" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/قندل> ; ety:etySource [ a ety:Etymon ; rdfs:label "candela"@la ] ] ; rdfs:comment "ex lat. candela"@la ] ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c467.webp#xywh=505,1363,432,62> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/قندل/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قندل/f1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/قندل/s0> a ontolex:LexicalSense ;
-  skos:definition "ex lat. candela, lampas"@la , "from Lat. candela, lamp"@en .
+  skos:definition "lampas"@la , "lamp"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/قندل/f1> a ontolex:Form ;
   ontolex:writtenRep "قَنَادِيل"@ar ;
   che:label "pl." ;
@@ -45433,7 +45443,8 @@
 <https://kimserge.github.io/lexeikon/lod/che/e/مار/s0> a ontolex:LexicalSense .
 <https://kimserge.github.io/lexeikon/lod/che/e/مار/f1> a ontolex:Form ;
   ontolex:writtenRep "مَار"@ar ;
-  che:gloss "(syr. ܡܪܝ) dominus; sanctus"@la , "(Syr. ܡܪܝ) lord; saint"@en .
+  che:gloss "dominus; sanctus"@la , "lord; saint"@en ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyTarget <https://kimserge.github.io/lexeikon/lod/che/e/مار/f1> ; ety:etySource [ a ety:Etymon ; rdfs:label "ܡܪܝ"@syc ] ] ; rdfs:comment "(syr. ܡܪܝ)"@la ] .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/مال> a ontolex:LexicalEntry ;
   rdfs:label "مَال"@ar ;
