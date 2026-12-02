@@ -45,3 +45,5 @@
 
 ## Метаданные
 - `data/builtins-meta.json`, b-kun → `cpy`: «© B. O. Künzle · OCR LexEikôn: p. 1–N».
+
+- Names list (Künzle II, pp. 695–698) is transcribed in `tools/kun/names.txt`; `tools/kun/names.py` matches it to headwords (report: `python3 tools/kun/names.py`) and kunstruct/rdf add `nameType` ON/PN/ETH (ON/PN → `lexinfo:properNoun`).

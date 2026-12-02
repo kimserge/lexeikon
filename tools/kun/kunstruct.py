@@ -401,6 +401,11 @@ def main():
         out, a = a[1], a[2:]
     E = json.load(open('data/kun.json'))['entries']
     res = [struct_entry(i, e) for i, e in enumerate(E) if not a or e[0] in a]
+    import names  # Künzle II, pp. 695-698: ON/PN list
+    tags = names.load(E)
+    for r in res:
+        if r['hw'] in tags:
+            r['nameType'] = tags[r['hw']]
     if out:
         json.dump({'id': 'b-kun', 'source': 'B. O. Künzle, Das altarmenische Evangelium, Teil II: Lexikon (Bern 1984)',
                    'entries': res}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))

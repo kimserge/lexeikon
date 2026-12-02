@@ -85,6 +85,10 @@ def entry_ttl(e, keys):
          f'  rdfs:label {lit(e["hw"], "xcl")} ;',
          f'  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep {lit(re.sub(r"^\d+\.", "", e["hw"]), "xcl")} ] ;',
          f'  kun:header {lit(e["header"], "xcl")} ;']
+    if e.get('nameType') in ('ON', 'PN'):
+        t.append('  lexinfo:partOfSpeech lexinfo:properNoun ;')
+    if e.get('nameType'):
+        t.append(f'  kun:nameType {lit(e["nameType"])} ;')
     if e.get('page'):
         a, b = e['page']
         t.append(f'  dct:bibliographicCitation {lit("Künzle 1984, II, p. " + (str(a) if a == b else f"{a}–{b}"))} ;')
@@ -304,6 +308,11 @@ def main():
         out, a = a[1], a[2:]
     E = json.load(open('data/kun.json'))['entries']
     ents = [S.struct_entry(i, e) for i, e in enumerate(E)]
+    import names
+    tags = names.load(E)
+    for e in ents:
+        if e['hw'] in tags:
+            e['nameType'] = tags[e['hw']]
     keys, seen = {}, {}
     for e in ents:
         k = key(e['hw'])
