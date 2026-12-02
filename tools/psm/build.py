@@ -196,7 +196,7 @@ def check(e, b, R):
         if tag in ('H', 'X') or tag.startswith('G'):
             words.update(w for w in SY.findall(rest.split(' | ')[0]) if len(SYR.cons(w)) > 1 and '\u0304' not in w)
     unk = sorted(w for w in words if not R.known(w))
-    return {'src': R.source(lem) or R.source(re.sub(r'^\d+\.', '', b['hw'])), 'vow': st, 'sedra': cands[:4],
+    return {'src': R.source(lem) or R.source(re.sub(r'^\d+\.', '', b['hw'])), 'vow': st, 'sedra': cands[:6],
             'unknown': unk, 'near': {w: R.near(w) for w in unk if R.near(w)}}
 
 

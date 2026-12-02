@@ -9,7 +9,9 @@ Sources
     - ETCBC syrnt (D. Roorda, MIT; SEDRA export by G. A. Kiraz, J. W. Bennett):
       words, lexemes and roots of the Syriac New Testament.
   Sokoloff, A Syriac Lexicon (2009), optional and internal only: set SYR_SOK to the word list
-  built outside the repository (copyright; never committed, never in RDF).
+  built outside the repository (copyright; never committed, never in RDF). Its «voc» holds the
+  book's East-Syriac pointing mapped to West-Syriac signs (zqapa ā → ܳ, pthaha → ܰ, zlama → ܶ,
+  hbasa on ܝ → ܺ, esasa on ܘ → ܽ, zqapa before a bare ܘ → ܰ «aw»).
 
   python3 tools/syr/ref.py --fetch      clones the two SEDRA repositories into tools/syr/cache
                                         (git-ignored) and builds tools/syr/cache/sedra.json
@@ -19,7 +21,11 @@ API
   R.known(w)                 True if the consonantal skeleton (with or without the proclitics
                              ܘ ܕ ܠ ܒ, with or without final ܐ) is a SEDRA word/lexeme/root or a
                              Sokoloff form
-  R.vowels(w)                ('match' | 'differ' | 'none', [SEDRA vocalisations of the skeleton])
+  R.vowels(w)                ('match' | 'sok' | 'sok~' | 'differ' | 'none', [vocalisations]):
+                             match = a SEDRA form; sok = a Sokoloff form; sok~ = agrees with a
+                             Sokoloff form where both are pointed, with e = i (East zlama vs West
+                             hbasa) and a vowel on the first letter ignored; the list gives SEDRA
+                             forms, then Sokoloff ones prefixed «sok:»
   R.near(w)                  close SEDRA/Sokoloff skeletons (one letter changed, confusable
                              letters first: ܕ/ܪ, ܝ/ܢ, ܗ/ܚ …)
 """
@@ -35,6 +41,24 @@ PROC = ('ܘ', 'ܕ', 'ܠ', 'ܒ', 'ܘܕ', 'ܘܠ', 'ܘܒ', 'ܕܠ', 'ܕܒ', 'ܘܒܕ'
 
 def cons(w):
     return ''.join(c for c in w if 'ܐ' <= c <= 'ܯ')
+
+
+def _seg(v):
+    out = []
+    for c in v:
+        if c in VOW and out:
+            out[-1][1].add(c)
+        elif 'ܐ' <= c <= 'ܯ':
+            out.append([c, set()])
+    return out
+
+
+def _agree(a, b):
+    """Pointed positions agree (e = i; first letter free): East-pointed Sokoloff vs West forms."""
+    E = lambda x: {'ܺ' if c == 'ܶ' else c for c in x}
+    A, B = _seg(a), _seg(b)
+    return len(A) == len(B) and all(i == 0 or not x[1] or not y[1] or E(x[1]) == E(y[1])
+                                    for i, (x, y) in enumerate(zip(A, B)))
 
 
 def vocal(w):
@@ -72,7 +96,8 @@ class Ref:
     def __init__(self, sedra, sok):
         self.K = set(sedra['cons'])
         self.V = sedra['voc']
-        self.S = sok or set()
+        self.S = (sok or {}).get('cons', set())
+        self.SV = (sok or {}).get('voc', {})
         self.all = self.K | self.S
 
     def _in(self, s, pool):
@@ -92,9 +117,11 @@ class Ref:
         if not any(c in VOW for c in v):
             return 'none', []
         cands = self.V.get(cons(v), [])
-        if not cands:
+        sk = list(self.SV.get(cons(v), {}))
+        if not cands and not sk:
             return 'none', []
-        return ('match' if v in cands else 'differ'), cands
+        st = 'match' if v in cands else 'sok' if v in sk else 'sok~' if any(_agree(v, x) for x in sk) else 'differ'
+        return st, cands + ['sok:' + x for x in sk]
 
     def near(self, w, n=3):
         s, out = cons(w), []
@@ -114,7 +141,7 @@ def load():
     sp = os.environ.get('SYR_SOK') or os.environ.get('PSM_SOK')
     if sp and os.path.exists(sp):
         W = json.load(open(sp, encoding='utf-8'))
-        sok = set(W['forms']) | set(W['lemmas'])
+        sok = {'cons': set(W['forms']) | set(W['lemmas']), 'voc': W.get('voc', {})}
     return Ref(json.load(open(p, encoding='utf-8')), sok)
 
 
