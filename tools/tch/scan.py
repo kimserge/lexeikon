@@ -17,7 +17,7 @@ aligned to the end of the page; a mismatch is reported, nothing is guessed silen
 Run-in entries (`S inline` in the source, printed without a hanging head) share the fragment
 of the preceding entry. Irregular pages: boxes in tools/tch/scan/manual.json replace the automatic ones for that page.
 """
-import json, os, re, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
 
@@ -34,7 +34,10 @@ def render(pdf, page):
     subprocess.run(['pdftoppm', '-f', str(page + OFFSET), '-l', str(page + OFFSET), '-r', str(DPI), '-gray',
                     pdf, os.path.join(d, 'p')], check=True)
     f = [x for x in os.listdir(d) if x.endswith('.pgm')][0]
-    return Image.open(os.path.join(d, f))
+    im = Image.open(os.path.join(d, f))
+    im.load()
+    shutil.rmtree(d, ignore_errors=True)    # do not leave a 30 MB render behind per page
+    return im
 
 
 def runs(mask, gap):
