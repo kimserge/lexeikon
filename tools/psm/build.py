@@ -19,7 +19,7 @@ Source format (blocks separated by blank lines; '#' = comment):
   S <scan>              scan fragments: page:x0,y0,x1,y1;…  (thousandths of the page width; data/psm-scan/pNNNN.webp)
 
 usage: build.py [-n] [src/p001.txt …]   (no files: all of tools/psm/src; -n: dry run)
-Proofreading: python3 tools/syr/ref.py --fetch (SEDRA, once); Sokoloff (internal) via SYR_SOK=/path/sok_wordlist.json
+Proofreading (internal, optional): SYR_REF=/path/ref.py points to a checker kept outside the repository.
 """
 import json, re, sys, os, glob, collections
 
@@ -181,14 +181,26 @@ def card(b):
     return '\n'.join(out)
 
 
-# ---------- proofreading against SEDRA (and, internally, Sokoloff): tools/syr/ref.py ----------
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'syr'))
-import ref as SYR
+# ---------- proofreading: optional internal checker outside the repository (env SYR_REF) ----------
+class SYR:
+    @staticmethod
+    def cons(w):
+        return ''.join(c for c in w if '\u0710' <= c <= '\u072f')
+
+
+def load_ref():
+    p = os.environ.get('SYR_REF')
+    if not p or not os.path.exists(p):
+        return None
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('syr_ref', p)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.load()
 
 
 def check(e, b, R):
-    """headword: known to SEDRA/Sokoloff? vocalisation equal to a SEDRA one? other Syriac words of
-    the card: unknown ones with close known skeletons (≈, * = confusable letters)"""
+    """headword: known to the reference lists? vocalisation status; other Syriac words of the card:
+    unknown ones with close known skeletons (≈, * = confusable letters)"""
     lem = e['lemma']
     st, cands = R.vowels(lem)
     words = set()
@@ -196,7 +208,7 @@ def check(e, b, R):
         if tag in ('H', 'X') or tag.startswith('G'):
             words.update(w for w in SY.findall(rest.split(' | ')[0]) if len(SYR.cons(w)) > 1 and '\u0304' not in w)
     unk = sorted(w for w in words if not R.known(w))
-    return {'src': R.source(lem) or R.source(re.sub(r'^\d+\.', '', b['hw'])), 'vow': st, 'sedra': cands[:6],
+    return {'src': R.source(lem) or R.source(re.sub(r'^\d+\.', '', b['hw'])), 'vow': st, 'cands': cands[:6],
             'unknown': unk, 'near': {w: R.near(w) for w in unk if R.near(w)}}
 
 
@@ -204,7 +216,7 @@ def main(argv):
     dry = '-n' in argv
     files = [a for a in argv if a != '-n'] or sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt')))
     blocks = [b for f in files for b in parse(f)]
-    R = SYR.load()                  # None: run python3 tools/syr/ref.py --fetch first
+    R = load_ref()                  # None: no internal checker, no report
     entries, model, report, st = [], [], [], collections.Counter()
     for b in blocks:
         e = struct(b)
@@ -212,12 +224,12 @@ def main(argv):
         entries.append([re.sub(r'^\d+\.', '', b['hw']), txt, 'syr'])   # homonym numbers stay in the model and RDF
         model.append(e)
         if R is not None:
-            c = check(e, b, R)          # report only: nothing of SEDRA or Sokoloff goes into data/
+            c = check(e, b, R)          # report only: nothing of the reference lists goes into data/
             st['hw ' + (c['src'] or '−')] += 1
             st['vowels ' + c['vow']] += 1
             st['words?'] += len(c['unknown'])
             report.append(f"{b['hw']:<16} {c['src'] or '−':<10}"
-                          + (f" vow≠ {'/'.join(c['sedra'])}" if c['vow'] == 'differ' else '')
+                          + (f" vow≠ {'/'.join(c['cands'])}" if c['vow'] == 'differ' else '')
                           + (f"  ? {' '.join(w + ('≈' + '/'.join(c['near'][w]) if w in c['near'] else '') for w in c['unknown'])}" if c['unknown'] else ''))
     if dry:
         for x in entries:
