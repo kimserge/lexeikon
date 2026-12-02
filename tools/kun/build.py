@@ -54,7 +54,7 @@ def ns(m, g=1):  # nomen sacrum
     return ''.join(c + '\u0305' for c in tr(m.group(g)).upper())
 
 PROT = re.compile(r"«(.*?)»|~([^~]+)~|(\[[a-z]{0,2}zu\])|('[A-Z]\.)|\b((?:Mt|Mk|Lk|Jh)\.?)(?=[\s\d])|"
-                  r"(?!\d\.[A-Za-z])(\d[\d,.\-–]*[a-d]?(?:[EM]|mg)*(?:\.\d+[a-d]?(?:[EM]|mg)*)*(?:\.[a-d])*)|\b([MED])(?=\s*[:\]/)])|(\bsec\.m\.)")
+                  r"(?!\d\.[A-Za-z])(\d[\d,\-–]*(?:[a-e](?!['a-ln-zəēłčṙǰšžA-DF-LN-Z]|m(?!g))|[EM]|mg|\.\d[\d,\-–]*|[.\-–](?=[a-e](?!['a-ln-zəēłčṙǰšžA-DF-LN-Z]|m(?!g)))|\.mg)*)|\b([MED])(?=\s*[:\]/)])|(\bsec\.m\.)")
 
 def auto(s):
     out = []; pos = 0
