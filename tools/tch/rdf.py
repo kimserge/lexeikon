@@ -48,7 +48,7 @@ PFX = """@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
        'v. n.': 'verb', 'v. r.': 'verb', 'interj.': 'interjection', 'interj. pop.': 'interjection',
        'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition',
-       'v. tr.': 'verb', 'n. s. act.': 'noun', 'inter': 'interjection', 'inter.': 'interjection', 'int.': 'interjection', 'prép.': 'preposition', 'conj.': 'conjunction', 'v.': 'verb', 'n. a.': 'verb', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb', 'part. nég.': 'particle', 'part.': 'particle'}
+       'v. tr.': 'verb', 'n. s. act.': 'noun', 'inter': 'interjection', 'inter.': 'interjection', 'int.': 'interjection', 'prép.': 'preposition', 'conj.': 'conjunction', 'v.': 'verb', 'n. a.': 'verb', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb', 'part. nég.': 'particle', 'part.': 'particle', 'adj. num.': 'numeral', 'adj. poss.': 'adjective'}
 # v. a./v. act. = transitive, v. n. = intransitive, v. r. = reflexive (kept as tch:posLabel)
 BOOKS = {'Marc.': 'Mk', 'Matth.': 'Mt', 'Luc.': 'Lk', 'Joan.': 'Jh', 'Ps.': 'Ps'}
 KA = re.compile(r'[\u10a0-\u10ff\u0302]+(?:-[\u10a0-\u10ff\u0302]+)*')   # \u0302: უ̂ of the book
