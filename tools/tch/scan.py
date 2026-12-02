@@ -54,7 +54,7 @@ def lines_of(a, x0, x1):
     ls = [(s, e + 1) for s, e in runs(prof > 3, 1) if e - s > 25]
     if not ls:
         return ls
-    med = float(np.median([e - s for s, e in ls]))
+    med = min(float(np.median([e - s for s, e in ls])), 135.)   # pages with tight leading: most runs hold 2 lines
     out = []
     def split(s, e):   # touching lines (descenders on ascenders): cut at the thinnest row
         if e - s < 1.45 * med:
@@ -139,10 +139,12 @@ def main(argv):
         mj = os.path.join(os.path.dirname(__file__), 'scan', 'manual.json')
         mm = json.load(open(mj)).get('#' + tag, {}) if os.path.exists(mj) else {}
         nohead, mhead = mm.get('nohead', []), mm.get('head', [])
+        hit = lambda f, ys: any(abs(f['s'] - (y[1] if isinstance(y, list) else y)) < 40 and
+                                (not isinstance(y, list) or y[0] == f['col']) for y in ys)   # y or [column, y]
         for f in frags:
-            if any(abs(f['s'] - y) < 40 for y in nohead):
+            if hit(f, nohead):
                 f['score'] = 0
-            if any(abs(f['s'] - y) < 40 for y in mhead):
+            if hit(f, mhead):
                 f['score'] = 10 ** 6
         w = 1200
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
