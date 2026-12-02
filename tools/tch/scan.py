@@ -77,8 +77,8 @@ def segment(im):
     full = lines_of(a, cols[0][0], cols[1][1])
     top = [(s_, e) for s_, e in full if e < H * .13 and e - s_ > 50]   # thin rules/specks are not text
     head = 0
-    for s_, e in top:      # the running head is the first band (with a speck close above it); text may start high (p. 90)
-        if head and s_ - head > 20: break
+    for s_, e in top:      # the running head is the first band (with a speck close above it); text may start high (p. 90, 124)
+        if head and s_ - (head - 20) > 20: break
         head = e + 20
     frags = []
     for ci, (x0, x1) in enumerate(cols):
