@@ -24,7 +24,8 @@ Model
   ontolex:MultiwordExpression <…/mwe{j}>      phrases (هِمَّة عَلْيَاء) and examples of the book: decomp:subterm the
                                               entry, own sense with skos:definition @la/@en;
                                               lexicog:usageExample of the sense / che:usageExample of the form
-  che:reference                               Ch. 220, 3 / Gr. 157, 8° (Chrestomathy and Grammar of the volume)
+  che:reference                               Ch. 220, 3 / Gr. 157, 8° (Chrestomathy and Grammar of the volume), on the entry
+                                              and on the form / phrase / sense it follows (جَهْدَهُمْ, Ch. 246, 14)
   rdfs:seeAlso                                v. وحد -> <…/che/e/وحد>
   che:scan                                    <…/data/che-scan/cNNN.webp#xywh=x,y,w,h> (pixels of the 1200-px webp)
 """
@@ -127,6 +128,8 @@ def entry_ttl(e, index):
             st.append(f'  che:stem {lit(s["stem"])} ;')
             if s['stemForm']:
                 st.append(f'  che:stemForm {lit(s["stemForm"], "ar")} ;')
+        for r in s.get('refs', []):
+            st.append(f'  che:reference {lit(r)} ;')
         s['_ttl'] = st
     F = [iri(k, f'f{i}') for i in range(1, len(e['forms']) + 1)]
     fx = {i: [] for i in range(len(F))}
@@ -142,6 +145,8 @@ def entry_ttl(e, index):
             ft.append(f'  {rel} {F[f["of"] - 1] if f["of"] else E} ;')
         if defs(f['gloss']):
             ft.append(f'  che:gloss {" , ".join(defs(f["gloss"]))} ;')
+        for r in f.get('refs', []):
+            ft.append(f'  che:reference {lit(r)} ;')
         if f.get('sense') and f['sense'] in sid:
             ft.append(f'  che:inSense {sid[f["sense"]]} ;')
         fx[i] = ft
@@ -154,6 +159,8 @@ def entry_ttl(e, index):
               f'  {"che:derivedFrom" if one else "decomp:subterm"} {E} ;']
         if p.get('example'):
             mt.append('  che:exampleOfTheBook true ;')
+        for r in p.get('refs', []):
+            mt.append(f'  che:reference {lit(r)} ;')
         if defs(p['gloss']):
             mt += [f'  ontolex:sense {MS} .', f'{MS} a ontolex:LexicalSense ;',
                    f'  skos:definition {" , ".join(defs(p["gloss"]))} .']

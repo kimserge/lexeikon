@@ -164,8 +164,6 @@ def parse(text):
         line = re.sub(r'\x04[^\x05]*\x05', '', line).strip()
         if not line:
             continue
-        refs, line = refs_of(line)
-        R['refs'] += refs
         m = re.match(r'^\x02(' + '|'.join(STEMS) + r')\x03\s*', line)
         stem = m.group(1) if m else ''
         if m:
@@ -176,6 +174,9 @@ def parse(text):
         cur_sense = None
         cur_form = None
         for si, seg in enumerate(split_top(line, '; ')):
+            srefs, seg = refs_of(seg)
+            R['refs'] += srefs
+            nf, nph = len(R['forms']), len(R['phrases'])
             toks = tokens(seg)
             if toks and toks[0] == ('lab', 'v.'):
                 R['xrefs'] += [v for k, v in toks if k == 'ar']
@@ -216,7 +217,7 @@ def parse(text):
                   else:
                       sense('')['def'].append(gloss) if gloss else None
                   continue
-              if ' ' in items[0]['ar'] and len(items) == 1 and gloss:
+              if ' ' in items[0]['ar'] and len(items) == 1 and (gloss or srefs and pi == len(parts) - 1):
                   ctx = {'sense': cur_sense['id']} if cur_sense else \
                       {'form': R['forms'].index(cur_form) + 1} if cur_form is not None else \
                       {'sense': 's-' + stem if stem else 's0'}
@@ -254,6 +255,11 @@ def parse(text):
               cur_form, cur_sense = R['forms'][base], None
               if stem:
                   cur_sense = None
+            if srefs:   # جَهْدَهُمْ, Ch. 246, 14: the passage of the Chrestomathy where the word occurs
+                tgt = R['phrases'][-1] if len(R['phrases']) > nph else R['forms'][-1] if len(R['forms']) > nf else \
+                    cur_sense
+                if tgt is not None:
+                    tgt.setdefault('refs', []).extend(srefs)
     R['page'] = sorted(set(R['page']))
     for f in R['forms']:
         if f.get('same'):
