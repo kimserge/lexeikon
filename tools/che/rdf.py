@@ -24,6 +24,8 @@ Model
   ontolex:MultiwordExpression <…/mwe{j}>      phrases (هِمَّة عَلْيَاء) and examples of the book: decomp:subterm the
                                               entry, own sense with skos:definition @la/@en;
                                               lexicog:usageExample of the sense / che:usageExample of the form
+  ety:etymology                               lemonEty, as in Tchubinov: جَهَنَّم ex heb. גי בני הנם -> EtyLink
+                                              (etyLinkType borrowing / cognate for «cfr.») -> Etymon @he/@syc/@grc/@la
   che:reference                               Ch. 220, 3 / Gr. 157, 8° (Chrestomathy and Grammar of the volume), on the entry
                                               and on the form / phrase / sense it follows (جَهْدَهُمْ, Ch. 246, 14)
   rdfs:seeAlso                                v. وحد -> <…/che/e/وحد>
@@ -40,6 +42,7 @@ PFX = """@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
 @prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
 @prefix decomp: <http://www.w3.org/ns/lemon/decomp#> .
+@prefix ety: <http://lari-datasets.ilc.cnr.it/lemonEty#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -79,6 +82,23 @@ def scan_iri(s):
     return f'<{SITE}/data/che-scan/{pg}.webp#xywh={round(x1)},{round(y1)},{round(x2 - x1)},{round(y2 - y1)}>'
 
 
+def etym_ttl(target, ets):
+    """lemonEty, as in tools/tch/rdf.py: جَهَنَّم ex heb. גי בני הנם -> Etymology / EtyLink (borrowing) / Etymon @he"""
+    out = []
+    for et in ets:
+        links = []
+        for x in et['sources']:
+            src = f'[ a ety:Etymon ; rdfs:label {lit(x["form"], x["lang"] or None)}' + \
+                  (' ; che:isRoot true' if x.get('root') else '') + \
+                  (f' ; skos:definition {lit(et["gloss"], "la")}' if et['gloss'] and x is et['sources'][-1] else '') + ' ]'
+            links.append(f'ety:hasEtyLink [ a ety:EtyLink ; ' +
+                         (f'ety:etyLinkType {lit(et["type"])} ; ' if et['type'] else '') +
+                         f'ety:etyTarget {target} ; ety:etySource {src} ]')
+        lang = f' ; che:etymonLanguage {lit(et["lang"])}' if et['lang'] and not et['sources'] else ''
+        out.append(f'  ety:etymology [ a ety:Etymology ; ' + ' ; '.join(links + [f'rdfs:comment {lit(et["raw"], "la")}']) + lang + ' ] ;')
+    return out
+
+
 def defs(d):
     out = []
     if d.get('la'):
@@ -112,6 +132,7 @@ def entry_ttl(e, index):
     for x in e['xrefs']:
         T = index.get(x)
         t.append(f'  rdfs:seeAlso {T} ;' if T else f'  che:seeRoot {lit(x, "ar")} ;')
+    t += etym_ttl(E, e.get('etym', []))
     for s in e['scan']:
         t.append(f'  che:scan {scan_iri(s)} ;')
     body = []
@@ -147,6 +168,7 @@ def entry_ttl(e, index):
             ft.append(f'  che:gloss {" , ".join(defs(f["gloss"]))} ;')
         for r in f.get('refs', []):
             ft.append(f'  che:reference {lit(r)} ;')
+        ft += etym_ttl(F[i], f.get('etym', []))
         if f.get('sense') and f['sense'] in sid:
             ft.append(f'  che:inSense {sid[f["sense"]]} ;')
         fx[i] = ft

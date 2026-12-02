@@ -32,3 +32,10 @@ MultiwordExpression/LexicalEntry с `che:exampleOfTheBook` и `che:reference`); 
 
 Вёрстка (v5.140): каждая форма и каждый пример — с новой строки; породы II–X — значками, как номера значений
 у Künzle; строки, отделённые от строки породы (`III … / جِهَاد expeditio sacra`), — с отступом под ней.
+
+## Этимологии (v5.142)
+Как у Чубинова: в `che.json` этимология — серый курсив `\x0e…\x0f`, этимон — `\x10…\x11`
+(`جَهَنَّم Gehenna, ⟨ex heb. ⁅גי בני הנם⁆ vallis filiorum Hinnom …⟩`). Их 10: آمِين, تِنِّين, جَهَنَّم, دِرْهَم, زُنَّار,
+سِلِّيح, عَنْز, قِسِّيس, قِنْدِيل, مَار. В RDF — lemonEty: `ety:etymology` → `ety:EtyLink` (`etyLinkType`
+borrowing для ex / vox / v. syr., cognate для cfr.) → `ety:Etymon` с меткой @he/@syc/@grc/@la; корень
+(`a rad. ܬܢܢ fumavit`) — `che:isRoot`. Этимология относится к слову, за которым стоит (лемма или форма).

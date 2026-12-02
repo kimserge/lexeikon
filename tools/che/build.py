@@ -128,6 +128,31 @@ def split_gloss(toks):
     return parts
 
 
+ELANG = {'heb': 'he', 'syr': 'syc', 'gr': 'grc', 'lat': 'la', 'greek': 'grc', 'syriac': 'syc'}
+
+
+def etymon(raw):
+    """\x0e{ex} {heb.} \x10גי בני הנם\x11 vallis filiorum Hinnom\x0f -> {type, sources:[{lang, form}], gloss, raw}"""
+    plain_ = re.sub(r'[\x02\x03\u2063\x10\x11()]', '', raw).strip()
+    typ = 'cognate' if re.search(r'\bcfr?\.', plain_) else 'borrowing' if re.search(r'^(ex|from|vox|v\.)(\s|$)|word', plain_) else ''
+    src, lang = [], ''
+    for m in re.finditer(r'\x02\u2063?([^\x03]*)\x03|\x10([^\x11]*)\x11', raw):
+        if m.group(1) is not None:
+            w = re.findall(r'(heb|syr|gr|lat|greek|syriac)', m.group(1).lower())
+            if w:
+                lang = ELANG[w[-1]]
+        else:
+            src.append({'lang': lang or ('grc' if re.match('[\u0370-\u03ff\u1f00-\u1fff]', m.group(2)) else ''),
+                        'form': m.group(2)})
+    src = [{**x, 'root': 1} if i and re.search(r'(rad\.|root)\x03\s*\x10' + re.escape(x['form']), raw) else x
+           for i, x in enumerate(src)]
+    for x in src:
+        x.pop('root', None) if not x.get('root') else None
+    gl = re.sub(r'.*\x11', '', raw) if src else ''
+    gl = re.sub(r'[\x02\x03\u2063()]', '', gl).strip(' ,.')
+    return {'type': typ, 'lang': lang, 'sources': src, 'gloss': gl, 'raw': re.sub(r'[\x02\x03\u2063\x10\x11]', '', raw)}
+
+
 def refs_of(s):
     r = [(a + ' ' + re.sub(r'\x02|\x03', '', b)).strip(' ,') for a, b in REF.findall(s)]
     return r, REF.sub('', s)
@@ -147,7 +172,7 @@ def parse(text):
         if l:
             body.append(l)
     R = {'page': page, 'scan': scan, 'lemma': '', 'conj': [], 'pos': '', 'senses': [], 'forms': [],
-         'phrases': [], 'xrefs': [], 'refs': []}
+         'phrases': [], 'xrefs': [], 'refs': [], 'etym': []}
 
     def sense(stem, form=''):
         sid = 's0' if not stem else 's-' + stem
@@ -176,6 +201,8 @@ def parse(text):
         cur_sense = None
         cur_form = None
         for si, seg in enumerate(split_top(line, '; ')):
+            sety = [{'raw': m.group(1)} for m in re.finditer(r'\x0e(.*?)\x0f', seg)]   # etymology (as in Tchubinov)
+            seg = re.sub(r'\s*\x0e.*?\x0f', '', seg)
             srefs, seg = refs_of(seg)
             R['refs'] += srefs
             nf, nph = len(R['forms']), len(R['phrases'])
@@ -259,6 +286,9 @@ def parse(text):
               cur_form, cur_sense = R['forms'][base], None
               if stem:
                   cur_sense = None
+            for et in sety:   # the word the etymology follows: the last form of the segment, else the lemma
+                tgt = next((f for f in R['forms'][nf:] if 'of' not in f and 'same' not in f), None)   # دِرْهَم, not its pl.
+                (tgt.setdefault('etym', []) if tgt is not None else R['etym']).append(etymon(et['raw']))
             if srefs:   # جَهْدَهُمْ, Ch. 246, 14: the passage of the Chrestomathy where the word occurs
                 if len(R['phrases']) > nph and not R['phrases'][-1].get('gloss'):
                     R['phrases'][-1]['example'] = 1
@@ -294,7 +324,7 @@ def main(argv):
         seen[hw] += 1
         x = {'hw': hw, 'n': seen[hw], 'lemma': L['lemma'] or hw, 'page': L['page'], 'pos': L['pos'],
              'conj': L['conj'], 'senses': [], 'forms': [], 'phrases': L['phrases'], 'xrefs': L['xrefs'],
-             'refs': sorted(set(L['refs']), key=L['refs'].index), 'scan': L['scan']}
+             'refs': sorted(set(L['refs']), key=L['refs'].index), 'etym': L['etym'], 'scan': L['scan']}
         ok = gloss_slots(L) == gloss_slots(N)
         if not ok:
             bad.append(hw)
