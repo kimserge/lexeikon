@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Durand – Cheikho 1897 (b-che): parse the cards of data/che.json into the structured
+model data/che-struct.json (input of tools/che/rdf.py).
+
+Card (Latin text, entries[i][1]; English text, entries[i][3]['en'] has the same layout):
+  line 1        قَتَلَ (o) قَتْلًا occidit; …       verb: perfect, (vowel of the imperfect), masdars, imp.
+                هَيْكَل pl. هَيَاكِل templum …        noun: the headword itself, its plural …
+  II … X        II Deum unum esse dixit: …          derived verbal stems = senses of their own
+  other lines   تَوْحِيد monotheismus; وَاحِد …      derived words of the root = forms (pl., f., comp., n. unit.)
+  segments      «; »-separated; Arabic multiword phrase + gloss = phrase (MWE)
+  Ch. 220, 3 / Gr. 157, 8° / p. 328    references to the Chrestomathy / Grammar of the volume
+  v. وحد        cross reference to another root
+  \\x0bp. N\\x0c page, \\x12cPAGE:x0,y0,x1,y1;…\\x13 scan fragments
+
+usage: python3 tools/che/build.py [-v]   (-v: print entries whose English glosses could not be aligned)
+"""
+import json, re, sys, os, collections
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+DATA = os.path.join(ROOT, 'data')
+AR = r'[ء-يً-ْٰٱ-ۓـ]+'
+STEMS = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
+VOWEL = re.compile(r'^\((?:[aio](?:, ?[aio])*)\)$')
+PRE = {'pl.', 'f.', 'fem.', 'n. unit.', 'dual.', 'imp.', 'fem. pl.', 'it. pl.', 'comp. pl.', 'pl. f.',
+       'f. pl.', 'pass.'}
+POST = {'comp.': 'comp.', 'n. coll.': 'n. coll.', 'coll.': 'n. coll.', 'nom. coll.': 'n. coll.', 'dim.': 'dim.',
+        'it. comp.': 'comp.'}
+AND = {'et', 'vel', 'seu', 'and', 'or', 'etc.'}
+REF = re.compile(r'\x02(Ch\.|Gr\.|p\.)\x03\s*([\dIVX][\w°]*(?:,\s*(?:\x02l\.\x03\s*)?[\w°]+\)?)*)')
+
+
+def tokens(s):
+    """markup line -> [('ar'|'lab'|'it'|'txt', text)]"""
+    out, i = [], 0
+    for m in re.finditer(r'\x02⁣([^\x03]*)\x03|\x02([^\x03]*)\x03|(' + AR + r'(?: ' + AR + r')*)', s):
+        if m.start() > i:
+            out.append(('txt', s[i:m.start()]))
+        if m.group(1) is not None:
+            out.append(('it', m.group(1)))
+        elif m.group(2) is not None:
+            out.append(('lab', m.group(2).strip()))
+        else:
+            out.append(('ar', m.group(3)))
+        i = m.end()
+    if i < len(s):
+        out.append(('txt', s[i:]))
+    return out
+
+
+def plain(toks):
+    s = ''.join(f'{v}' for k, v in toks)
+    s = re.sub(r'\s+', ' ', s).strip()
+    s = re.sub(r'[;,]?\s*\b(in the|in)$', '', s)
+    return s.strip(' ,;:.').strip() if not s.endswith('etc.') else s.strip(' ,;:')
+
+
+def split_top(s, sep):
+    """split on sep outside parentheses"""
+    out, depth, cur, i = [], 0, '', 0
+    while i < len(s):
+        c = s[i]
+        depth += (c == '(') - (c == ')')
+        if depth <= 0 and s.startswith(sep, i):
+            out.append(cur); cur = ''; i += len(sep); continue
+        cur += c; i += 1
+    out.append(cur)
+    return [x for x in out if x.strip()]
+
+
+def head_and_gloss(toks):
+    """leading run of Arabic words and form labels -> (items, gloss tokens)
+    items: [{'ar', 'label'}] in order; a POST label goes to the preceding item."""
+    items, pend, i, inh = [], None, 0, False
+    while i < len(toks):
+        k, v = toks[i]
+        if k == 'ar':
+            items.append({'ar': v, 'label': pend or ''})
+            if pend and inh:
+                items[-1]['inh'] = 1
+            pend, inh = None, False
+        elif k == 'lab' and (v in PRE or v in AND or VOWEL.match(v)):
+            if VOWEL.match(v):
+                if items:
+                    items[-1]['vowel'] = v.strip('()').replace(' ', '')
+            elif v in AND:
+                pend = (items[-1]['label'] if items else '') or 'et'
+                inh = pend != 'et'
+                if v == 'etc.':
+                    pend = None
+            else:
+                pend = v
+        elif k == 'lab' and v in POST and items and not items[-1]['label']:
+            items[-1]['label'] = POST[v]
+        elif k == 'txt' and not re.search(r'[^\s,]', v):
+            pass
+        else:
+            break
+        i += 1
+    for j, it in enumerate(items):   # وَاحِد f. وَاحِدَة et أَحَد f. إِحْدَى: أَحَد is a variant, not a feminine
+        if it.pop('inh', 0) and j + 1 < len(items) and items[j + 1]['label'] == it['label']:
+            it['label'] = 'et'
+    return items, toks[i:]
+
+
+def split_gloss(toks):
+    """'Deum unum esse dixit: تَوْحِيد monotheismus' -> parts; an Arabic word outside parentheses and not
+    governed by a label (c. على) starts a new item; a PRE label (fem. pl. عَوَالٍ) goes with it"""
+    parts, cur, depth = [], [], 0
+    for j, (k, v) in enumerate(toks):
+        prev = next((t for t in reversed(cur) if not (t[0] == 'txt' and not t[1].strip())), None)
+        if k == 'ar' and depth == 0 and cur and (prev is None or prev[0] != 'lab' or prev[1] in PRE):
+            new = []
+            if prev and prev[0] == 'lab' and prev[1] in PRE:
+                while cur and cur[-1] != prev:
+                    cur.pop()
+                new = [cur.pop()]
+                while cur and (cur[-1][0] == 'txt' and not cur[-1][1].strip() or
+                               cur[-1][0] == 'it' and len(cur[-1][1].split()) == 1):   # 'in' fem. pl. …
+                    cur.pop()
+            parts.append(cur)
+            cur = new
+        cur.append((k, v))
+        if k == 'txt':
+            depth += v.count('(') - v.count(')')
+    parts.append(cur)
+    return parts
+
+
+def refs_of(s):
+    r = [(a + ' ' + re.sub(r'\x02|\x03', '', b)).strip(' ,') for a, b in REF.findall(s)]
+    return r, REF.sub('', s)
+
+
+def parse(text):
+    """card text -> dict (one language)"""
+    lines = [l for l in text.split('\n')]
+    page, scan = [], []
+    body = []
+    for l in lines:
+        for m in re.finditer(r'\x0bp\. (\d+)(?:–(\d+))?\x0c', l):   # Omissa: a second page
+            page += [int(m.group(1)), int(m.group(2) or m.group(1))]
+        for m2 in re.finditer(r'\x12([^\x13]*)\x13', l):
+            scan += m2.group(1).split(';')
+        l = re.sub(r'\x0b[^\x0c]*\x0c|\x12[^\x13]*\x13', '', l).strip()
+        if l:
+            body.append(l)
+    R = {'page': page, 'scan': scan, 'lemma': '', 'conj': [], 'pos': '', 'senses': [], 'forms': [],
+         'phrases': [], 'xrefs': [], 'refs': []}
+
+    def sense(stem, form=''):
+        sid = 's0' if not stem else 's-' + stem
+        for s in R['senses']:
+            if s['id'] == sid:
+                return s
+        s = {'id': sid, 'stem': stem, 'stemForm': form, 'def': [], 'refs': []}
+        R['senses'].append(s)
+        return s
+
+    last_ctx = {'sense': 's0'}
+    for li, line in enumerate(body):
+        for m in re.finditer(r'\x04\x06([^\x07]*)\x07([^\x05]*)\x05', line):   # example of the book
+            R['phrases'].append({'ar': m.group(1).strip(), **last_ctx, 'example': 1,
+                                 'gloss': plain(tokens(refs_of(m.group(2))[1]))})
+        line = re.sub(r'\x04[^\x05]*\x05', '', line).strip()
+        if not line:
+            continue
+        refs, line = refs_of(line)
+        R['refs'] += refs
+        m = re.match(r'^\x02(' + '|'.join(STEMS) + r')\x03\s*', line)
+        stem = m.group(1) if m else ''
+        if m:
+            line = line[m.end():]
+            R['pos'] = 'verb'
+        last_ctx = {'sense': 's-' + stem} if stem else {'sense': 's0'} if li == 0 else \
+            {'form': len(R['forms']) + 1}   # the first word of this line
+        cur_sense = None
+        cur_form = None
+        for si, seg in enumerate(split_top(line, '; ')):
+            toks = tokens(seg)
+            if toks and toks[0] == ('lab', 'v.'):
+                R['xrefs'] += [v for k, v in toks if k == 'ar']
+                continue
+            items0, gl0 = head_and_gloss(toks)
+            gp = split_gloss(gl0)
+            parts = [(items0, gp[0])] + [head_and_gloss(x) for x in gp[1:]]
+            for pi, (items, gl) in enumerate(parts):
+              if not items and not plain(gl) and pi:
+                  continue
+              gloss = plain(gl)
+              first_seg = si == 0 and pi == 0
+              if first_seg and li == 0 and not stem and items and items[0].get('vowel') is not None:
+                  # verb: perfect (vowel) masdar(s) imp. …
+                  R['lemma'], R['pos'] = items[0]['ar'], 'verb'
+                  R['conj'] = items[0]['vowel'].split(',')
+                  for it in items[1:]:
+                      R['forms'].append({'ar': it['ar'], 'label': it['label'] if it['label'] not in ('', 'et') else 'masdar',
+                                         'sense': 's0', 'gloss': ''})
+                  cur_sense = sense('')
+                  if gloss:
+                      cur_sense['def'].append(gloss)
+                  continue
+              if first_seg and stem:
+                  cur_sense = sense(stem, items[0]['ar'] if items else '')
+                  for it in items[1:]:
+                      R['forms'].append({'ar': it['ar'], 'label': it['label'] or 'masdar', 'sense': cur_sense['id'], 'gloss': ''})
+                  if gloss:
+                      cur_sense['def'].append(gloss)
+                  continue
+              if not items:
+                  if first_seg and li == 0:
+                      cur_sense = sense('')
+                  if cur_form is not None and cur_sense is None:
+                      cur_form['gloss'] = (cur_form['gloss'] + '; ' + gloss).strip('; ')
+                  elif cur_sense is not None:
+                      cur_sense['def'].append(gloss) if gloss else None
+                  else:
+                      sense('')['def'].append(gloss) if gloss else None
+                  continue
+              if ' ' in items[0]['ar'] and len(items) == 1 and gloss:
+                  ctx = {'sense': cur_sense['id']} if cur_sense else \
+                      {'form': R['forms'].index(cur_form) + 1} if cur_form is not None else \
+                      {'sense': 's-' + stem if stem else 's0'}
+                  R['phrases'].append({'ar': items[0]['ar'], **ctx, 'gloss': gloss})
+                  continue
+              # forms of a derived word (or of the headword itself on line 1 of a noun)
+              if li == 0 and first_seg and not R['lemma']:
+                  R['lemma'] = items[0]['ar']
+                  for it in items[1:]:
+                      R['forms'].append({'ar': it['ar'], 'label': it['label'], 'of': 0, 'sense': 's0', 'gloss': ''})
+                  cur_sense = sense('')
+                  if gloss:
+                      cur_sense['def'].append(gloss)
+                  continue
+              base = len(R['forms'])
+              in_sense = 's-' + stem if stem else ''
+              last = base                  # last word of the segment that is not a form of another
+              for j, it in enumerate(items):
+                  f = {'ar': it['ar'], 'label': it['label'], 'gloss': ''}
+                  if j and it['label'] == 'et':
+                      if items[j - 1]['label'] not in ('', 'et'):
+                          f['label'], f['of'] = 'var', base + 1    # وَاحِد f. وَاحِدَة et أَحَد: variant of وَاحِد
+                      else:
+                          f['same'] = base + 1                     # زِيَادَة, مَزِيد … et مُسْتَزَاد augmentum
+                      last = len(R['forms'])
+                  elif j and it['label']:
+                      f['of'] = last + 1           # 1-based index of the form it belongs to
+                  elif j:
+                      f['same'] = base + 1
+                      last = len(R['forms'])
+                  if in_sense:
+                      f['sense'] = in_sense
+                  R['forms'].append(f)
+              R['forms'][base]['gloss'] = gloss
+              cur_form, cur_sense = R['forms'][base], None
+              if stem:
+                  cur_sense = None
+    R['page'] = sorted(set(R['page']))
+    for f in R['forms']:
+        if f.get('same'):
+            f['gloss'] = R['forms'][f['same'] - 1]['gloss']
+    return R
+
+
+def gloss_slots(R):
+    out = []
+    for s in R['senses']:
+        out.append(('s', s['id'], len(s['def'])))
+    for f in R['forms']:
+        out.append(('f', f['ar'], bool(f['gloss'])))
+    for p in R['phrases']:
+        out.append(('p', p['ar'], 1))
+    return out
+
+
+def main(argv):
+    D = json.load(open(os.path.join(DATA, 'che.json'), encoding='utf-8'))
+    S, bad, cnt = [], [], collections.Counter()
+    seen = collections.Counter()
+    for e in D['entries']:
+        hw, la, en = e[0], e[1], ((e[3] if len(e) > 3 else None) or {}).get('en', '')
+        L, N = parse(la), parse(en)
+        seen[hw] += 1
+        x = {'hw': hw, 'n': seen[hw], 'lemma': L['lemma'] or hw, 'page': L['page'], 'pos': L['pos'],
+             'conj': L['conj'], 'senses': [], 'forms': [], 'phrases': L['phrases'], 'xrefs': L['xrefs'],
+             'refs': sorted(set(L['refs']), key=L['refs'].index), 'scan': L['scan']}
+        ok = gloss_slots(L) == gloss_slots(N)
+        if not ok:
+            bad.append(hw)
+        for s in L['senses']:
+            d = {'la': s['def']}
+            t = next((t for t in N['senses'] if t['id'] == s['id']), None)
+            if t and (ok or len(t['def']) == len(s['def'])):
+                d['en'] = t['def']
+            x['senses'].append({**s, 'def': d})
+        for i, f in enumerate(L['forms']):
+            g = {'la': f['gloss']}
+            if f['gloss'] and (ok or i < len(N['forms']) and N['forms'][i]['ar'] == f['ar'] and N['forms'][i]['gloss']):
+                g['en'] = N['forms'][i]['gloss']
+            x['forms'].append({**f, 'gloss': g})
+        for i, p in enumerate(L['phrases']):
+            q = N['phrases'][i] if i < len(N['phrases']) else {}
+            p['gloss'] = {'la': p['gloss'], **({'en': q['gloss']} if ok or q.get('ar') == p['ar'] else {})}
+        miss = sum(1 for y in x['senses'] if y['def']['la'] and 'en' not in y['def']) + \
+            sum(1 for y in x['forms'] + x['phrases'] if y['gloss']['la'] and 'en' not in y['gloss'])
+        cnt['miss'] += miss
+        cnt['senses'] += len(x['senses']); cnt['forms'] += len(x['forms']); cnt['phrases'] += len(x['phrases'])
+        S.append(x)
+    for x in S:   # homonyms
+        if seen[x['hw']] < 2:
+            x.pop('n')
+    json.dump(S, open(os.path.join(DATA, 'che-struct.json'), 'w', encoding='utf-8'), ensure_ascii=False,
+              separators=(',', ':'))
+    print(f'{len(S)} entries, {cnt["senses"]} senses, {cnt["forms"]} forms, {cnt["phrases"]} phrases; '
+          f'cards with a different English layout: {len(bad)}, glosses without English: {cnt["miss"]}')
+    if '-v' in argv:
+        print(' '.join(bad))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

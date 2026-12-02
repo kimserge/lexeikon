@@ -1,0 +1,23 @@
+# Durand – Cheikho 1897 (b-che): структура и RDF
+
+Источник: A. Durand, L. Cheikho, *Elementa grammaticae Arabicae cum chrestomathia, lexico variisque notis*,
+Beryti 1897, Lexicon pp. 419–485 (+ Omissa p. 485, Typographica menda p. 486). Карточки — `data/che.json`
+(латинский текст книги и английский перевод LexEikôn), сканы — `data/che-scan/cNNN.webp` (1200 px).
+
+- `python3 tools/che/build.py` → `data/che-struct.json` (структурная модель карточек)
+- `python3 tools/che/rdf.py` → `data/lod/che.ttl` (OntoLex-Lemon, как у Künzle, Чубинова и Payne Smith)
+
+## Модель
+- Заглавное слово LexEikôn — корень без огласовки (`che:header`); каноническая форма — первое огласованное
+  слово карточки (`قَتَلَ`, `هَيْكَل`); у глагола — `lexinfo:partOfSpeech verb` и гласный имперфекта `(o)`.
+- Значения: `s0` — основная порода (или само имя); породы II–X — отдельные значения `s-II` … `s-X`
+  (`che:stem`, `che:stemForm` — форма породы, если напечатана: `VIII اِتَّحَدَ`).
+- Формы (`ontolex:otherForm`): все арабские слова карточки, кроме словосочетаний, — масдары и imp. глагола,
+  производные слова корня (`تَوْحِيد`, `وَاحِد`, `وَحْدَة` …) с их переводом (`che:gloss` @la/@en), их pl., f.,
+  comp., n. unit. (`che:label` и `lexinfo:number/gender/degree`, `che:formOf`); `et` после формы с меткой —
+  вариант (`وَاحِد f. وَاحِدَة et أَحَد` → `che:variantOf`); слово внутри строки породы связано с ней
+  (`che:inSense`: `VI … مُتَعَالٍ supremus`).
+- Словосочетания (`هِمَّة عَلْيَاء`) и примеры книги (`\x04…\x05`) — `ontolex:MultiwordExpression` с собственным
+  значением и `lexicog:usageExample` значения (или `che:usageExample` формы).
+- `Ch. 220, 3` / `Gr. 157, 8°` → `che:reference`; `v. وحد` → `rdfs:seeAlso`; фрагменты скана → `che:scan`
+  (`…/data/che-scan/c457.webp#xywh=…`).
