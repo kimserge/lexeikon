@@ -53,6 +53,25 @@ def parse(path):
     return blocks
 
 
+ABBR = {'&c', 'esp', 'i.e', 'e.g', 'syr', 'pers', 'gr', 'heb', 'ar', 'lat', 'pl', 'sing', 'm', 'f', 'part',
+        'act', 'pass', 'masc', 'fem', 'emph', 'abs', 'constr', 'adj', 'adv', 'subst', 'prep', 'conj', 'interj',
+        'pron', 'n', 'v', 'cf', 'etc', 'viz', 'sc', 'ib', 'id', 'al', 'lit', 'opp', 'trans', 'intr', 'ref', 'rt',
+        'eccl', 'med', 'bot', 'gram', 'phil', 'theol', 'astron', 'math', 'chem', 'pr', 'ethpa', 'ethpe', 'pa',
+        'pe', 'aph', 'ettaph', 'shaph', 'eshtaph', 'palp', 'ethpalp', 'denom', 'dimin', 'fig', 'metaph'}
+
+
+def nodot(t):
+    """The card is a list of lines (as in Künzle/Chubinov): no sentence-final period. An abbreviation keeps its
+    period (&c., esp., pl.); Syriac, Greek, numbers and full English words lose it."""
+    if not t.endswith('.') or t.endswith('..'):
+        return t
+    w = re.sub(r'[\x02-\x1f]', '', t[:-1]).split()
+    w = w[-1] if w else ''
+    if w.lstrip('(').lower() in ABBR or re.fullmatch(r'[A-Za-z]', w) or re.fullmatch(r'(?:[a-z]\.)+[a-z]', w):
+        return t
+    return t[:-1]
+
+
 def mark(s):
     return re.sub(r'_([^_]+)_', '\x02\\1\x03', s)
 
@@ -145,17 +164,17 @@ def card(b):
             stem = tag[2:].replace('\u00a0', ' ') if tag.startswith('G#') else ''
             txt = re.sub(r'^[.;,]\s+', '', mark(rest).rstrip())
             txt = re.sub(r'(?<=[a-z\)])[;,]$', '', txt)          # the card is a list: no trailing ; or ,
-            if txt.endswith('.') and re.search(r'[a-z]{4,}\.$', txt):
-                txt = txt[:-1]                                     # sentence period, not an abbreviation (&c., pl.)
-            out.append(('\x02' + stem + '\x03 ' if stem else '') + txt)
+            out.append(('\x02' + stem + '\x03 ' if stem else '') + nodot(txt))
         elif tag == 'X':
             syr, _, en = rest.partition(' | ')
+            en = nodot(en.strip())
             out.append(f'⁣{syr.strip()} ‘{en.strip()}’' if en else '⁣' + syr.strip())
         elif tag == 'C':                # construction «with ܡܶܢ ‘to be deprived of’»: «with» grey, as a label
             pat, _, en = rest.partition(' | ')
+            en = nodot(en.strip())
             pat = re.sub(r'^([Ww]ith)\s+', '_\\1_ ', pat.strip())
             out.append(f'⁣{mark(pat)} ‘{en.strip()}’')
-    out += [mark(rest) for tag, rest in b['lines'] if tag == 'R']
+    out += [nodot(mark(rest).rstrip()) for tag, rest in b['lines'] if tag == 'R']
     a, c = b['page']
     sc = ';'.join(x for tag, rest in b['lines'] if tag == 'S' for x in [rest])
     out += ['', '\x0bp. ' + (str(a) if a == c else f'{a}–{c}') + '\x0c' + (f'\x12{sc}\x13' if sc else '')]
