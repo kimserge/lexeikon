@@ -101,7 +101,7 @@ def segment(im):
         best = None
         for sl in np.linspace(-.03, .03, 121):
             r = L - sl * Y
-            for q in np.sort(r)[:6]:
+            for q in np.unique(np.round(r)):
                 cost = np.minimum(np.abs(r - q), np.abs(r - q - HANG - 5)).clip(0, 60).sum()
                 if best is None or cost < best[0]:
                     best = (cost, sl, q)
@@ -135,6 +135,15 @@ def main(argv):
         im = render(pdf, page)
         W, frags = segment(im)
         tag = f't{page:04d}'
+        # lines wrongly taken for heads (pencil marks in the margin): manual.json "#tNNNN": {"nohead": [y, …]} (600 dpi)
+        mj = os.path.join(os.path.dirname(__file__), 'scan', 'manual.json')
+        mm = json.load(open(mj)).get('#' + tag, {}) if os.path.exists(mj) else {}
+        nohead, mhead = mm.get('nohead', []), mm.get('head', [])
+        for f in frags:
+            if any(abs(f['s'] - y) < 40 for y in nohead):
+                f['score'] = 0
+            if any(abs(f['s'] - y) < 40 for y in mhead):
+                f['score'] = 10 ** 6
         w = 1200
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
             os.path.join(ROOT, 'data', 'tch-scan', tag + '.webp'), 'WEBP', quality=60, method=6)
