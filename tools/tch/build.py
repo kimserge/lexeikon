@@ -13,6 +13,9 @@ Source format (blocks separated by blank lines; '#' = comment):
   F <label> | <form> | {ru|fr}   derived form (p. p. …) with translation (under the last G)
   R <↗ …>                    cross reference of the book (bottom of the card)
 Inline: {ru|fr} = Russian/French pair, _…_ = label (grey italic), [[…]] = locus (grey).
+  ⟨W⟩  = W is a link to the card W (month table under თთუ̂ე); the line gets ↗ in front.
+  ⟦X⇐Y⟧ = misprint corrected: the book prints Y, the data carry X; the card shows X (coloured)
+         and «(Lê, Y Tchoub 1840)»; a label: _⟦adj.⇐adt.⟧_ (in the header the note follows the chip).
 
 usage: build.py [-n] src/p002.txt [...]   (-n: dry run, print cards and report only)
 """
@@ -109,7 +112,27 @@ def etyma(h):
     return out
 
 
+SIC = re.compile('_?\u27e6([^\u27e7\u21d0]*)\u21d0([^\u27e7]*)\u27e7_?')   # _⟦corrected⇐printed⟧_
+SIC_NOTE = "\ue062(Lê, {} Tchoub 1840)\ue063"   # app: corrected text \ue060…\ue061 coloured, note in grey sans
+
+
+def unsic(s):
+    return SIC.sub(lambda m: m.group(0)[0] * (m.group(0)[0] == '_') + m.group(1) + '_' * m.group(0).endswith('_'), s)
+
+
+def sic(s):
+    def f(m):
+        u = '_' if m.group(0).startswith('_') else ''
+        return '\ue060' + u + m.group(1) + u + '\ue061 ' + SIC_NOTE.format(m.group(2))
+    return SIC.sub(f, s)
+
+
+LINK = re.compile('⟨([^⟩]*)⟩')
+
+
 def struct(b):
+    links = [w for t, r in b['lines'] for w in LINK.findall(r)]
+    b = dict(b, lines=[(t, LINK.sub(r'\1', unsic(r))) for t, r in b['lines']])
     hw = re.sub(r'^\d+\.', '', b['hw'])
     e = {'hw': b['hw'], 'lemma': hw, 'page': b['page'], 'senses': [], 'xrefs': [], 'scan': SCAN.get(b['hw'], [])}
     for tag, rest in b['lines']:
@@ -151,6 +174,7 @@ def struct(b):
             e['senses'][-1]['der'].append({'label': lab, 'ka': form, 'ru': pair(g, 'ru'), 'fr': pair(g, 'fr')})
         elif tag == 'R':
             e['xrefs'] += [x.strip() for x in re.sub(r'\[\[[^\]]*\]\]', '', rest).replace('↗', '').split(',') if x.strip()]
+    e['xrefs'] += [w for w in links if w not in e['xrefs']]
     return e
 
 
@@ -165,6 +189,10 @@ def card(b, lang):
     U+2063 + phrase ‘gloss’ (phrases and derived forms, Künzle's constructions); ↗; page + scan."""
     out = []
     for tag, rest in b['lines']:
+        notes = [m.group(2) for m in SIC.finditer(rest)] if tag == 'H' else []
+        rest = unsic(rest) if tag == 'H' else sic(rest)
+        if LINK.search(rest):   # the app links \ue022…\ue023 (as its own ↗ references)
+            rest = '↗ ' + LINK.sub('\ue022\\1\ue023', rest)
         if tag == 'H':
             # etymology -> its own grey span (\x0e…\x0f, etymon in \x10…\x11); POS -> chip line (as in Crum)
             ety = []
@@ -179,7 +207,7 @@ def card(b, lang):
             if m and all(pos_ok(x) for x in labels(m.group(1))):
                 h, pos = h[:m.start()], m.group(1).strip()
             out.append(mark(h.strip().rstrip(','), lang))
-            tail = ' '.join(x for x in [mark(pos, lang) if pos else '', ('\x0e' + '; '.join(ety) + '\x0f') if ety else ''] if x)
+            tail = ' '.join(x for x in [mark(pos, lang) if pos else '', ' '.join(SIC_NOTE.format(n) for n in notes), ('\x0e' + '; '.join(ety) + '\x0f') if ety else ''] if x)
             if tail:
                 out.append(tail)
         elif tag.startswith('G'):
@@ -193,7 +221,7 @@ def card(b, lang):
         elif tag == 'F':
             lab, form, g = [x.strip() for x in rest.split('|', 2)]
             out.append(f'\u2063\x02{lab}\x03 {form} ‘{mark(g, lang)}’')
-    xr = [mark(rest, lang) for tag, rest in b['lines'] if tag == 'R']
+    xr = [mark(sic(rest), lang) for tag, rest in b['lines'] if tag == 'R']
     out += xr
     a, c = b['page']
     sc = ';'.join(SCAN.get(b['hw'], []))   # scan fragments (tools/tch/scan.py), as for Payne Smith
