@@ -26,7 +26,7 @@ ETYL = {'arm': 'hy', 'pers': 'fa', 'per': 'fa', 'ar': 'ar', 'gr': 'grc', 'grec':
 POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
        'v. n.': 'verb', 'v. r.': 'verb', 'interj.': 'interjection', 'interj. pop.': 'interjection',
        'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition',
-       'v. tr.': 'verb', 'n. s. act.': 'noun', 'inter': 'interjection', 'inter.': 'interjection', 'int.': 'interjection', 'prép.': 'preposition', 'conj.': 'conjunction', 'v.': 'verb', 'n. a.': 'verb', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb', 'part. nég.': 'particle', 'part.': 'particle', 'adj. num.': 'numeral', 'adj. poss.': 'adjective', 'v. trans.': 'verb', 'v. p.': 'verb', 'prép. insép.': 'preposition'}   # 'v. r. et p.', 'v. n. et r.'
+       'v. tr.': 'verb', 'n. s. act.': 'noun', 'inter': 'interjection', 'inter.': 'interjection', 'int.': 'interjection', 'prép.': 'preposition', 'conj.': 'conjunction', 'v.': 'verb', 'n. a.': 'verb', 'p.': 'verb', 'r.': 'verb', 'n.': 'verb', 'part. nég.': 'particle', 'part.': 'particle', 'adj. num.': 'numeral', 'adj. poss.': 'adjective', 'v. imp.': 'verb', 'v. trans.': 'verb', 'v. p.': 'verb', 'prép. insép.': 'preposition'}   # 'v. r. et p.', 'v. n. et r.'
 
 
 def pair(s, lang):
