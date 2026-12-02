@@ -75,8 +75,11 @@ def segment(im):
     cols = sorted(runs(v, 40), key=lambda r: r[0] - r[1])[:2]      # two widest runs
     cols = sorted((int(x0), int(x1)) for x0, x1 in cols)
     full = lines_of(a, cols[0][0], cols[1][1])
-    top = [e for s_, e in full if e < H * .13 and e - s_ > 50]   # thin rules/specks are not text
-    head = max(top) + 20 if top else 0
+    top = [(s_, e) for s_, e in full if e < H * .13 and e - s_ > 50]   # thin rules/specks are not text
+    head = 0
+    for s_, e in top:      # the running head is the first band (with a speck close above it); text may start high (p. 90)
+        if head and s_ - head > 20: break
+        head = e + 20
     frags = []
     for ci, (x0, x1) in enumerate(cols):
         lo = max(cols[ci - 1][1] + 25 if ci else 0, x0 - 140)   # look left for hanging heads, not into the other column
