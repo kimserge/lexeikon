@@ -38,7 +38,7 @@ ETYM = {'Pers.': 'fa', 'Ar.': 'ar', 'Arab.': 'ar', 'Heb.': 'he', 'Germ.': 'de', 
 
 def parse(path):
     blocks, cur = [], None
-    for ln in open(path, encoding='utf-8'):
+    for ln in (l.translate(LINEA) for l in open(path, encoding='utf-8')):
         ln = ln.rstrip('\n')
         if not ln.strip() or ln.startswith('#'):
             continue
@@ -70,6 +70,9 @@ def nodot(t):
     if w.lstrip('(').lower() in ABBR or re.fullmatch(r'[A-Za-z]', w) or re.fullmatch(r'(?:[a-z]\.)+[a-z]', w):
         return t
     return t[:-1]
+
+
+LINEA = str.maketrans({'\u0748': '\u0331', '\u0747': '\u0304'})   # linea occultans: straight line (below / above)
 
 
 def mark(s):
