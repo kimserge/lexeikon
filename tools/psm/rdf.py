@@ -93,6 +93,8 @@ def entry_ttl(e, index):
         F = iri(k, f'f{i}')
         t.append(f'  ontolex:otherForm {F} ;')
         ft = [f'{F} a ontolex:Form ;', f'  ontolex:writtenRep {lit(f["syr"], "syc")} ;']
+        if f.get('state'):
+            ft.append(f'  psm:state {lit(f["state"])} ;')
         if f['label']:
             ft.append(f'  psm:label {lit(f["label"])} ;')
             for p, v in FORM.get(f['label'], []):
@@ -132,6 +134,13 @@ def entry_ttl(e, index):
                 st.append(f'  psm:stemForm {lit(s["form"], "syc")} ;')
         for lb in s.get('labels', []):
             st.append(f'  psm:label {lit(lb)} ;')
+        for c_i, cx in enumerate(s.get('cx', []), 1):    # construction «with ܡܶܢ»: a sense of its own
+            C = iri(k, f'{sid}-c{c_i}')
+            t.append(f'  ontolex:sense {C} ;')
+            ct = [f'{C} a ontolex:LexicalSense ;', f'  skos:definition {lit(cx["en"], "en")} ;',
+                  f'  psm:construction {lit(cx["pattern"], "syc")} ;', f'  psm:constructionOf {S} ;']
+            ct += [f'  psm:governs {lit(g, "syc")} ;' for g in cx['governs']]
+            body.append(close(ct))
         for x in s['ex']:
             st.append(f'  lexicog:usageExample [ rdf:value {lit(x["syr"], "syc")}'
                       + (f' ; skos:definition {lit(x["en"], "en")}' if x['en'] else '') + ' ] ;')

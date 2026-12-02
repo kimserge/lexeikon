@@ -13,6 +13,8 @@ Source format (blocks separated by blank lines; '#' = comment):
   G <gloss>             general gloss (sense 0); may contain _labels_ and Syriac
   G#<stem> <text>       (spaces inside <stem> are NBSP: G#Act. part.) verbal stem or participle opening a new sense: G#Ethpe. ܐܶܫܬܐܶܠ to excuse oneself
   X <Syriac> | <English>   example / phrase with translation (under the last G)
+  C with <Syriac> | <English>   construction: the verb or noun with a preposition / object
+                        (tools/psm/constructions.py moves them out of the glosses)
   R <ref>               cross reference of the book (rt. ↗ X, see ↗ X, _Derivatives_ ↗ …); bottom of the card
   S <scan>              scan fragments: page:x0,y0,x1,y1;…  (thousandths of the page width; data/psm-scan/pNNNN.webp)
 
@@ -82,6 +84,13 @@ def struct(b):
             f = forms_of(rest)
             e['lemma'] = f[0]['syr'] if f else re.sub(r'^\d+\.', '', b['hw'])
             e['forms'] = f[1:]
+            # «ܐܒܕܳܢ, ܐܒܕܳܢܳܐ»: absolute and emphatic state of one noun (one card, two citation forms)
+            if f and len(f) > 1 and not f[1]['label']:
+                a, b2 = f[0]['syr'], f[1]['syr']
+                if b2.startswith(a) and SYR.cons(b2[len(a):]) == 'ܐ':
+                    e['states'] = {'abs': a, 'emph': b2}
+                    f[0]['state'], f[1]['state'] = 'absolute', 'emphatic'
+                    e['lemma'], e['forms'] = b2, [dict(f[0], label='abs.')] + f[2:]
         elif tag == 'P':
             lb = labels(rest)
             e['gender'] = [GENDER[x] for x in lb if x in GENDER]
@@ -105,6 +114,12 @@ def struct(b):
             if not e['senses']:
                 e['senses'].append({'n': '0', 'stem': '', 'form': '', 'def': [], 'labels': [], 'ex': []})
             e['senses'][-1]['ex'].append({'syr': syr.strip(), 'en': en.strip()})
+        elif tag == 'C':
+            pat, _, en = rest.partition(' | ')
+            if not e['senses']:
+                e['senses'].append({'n': '0', 'stem': '', 'form': '', 'def': [], 'labels': [], 'ex': []})
+            gov = SY.findall(pat)
+            e['senses'][-1].setdefault('cx', []).append({'pattern': plain(pat).strip(), 'governs': gov, 'en': en.strip()})
         elif tag == 'R':
             kind = (labels(rest) or ['see'])[0].rstrip(',')
             e['xrefs'].append({'kind': 'root' if kind == 'rt.' else kind,
@@ -136,6 +151,10 @@ def card(b):
         elif tag == 'X':
             syr, _, en = rest.partition(' | ')
             out.append(f'⁣{syr.strip()} ‘{en.strip()}’' if en else '⁣' + syr.strip())
+        elif tag == 'C':                # construction «with ܡܶܢ ‘to be deprived of’»: «with» grey, as a label
+            pat, _, en = rest.partition(' | ')
+            pat = re.sub(r'^([Ww]ith)\s+', '_\\1_ ', pat.strip())
+            out.append(f'⁣{mark(pat)} ‘{en.strip()}’')
     out += [mark(rest) for tag, rest in b['lines'] if tag == 'R']
     a, c = b['page']
     sc = ';'.join(x for tag, rest in b['lines'] if tag == 'S' for x in [rest])

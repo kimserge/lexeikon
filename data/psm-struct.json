@@ -248,11 +248,12 @@
    "2:158,106,524,204"
   ],
   "header": "ܐܰܒ, ܐܰܒܳܐ pl. ܐܰܒܳܗ̈ܶܐ and ܐܰܒܳܗ̈ܳܬܳܐ",
-  "lemma": "ܐܰܒ",
+  "lemma": "ܐܰܒܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܒܳܐ",
-    "label": ""
+    "syr": "ܐܰܒ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܒܳܗ̈ܶܐ",
@@ -263,6 +264,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܒ",
+   "emph": "ܐܰܒܳܐ"
+  },
   "gender": [],
   "pos": [],
   "labels": [
@@ -351,14 +356,22 @@
     "stem": "",
     "form": "",
     "def": [
-     ". to perish, come to nought, fall to decay; to be lost",
-     "with ܡܶܢ to be deprived of, miss, lose."
+     ". to perish, come to nought, fall to decay; to be lost"
     ],
     "labels": [],
     "ex": [
      {
       "syr": "ܡܶܐܒܰܕ ܬܶܐܒܕܽܘܢ ܐܰܢ̱ܬܽܘܢ",
       "en": "ye shall utterly perish"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "to be deprived of, miss, lose"
      }
     ]
    },
@@ -368,7 +381,7 @@
     "form": "",
     "def": [
      "lost, strayed, gone astray; perished, perishing",
-     "with ܡܶܢ deprived of, lacking; f. pl. lost things or property."
+     "f. pl. lost things or property."
     ],
     "labels": [
      "f. pl."
@@ -378,6 +391,15 @@
       "syr": "ܐܒܺܝܕ ܗܰܘܢܳܐ",
       "en": "distracted, out of his mind"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "deprived of, lacking"
+     }
     ]
    },
    {
@@ -385,10 +407,19 @@
     "stem": "Aph.",
     "form": "ܐܰܘܒܶܕ",
     "def": [
-     "to bring to nought, do away with, cause to cease; to lose, waste, destroy, slay: with ܡܶܢ to cast out or away."
+     "to bring to nought, do away with, cause to cease; to lose, waste, destroy, slay"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "to cast out or away"
+     }
+    ]
    }
   ],
   "xrefs": [
@@ -522,13 +553,18 @@
    "2:158,681,524,764"
   ],
   "header": "ܐܒܕܳܢ, ܐܒܕܳܢܳܐ",
-  "lemma": "ܐܒܕܳܢ",
+  "lemma": "ܐܒܕܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܒܕܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܒܕܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܐܒܕܳܢ",
+   "emph": "ܐܒܕܳܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -745,11 +781,12 @@
    "2:158,1015,524,1077"
   ],
   "header": "ܐܰܒܽܘܒ, ܐܰܒܽܘܒܳܐ pl. ܐܰܒܽܘ̈ܒܶܐ m. ܐܰܒܽܘܒܺܝܬܳܐ pl. ܐܰܒܽܘ̈ܒܝܳܬܳܐ",
-  "lemma": "ܐܰܒܽܘܒ",
+  "lemma": "ܐܰܒܽܘܒܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܒܽܘܒܳܐ",
-    "label": ""
+    "syr": "ܐܰܒܽܘܒ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܒܽܘ̈ܒܶܐ",
@@ -764,6 +801,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܒܽܘܒ",
+   "emph": "ܐܰܒܽܘܒܳܐ"
+  },
   "gender": [
    "feminine"
   ],
@@ -1495,10 +1536,19 @@
     "stem": "",
     "form": "",
     "def": [
-     "↗ ܒܐܫ; to do evil: with ܡܶܢ to be or do worse than."
+     "↗ ܒܐܫ; to do evil"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "to be or do worse than"
+     }
+    ]
    }
   ],
   "xrefs": [],
@@ -1652,11 +1702,12 @@
    "3:93,226,460,302"
   ],
   "header": "ܐܰܓܽܘܓ, ܐܰܓܽܘܓܳܐ or ܡܰܬܒܳܐ(?Lê) ܕܐܰܓܽܘܓܳܐ pl. ܐܰܓܽܘ̈ܓܶܐ",
-  "lemma": "ܐܰܓܽܘܓ",
+  "lemma": "ܐܰܓܽܘܓܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܓܽܘܓܳܐ",
-    "label": ""
+    "syr": "ܐܰܓܽܘܓ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܡܰܬܒܳܐ",
@@ -1671,6 +1722,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܓܽܘܓ",
+   "emph": "ܐܰܓܽܘܓܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -1727,17 +1782,22 @@
    "3:93,319,460,463"
   ],
   "header": "ܐܰܓܽܘܢ, ܐܰܓܽܘܢܳܐ pl. ܐܰܓܽܘ̈ܢܶܐ",
-  "lemma": "ܐܰܓܽܘܢ",
+  "lemma": "ܐܰܓܽܘܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܓܽܘܢܳܐ",
-    "label": ""
+    "syr": "ܐܰܓܽܘܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܓܽܘ̈ܢܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܓܽܘܢ",
+   "emph": "ܐܰܓܽܘܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -2235,13 +2295,21 @@
     "stem": "",
     "form": "",
     "def": [
-     "with Qushoi, Aphel of ↗ ܢܓܪ; to lengthen; to wait: with ܪܘܚܐ to be patient. ܐܰܓܰܪ with Rukokh, Pael of ↗ ܐܓܪ."
+     "with Qushoi, Aphel of ↗ ܢܓܪ; to lengthen; to wait"
     ],
     "labels": [
-     "Aphel of",
-     "Pael of"
+     "Aphel of"
     ],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܪܘܚܐ",
+      "governs": [
+       "ܪܘܚܐ"
+      ],
+      "en": "to be patient. ܐܰܓܰܪ with Rukokh, _Pael of_ ↗ ܐܓܪ"
+     }
+    ]
    }
   ],
   "xrefs": [],
@@ -2265,7 +2333,8 @@
     "stem": "",
     "form": "",
     "def": [
-     ". to hire: with ܒ of the wage: with ܥܰܠ against an enemy: with ܠ and a pers. pron. expresses personal advantage",
+     ". to hire: with ܒ of the wage",
+     "with ܠ and a pers. pron. expresses personal advantage",
      "to bribe"
     ],
     "labels": [],
@@ -2277,6 +2346,15 @@
      {
       "syr": "ܐܓܰܪ ܠܶܗ ܠܕܰܝܳܢܳܐ",
       "en": "he suborned the judge"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܥܰܠ",
+      "governs": [
+       "ܥܰܠ"
+      ],
+      "en": "against an enemy"
      }
     ]
    },
@@ -2545,10 +2623,19 @@
     "stem": "",
     "form": "",
     "def": [
-     "a letter, an epistle: with ܠܘܳܬ to."
+     "a letter, an epistle"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܠܘܳܬ",
+      "governs": [
+       "ܠܘܳܬ"
+      ],
+      "en": "to"
+     }
+    ]
    }
   ],
   "xrefs": [],
@@ -3524,11 +3611,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܰܕܫ, ܐܰܕܫܳܐ pl. ܐܰܕܫܺܝܢ, ܐܰܕ̈ܫܶܐ",
-  "lemma": "ܐܰܕܫ",
+  "lemma": "ܐܰܕܫܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܕܫܳܐ",
-    "label": ""
+    "syr": "ܐܰܕܫ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܕܫܺܝܢ",
@@ -3539,6 +3627,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܕܫ",
+   "emph": "ܐܰܕܫܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -3945,10 +4037,21 @@
     "stem": "Ethpa.",
     "form": "ܐܶܬܐܰܘܺܝ",
     "def": [
-     "to make alliance, join, agree, consent, conspire; to be reconciled; to be a follower of, belong to the party of; construed with ܥܰܡ of the person, or with ܠ of a party or side: with ܥܰܡ or ܥܰܡ ܚܕܳ̈ܕܶܐ together, to each other."
+     "to make alliance, join, agree, consent, conspire; to be reconciled; to be a follower of, belong to the party of; construed with ܥܰܡ of the person, or with ܠ of a party or side"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܥܰܡ or ܥܰܡ ܚܕܳ̈ܕܶܐ",
+      "governs": [
+       "ܥܰܡ",
+       "ܥܰܡ",
+       "ܚܕܳ̈ܕܶܐ"
+      ],
+      "en": "together, to each other"
+     }
+    ]
    }
   ],
   "xrefs": [
@@ -4638,17 +4741,22 @@
   ],
   "scan": [],
   "header": "ܐܽܘܚܕܳܢ, ܐܽܘܚܕܳܢܳܐ pl. ܐܽܘܚ̈ܕܳܢܶܐ",
-  "lemma": "ܐܽܘܚܕܳܢ",
+  "lemma": "ܐܽܘܚܕܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܽܘܚܕܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܽܘܚܕܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܽܘܚ̈ܕܳܢܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܽܘܚܕܳܢ",
+   "emph": "ܐܽܘܚܕܳܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -5363,13 +5471,18 @@
   ],
   "scan": [],
   "header": "ܐܽܘܟܦܳܢ, ܐܽܘܟܦܳܢܳܐ",
-  "lemma": "ܐܽܘܟܦܳܢ",
+  "lemma": "ܐܽܘܟܦܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܽܘܟܦܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܽܘܟܦܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܐܽܘܟܦܳܢ",
+   "emph": "ܐܽܘܟܦܳܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -5764,17 +5877,22 @@
    "6:150,689,517,957"
   ],
   "header": "ܐܽܘܠܨܳܢ, ܐܽܘܠܨܳܢܳܐ pl. ܐܽܘܠ̈ܨܳܢܶܐ",
-  "lemma": "ܐܽܘܠܨܳܢ",
+  "lemma": "ܐܽܘܠܨܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܽܘܠܨܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܽܘܠܨܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܽܘܠ̈ܨܳܢܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܽܘܠܨܳܢ",
+   "emph": "ܐܽܘܠܨܳܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -5902,13 +6020,18 @@
    "6:150,1032,517,1175"
   ],
   "header": "ܐܽܘܡܳܢ, ܐܽܘܡܳܢܳܐ",
-  "lemma": "ܐܽܘܡܳܢ",
+  "lemma": "ܐܽܘܡܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܽܘܡܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܽܘܡܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܐܽܘܡܳܢ",
+   "emph": "ܐܽܘܡܳܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -6253,13 +6376,18 @@
    "6:514,676,887,705"
   ],
   "header": "ܐܰܘܢ, ܐܰܘܢܳܐ",
-  "lemma": "ܐܰܘܢ",
+  "lemma": "ܐܰܘܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܘܢܳܐ",
-    "label": ""
+    "syr": "ܐܰܘܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܰܘܢ",
+   "emph": "ܐܰܘܢܳܐ"
+  }
  },
  {
   "hw": "2.ܐܘܢ",
@@ -7800,17 +7928,22 @@
    "8:152,156,518,235"
   ],
   "header": "ܐܽܘܪܚ, ܐܽܘܪܚܳܐ pl. ܐܽܘܪ̈ܚܳܬܳܐ",
-  "lemma": "ܐܽܘܪܚ",
+  "lemma": "ܐܽܘܪܚܳܐ",
   "forms": [
    {
-    "syr": "ܐܽܘܪܚܳܐ",
-    "label": ""
+    "syr": "ܐܽܘܪܚ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܽܘܪ̈ܚܳܬܳܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܽܘܪܚ",
+   "emph": "ܐܽܘܪܚܳܐ"
+  },
   "gender": [
    "feminine"
   ],
@@ -8100,13 +8233,18 @@
    "8:152,946,518,1045"
   ],
   "header": "ܐܽܘܪܥ, ܐܽܘܪܥܳܐ",
-  "lemma": "ܐܽܘܪܥ",
+  "lemma": "ܐܽܘܪܥܳܐ",
   "forms": [
    {
-    "syr": "ܐܽܘܪܥܳܐ",
-    "label": ""
+    "syr": "ܐܽܘܪܥ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܐܽܘܪܥ",
+   "emph": "ܐܽܘܪܥܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -9031,8 +9169,7 @@
      "With ܠ or ܠܘܳܬ of the place or action",
      "Used also of inanimate things; ships, letters, boundaries, rumours, &c.",
      "With ܒ",
-     "with ܒܳܬܰܪ to follow, metaph. to serve false gods, vanity, &c.",
-     "with ܠܘܳܬ or ܩܕܳܡ of the person, to go with, draw near; with ܥܰܠ to march against, assault, invade; with ܥܰܡ to go with, accompany any one; with ܩܕܳܡ to go before, precede.",
+     "with ܠܘܳܬ or ܩܕܳܡ of the person, to go with, draw near",
      "When directly preceding another verb ܐܶܙܰܠ signifies intention or command",
      "with the copula ܘ it expresses continuous action",
      "with ܠ or ܕ preceding the second verb, to be about to",
@@ -9045,7 +9182,6 @@
      "pres. part.",
      "past part.",
      "Opp.",
-     "metaph.",
      "Part. pres.",
      "part. pres. fem.",
      "subst."
@@ -9130,6 +9266,36 @@
      {
       "syr": "ܠܡܶܕܶܡ ܠܳܐ ܐܳܙܠܳܐ",
       "en": "it is good for nothing"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒܳܬܰܪ",
+      "governs": [
+       "ܒܳܬܰܪ"
+      ],
+      "en": "to follow, _metaph._ to serve false gods, vanity, &c"
+     },
+     {
+      "pattern": "with ܥܰܠ",
+      "governs": [
+       "ܥܰܠ"
+      ],
+      "en": "to march against, assault, invade"
+     },
+     {
+      "pattern": "with ܥܰܡ",
+      "governs": [
+       "ܥܰܡ"
+      ],
+      "en": "to go with, accompany any one"
+     },
+     {
+      "pattern": "with ܩܕܳܡ",
+      "governs": [
+       "ܩܕܳܡ"
+      ],
+      "en": "to go before, precede"
      }
     ]
    }
@@ -9370,20 +9536,19 @@
     "form": "",
     "def": [
      "(this participle is seldom used except with ܗ̱ܘܳܐ or a pronoun to express the present and imperfect tenses, ܐܚܺܝܕ takes its place elsewhere having an active besides passive sense); pass. part. ܐܚܺܝܕ, ܐܚܺܝܕܳܐ, m. ܐܚܺܝܕܬܳܐ f., pl. m. ܐܚܺܝܕܺܝܢ, ܐܚܺܝ̈ܕܶܐ, f. ܐܚܺܝ̈ܕܳܢ, ܐܚܺܝ̈ܕܳܬܳܐ.",
-     "a) to take, seize on, lay hold of, usually with ܠ but also with ܒ, see ܒܐܝܕܐ and other examples below; with ܥܰܡ to strive with; often metaph. of various passions, of pain, fire, &c.",
+     "a) to take, seize on, lay hold of, usually with ܠ but also with ܒ, see ܒܐܝܕܐ and other examples below",
+     "often metaph. of various passions, of pain, fire, &c.",
      "b) of inanimate things, e.g. of custom, heresy, peace, war, to obtain, prevail.",
      "c) to hold, contain, keep, possess, retain, comprehend",
      "d) to shut, shut up, close, fasten, keep closed, often with ܬܰܪܥܳܐ the door or gate and ellipt.",
      "metaph. with ܪܰܚܡܶܐ to restrain his compassion",
-     "With ܐܰܝܟ to behave like or as",
-     "with ܐܽܘܚܕܬܳܐ to propose an enigma, opp. ܫܪܳܐ, ܦܫܰܩ or ܦܰܫܶܩ to disclose, solve, declare it",
      "The second participle is used with an active besides its passive sense.",
      "Passive, held, grasped, fastened, barred, shut, esp. with ܬܰܪܥܳܐ",
      "besieged, closed, barren, sterile, retained, metaph. tangled, captured, e.g. ܒܛܽܘܥܝܳܝ in error",
      "Active",
      "a) taking, laying hold of, seizing, holding, bearing, hence",
-     "b) possessing, having, holding, i.e. having power over, governing, sometimes with ܫܽܘܠܛܳܢܳܐ; hence in the emph. state, subst. one in power, a ruler, noble, prince; and adj. powerful, honourable; with ܥܺܕܬܳܐ presiding over the church = being bishop, or patriarch; metaph. e.g. of peace, to rule, obtain, with ܒ of the place, with ܥܝܳܕܳܐ the custom holds or obtains, prevails; n. b. construction",
-     "with ܒܢܰܦܫܶܗ being master of or containing himself = being in his right senses.",
+     "b) possessing, having, holding, i.e. having power over, governing, sometimes with ܫܽܘܠܛܳܢܳܐ; hence in the emph. state, subst. one in power, a ruler, noble, prince; and adj. powerful, honourable",
+     "metaph. e.g. of peace, to rule, obtain, with ܒ of the place, with ܥܝܳܕܳܐ the custom holds or obtains, prevails; n. b. construction",
      "c) holding or adhering to the truth, a doctrine, opinion, mode of worship",
      "keeping or observing a feast, the law.",
      "d)"
@@ -9561,6 +9726,43 @@
       "syr": "ܬܶܫܡܶܫܬܳܐ",
       "en": "serving, being a minister"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܥܰܡ",
+      "governs": [
+       "ܥܰܡ"
+      ],
+      "en": "to strive with"
+     },
+     {
+      "pattern": "With ܐܰܝܟ",
+      "governs": [
+       "ܐܰܝܟ"
+      ],
+      "en": "to behave like or as"
+     },
+     {
+      "pattern": "with ܐܽܘܚܕܬܳܐ",
+      "governs": [
+       "ܐܽܘܚܕܬܳܐ"
+      ],
+      "en": "to propose an enigma, opp. ܫܪܳܐ, ܦܫܰܩ or ܦܰܫܶܩ to disclose, solve, declare it"
+     },
+     {
+      "pattern": "with ܥܺܕܬܳܐ",
+      "governs": [
+       "ܥܺܕܬܳܐ"
+      ],
+      "en": "presiding over the church = being bishop, or patriarch"
+     },
+     {
+      "pattern": "with ܒܢܰܦܫܶܗ",
+      "governs": [
+       "ܒܢܰܦܫܶܗ"
+      ],
+      "en": "being master of or containing himself = being in his right senses"
+     }
     ]
    },
    {
@@ -9569,10 +9771,10 @@
     "form": "ܐܶܬܬܚܶܕ",
     "def": [
      "for ܐܶܬܐܚܶܕ",
-     "a) to be seized, caught, taken, e.g. by lot, to be taken captive, taken possession of; with ܓܢܳܒܬܳܐ or ܓܢܳܒܽܘܬܳܐ to be caught or found stealing",
+     "a) to be seized, caught, taken, e.g. by lot, to be taken captive, taken possession of",
      "b) to be held, held captive",
-     "to be shut up, shut, closed, fastened, esp. with ܬܰܪܥܳܐ a door or gate; and of other places",
-     "with ܦܽܘܡܶܗ to be silent; with ܥܝܳܕܳܐ it is a custom, a custom prevails."
+     "to be shut up, shut, closed, fastened, esp.",
+     "and of other places"
     ],
     "labels": [],
     "ex": [
@@ -9619,6 +9821,37 @@
      {
       "syr": "ܥܺܕ̈ܳܬܳܐ ܐܶܬܬܚܶܕ̈ܝ",
       "en": "the churches were closed during the Decian persecution"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܓܢܳܒܬܳܐ or ܓܢܳܒܽܘܬܳܐ",
+      "governs": [
+       "ܓܢܳܒܬܳܐ",
+       "ܓܢܳܒܽܘܬܳܐ"
+      ],
+      "en": "to be caught or found stealing"
+     },
+     {
+      "pattern": "with ܬܰܪܥܳܐ",
+      "governs": [
+       "ܬܰܪܥܳܐ"
+      ],
+      "en": "a door or gate"
+     },
+     {
+      "pattern": "with ܦܽܘܡܶܗ",
+      "governs": [
+       "ܦܽܘܡܶܗ"
+      ],
+      "en": "to be silent"
+     },
+     {
+      "pattern": "with ܥܝܳܕܳܐ",
+      "governs": [
+       "ܥܝܳܕܳܐ"
+      ],
+      "en": "it is a custom, a custom prevails"
      }
     ]
    },
@@ -10030,11 +10263,12 @@
    "11:85,993,443,1137"
   ],
   "header": "ܐܰܚܺܝܢ, ܐܰܚܺܝܢܳܐ pl. ܐܰܚܺܝܢ̈ܶܐ, ܐܰܚܺܝܢܺܝܢ f.s. ܐܰܚܺܝܢܬܳܐ pl. ܐܰܚܺܝܢܳܬܳܐ, ܐܰܚܺܝܢܳܢ",
-  "lemma": "ܐܰܚܺܝܢ",
+  "lemma": "ܐܰܚܺܝܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܚܺܝܢܳܐ",
-    "label": ""
+    "syr": "ܐܰܚܺܝܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܚܺܝܢ̈ܶܐ",
@@ -10057,6 +10291,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܚܺܝܢ",
+   "emph": "ܐܰܚܺܝܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -10613,7 +10851,7 @@
     "stem": "",
     "form": "",
     "def": [
-     "other, another, the other, the next; with ܡܶܢ different"
+     "other, another, the other, the next"
     ],
     "labels": [],
     "ex": [
@@ -10633,6 +10871,15 @@
       "syr": "ܠܫܰܢ݈ܬܳܐ ܐܚܪܺܬܳܐ",
       "en": "the next or following year"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "different"
+     }
     ]
    }
   ],
@@ -10646,11 +10893,12 @@
   ],
   "scan": [],
   "header": "ܐܚܪܺܝܢ, ܐܚܪܺܝܢܳܐ f. ܐܚܪܺܬܳܐ pl. m. ܐܚܪܺܢܺܝܢ, ܐܚܪ̈ܢܶܐ f. ܐܚܪ̈ܢܳܢ, ܐܚܪ̈ܢܳܝܳܬܳܐ(?Lê)",
-  "lemma": "ܐܚܪܺܝܢ",
+  "lemma": "ܐܚܪܺܝܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܚܪܺܝܢܳܐ",
-    "label": ""
+    "syr": "ܐܚܪܺܝܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܚܪܺܬܳܐ",
@@ -10672,7 +10920,11 @@
     "syr": "ܐܚܪ̈ܢܳܝܳܬܳܐ",
     "label": "f."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܚܪܺܝܢ",
+   "emph": "ܐܚܪܺܝܢܳܐ"
+  }
  },
  {
   "hw": "1.ܐܚܪܢܐܝܬ",
@@ -10745,11 +10997,12 @@
   ],
   "scan": [],
   "header": "ܐܰܚܪܳܢ, ܐܰܚܪܳܢܳܐ,ܐܰܚܪܳܢܳܝܬܳܐ pl. m. ܐܰܚܪ̈ܳܢܶܐ, ܐܰܚܪ̈ܳܢܳܝܳܬܳܐ(?Lê)",
-  "lemma": "ܐܰܚܪܳܢ",
+  "lemma": "ܐܰܚܪܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܚܪܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܰܚܪܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܚܪܳܢܳܝܬܳܐ",
@@ -10763,7 +11016,11 @@
     "syr": "ܐܰܚܪ̈ܳܢܳܝܳܬܳܐ",
     "label": "pl. m."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܰܚܪܳܢ",
+   "emph": "ܐܰܚܪܳܢܳܐ"
+  }
  },
  {
   "hw": "2.ܐܚܪܢܐܝܬ",
@@ -11346,17 +11603,22 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܶܛܪܽܘܓ, ܐܶܛܪܽܘܓܳܐ pl. ܐܶܛܪܽܘ̈ܓܶܐ",
-  "lemma": "ܐܶܛܪܽܘܓ",
+  "lemma": "ܐܶܛܪܽܘܓܳܐ",
   "forms": [
    {
-    "syr": "ܐܶܛܪܽܘܓܳܐ",
-    "label": ""
+    "syr": "ܐܶܛܪܽܘܓ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܶܛܪܽܘ̈ܓܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܶܛܪܽܘܓ",
+   "emph": "ܐܶܛܪܽܘܓܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -11596,17 +11858,22 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܺܝܕܺܝܥ, ܐܺܝܕܺܝܥܳܐ, ܐܺܝܕܺܝܥܬܳܐ",
-  "lemma": "ܐܺܝܕܺܝܥ",
+  "lemma": "ܐܺܝܕܺܝܥܳܐ",
   "forms": [
    {
-    "syr": "ܐܺܝܕܺܝܥܳܐ",
-    "label": ""
+    "syr": "ܐܺܝܕܺܝܥ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܺܝܕܺܝܥܬܳܐ",
     "label": ""
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܺܝܕܺܝܥ",
+   "emph": "ܐܺܝܕܺܝܥܳܐ"
+  }
  },
  {
   "hw": "ܐܘܓ",
@@ -11666,13 +11933,18 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܺܝܘܳܢ, ܐܺܝܘܳܢܳܐ",
-  "lemma": "ܐܺܝܘܳܢ",
+  "lemma": "ܐܺܝܘܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܺܝܘܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܺܝܘܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܐܺܝܘܳܢ",
+   "emph": "ܐܺܝܘܳܢܳܐ"
+  },
   "gender": [],
   "pos": [],
   "labels": [
@@ -11879,13 +12151,18 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܝܙܪܘܬ or ܐܝܙܪܘܬܐ(?Lê)",
-  "lemma": "ܐܝܙܪܘܬ",
+  "lemma": "ܐܝܙܪܘܬܐ",
   "forms": [
    {
-    "syr": "ܐܝܙܪܘܬܐ",
-    "label": ""
+    "syr": "ܐܝܙܪܘܬ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܝܙܪܘܬ",
+   "emph": "ܐܝܙܪܘܬܐ"
+  }
  },
  {
   "hw": "1.ܐܝܚܝܕܝܐ",
@@ -12354,17 +12631,22 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܰܝܟܰܢ, ܐܰܝܟܰܢܳܐ, ܐܰܝܟܰܢ",
-  "lemma": "ܐܰܝܟܰܢ",
+  "lemma": "ܐܰܝܟܰܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܝܟܰܢܳܐ",
-    "label": ""
+    "syr": "ܐܰܝܟܰܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܝܟܰܢ",
     "label": ""
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܰܝܟܰܢ",
+   "emph": "ܐܰܝܟܰܢܳܐ"
+  }
  },
  {
   "hw": "3.ܐܝܟ",
@@ -12516,13 +12798,18 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܺܝܠ, ܐܺܝܠܳܐ",
-  "lemma": "ܐܺܝܠ",
+  "lemma": "ܐܺܝܠܳܐ",
   "forms": [
    {
-    "syr": "ܐܺܝܠܳܐ",
-    "label": ""
+    "syr": "ܐܺܝܠ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܐܺܝܠ",
+   "emph": "ܐܺܝܠܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -12760,11 +13047,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܺܝܠܳܢ, ܐܺܝܠܳܢܳܐ pl. ܐܺܝܠܳܢܺܝܢ, ܐܺܝܠܳܢ̈ܶܐ",
-  "lemma": "ܐܺܝܠܳܢ",
+  "lemma": "ܐܺܝܠܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܺܝܠܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܺܝܠܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܺܝܠܳܢܺܝܢ",
@@ -12775,6 +13063,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܺܝܠܳܢ",
+   "emph": "ܐܺܝܠܳܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -12988,17 +13280,22 @@
   ],
   "scan": [],
   "header": "ܐܺܝܡܳܡ, ܐܺܝܡܳܡܳܐ pl. ܐܺܝܡܳܡܺܝܢ",
-  "lemma": "ܐܺܝܡܳܡ",
+  "lemma": "ܐܺܝܡܳܡܳܐ",
   "forms": [
    {
-    "syr": "ܐܺܝܡܳܡܳܐ",
-    "label": ""
+    "syr": "ܐܺܝܡܳܡ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܺܝܡܳܡܺܝܢ",
     "label": "pl."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܺܝܡܳܡ",
+   "emph": "ܐܺܝܡܳܡܳܐ"
+  }
  },
  {
   "hw": "ܐܝܡܡܝܐ",
@@ -13602,7 +13899,6 @@
     "form": "",
     "def": [
      "a) honour, glory, magnificence",
-     "With ܥܒܰܕ or ܦܠܰܚ to do, show or pay honour",
      "b) observance, reverence, funeral pomp; worth.",
      "c) a mark of honour, an honorarium, fee, donation, gift, wedding present, household stuff, the margin of a book."
     ],
@@ -13619,6 +13915,16 @@
      {
       "syr": "ܐܶܬܩܰܒܰܠ ܒܺܐܝܩܳܪܳܐ",
       "en": "he was received with honour"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܥܒܰܕ or ܦܠܰܚ",
+      "governs": [
+       "ܥܒܰܕ",
+       "ܦܠܰܚ"
+      ],
+      "en": "to do, show or pay honour"
      }
     ]
    }
@@ -13987,7 +14293,7 @@
      "a) to have",
      "&c.; it is my part, office, duty; esp. with an infin.",
      "b) to be in existence, in life",
-     "with ܠܘܳܬ and pron. suff. to be with, to have, be found, be found guilty; with ܥܰܠ to be incumbent on, obligatory, expected from."
+     "with ܠܘܳܬ and pron. suff. to be with, to have, be found, be found guilty"
     ],
     "labels": [
      "c.",
@@ -14039,6 +14345,15 @@
      {
       "syr": "ܠܰܝܬ, ܠܰܝܬܰܝܗܽܘܢ",
       "en": "contr. they are not, they are dead"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܥܰܠ",
+      "governs": [
+       "ܥܰܠ"
+      ],
+      "en": "to be incumbent on, obligatory, expected from"
      }
     ]
    }
@@ -15083,12 +15398,11 @@
     "form": "",
     "def": [
      "= subst. an eater, hence a moth, bookworm, weevil, maggot, cheese-mite.",
-     "With ܒܶܣܪܳܐ to eat flesh, metaph. to be ferocious, to slay, butcher; ܛܰܝܒܽܘܬܳܐ to be ungrateful; ܠܰܚܡܳܐ to dine, sup, metaph. to be intimate",
+     "ܛܰܝܒܽܘܬܳܐ to be ungrateful; ܠܰܚܡܳܐ to dine, sup, metaph. to be intimate",
      "With ܒ of the cause"
     ],
     "labels": [
      "subst.",
-     "metaph.",
      "metaph."
     ],
     "ex": [
@@ -15111,6 +15425,15 @@
      {
       "syr": "ܐܶܟܰܠ ܩܰܪܨܶܐ ܕܟܰܪܡܳܐ",
       "en": "he reproached the vineyard (alluding to Isaiah v)"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܒܶܣܪܳܐ",
+      "governs": [
+       "ܒܶܣܪܳܐ"
+      ],
+      "en": "to eat flesh, _metaph._ to be ferocious, to slay, butcher"
      }
     ]
    },
@@ -15980,10 +16303,19 @@
     "stem": "",
     "form": "",
     "def": [
-     ". from the above, habitual. With ܗܰܘܢܳܐ it is variously explained as the mental power inherent in man apart from instruction or the faculty of acquiring habits of virtue."
+     ". from the above, habitual."
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "With ܗܰܘܢܳܐ",
+      "governs": [
+       "ܗܰܘܢܳܐ"
+      ],
+      "en": "it is variously explained as the mental power inherent in man apart from instruction or the faculty of acquiring habits of virtue"
+     }
+    ]
    }
   ],
   "xrefs": [],
@@ -16553,10 +16885,19 @@
     "stem": "",
     "form": "",
     "def": [
-     "wrath, lasting anger; a grudge; with ܢܛܰܪ to keep or nurse one's anger."
+     "wrath, lasting anger; a grudge"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܢܛܰܪ",
+      "governs": [
+       "ܢܛܰܪ"
+      ],
+      "en": "to keep or nurse one's anger"
+     }
+    ]
    }
   ],
   "xrefs": [],
@@ -16602,11 +16943,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܰܟܬܳܢ, ܐܰܟܬܳܢܳܐ pl. ܐܰܟܬܳܢܺܝܢ, ܐܰܟܬܳܢ̈ܶܐ",
-  "lemma": "ܐܰܟܬܳܢ",
+  "lemma": "ܐܰܟܬܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܟܬܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܰܟܬܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܟܬܳܢܺܝܢ",
@@ -16616,7 +16958,11 @@
     "syr": "ܐܰܟܬܳܢ̈ܶܐ",
     "label": "pl."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܰܟܬܳܢ",
+   "emph": "ܐܰܟܬܳܢܳܐ"
+  }
  },
  {
   "hw": "ܐܟܬܢܘܬܐ",
@@ -16706,7 +17052,7 @@
     "stem": "",
     "form": "",
     "def": [
-     "(mimetic; cf. ܝܰܠܶܠ and Eng. to howl) fut. ܢܶܐܠܶܐ, imper. ܐܶܠܺܝ, E-Syr. ܐܶܠܺܝ, act. part. ܐܳܠܶܐ, ܐܳܠܝܳܐ pl. ܐܳܠܶܝܢ, ܐܳܠ̈ܝܳܢ to mourn, lament with ܥܰܠ or ܠ of the pers. or thing lamented, with ܠ also of the pers. before whom"
+     "(mimetic; cf. ܝܰܠܶܠ and Eng. to howl) fut. ܢܶܐܠܶܐ, imper. ܐܶܠܺܝ, E-Syr. ܐܶܠܺܝ, act. part. ܐܳܠܶܐ, ܐܳܠܝܳܐ pl. ܐܳܠܶܝܢ, ܐܳܠ̈ܝܳܢ to mourn, lament with ܥܰܠ or ܠ of the pers. or thing lamented"
     ],
     "labels": [
      "fut.",
@@ -16727,6 +17073,15 @@
      {
       "syr": "ܟܰܕ ܐܳܠܶܝܢ ܠܐܰܚܺܝܢܰܝܗܽܘܢ",
       "en": "making moan for their kindred"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܠ",
+      "governs": [
+       "ܠ"
+      ],
+      "en": "also of the pers. before whom"
      }
     ]
    },
@@ -17125,11 +17480,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܰܠܳܗܳܝ, ܐܰܠܳܗܳܝܳܐ, ܐܰܠܳܗܳܝܬܳܐ pl. m. ܐܰܠܳܗܳܝ̈ܶܐ f. ܐܰܠܳܗܳܝ̈ܳܬܳܐ",
-  "lemma": "ܐܰܠܳܗܳܝ",
+  "lemma": "ܐܰܠܳܗܳܝܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܠܳܗܳܝܳܐ",
-    "label": ""
+    "syr": "ܐܰܠܳܗܳܝ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܠܳܗܳܝܬܳܐ",
@@ -17143,7 +17499,11 @@
     "syr": "ܐܰܠܳܗܳܝ̈ܳܬܳܐ",
     "label": "f."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܰܠܳܗܳܝ",
+   "emph": "ܐܰܠܳܗܳܝܳܐ"
+  }
  },
  {
   "hw": "ܐܠܗܬܐ",
@@ -18032,11 +18392,12 @@
    "18:156,934,525,1008"
   ],
   "header": "ܐܰܠܦ, ܐܰܠܦܳܐ pl. ܐܰܠܦ̈ܶܐ and ܐܰܠܦܺܝܢ",
-  "lemma": "ܐܰܠܦ",
+  "lemma": "ܐܰܠܦܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܠܦܳܐ",
-    "label": ""
+    "syr": "ܐܰܠܦ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܠܦ̈ܶܐ",
@@ -18047,6 +18408,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܠܦ",
+   "emph": "ܐܰܠܦܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -18448,17 +18813,22 @@
    "18:523,864,897,1033"
   ],
   "header": "ܐܳܠܨܳܝ, ܐܳܠܨܳܝܳܐ, ܐܳܠܨܳܝܬܳܐ",
-  "lemma": "ܐܳܠܨܳܝ",
+  "lemma": "ܐܳܠܨܳܝܳܐ",
   "forms": [
    {
-    "syr": "ܐܳܠܨܳܝܳܐ",
-    "label": ""
+    "syr": "ܐܳܠܨܳܝ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܳܠܨܳܝܬܳܐ",
     "label": ""
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܳܠܨܳܝ",
+   "emph": "ܐܳܠܨܳܝܳܐ"
+  }
  },
  {
   "hw": "ܐܡ",
@@ -18504,17 +18874,22 @@
    "18:523,1057,897,1196"
   ],
   "header": "ܐܶܡ, ܐܶܡܳܐ pl. ܐܶܡܗ̈ܳܬܳܐ",
-  "lemma": "ܐܶܡ",
+  "lemma": "ܐܶܡܳܐ",
   "forms": [
    {
-    "syr": "ܐܶܡܳܐ",
-    "label": ""
+    "syr": "ܐܶܡ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܶܡܗ̈ܳܬܳܐ",
     "label": "pl."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܶܡ",
+   "emph": "ܐܶܡܳܐ"
+  }
  },
  {
   "hw": "1.ܐܡܬܐ",
@@ -18695,7 +19070,7 @@
     "stem": "",
     "form": "",
     "def": [
-     "(root-meaning to reach, arrive at, be able, cf. ܡܛܳܐ); with ܡܶܢ to flee, escape"
+     "(root-meaning to reach, arrive at, be able, cf. ܡܛܳܐ)"
     ],
     "labels": [],
     "ex": [
@@ -18706,6 +19081,15 @@
      {
       "syr": "ܡܶܢ ܗܶܪܶܣܺܝܣ",
       "en": "from heresy"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "to flee, escape"
      }
     ]
    },
@@ -19621,7 +20005,7 @@
      "b) to frequent, go frequently to, with ܠ",
      "c) to remain, continue, with ܒ of the place, with ܠܘܳܬ or ܥܰܡ of a person",
      "II. denom. from ↗ ܐܽܘܡܳܢܳܐ, to do anything with art, carry out skilfully.",
-     "Paiel ܗܰܝܡܶܢ act. part. ܡܗܰܝܡܶܢ, ܡܗܰܝܡܢܳܐ, ܡܗܰܝܡܢܬܳܐ; pass. p. ܡܗܰܝܡܰܢ other forms same as act.; to believe, with ܒ to believe in",
+     "Paiel ܗܰܝܡܶܢ act. part. ܡܗܰܝܡܶܢ, ܡܗܰܝܡܢܳܐ, ܡܗܰܝܡܢܬܳܐ; pass. p. ܡܗܰܝܡܰܢ other forms same as act.; to believe",
      "to put faith in, have confidence in, trust, entrust, with pers. suff., ܒ or ܠ. Act. p. a believer, Christian",
      "pl. the faithful; pass. p. with ܠ or ܥܰܠ of the obj. to be trusted with, have charge of. Adj. faithful, trustworthy; sure, firm, enduring; entrusted, hence subst. a minister, steward, eunuch.",
      "Ethpaial ܐܶܬܗܰܝܡܰܢ",
@@ -19690,6 +20074,15 @@
      {
       "syr": "ܪܰܒܽܘܬܳܐ ܕܶܐܬܗܰܝܡܰܢܬܽܘܢ",
       "en": "the stewardship which is entrusted to you"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒ",
+      "governs": [
+       "ܒ"
+      ],
+      "en": "to believe in"
      }
     ]
    }
@@ -19914,9 +20307,9 @@
     "def": [
      "(in Ar. to command; cf. pass. part. used substantively) fut. ܢܺܐܡܰܪ 1 pers. ܐܺܡܰܪ, infin. ܠܡܺܐܡܰܪ, imper. ܐܶܡܰܪ, act. part. ܐܳܡܰܪ, ܐܳܡܪܳܐ, pass. part. ܐܡܺܝܪ, ܐܡܺܝܪܳܐ",
      "a) to say, speak, with ܠ of the pers. A quotation or oblique narration is introduced by ܕ",
-     "With ܒܰܝܢܳܬܗܽܘܢ, ܥܰܡ ܚܕܳ̈ܕܶܐ they said among themselves or to each other; ܠܘܳܬ to any one; ܡܶܢ to renounce, Germ. absagen; ܡܶܛܽܠ or ܥܰܠ to speak about; ܥܰܡ to or with any one.",
+     "ܠܘܳܬ to any one; ܡܶܢ to renounce, Germ. absagen; ܡܶܛܽܠ or ܥܰܠ to speak about; ܥܰܡ to or with any one.",
      "b) to tell, affirm, assert, intend; to intone, chant.",
-     "with ܕܺܝܢܳܐ to go to law; ܡܶܐܡܪܳܐ to preach; ܦܽܘܫܳܩܳܐ or ܬܽܘܪܓܳܡܳܐ to expound; ܡܶܢ ܩܕܳܡ to foretell, predict.",
+     "ܡܶܐܡܪܳܐ to preach; ܦܽܘܫܳܩܳܐ or ܬܽܘܪܓܳܡܳܐ to expound; ܡܶܢ ܩܕܳܡ to foretell, predict.",
      "c) ܐܶܡܰܪ often stands after verbs of sending, answering, writing, &c."
     ],
     "labels": [
@@ -19943,6 +20336,24 @@
       "syr": "ܫܰܕܰܪ ܐܶܡܰܪ or ܫܰܠܰܚ ܐܶܡܰܪ(?Lê)",
       "en": "he sent word"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܒܰܝܢܳܬܗܽܘܢ, ܥܰܡ ܚܕܳ̈ܕܶܐ",
+      "governs": [
+       "ܒܰܝܢܳܬܗܽܘܢ",
+       "ܥܰܡ",
+       "ܚܕܳ̈ܕܶܐ"
+      ],
+      "en": "they said among themselves or to each other"
+     },
+     {
+      "pattern": "with ܕܺܝܢܳܐ",
+      "governs": [
+       "ܕܺܝܢܳܐ"
+      ],
+      "en": "to go to law"
+     }
     ]
    },
    {
@@ -19951,7 +20362,7 @@
     "form": "",
     "def": [
      "said, mentioned, the above-named ellipt. for ܕܰܐܡܺܝܪ ܡܶܢ ܠܥܶܠ; composed, written",
-     "See ↗ ܐܡܺܝܪ. The infin. with ܠ is used for, that is to say, seeing that, to wit, namely, granted, doubtless"
+     "See ↗ ܐܡܺܝܪ. The infin."
     ],
     "labels": [],
     "ex": [
@@ -19966,6 +20377,15 @@
      {
       "syr": "ܒܚܕܳܐ ܠܡܺܐܡܰܪ",
       "en": "in a word"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܠ",
+      "governs": [
+       "ܠ"
+      ],
+      "en": "is used for, that is to say, seeing that, to wit, namely, granted, doubtless"
      }
     ]
    },
@@ -21452,11 +21872,12 @@
    "21:454,955,824,1006"
   ],
   "header": "ܐܰܢܦ, ܐܰܢܦܳܐ pl. ܐܰܦ̈ܶܐ, ܐܰܦܺܝܢ",
-  "lemma": "ܐܰܢܦ",
+  "lemma": "ܐܰܢܦܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܢܦܳܐ",
-    "label": ""
+    "syr": "ܐܰܢܦ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܦ̈ܶܐ",
@@ -21467,6 +21888,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܢܦ",
+   "emph": "ܐܰܢܦܳܐ"
+  },
   "gender": [
    "feminine"
   ],
@@ -21777,11 +22202,12 @@
    "22:149,158,529,301"
   ],
   "header": "ܐ̱ܢܳܫ, ܐ̱ܢܳܫܳܐ pl. ܐ̱ܢܳܫܺܝܢ, ܐ̱ܢܳܫ̈ܶܐ",
-  "lemma": "ܐ̱ܢܳܫ",
+  "lemma": "ܐ̱ܢܳܫܳܐ",
   "forms": [
    {
-    "syr": "ܐ̱ܢܳܫܳܐ",
-    "label": ""
+    "syr": "ܐ̱ܢܳܫ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐ̱ܢܳܫܺܝܢ",
@@ -21792,6 +22218,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐ̱ܢܳܫ",
+   "emph": "ܐ̱ܢܳܫܳܐ"
+  },
   "gender": [
    "commonGender"
   ],
@@ -22459,17 +22889,22 @@
    "22:526,213,899,246"
   ],
   "header": "ܐܰܣܽܘܛ, ܐܰܣܽܘܛܳܐ and ܐܰܣܽܘܛܳܘܣ",
-  "lemma": "ܐܰܣܽܘܛ",
+  "lemma": "ܐܰܣܽܘܛܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܣܽܘܛܳܐ",
-    "label": ""
+    "syr": "ܐܰܣܽܘܛ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܣܽܘܛܳܘܣ",
     "label": ""
    }
   ],
+  "states": {
+   "abs": "ܐܰܣܽܘܛ",
+   "emph": "ܐܰܣܽܘܛܳܐ"
+  },
   "gender": [],
   "pos": [],
   "labels": [],
@@ -24365,11 +24800,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܶܣܟܺܝܡ, ܐܶܣܟܺܝܡܳܐ or ܐܶܣܟܶܡ, ܐܶܣܟܶܡܳܐ pl. ܐܶܣܟܺܝܡܺܝܢ, ܐܶܣܟܺܝ̈ܡܶܐ",
-  "lemma": "ܐܶܣܟܺܝܡ",
+  "lemma": "ܐܶܣܟܺܝܡܳܐ",
   "forms": [
    {
-    "syr": "ܐܶܣܟܺܝܡܳܐ",
-    "label": ""
+    "syr": "ܐܶܣܟܺܝܡ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܶܣܟܶܡ",
@@ -24388,6 +24824,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܶܣܟܺܝܡ",
+   "emph": "ܐܶܣܟܺܝܡܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -24847,11 +25287,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܶܣܦܽܘܩܠܳܛܽܘܪ, ܐܶܣܦܽܘܩܠܳܛܽܘܪܳܐ pl. ܐܶܣܦܽܘܩܠܳܛܽܘܪܺܝܢ, ܐܶܣܦܽܘܩܠܳܛܽܘܪ̈ܶܐ",
-  "lemma": "ܐܶܣܦܽܘܩܠܳܛܽܘܪ",
+  "lemma": "ܐܶܣܦܽܘܩܠܳܛܽܘܪܳܐ",
   "forms": [
    {
-    "syr": "ܐܶܣܦܽܘܩܠܳܛܽܘܪܳܐ",
-    "label": ""
+    "syr": "ܐܶܣܦܽܘܩܠܳܛܽܘܪ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܶܣܦܽܘܩܠܳܛܽܘܪܺܝܢ",
@@ -24862,6 +25303,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܶܣܦܽܘܩܠܳܛܽܘܪ",
+   "emph": "ܐܶܣܦܽܘܩܠܳܛܽܘܪܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -25013,11 +25458,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܶܣܦܺܝܪ, ܐܶܣܦܺܝܪܳܐ and ܐܶܣܦܺܝܪ, ܐܶܣܦܺܝܪܳܐ, E-Syr. ܐܶܣܦܺܝܪܳܐ pl. ܐܶܣܦܺܝܪ̈ܶܐ",
-  "lemma": "ܐܶܣܦܺܝܪ",
+  "lemma": "ܐܶܣܦܺܝܪܳܐ",
   "forms": [
    {
-    "syr": "ܐܶܣܦܺܝܪܳܐ",
-    "label": ""
+    "syr": "ܐܶܣܦܺܝܪ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܶܣܦܺܝܪ",
@@ -25036,6 +25482,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܶܣܦܺܝܪ",
+   "emph": "ܐܶܣܦܺܝܪܳܐ"
+  },
   "gender": [
    "feminine"
   ],
@@ -25611,9 +26061,10 @@
     "def": [
      ".",
      "a) to bind, make fast, fasten, tie, append, annex; with ܒ of the bond or of that to which anything is fastened",
-     "to yoke oxen; with ܓܶܫܪܳܐ to form a bridge by lashing boats together.",
+     "to yoke oxen",
      "b) to bind prisoner, take into bondage, keep.",
-     "c) to bind on or up; with ܣܰܥܪܳܐ to bind up the hair, bind with a fillet; to gird, gird on, ܣܰܝܦܳܐ a sword, ܚܰܨ̈ܶܐ the loins, ܐܶܣܳܪܳܐ a girdle",
+     "c) to bind on or up",
+     "to gird, gird on, ܣܰܝܦܳܐ a sword, ܚܰܨ̈ܶܐ the loins, ܐܶܣܳܪܳܐ a girdle",
      "to bandage a wound.",
      "d) with ܐܶܣܳܪܳܐ or ܡܰܘܡܳܬܳܐ to bind with a bond or oath; to compel, conspire; to bind by magic arts",
      "opp. ܫܪܳܐ to bind and loose both in the simple sense and metaph., general metaph. sense to possess authority."
@@ -25643,6 +26094,22 @@
      {
       "syr": "ܐܣܰܪ ܡܶܐܣܰܪ",
       "en": "to bind closely, restrict within limits"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܓܶܫܪܳܐ",
+      "governs": [
+       "ܓܶܫܪܳܐ"
+      ],
+      "en": "to form a bridge by lashing boats together"
+     },
+     {
+      "pattern": "with ܣܰܥܪܳܐ",
+      "governs": [
+       "ܣܰܥܪܳܐ"
+      ],
+      "en": "to bind up the hair, bind with a fillet"
      }
     ]
    },
@@ -25692,7 +26159,7 @@
     "stem": "Ethpe.",
     "form": "ܐܶܬܐܣܶܪ",
     "def": [
-     "or ܐܶܬܬܣܶܪ imper. ܐܶܬܐܣܰܪ, with ܒ or ܡܶܢ to be bound",
+     "or ܐܶܬܬܣܶܪ imper. ܐܶܬܐܣܰܪ",
      "a) pass. to be fastened up, closed, attached",
      "to be ensnared, taken captive, imprisoned, ܒܪܰܓܬܳܐ by lust, ܒܪܶܚܡܬܳܐ by love; to be under penance; to be joined in marriage or copulation; to be kept apart from a wife by magic arts.",
      "b) refl. to gird oneself; to conspire."
@@ -25706,6 +26173,16 @@
      {
       "syr": "ܛܰܝܒܽܘܬܳܐ ܕܒܗܳܢܳܐ ܐܳܬܳܐ ܐܶܬܐܰܣܪܰܬ",
       "en": "the grace attached to this symbol or sign"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒ or ܡܶܢ",
+      "governs": [
+       "ܒ",
+       "ܡܶܢ"
+      ],
+      "en": "to be bound,"
      }
     ]
    }
@@ -25789,17 +26266,22 @@
    "25:94,114,462,570"
   ],
   "header": "ܐܰܣܳܪ, ܐܰܣܳܪܳܐ pl. ܐܰܣܳܪܺܝܢ",
-  "lemma": "ܐܰܣܳܪ",
+  "lemma": "ܐܰܣܳܪܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܣܳܪܳܐ",
-    "label": ""
+    "syr": "ܐܰܣܳܪ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܣܳܪܺܝܢ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܣܳܪ",
+   "emph": "ܐܰܣܳܪܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -25853,17 +26335,22 @@
    "25:94,570,462,738"
   ],
   "header": "ܐܶܣܳܪ, ܐܶܣܳܪܳܐ pl. ܐܶܣܳܪ̈ܶܐ",
-  "lemma": "ܐܶܣܳܪ",
+  "lemma": "ܐܶܣܳܪܳܐ",
   "forms": [
    {
-    "syr": "ܐܶܣܳܪܳܐ",
-    "label": ""
+    "syr": "ܐܶܣܳܪ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܶܣܳܪ̈ܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܶܣܳܪ",
+   "emph": "ܐܶܣܳܪܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -25906,17 +26393,22 @@
    "25:94,737,462,943"
   ],
   "header": "ܐܶܣܳܪ, ܐܶܣܳܪܳܐ pl. ܐܶܣܳܪ̈ܶܐ",
-  "lemma": "ܐܶܣܳܪ",
+  "lemma": "ܐܶܣܳܪܳܐ",
   "forms": [
    {
-    "syr": "ܐܶܣܳܪܳܐ",
-    "label": ""
+    "syr": "ܐܶܣܳܪ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܶܣܳܪ̈ܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܶܣܳܪ",
+   "emph": "ܐܶܣܳܪܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -25986,11 +26478,12 @@
    "25:94,967,462,1041"
   ],
   "header": "ܐܶܣܬܺܝܪ, ܐܶܣܬܺܝܪܳܐ and ܐܶܣܬܺܝܪ, ܐܶܣܬܺܝܪܳܐ pl. ܐܶܣܬܺܝܪ̈ܶܐ",
-  "lemma": "ܐܶܣܬܺܝܪ",
+  "lemma": "ܐܶܣܬܺܝܪܳܐ",
   "forms": [
    {
-    "syr": "ܐܶܣܬܺܝܪܳܐ",
-    "label": ""
+    "syr": "ܐܶܣܬܺܝܪ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܶܣܬܺܝܪ",
@@ -26005,6 +26498,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܶܣܬܺܝܪ",
+   "emph": "ܐܶܣܬܺܝܪܳܐ"
+  },
   "gender": [
    "feminine"
   ],
@@ -26084,17 +26581,22 @@
    "25:94,1089,462,1160"
   ],
   "header": "ܐܰܥܺܝܦ, ܐܰܥܺܝܦܳܐ, ܐܰܥܺܝܦܬܳܐ",
-  "lemma": "ܐܰܥܺܝܦ",
+  "lemma": "ܐܰܥܺܝܦܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܥܺܝܦܳܐ",
-    "label": ""
+    "syr": "ܐܰܥܺܝܦ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܥܺܝܦܬܳܐ",
     "label": ""
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܰܥܺܝܦ",
+   "emph": "ܐܰܥܺܝܦܳܐ"
+  }
  },
  {
   "hw": "ܐܥܝܦܐܝܬ",
@@ -26402,7 +26904,7 @@
      "with preps.",
      "With ܕ, before, in the presence",
      "with ܠ; ܠܰܐܦ̈ܰܝ towards, about, esp. in expressions of time and place",
-     "with ܠܽܘܩܒܰܠ before, in front, opposite to, openly, in sight of; with ܥܰܠ on the surface, upon, at; in front of, before; for, for the sake of, on account of"
+     "in front of, before; for, for the sake of, on account of"
     ],
     "labels": [
      "f."
@@ -26479,6 +26981,22 @@
      {
       "syr": "ܥܰܠ ܐܰܦ̈ܰܝ ܡܳܢܳܐ",
       "en": "for which cause, wherefore"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܠܽܘܩܒܰܠ",
+      "governs": [
+       "ܠܽܘܩܒܰܠ"
+      ],
+      "en": "before, in front, opposite to, openly, in sight of"
+     },
+     {
+      "pattern": "with ܥܰܠ",
+      "governs": [
+       "ܥܰܠ"
+      ],
+      "en": "on the surface, upon, at"
      }
     ]
    }
@@ -28105,7 +28623,7 @@
     "stem": "",
     "form": "",
     "def": [
-     "space, place, delay, cause, occasion, opportunity; with ܝܗܰܒ to give, allow"
+     "space, place, delay, cause, occasion, opportunity"
     ],
     "labels": [],
     "ex": [
@@ -28128,6 +28646,15 @@
      {
       "syr": "ܝܰܗܒ ܠܗܽܘܢ ܐܰܦܬܳܐ ܫܰܒܥܳܐ ܝܰܘܡܺܝܢ",
       "en": "granted them seven days' grace, delay"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܝܗܰܒ",
+      "governs": [
+       "ܝܗܰܒ"
+      ],
+      "en": "to give, allow"
      }
     ]
    }
@@ -28538,10 +29065,20 @@
     "stem": "",
     "form": "",
     "def": [
-     "to lighten a burden or load, make less heavy, take away, with ܡܶܢ from; to hasten; to think lightly of, despise."
+     "to lighten a burden or load, make less heavy, take away",
+     "to hasten; to think lightly of, despise."
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "from"
+     }
+    ]
    }
   ],
   "xrefs": [],
@@ -28629,11 +29166,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܰܩܠܺܝܕ, ܐܰܩܠܺܝܕܳܐ pl. ܐܰܩܠܺܝܕܺܝܢ, ܐܰܩܠܺܝ̈ܕܶܐ",
-  "lemma": "ܐܰܩܠܺܝܕ",
+  "lemma": "ܐܰܩܠܺܝܕܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܩܠܺܝܕܳܐ",
-    "label": ""
+    "syr": "ܐܰܩܠܺܝܕ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܩܠܺܝܕܺܝܢ",
@@ -28644,6 +29182,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܩܠܺܝܕ",
+   "emph": "ܐܰܩܠܺܝܕܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -29286,17 +29828,22 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܰܪܓܘܳܢ, ܐܰܪܓܘܳܢܳܐ pl. ܐܰܪܓܘܳܢ̈ܶܐ",
-  "lemma": "ܐܰܪܓܘܳܢ",
+  "lemma": "ܐܰܪܓܘܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܪܓܘܳܢܳܐ",
-    "label": ""
+    "syr": "ܐܰܪܓܘܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܪܓܘܳܢ̈ܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܪܓܘܳܢ",
+   "emph": "ܐܰܪܓܘܳܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -29427,11 +29974,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܐܰܪܓܺܝܓ, ܐܰܪܓܺܝܓܳܐ, ܐܰܪܓܺܝܓܬܳܐ = ܪܓܺܝܓ, ܪܓܺܝܓܳܐ",
-  "lemma": "ܐܰܪܓܺܝܓ",
+  "lemma": "ܐܰܪܓܺܝܓܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܪܓܺܝܓܳܐ",
-    "label": ""
+    "syr": "ܐܰܪܓܺܝܓ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܪܓܺܝܓܬܳܐ",
@@ -29446,6 +29994,10 @@
     "label": ""
    }
   ],
+  "states": {
+   "abs": "ܐܰܪܓܺܝܓ",
+   "emph": "ܐܰܪܓܺܝܓܳܐ"
+  },
   "gender": [],
   "pos": [],
   "labels": [
@@ -29855,13 +30407,18 @@
    "28:164,445,534,522"
   ],
   "header": "ܐܳܪܽܘܢ, ܐܳܪܽܘܢܳܐ",
-  "lemma": "ܐܳܪܽܘܢ",
+  "lemma": "ܐܳܪܽܘܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܳܪܽܘܢܳܐ",
-    "label": ""
+    "syr": "ܐܳܪܽܘܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܳܪܽܘܢ",
+   "emph": "ܐܳܪܽܘܢܳܐ"
+  }
  },
  {
   "hw": "ܐܘܪܥܘܬܐ",
@@ -30022,11 +30579,12 @@
    "28:164,688,534,1054"
   ],
   "header": "ܐ̱ܪܳܙ, ܐ̱ܪܳܙܳܐ pl. ܐ̱ܪ̈ܳܙܶܐ, W-Syr. ܪ̈ܳܙܶܐ",
-  "lemma": "ܐ̱ܪܳܙ",
+  "lemma": "ܐ̱ܪܳܙܳܐ",
   "forms": [
    {
-    "syr": "ܐ̱ܪܳܙܳܐ",
-    "label": ""
+    "syr": "ܐ̱ܪܳܙ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐ̱ܪ̈ܳܙܶܐ",
@@ -30037,6 +30595,10 @@
     "label": "W-Syr."
    }
   ],
+  "states": {
+   "abs": "ܐ̱ܪܳܙ",
+   "emph": "ܐ̱ܪܳܙܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -30364,17 +30926,22 @@
    "28:531,430,905,479"
   ],
   "header": "ܐܰܪܛܰܚܫܰܫܬ, ܐܰܪܛܰܚܫܰܫܬܳܐ or ܐܰܪܬܰܚܫܰܫܬ",
-  "lemma": "ܐܰܪܛܰܚܫܰܫܬ",
+  "lemma": "ܐܰܪܛܰܚܫܰܫܬܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܪܛܰܚܫܰܫܬܳܐ",
-    "label": ""
+    "syr": "ܐܰܪܛܰܚܫܰܫܬ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܪܬܰܚܫܰܫܬ",
     "label": ""
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܰܪܛܰܚܫܰܫܬ",
+   "emph": "ܐܰܪܛܰܚܫܰܫܬܳܐ"
+  }
  },
  {
   "hw": "ܐܪܛܝܩܐ",
@@ -31359,11 +31926,12 @@
    "29:453,167,824,195"
   ],
   "header": "ܐܰܪܟܺܝܕܝܰܩܽܘܢ, ܐܰܪܟܺܝܕܝܰܩܽܘܢܳܐ or ܐܰܪܟܺܝܕܝܰܩܽܘܢܳܐ pl. ܐܰܪܟܺܝܕܝܰܩܽܘܢ̈ܶܐ",
-  "lemma": "ܐܰܪܟܺܝܕܝܰܩܽܘܢ",
+  "lemma": "ܐܰܪܟܺܝܕܝܰܩܽܘܢܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܪܟܺܝܕܝܰܩܽܘܢܳܐ",
-    "label": ""
+    "syr": "ܐܰܪܟܺܝܕܝܰܩܽܘܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܐܰܪܟܺܝܕܝܰܩܽܘܢܳܐ",
@@ -31374,6 +31942,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܐܰܪܟܺܝܕܝܰܩܽܘܢ",
+   "emph": "ܐܰܪܟܺܝܕܝܰܩܽܘܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -33995,8 +34567,6 @@
     "def": [
      "to come, arrive, opp. ܐܶܙܰܠ to go.",
      "With preps. ܒ of the manner:",
-     "with ܒܳܬܰܪ to follow; with ܚܕܳܪ to surround.",
-     "With ܠ a) of place or result:",
      "b) with pers. pron. suff. has ethical force.",
      "With ܠܘܳܬ or ܨܶܝܕ of the pers.; with ܡܶܢ, from a place or pers.; with ܥܰܠ, to attack, invade; to befall, come upon, said of good or of evil; with ܩܕܳܡ, to go in front, precede, hence to make progress, prosper, succeed."
     ],
@@ -34074,6 +34644,29 @@
       "syr": "ܥܰܠ ܠܶܒܳܐ",
       "en": "to take to heart, grieve"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒܳܬܰܪ",
+      "governs": [
+       "ܒܳܬܰܪ"
+      ],
+      "en": "to follow"
+     },
+     {
+      "pattern": "with ܚܕܳܪ",
+      "governs": [
+       "ܚܕܳܪ"
+      ],
+      "en": "to surround"
+     },
+     {
+      "pattern": "With ܠ",
+      "governs": [
+       "ܠ"
+      ],
+      "en": "a) of place or result"
+     }
     ]
    },
    {
@@ -34082,7 +34675,8 @@
     "form": "",
     "def": [
      "",
-     "gram. W-Syr. ܕܐܳܬܶܐ the future, opp. ܕܩܳܐܶܡ the present and ܕܥܒܰܪ the past; fem. used impers. with ethical ܠ, to serve, be of use, advantage; with ܠܐܽܘܪܚܶܗ (?Lê) to prosper, succeed; Infin. = subst. advantage, profit."
+     "gram. W-Syr. ܕܐܳܬܶܐ the future, opp. ܕܩܳܐܶܡ the present and ܕܥܒܰܪ the past; fem. used impers. with ethical ܠ, to serve, be of use, advantage",
+     "Infin. = subst. advantage, profit."
     ],
     "labels": [
      "gram. W-Syr.",
@@ -34110,6 +34704,15 @@
       "syr": "ܠܳܐ ܡܺܐܬܳܐ ܐܺܝܬ ܒܗܽܘܢ ܡܶܕܶܡ",
       "en": "they are worthless"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܠܐܽܘܪܚܶܗ",
+      "governs": [
+       "ܠܐܽܘܪܚܶܗ"
+      ],
+      "en": "(?Lê) to prosper, succeed"
+     }
     ]
    },
    {
@@ -34127,7 +34730,7 @@
     "stem": "Aph.",
     "form": "ܐܰܝܬܺܝ",
     "def": [
-     "fut. ܢܰܝܬܶܐ, inf. ܠܡܰܝܬܳܝܽܘ, imper. ܐܰܝܬܳܐ, part. ܡܰܝܬܶܐ f. ܡܰܝܬܝܳܐ; to make come, with ܠ or acc. of the thing or person brought, with ܠ or ܠܘܳܬ of the pers. to whom it is brought; to summon, bring, have some one brought; to bring forward an argument, complaint, to allege, cite, quote. With ܒ, to bring into e.g. difficulties; with ܒܳܬܰܪ and ܕ of the person, to accuse; with ܥܰܠ to bring upon, inflict; with ܥܰܠ ܠܶܒܳܐ to bring to mind, take to heart = to notice, care; with ܬܰܢܝܳܐ, ܣܒܰܪܬܳܐ or ܫܶܒܪܳܐ (?Lê) to bring news, tell, relate, recount.",
+     "fut. ܢܰܝܬܶܐ, inf. ܠܡܰܝܬܳܝܽܘ, imper. ܐܰܝܬܳܐ, part. ܡܰܝܬܶܐ f. ܡܰܝܬܝܳܐ; to make come, with ܠ or acc. of the thing or person brought, with ܠ or ܠܘܳܬ of the pers. to whom it is brought; to summon, bring, have some one brought; to bring forward an argument, complaint, to allege, cite, quote. With ܒ, to bring into e.g. difficulties; with ܒܳܬܰܪ and ܕ of the person, to accuse",
      "Imper. used adverbially, thus, so:"
     ],
     "labels": [
@@ -34154,6 +34757,32 @@
      {
       "syr": "ܐܰܝܟ ܐܰܝܬܳܐ ܒܡܶܬܐܡܰܪ (?Lê)",
       "en": "so to speak, as we may say, thus for instance"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܥܰܠ",
+      "governs": [
+       "ܥܰܠ"
+      ],
+      "en": "to bring upon, inflict"
+     },
+     {
+      "pattern": "with ܥܰܠ ܠܶܒܳܐ",
+      "governs": [
+       "ܥܰܠ",
+       "ܠܶܒܳܐ"
+      ],
+      "en": "to bring to mind, take to heart = to notice, care"
+     },
+     {
+      "pattern": "with ܬܰܢܝܳܐ, ܣܒܰܪܬܳܐ or ܫܶܒܪܳܐ",
+      "governs": [
+       "ܬܰܢܝܳܐ",
+       "ܣܒܰܪܬܳܐ",
+       "ܫܶܒܪܳܐ"
+      ],
+      "en": "(?Lê) to bring news, tell, relate, recount"
      }
     ]
    },
@@ -34522,13 +35151,18 @@
    "32:513,629,884,680"
   ],
   "header": "ܐܰܬܺܝܪ, ܐܰܬܺܝܪܳܐ",
-  "lemma": "ܐܰܬܺܝܪ",
+  "lemma": "ܐܰܬܺܝܪܳܐ",
   "forms": [
    {
-    "syr": "ܐܰܬܺܝܪܳܐ",
-    "label": ""
+    "syr": "ܐܰܬܺܝܪ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܐܰܬܺܝܪ",
+   "emph": "ܐܰܬܺܝܪܳܐ"
+  }
  },
  {
   "hw": "ܐܬܝܪܝܐ",
@@ -35074,7 +35708,7 @@
      "a) the place = a special place; metaph. place, position, office.",
      "b) a region, district, country.",
      "c) indef. a or any place, ܐܰܬܰܪ ܕ or ܒܐܰܬܪܳܐ ܕ in the place where, wherever, where.",
-     "d) metaph. space, room, time, delay, opportunity; with ܝܰܗ݈ܒ to give way, place, time or opportunity, to yield, permit."
+     "d) metaph. space, room, time, delay, opportunity"
     ],
     "labels": [
      "metaph.",
@@ -35153,6 +35787,15 @@
      {
       "syr": "ܠܳܐ ܬܶܬܶܠ ܠܶܗ ܐܰܬܪܳܐ ܥܠܰܝ",
       "en": "do not let him get an advantage over me"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܝܰܗ݈ܒ",
+      "governs": [
+       "ܝܰܗ݈ܒ"
+      ],
+      "en": "to give way, place, time or opportunity, to yield, permit"
      }
     ]
    }
@@ -35765,12 +36408,21 @@
     "stem": "",
     "form": "",
     "def": [
-     "(root-meaning to thresh or tread out) to tread, find out or prepare a path, with ܐܽܘܪܚܳܐ or ܫܒܺܝܠܳܐ. Metaph. to practise, train, instruct, esp. with ܢܰܦ̮ܫܳܐ; with ܥܰܡ to dispute, debate."
+     "(root-meaning to thresh or tread out) to tread, find out or prepare a path, with ܐܽܘܪܚܳܐ or ܫܒܺܝܠܳܐ. Metaph. to practise, train, instruct, esp. with ܢܰܦ̮ܫܳܐ"
     ],
     "labels": [
      "Metaph."
     ],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܥܰܡ",
+      "governs": [
+       "ܥܰܡ"
+      ],
+      "en": "to dispute, debate"
+     }
+    ]
    },
    {
     "n": "Pass. part.",
@@ -35818,13 +36470,22 @@
     "stem": "Ethpa.",
     "form": "ܐܶܬܕܰܪܰܫ",
     "def": [
-     "to be open, trodden of a road; to be disputed, debated; to be exercised, trained, instructed, with ܩܪܳܒܳܐ to be expert in war"
+     "to be open, trodden of a road; to be disputed, debated; to be exercised, trained, instructed"
     ],
     "labels": [],
     "ex": [
      {
       "syr": "ܒܕܽܘܒܳܪܳܐ ܕܢܙܺܝܪܽܘܬܳܐ",
       "en": "in the ascetic life"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܩܪܳܒܳܐ",
+      "governs": [
+       "ܩܪܳܒܳܐ"
+      ],
+      "en": "to be expert in war"
      }
     ]
    }
@@ -35915,13 +36576,18 @@
   ],
   "scan": [],
   "header": "ܕܽܘܪܳܫ, ܕܽܘܪܳܫܳܐ",
-  "lemma": "ܕܽܘܪܳܫ",
+  "lemma": "ܕܽܘܪܳܫܳܐ",
   "forms": [
    {
-    "syr": "ܕܽܘܪܳܫܳܐ",
-    "label": ""
+    "syr": "ܕܽܘܪܳܫ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܕܽܘܪܳܫ",
+   "emph": "ܕܽܘܪܳܫܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -36727,7 +37393,7 @@
     "form": "ܐܶܬܗܰܓܺܝ",
     "def": [
      "to meditate",
-     "a) to plan or scheme with ܕ of the intention, with ܥܰܠ or ܠܘܳܬ against",
+     "a) to plan or scheme with ܕ of the intention",
      "b) to read syllable by syllable, study, brood over; gram. to vocalize."
     ],
     "labels": [
@@ -36741,6 +37407,16 @@
      {
       "syr": "ܡܳܪܽܘܕܽܘܬܳܐ ܐܶܬܗܰܓܺܝ ܠܽܘܩܒܠܶܗ",
       "en": "he plotted rebellion against him"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܥܰܠ or ܠܘܳܬ",
+      "governs": [
+       "ܥܰܠ",
+       "ܠܘܳܬ"
+      ],
+      "en": "against"
      }
     ]
    }
@@ -37495,13 +38171,23 @@
     "stem": "Ethpa.",
     "form": "ܐܶܬܗܰܕܺܝ",
     "def": [
-     "to be led, guided; with ܐܺܝܕܳܐ by the hand; to follow, with ܒ or ܒܳܬܰܪ"
+     "to be led, guided",
+     "to follow, with ܒ or ܒܳܬܰܪ"
     ],
     "labels": [],
     "ex": [
      {
       "syr": "ܒܝ ܢܶܬܗܰܕܶܐ",
       "en": "let him follow my example"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܐܺܝܕܳܐ",
+      "governs": [
+       "ܐܺܝܕܳܐ"
+      ],
+      "en": "by the hand"
      }
     ]
    }
@@ -37674,11 +38360,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܗܶܕܝܽܘܛ, ܗܶܕܝܽܘܛܳܐ m. ܗܶܕܝܽܘܛܺܝܬܳܐ pl. m. ܗܶܕܝܽܘܛܺܝܢ, ܗܶܕܝܽܘܛܶܐ f. ܗܶܕܝܽܘܛܝܳܬܳܐ",
-  "lemma": "ܗܶܕܝܽܘܛ",
+  "lemma": "ܗܶܕܝܽܘܛܳܐ",
   "forms": [
    {
-    "syr": "ܗܶܕܝܽܘܛܳܐ",
-    "label": ""
+    "syr": "ܗܶܕܝܽܘܛ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܶܕܝܽܘܛܺܝܬܳܐ",
@@ -37697,6 +38384,10 @@
     "label": "f."
    }
   ],
+  "states": {
+   "abs": "ܗܶܕܝܽܘܛ",
+   "emph": "ܗܶܕܝܽܘܛܳܐ"
+  },
   "gender": [
    "feminine"
   ],
@@ -38028,11 +38719,12 @@
   ],
   "scan": [],
   "header": "ܗܰܕܳܡ, ܗܰܕܳܡܳܐ pl. ܗܰܕ̈ܳܡܺܝܢ, ܗܰܕ̈ܳܡܶܐ",
-  "lemma": "ܗܰܕܳܡ",
+  "lemma": "ܗܰܕܳܡܳܐ",
   "forms": [
    {
-    "syr": "ܗܰܕܳܡܳܐ",
-    "label": ""
+    "syr": "ܗܰܕܳܡ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܰܕ̈ܳܡܺܝܢ",
@@ -38043,6 +38735,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܗܰܕܳܡ",
+   "emph": "ܗܰܕܳܡܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -38334,7 +39030,8 @@
      "he, she, it, they; him, her, it, them; he himself, she herself &c.; this, that, these, those",
      "ܗܽܘ ܕ, ܗܺܝ ܕ who, which; whoever, whatever, whosoever, whatsoever, some, some— or other, any one, some one, anything, something",
      "the pl. is found but less commonly. ܐܶܢܽܘܢ and ܐܶܢܶܝܢ are used after active verbs instead of the pronominal suffixes ܗܽܘܢ, ܗܶܝܢ = them. In poetry the first syllable is sometimes dropped for the sake of the metre, ܢܽܘܢ.",
-     "ܗܽܘ and ܗܺܝ are often pleonastic but with emphatic force, esp. with ܕܶܝܢ but; ܗܽܘ can stand with another pers. pron. of any number or gender",
+     "ܗܽܘ and ܗܺܝ are often pleonastic but with emphatic force, esp.",
+     "ܗܽܘ can stand with another pers. pron. of any number or gender",
      "When ܗܽܘ follows an ܐ the ܗ takes linea occultans and the ܘ forms the diphthong au, the ܶ of the ܐ being changed to ܰ West-Syr.; East-Syr. keeps ܶ; ܗ̱ܝ and ܝ form the diphthong oi; ܗ̱ܘ and ܘ eu, ܗ̱ܝ and ܝ ei",
      "ܗܺܝ and ܗܳܕܶܐ make ܗܳܕܶܐ ܗ̱ܝ E-Syr. but ܗܳܕܶܐ ܗ̱ܝ W-Syr.",
      "ܗܽܘ often serves as a copula, the ܗ quiescing and the ܘ or ܝ coalescing with the preceding consonant",
@@ -38428,6 +39125,15 @@
      {
       "syr": "ܪܰܒܳܐܝ",
       "en": "it is great"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܕܶܝܢ",
+      "governs": [
+       "ܕܶܝܢ"
+      ],
+      "en": "but"
      }
     ]
    }
@@ -38663,9 +39369,8 @@
     "form": "",
     "def": [
      "2 fem. ܬܶܗܘܶܝܢ, apoc. ܬܶܗܘܶܝܢ &c., inf. ܡܶܗܘܳܐ, imper. ܗܘܺܝ (the pret. is often used as an imperative esp. in the 2nd pers.), act. part. ܗܳܘܶܐ, ܗܳܘܝܳܐ, pass. part. ܗܘܶܐ, ܗܘܶܝܳܐ, ܗܘܶܝܬܳܐ, pl. m. ܗܘܶܝܢ, ܗܘܶܝܶܐ, f. ܗܘܝܳܢ",
-     "a) the substantive verb to be, to exist; to be, remain or live in a place esp. with adverbs of place; to be sold for with ܒ of the price; with ܠܘܳܬ to be with, follow; with ܚܠܳܦ to be instead of, succeed; with ܠ to have, possess; to be for, serve as, be held or considered; with ܠܰܐܢ݈ܬܬܳܐ to marry",
-     "with ܠܚܽܘܕ to be with, stay with",
-     "with ܥܰܡ to be for one or on his side.",
+     "a) the substantive verb to be, to exist; to be, remain or live in a place esp. with adverbs of place; to be sold for with ܒ of the price",
+     "to be for, serve as, be held or considered",
      "b) to begin to be, become, be made, done or wrought, to come to pass, happen; often in exclamations with pron. suffix",
      "The act. part. is used impersonally, it comes to pass, takes place &c.; when used with pron. 2 pers. pl. is generally contracted ܗܳܘܝܬܽܘܢ you are."
     ],
@@ -38703,6 +39408,50 @@
       "syr": "ܐܳܦܶܢ ܬܶܗܘܶܐ ܕ",
       "en": "even if it happens that"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܠܘܳܬ",
+      "governs": [
+       "ܠܘܳܬ"
+      ],
+      "en": "to be with, follow"
+     },
+     {
+      "pattern": "with ܚܠܳܦ",
+      "governs": [
+       "ܚܠܳܦ"
+      ],
+      "en": "to be instead of, succeed"
+     },
+     {
+      "pattern": "with ܠ",
+      "governs": [
+       "ܠ"
+      ],
+      "en": "to have, possess"
+     },
+     {
+      "pattern": "with ܠܰܐܢ݈ܬܬܳܐ",
+      "governs": [
+       "ܠܰܐܢ݈ܬܬܳܐ"
+      ],
+      "en": "to marry"
+     },
+     {
+      "pattern": "with ܠܚܽܘܕ",
+      "governs": [
+       "ܠܚܽܘܕ"
+      ],
+      "en": "to be with, stay with"
+     },
+     {
+      "pattern": "with ܥܰܡ",
+      "governs": [
+       "ܥܰܡ"
+      ],
+      "en": "to be for one or on his side"
+     }
     ]
    },
    {
@@ -38712,7 +39461,7 @@
     "def": [
      "made, created",
      "pl. beings, created things, Germ. Wesen, all things that are or that may be created; cf. ↗ ܗܘܳܝܳܐ.",
-     "c) as an auxiliary verb ܗ̱ܘܳܐ, with ܗ quiescent",
+     "c) as an auxiliary verb ܗ̱ܘܳܐ",
      "α) with the participle forms the imperfect tense",
      "β) with the pret. sometimes equals the aorist more generally the pluperfect",
      "d) after ܐܺܝܬ impersonal, there was, there were, Germ. es gab, es war; ܗܘܳܐ is used with a pl. as well as with the sing.; ܗܘܳܐ is often otiose",
@@ -38755,6 +39504,15 @@
      {
       "syr": "ܠܳܐ ܗ̱ܘܳܐ ܕ",
       "en": "not that"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܗ",
+      "governs": [
+       "ܗ"
+      ],
+      "en": "quiescent,"
      }
     ]
    },
@@ -39165,17 +39923,22 @@
   ],
   "scan": [],
   "header": "ܗܘܳܝ, ܗܘܳܝܳܐ pl. ܗܘ̈ܳܝܶܐ",
-  "lemma": "ܗܘܳܝ",
+  "lemma": "ܗܘܳܝܳܐ",
   "forms": [
    {
-    "syr": "ܗܘܳܝܳܐ",
-    "label": ""
+    "syr": "ܗܘܳܝ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܘ̈ܳܝܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܗܘܳܝ",
+   "emph": "ܗܘܳܝܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -39266,14 +40029,21 @@
     "n": "0",
     "stem": "",
     "form": "",
-    "def": [
-     "with ܡܶܢ whence is it?"
-    ],
+    "def": [],
     "labels": [],
     "ex": [
      {
       "syr": "ܡܶܢ ܗܰܘܪ ܕܟܡܺܝܪ ܐܰܢ݈ܬ",
       "en": "wherefore art thou sad?"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "whence is it?"
      }
     ]
    }
@@ -39462,12 +40232,21 @@
     "stem": "",
     "form": "",
     "def": [
-     "from ↗ ܗܽܘܠܳܐ. f. materiality; with ܠܳܐ immateriality."
+     "from ↗ ܗܽܘܠܳܐ. f. materiality"
     ],
     "labels": [
      "f."
     ],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܠܳܐ",
+      "governs": [
+       "ܠܳܐ"
+      ],
+      "en": "immateriality"
+     }
+    ]
    }
   ],
   "xrefs": [],
@@ -40035,11 +40814,12 @@
   ],
   "scan": [],
   "header": "ܗܽܘܦܳܟ, ܗܽܘܦܳܟܳܐ pl. ܗܽܘܦܳܟ̈ܺܝܢ, ܗܽܘܦܳܟ̈ܶܐ",
-  "lemma": "ܗܽܘܦܳܟ",
+  "lemma": "ܗܽܘܦܳܟܳܐ",
   "forms": [
    {
-    "syr": "ܗܽܘܦܳܟܳܐ",
-    "label": ""
+    "syr": "ܗܽܘܦܳܟ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܽܘܦܳܟ̈ܺܝܢ",
@@ -40050,6 +40830,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܗܽܘܦܳܟ",
+   "emph": "ܗܽܘܦܳܟܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -41173,13 +41957,18 @@
   "xrefs": [],
   "scan": [],
   "header": "ܗܳܟܰܢ, ܗܳܟܰܢܳܐ",
-  "lemma": "ܗܳܟܰܢ",
+  "lemma": "ܗܳܟܰܢܳܐ",
   "forms": [
    {
-    "syr": "ܗܳܟܰܢܳܐ",
-    "label": ""
+    "syr": "ܗܳܟܰܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܗܳܟܰܢ",
+   "emph": "ܗܳܟܰܢܳܐ"
+  }
  },
  {
   "hw": "ܗܟܣܘܪܝܐ",
@@ -41844,13 +42633,18 @@
   "xrefs": [],
   "scan": [],
   "header": "ܗܶܡܺܝܢ, ܗܶܡܺܝܢܳܐ",
-  "lemma": "ܗܶܡܺܝܢ",
+  "lemma": "ܗܶܡܺܝܢܳܐ",
   "forms": [
    {
-    "syr": "ܗܶܡܺܝܢܳܐ",
-    "label": ""
+    "syr": "ܗܶܡܺܝܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܗܶܡܺܝܢ",
+   "emph": "ܗܶܡܺܝܢܳܐ"
+  },
   "gender": [],
   "pos": [],
   "labels": [],
@@ -41883,17 +42677,22 @@
   "xrefs": [],
   "scan": [],
   "header": "ܗܶܡܝܳܢ, ܗܶܡܝܳܢܳܐ pl. ܗܶܡܝܳܢ̈ܶܐ",
-  "lemma": "ܗܶܡܝܳܢ",
+  "lemma": "ܗܶܡܝܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܗܶܡܝܳܢܳܐ",
-    "label": ""
+    "syr": "ܗܶܡܝܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܶܡܝܳܢ̈ܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܗܶܡܝܳܢ",
+   "emph": "ܗܶܡܝܳܢܳܐ"
+  },
   "gender": [],
   "pos": [],
   "labels": [
@@ -42042,11 +42841,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܗܰܡܝܳܢܺܝܟ, ܗܰܡܝܳܢܺܝܟܳܐ or ܗܰܡܝܰܟ pl. ܗܰܡܝܳܢܺܝܟ̈ܶܐ",
-  "lemma": "ܗܰܡܝܳܢܺܝܟ",
+  "lemma": "ܗܰܡܝܳܢܺܝܟܳܐ",
   "forms": [
    {
-    "syr": "ܗܰܡܝܳܢܺܝܟܳܐ",
-    "label": ""
+    "syr": "ܗܰܡܝܳܢܺܝܟ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܰܡܝܰܟ",
@@ -42057,6 +42857,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܗܰܡܝܳܢܺܝܟ",
+   "emph": "ܗܰܡܝܳܢܺܝܟܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -42180,11 +42984,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܗܳܢ, ܗܳܢܳܐ m. ܗܳܕ, ܗܳܕܶܐ f. ܗܳܠܶܝܢ",
-  "lemma": "ܗܳܢ",
+  "lemma": "ܗܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܗܳܢܳܐ",
-    "label": ""
+    "syr": "ܗܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܳܕ",
@@ -42199,6 +43004,10 @@
     "label": "f."
    }
   ],
+  "states": {
+   "abs": "ܗܳܢ",
+   "emph": "ܗܳܢܳܐ"
+  },
   "gender": [],
   "pos": [
    "demonstrativePronoun"
@@ -42596,11 +43405,12 @@
   ],
   "scan": [],
   "header": "ܗܰܢܺܝ, ܗܰܢܺܝܳܐ, ܗܰܢܺܝܐܳܐ pl. m. ܗܰܢܺܝ̈ܶܐ f. ܗܰܢܝܳܢ, ܗܰܢܝܳܬܳܐ",
-  "lemma": "ܗܰܢܺܝ",
+  "lemma": "ܗܰܢܺܝܳܐ",
   "forms": [
    {
-    "syr": "ܗܰܢܺܝܳܐ",
-    "label": ""
+    "syr": "ܗܰܢܺܝ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܰܢܺܝܐܳܐ",
@@ -42618,7 +43428,11 @@
     "syr": "ܗܰܢܝܳܬܳܐ",
     "label": "f."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܗܰܢܺܝ",
+   "emph": "ܗܰܢܺܝܳܐ"
+  }
  },
  {
   "hw": "ܗܢܝܘܬܐ",
@@ -42847,13 +43661,18 @@
   ],
   "scan": [],
   "header": "ܗܶܢܝܳܢ, ܗܶܢܝܳܢܳܐ",
-  "lemma": "ܗܶܢܝܳܢ",
+  "lemma": "ܗܶܢܝܳܢܳܐ",
   "forms": [
    {
-    "syr": "ܗܶܢܝܳܢܳܐ",
-    "label": ""
+    "syr": "ܗܶܢܝܳܢ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܗܶܢܝܳܢ",
+   "emph": "ܗܶܢܝܳܢܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -43230,9 +44049,8 @@
     "def": [
      ".",
      "a) to turn, change, move, return",
-     "with ܒ, ܒܡܰܘܡܳܬܳܐ—ܒܫܽܘܘܕܳܝܳܐ—ܒܡܶܠܬܳܐ to retract, break an oath, one’s word, a promise; with ܠ to return, give back, restore; metaph. to turn, be a pervert, convert",
-     "with ܠܒܶܣܬܪܳܐ to turn back or away; with ܡܶܢ to turn back or away from often fig.",
-     "with ܥܰܠ to change within, return to; to turn upon, attack.",
+     "metaph. to turn, be a pervert, convert",
+     "to turn upon, attack.",
      "b) with acc. or ܠ to overthrow, ruin.",
      "c) ܗܦܰܟ preceding another verb agreeing with it or with ܠ before the governed verb, has adverbial force, again",
      "Participial adj. changed, inverted, upside-down; perverted, perverse, contrary"
@@ -43294,6 +44112,46 @@
       "syr": "ܡܰܠܦܳܢܘ̈ܳܬܳܐ ܗܦܺܝܟ̈ܳܬܳܐ",
       "en": "perverted doctrines"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒ, ܒܡܰܘܡܳܬܳܐ—ܒܫܽܘܘܕܳܝܳܐ—ܒܡܶܠܬܳܐ",
+      "governs": [
+       "ܒ",
+       "ܒܡܰܘܡܳܬܳܐ",
+       "ܒܫܽܘܘܕܳܝܳܐ",
+       "ܒܡܶܠܬܳܐ"
+      ],
+      "en": "to retract, break an oath, one’s word, a promise"
+     },
+     {
+      "pattern": "with ܠ",
+      "governs": [
+       "ܠ"
+      ],
+      "en": "to return, give back, restore"
+     },
+     {
+      "pattern": "with ܠܒܶܣܬܪܳܐ",
+      "governs": [
+       "ܠܒܶܣܬܪܳܐ"
+      ],
+      "en": "to turn back or away"
+     },
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "to turn back or away from often fig"
+     },
+     {
+      "pattern": "with ܥܰܠ",
+      "governs": [
+       "ܥܰܠ"
+      ],
+      "en": "to change within, return to"
+     }
     ]
    },
    {
@@ -43331,10 +44189,26 @@
     "stem": "Pa.",
     "form": "ܗܰܦܶܟ",
     "def": [
-     "to turn, change, overthrow; with ܐܺܝܕܶܗ to stretch his hand out again, i.e. to lay hands on more, continue to seize; with ܡܶܠ̈ܶܐ to exchange words, converse."
+     "to turn, change, overthrow"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܐܺܝܕܶܗ",
+      "governs": [
+       "ܐܺܝܕܶܗ"
+      ],
+      "en": "to stretch his hand out again, i.e. to lay hands on more, continue to seize"
+     },
+     {
+      "pattern": "with ܡܶܠ̈ܶܐ",
+      "governs": [
+       "ܡܶܠ̈ܶܐ"
+      ],
+      "en": "to exchange words, converse"
+     }
+    ]
    },
    {
     "n": "Ethpa.",
@@ -43342,7 +44216,8 @@
     "form": "ܐܶܬܗܰܦܰܟ",
     "def": [
      "to turn with ܠܘܳܬ or ܡܶܢ of place and person; to turn about, back, round; to overturn; to go about, do, have to do, be occupied, employed, deal, live with ܒ of the place, occupation, or mode of life",
-     "also with ܒ to receive usury; with ܒܠܶܒܶܗ to turn over or revolve in his heart; with ܥܰܡ of the person, to have to do, hold converse or intercourse, be intimate with."
+     "also with ܒ to receive usury",
+     "with ܥܰܡ of the person, to have to do, hold converse or intercourse, be intimate with."
     ],
     "labels": [],
     "ex": [
@@ -43353,6 +44228,15 @@
      {
       "syr": "ܡܶܬܗܰܦܟܺܝܢܰܢ ܦܰܚܙܳܢܳܐܺܝܬ",
       "en": "we live loosely"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒܠܶܒܶܗ",
+      "governs": [
+       "ܒܠܶܒܶܗ"
+      ],
+      "en": "to turn over or revolve in his heart"
      }
     ]
    },
@@ -43367,10 +44251,19 @@
      "c) with ܠ or ܥܰܠ to turn oneself towards; to translate.",
      "d) to overthrow, upset, subvert.",
      "e) to bring, send or put back, to restore, return, cause to return.",
-     "f) esp. with ܦܶܬܓܳܡܳܐ to return answer, answer, retort with ܠܘܳܬ or ܥܰܠ, with ܫܽܘܐܳܠܳܐ he brought forward an objection in the form of a question, he retorted with a question."
+     "f) esp."
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܦܶܬܓܳܡܳܐ",
+      "governs": [
+       "ܦܶܬܓܳܡܳܐ"
+      ],
+      "en": "to return answer, answer, retort with ܠܘܳܬ or ܥܰܠ, with ܫܽܘܐܳܠܳܐ he brought forward an objection in the form of a question, he retorted with a question"
+     }
+    ]
    }
   ],
   "xrefs": [
@@ -43464,13 +44357,18 @@
   ],
   "scan": [],
   "header": "ܗܰܦܳܟ, ܗܰܦܳܟܳܐ",
-  "lemma": "ܗܰܦܳܟ",
+  "lemma": "ܗܰܦܳܟܳܐ",
   "forms": [
    {
-    "syr": "ܗܰܦܳܟܳܐ",
-    "label": ""
+    "syr": "ܗܰܦܳܟ",
+    "label": "abs.",
+    "state": "absolute"
    }
   ],
+  "states": {
+   "abs": "ܗܰܦܳܟ",
+   "emph": "ܗܰܦܳܟܳܐ"
+  },
   "gender": [],
   "pos": [
    "adjective"
@@ -43493,10 +44391,19 @@
     "stem": "",
     "form": "",
     "def": [
-     "inversion; with ܒ forms an adverbial expression, vice versa, on the contrary, in an opposite way, contrary to."
+     "inversion"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܒ",
+      "governs": [
+       "ܒ"
+      ],
+      "en": "forms an adverbial expression, vice versa, on the contrary, in an opposite way, contrary to"
+     }
+    ]
    }
   ],
   "xrefs": [
@@ -44120,14 +45027,24 @@
     "stem": "Aph.",
     "form": "ܐܰܗܰܪ",
     "def": [
-     "fut. ܢܰܗܰܪ or ܢܰܗܪܰܪ, part. ܡܰܗܰܪ or ܡܰܗܪܰܪ to do harm or hurt, molest, annoy, irritate, be at strife; with ܠܶܫܳܢܳܐ to whet the tongue. Also pass. to be hurt."
+     "fut. ܢܰܗܰܪ or ܢܰܗܪܰܪ, part. ܡܰܗܰܪ or ܡܰܗܪܰܪ to do harm or hurt, molest, annoy, irritate, be at strife",
+     "Also pass. to be hurt."
     ],
     "labels": [
      "fut.",
      "part.",
      "pass."
     ],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܠܶܫܳܢܳܐ",
+      "governs": [
+       "ܠܶܫܳܢܳܐ"
+      ],
+      "en": "to whet the tongue"
+     }
+    ]
    }
   ],
   "xrefs": [
@@ -44299,11 +45216,12 @@
   "xrefs": [],
   "scan": [],
   "header": "ܗܶܪܽܘܡ, ܗܶܪܽܘܡܳܐ pl. ܗܶܪܽܘܡܺܝܢ, ܗܶܪܽܘܡ̈ܶܐ",
-  "lemma": "ܗܶܪܽܘܡ",
+  "lemma": "ܗܶܪܽܘܡܳܐ",
   "forms": [
    {
-    "syr": "ܗܶܪܽܘܡܳܐ",
-    "label": ""
+    "syr": "ܗܶܪܽܘܡ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܗܶܪܽܘܡܺܝܢ",
@@ -44314,6 +45232,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܗܶܪܽܘܡ",
+   "emph": "ܗܶܪܽܘܡܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -44988,13 +45910,18 @@
   "xrefs": [],
   "scan": [],
   "header": "ܗܳܫ, ܗܳܫܳܐ",
-  "lemma": "ܗܳܫ",
+  "lemma": "ܗܳܫܳܐ",
   "forms": [
    {
-    "syr": "ܗܳܫܳܐ",
-    "label": ""
+    "syr": "ܗܳܫ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܗܳܫ",
+   "emph": "ܗܳܫܳܐ"
+  }
  },
  {
   "hw": "1.ܘ",
@@ -45485,13 +46412,18 @@
   "xrefs": [],
   "scan": [],
   "header": "ܘܳܝ, ܘܳܝܳܐ",
-  "lemma": "ܘܳܝ",
+  "lemma": "ܘܳܝܳܐ",
   "forms": [
    {
-    "syr": "ܘܳܝܳܐ",
-    "label": ""
+    "syr": "ܘܳܝ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܘܳܝ",
+   "emph": "ܘܳܝܳܐ"
+  }
  },
  {
   "hw": "ܘܝܠܐ",
@@ -45755,12 +46687,21 @@
     "stem": "",
     "form": "",
     "def": [
-     "from ܘܳܠܶܐ. adj. right, fitting, proper; with ܠܳܐ unworthy, unmeet, unseemly."
+     "from ܘܳܠܶܐ. adj. right, fitting, proper"
     ],
     "labels": [
      "adj."
     ],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܠܳܐ",
+      "governs": [
+       "ܠܳܐ"
+      ],
+      "en": "unworthy, unmeet, unseemly"
+     }
+    ]
    }
   ],
   "xrefs": [],
@@ -46013,10 +46954,8 @@
     "form": "",
     "def": [
      "a) an appointed time, signal or place",
-     "with ܝܰܗܒ donner rendez-vous, to agree to meet.",
      "b) something agreed upon or promised, an agreement, a pledge",
      "c) a place, space, term, boundary, approach",
-     "with ܒ or ܠ near, close by, towards",
      "ܘܰܥܕܳܐ ܕ or ܠܘܰܥܕܳܐ ܕ nearly, about"
     ],
     "labels": [],
@@ -46056,6 +46995,23 @@
      {
       "syr": "ܠܘܰܥܕܳܐ ܕܡܳܐܐ ܫܢܺܝ̈ܢ",
       "en": "about 100 years"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܝܰܗܒ",
+      "governs": [
+       "ܝܰܗܒ"
+      ],
+      "en": "donner rendez-vous, to agree to meet"
+     },
+     {
+      "pattern": "with ܒ or ܠ",
+      "governs": [
+       "ܒ",
+       "ܠ"
+      ],
+      "en": "near, close by, towards,"
      }
     ]
    }
@@ -46563,7 +47519,7 @@
     "stem": "",
     "form": "",
     "def": [
-     "counterfeit, forged as coin; metaph. false esp. of teaching, with ܠܳܐ guileless, unfeigned"
+     "counterfeit, forged as coin; metaph. false esp. of teaching"
     ],
     "labels": [
      "metaph."
@@ -46576,6 +47532,15 @@
      {
       "syr": "ܠܶܒܳܐ ܠܳܐ ܙܳܐܦܳܢܳܐ",
       "en": "a sincere heart"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܠܳܐ",
+      "governs": [
+       "ܠܳܐ"
+      ],
+      "en": "guileless, unfeigned,"
      }
     ]
    }
@@ -46716,10 +47681,19 @@
     "stem": "",
     "form": "",
     "def": [
-     "worthless, useless, dishonest, clandestine; with ܠܳܐ unfeigned, sincere."
+     "worthless, useless, dishonest, clandestine"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܠܳܐ",
+      "governs": [
+       "ܠܳܐ"
+      ],
+      "en": "unfeigned, sincere"
+     }
+    ]
    }
   ],
   "xrefs": [
@@ -46734,17 +47708,22 @@
    "109:98,865,475,956"
   ],
   "header": "ܙܳܐܦܳܢܳܝ, ܙܳܐܦܳܢܳܝܳܐ, ̈ܳܝܬܳܐ",
-  "lemma": "ܙܳܐܦܳܢܳܝ",
+  "lemma": "ܙܳܐܦܳܢܳܝܳܐ",
   "forms": [
    {
-    "syr": "ܙܳܐܦܳܢܳܝܳܐ",
-    "label": ""
+    "syr": "ܙܳܐܦܳܢܳܝ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "̈ܳܝܬܳܐ",
     "label": ""
    }
   ],
+  "states": {
+   "abs": "ܙܳܐܦܳܢܳܝ",
+   "emph": "ܙܳܐܦܳܢܳܝܳܐ"
+  },
   "gender": [],
   "pos": [
    "adjective"
@@ -47588,10 +48567,19 @@
     "stem": "",
     "form": "",
     "def": [
-     "in time, temporally; with ܠܳܐ not concerned with time, eternally."
+     "in time, temporally"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܠܳܐ",
+      "governs": [
+       "ܠܳܐ"
+      ],
+      "en": "not concerned with time, eternally"
+     }
+    ]
    }
   ],
   "xrefs": [
@@ -48112,11 +49100,12 @@
    "110:564,333,944,396"
   ],
   "header": "ܙܰܕܺܝܩ, ܙܰܕܺܝܩܳܐ, ܙܰܕܺܝܩܬܳܐ pl. m. ̈ܺܝܢ, ̈ܶܐ f. ̈ܳܢ, ̈ܳܬܳܐ",
-  "lemma": "ܙܰܕܺܝܩ",
+  "lemma": "ܙܰܕܺܝܩܳܐ",
   "forms": [
    {
-    "syr": "ܙܰܕܺܝܩܳܐ",
-    "label": ""
+    "syr": "ܙܰܕܺܝܩ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܙܰܕܺܝܩܬܳܐ",
@@ -48138,7 +49127,11 @@
     "syr": "̈ܳܬܳܐ",
     "label": "f."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܙܰܕܺܝܩ",
+   "emph": "ܙܰܕܺܝܩܳܐ"
+  }
  },
  {
   "hw": "ܙܕܝܩܐܝܬ",
@@ -49015,10 +50008,7 @@
     "form": "",
     "def": [
      "1) to be clear, transparent, bright",
-     "2) participial adj. ܙܗܺܝܪ, ܙܗܺܝܪܳܐ, ܙܗܺܝܪܬܳܐ safe, secure, sure, circumspect, prudent, vigilant",
-     "with ܠܳܐ imprudent, dangerous, unsafe",
-     "with ܒ careful of, intent upon, watchful over, attentive",
-     "with ܕܠܳܐ or ܕܥܒܳܕ (?Lê) taking heed, provident; with ܡܶܢ avoiding, keeping from"
+     "2) participial adj. ܙܗܺܝܪ, ܙܗܺܝܪܳܐ, ܙܗܺܝܪܬܳܐ safe, secure, sure, circumspect, prudent, vigilant"
     ],
     "labels": [],
     "ex": [
@@ -49057,6 +50047,37 @@
      {
       "syr": "ܐܰܝܢܳܐ ܕܙܗܺܝܪ ܡܶܢ ܛܰܢܦ̈ܽܘܬܳܐ",
       "en": "whoso keeps far from abominations"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܠܳܐ",
+      "governs": [
+       "ܠܳܐ"
+      ],
+      "en": "imprudent, dangerous, unsafe"
+     },
+     {
+      "pattern": "with ܒ",
+      "governs": [
+       "ܒ"
+      ],
+      "en": "careful of, intent upon, watchful over, attentive"
+     },
+     {
+      "pattern": "with ܕܠܳܐ or ܕܥܒܳܕ",
+      "governs": [
+       "ܕܠܳܐ",
+       "ܕܥܒܳܕ"
+      ],
+      "en": "(?Lê) taking heed, provident"
+     },
+     {
+      "pattern": "with ܡܶܢ",
+      "governs": [
+       "ܡܶܢ"
+      ],
+      "en": "avoiding, keeping from"
      }
     ]
    },
@@ -49487,7 +50508,7 @@
     "form": "",
     "def": [
      "a yoke",
-     "esp. with ܒܰܪ, ܒܢܰܝ̈ a yokefellow, companion, wife, equal, associate",
+     "esp.",
      "a pair, couple",
      "Also a change or suit of clothes consisting of an outer and an inner garment, a chariot for two horses, a couplet, distich of two ܦܬܓܡ̈ܐ (?Lê); an even number, a balance; gram. a conjugation; two even points."
     ],
@@ -49514,6 +50535,16 @@
      {
       "syr": "ܙܰܘܓܳܐ ܕܘܰܘ",
       "en": "double Waw"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒܰܪ, ܒܢܰܝ̈",
+      "governs": [
+       "ܒܰܪ",
+       "ܒܢܰܝ̈"
+      ],
+      "en": "a yokefellow, companion, wife, equal, associate"
      }
     ]
    }
@@ -50797,7 +51828,7 @@
     "stem": "",
     "form": "",
     "def": [
-     "a zone, girdle, belt; with ܫܪܳܐ to unbelt = degrade, disgrace"
+     "a zone, girdle, belt"
     ],
     "labels": [],
     "ex": [
@@ -50808,6 +51839,15 @@
      {
       "syr": "ܙܳܘܢܺܝ ܡܫܰܚܰܢܬܳܐ",
       "en": "the torrid zone"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܫܪܳܐ",
+      "governs": [
+       "ܫܪܳܐ"
+      ],
+      "en": "to unbelt = degrade, disgrace"
      }
     ]
    }
@@ -50957,8 +51997,7 @@
     "form": "ܐܶܬܬܙܺܝܥ",
     "def": [
      "",
-     "a) to be moved, agitated in mind or body, in a good or bad sense; to be shaken to and fro, disturbed, troubled; to toss to and fro in bed; with ܒܚܶܡܬܳܐ to be moved with anger",
-     "with ܥܰܠ to rise or be stirred up against.",
+     "a) to be moved, agitated in mind or body, in a good or bad sense; to be shaken to and fro, disturbed, troubled; to toss to and fro in bed",
      "b) to be moved, impelled ܒܚܽܘܒܳܐ by love, ܒܪܽܘܚܳܐ by the Spirit; to be moved, brought forward for discussion, debated, determined; gram. to be vocalized, pronounced with a vowel."
     ],
     "labels": [
@@ -50969,6 +52008,22 @@
       "syr": "ܐܶܬܬܙܺܝܥܰܬ ܐܰܪܥܳܐ",
       "en": "the earth quaked"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒܚܶܡܬܳܐ",
+      "governs": [
+       "ܒܚܶܡܬܳܐ"
+      ],
+      "en": "to be moved with anger"
+     },
+     {
+      "pattern": "with ܥܰܠ",
+      "governs": [
+       "ܥܰܠ"
+      ],
+      "en": "to rise or be stirred up against"
+     }
     ]
    },
    {
@@ -50976,7 +52031,8 @@
     "stem": "Aph.",
     "form": "ܐܰܙܺܝܥ",
     "def": [
-     "to move, set in motion, shake, affect, disturb, disquiet, terrify; to stir up, rouse, excite, instigate as ܪܕܽܘܦܝܳܐ persecution, ܪ̈ܰܚܡܶܐ mercy. With ܓܶܐܪܳܐ to let fly an arrow, fling a dart; with ܢܰܦܫܶܗ to affect himself; with ܡܶܠܬܳܐ to discourse, discuss; with ܩܰܛܺܝܓܳܪܽܘܬܳܐ to move an accusation = accuse, censure; with ܩܳܠܳܐ to sound, give forth sound; with ܡܪܳܕܳܐ to attack, charge; gram. to vocalize, give a vowel",
+     "to move, set in motion, shake, affect, disturb, disquiet, terrify; to stir up, rouse, excite, instigate as ܪܕܽܘܦܝܳܐ persecution, ܪ̈ܰܚܡܶܐ mercy.",
+     "gram. to vocalize, give a vowel",
      "Palpal ܙܰܥܙܰܥ to shake, to make to shake or tremble, to move or drive away",
      "Ethpalpal ܐܶܙܕܰܥܙܰܥ to be greatly moved, stirred or disturbed of animate or inanimate things; to struggle, jostle."
     ],
@@ -50993,6 +52049,50 @@
      {
       "syr": "ܝܽܘܠܦܳܢܳܐ ܡܙܰܥܙܥܳܐ",
       "en": "unstable, unreliable teaching"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܓܶܐܪܳܐ",
+      "governs": [
+       "ܓܶܐܪܳܐ"
+      ],
+      "en": "to let fly an arrow, fling a dart"
+     },
+     {
+      "pattern": "with ܢܰܦܫܶܗ",
+      "governs": [
+       "ܢܰܦܫܶܗ"
+      ],
+      "en": "to affect himself"
+     },
+     {
+      "pattern": "with ܡܶܠܬܳܐ",
+      "governs": [
+       "ܡܶܠܬܳܐ"
+      ],
+      "en": "to discourse, discuss"
+     },
+     {
+      "pattern": "with ܩܰܛܺܝܓܳܪܽܘܬܳܐ",
+      "governs": [
+       "ܩܰܛܺܝܓܳܪܽܘܬܳܐ"
+      ],
+      "en": "to move an accusation = accuse, censure"
+     },
+     {
+      "pattern": "with ܩܳܠܳܐ",
+      "governs": [
+       "ܩܳܠܳܐ"
+      ],
+      "en": "to sound, give forth sound"
+     },
+     {
+      "pattern": "with ܡܪܳܕܳܐ",
+      "governs": [
+       "ܡܪܳܕܳܐ"
+      ],
+      "en": "to attack, charge"
      }
     ]
    }
@@ -52041,13 +53141,23 @@
     "stem": "",
     "form": "",
     "def": [
-     "shining, brightness esp. with ܐܰܦ̈ܶܐ or ܦܰܪܨܽܘܦܳܐ brightness of countenance = cheerfulness"
+     "shining, brightness esp."
     ],
     "labels": [],
     "ex": [
      {
       "syr": "ܙܺܝܘܶܗ ܫܢܳܐ",
       "en": "his looks changed, his countenance fell"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܐܰܦ̈ܶܐ or ܦܰܪܨܽܘܦܳܐ",
+      "governs": [
+       "ܐܰܦ̈ܶܐ",
+       "ܦܰܪܨܽܘܦܳܐ"
+      ],
+      "en": "brightness of countenance = cheerfulness"
      }
     ]
    }
@@ -52105,13 +53215,18 @@
    "114:526,1197,906,1257"
   ],
   "header": "ܙܺܝܘܰܓ, ܙܺܝܘܰܓܳܐ",
-  "lemma": "ܙܺܝܘܰܓ",
+  "lemma": "ܙܺܝܘܰܓܳܐ",
   "forms": [
    {
-    "syr": "ܙܺܝܘܰܓܳܐ",
-    "label": ""
+    "syr": "ܙܺܝܘܰܓ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܙܺܝܘܰܓ",
+   "emph": "ܙܺܝܘܰܓܳܐ"
+  }
  },
  {
   "hw": "ܙܝܘܢܐ",
@@ -52337,13 +53452,18 @@
    "115:107,390,484,454"
   ],
   "header": "ܙܰܝܺܝܥ, ܙܰܝܺܝܥܳܐ",
-  "lemma": "ܙܰܝܺܝܥ",
+  "lemma": "ܙܰܝܺܝܥܳܐ",
   "forms": [
    {
-    "syr": "ܙܰܝܺܝܥܳܐ",
-    "label": ""
+    "syr": "ܙܰܝܺܝܥ",
+    "label": "abs.",
+    "state": "absolute"
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܙܰܝܺܝܥ",
+   "emph": "ܙܰܝܺܝܥܳܐ"
+  }
  },
  {
   "hw": "ܙܝܡܝܐ",
@@ -53258,11 +54378,12 @@
    "116:162,103,540,196"
   ],
   "header": "ܙܰܟܳܝ, ܙܰܟܳܝܳܐ pl. ܙܰܟܳܝ̈ܶܐ, ܙܰܟܳܝܺܝܢ",
-  "lemma": "ܙܰܟܳܝ",
+  "lemma": "ܙܰܟܳܝܳܐ",
   "forms": [
    {
-    "syr": "ܙܰܟܳܝܳܐ",
-    "label": ""
+    "syr": "ܙܰܟܳܝ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܙܰܟܳܝ̈ܶܐ",
@@ -53272,7 +54393,11 @@
     "syr": "ܙܰܟܳܝܺܝܢ",
     "label": "pl."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܙܰܟܳܝ",
+   "emph": "ܙܰܟܳܝܳܐ"
+  }
  },
  {
   "hw": "ܙܟܝܘܬܐ",
@@ -53722,7 +54847,8 @@
     "stem": "",
     "form": "",
     "def": [
-     "to pour out, shed or cast abroad; to sprinkle, bedew, moisten with ܠ of the accusative and with ܒ, e.g. ܒܕܡܳܐ with blood, ܒܕܶܡ̈ܥܶܐ with tears, ܒܫܰܠܗܶܒܺܝܬܳܐ to envelop in flame. With ܚܡܳܐ (?Lê) to grieve, to pain, with ܣܰܡ̈ܡܳܢܶܐ to apply medicine or salve, with ܚܶܣ̈ܕܶܐ (?Lê) to blame, with ܒܶܗܬ̈ܬܳܐ (?Lê) to cast shame, insult, with ܪܽܘܩܳܐ to spit. Particip. adj. sprinkled, scattered, covered with"
+     "to pour out, shed or cast abroad; to sprinkle, bedew, moisten with ܠ of the accusative and with ܒ, e.g. ܒܕܡܳܐ with blood, ܒܕܶܡ̈ܥܶܐ with tears, ܒܫܰܠܗܶܒܺܝܬܳܐ to envelop in flame.",
+     "Particip. adj. sprinkled, scattered, covered with"
     ],
     "labels": [
      "Particip. adj."
@@ -53735,6 +54861,15 @@
      {
       "syr": "ܙܠܺܝܚܺܝܢ ܒܒܶܣ̈ܡܶܐ (?Lê)",
       "en": "perfumed dwellings"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܚܡܳܐ",
+      "governs": [
+       "ܚܡܳܐ"
+      ],
+      "en": "(?Lê) to grieve, to pain, with ܣܰܡ̈ܡܳܢܶܐ to apply medicine or salve, with ܚܶܣ̈ܕܶܐ (?Lê) to blame, with ܒܶܗܬ̈ܬܳܐ (?Lê) to cast shame, insult, with ܪܽܘܩܳܐ to spit"
      }
     ]
    },
@@ -54896,17 +56031,22 @@
    "117:490,489,873,575"
   ],
   "header": "ܙܡܺܝܢ, ܙܡܺܝܢܳܐ, ܙܡܺܝܢܬܳܐ",
-  "lemma": "ܙܡܺܝܢ",
+  "lemma": "ܙܡܺܝܢܳܐ",
   "forms": [
    {
-    "syr": "ܙܡܺܝܢܳܐ",
-    "label": ""
+    "syr": "ܙܡܺܝܢ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܙܡܺܝܢܬܳܐ",
     "label": ""
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܙܡܺܝܢ",
+   "emph": "ܙܡܺܝܢܳܐ"
+  }
  },
  {
   "hw": "ܙܡܝܪܬܐ",
@@ -55610,17 +56750,22 @@
    "118:148,1035,528,1101"
   ],
   "header": "ܙܰܢܒܺܝܠ, ܙܰܢܒܺܝܠܳܐ pl. ̈ܶܐ",
-  "lemma": "ܙܰܢܒܺܝܠ",
+  "lemma": "ܙܰܢܒܺܝܠܳܐ",
   "forms": [
    {
-    "syr": "ܙܰܢܒܺܝܠܳܐ",
-    "label": ""
+    "syr": "ܙܰܢܒܺܝܠ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "̈ܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܙܰܢܒܺܝܠ",
+   "emph": "ܙܰܢܒܺܝܠܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -55775,11 +56920,12 @@
    "118:148,1196,528,1258"
   ],
   "header": "ܙܰܢܳܝ, ܙܰܢܳܝܳܐ f. ܙܰܢܳܝܬܳܐ or ܙܰܢܝܳܬܳܐ (?Lê) pl. m. ܙܰܢܳܝ̈ܶܐ f. ܙܰܢܳܝ̈ܳܬܳܐ",
-  "lemma": "ܙܰܢܳܝ",
+  "lemma": "ܙܰܢܳܝܳܐ",
   "forms": [
    {
-    "syr": "ܙܰܢܳܝܳܐ",
-    "label": ""
+    "syr": "ܙܰܢܳܝ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܙܰܢܳܝܬܳܐ",
@@ -55797,7 +56943,11 @@
     "syr": "ܙܰܢܳܝ̈ܳܬܳܐ",
     "label": "f."
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܙܰܢܳܝ",
+   "emph": "ܙܰܢܳܝܳܐ"
+  }
  },
  {
   "hw": "ܙܢܝܘܬܐ",
@@ -56151,11 +57301,12 @@
    "118:538,529,917,855"
   ],
   "header": "ܙܥܽܘܪ, ܙܥܽܘܪܳܐ pl. ܙܥܽܘܪܺܝܢ, ܙܥܽܘܪ̈ܶܐ",
-  "lemma": "ܙܥܽܘܪ",
+  "lemma": "ܙܥܽܘܪܳܐ",
   "forms": [
    {
-    "syr": "ܙܥܽܘܪܳܐ",
-    "label": ""
+    "syr": "ܙܥܽܘܪ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܙܥܽܘܪܺܝܢ",
@@ -56166,6 +57317,10 @@
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܙܥܽܘܪ",
+   "emph": "ܙܥܽܘܪܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -57372,9 +58527,7 @@
     "def": [
      "and with prosthetic Aleph ܐܶܫܺܝܠ &c.",
      "a) to ask, entreat; to beg, borrow",
-     "with ܫܶܐܠܬܳܐ to make a request; with ܒܰܩܛܝܪܳܐ to extort.",
-     "b) to inquire, interrogate; with ܫܠܳܡܳܐ or ܒܰܫܠܳܡܳܐ to inquire after the health, salute",
-     "With ܒܢܰܓ̈ܕܶܐ to examine by torture.",
+     "b) to inquire, interrogate",
      "c) to ask counsel, consult with ܒ or ܠ",
      "Pass. part. borrowed, pretended, assumed, putative, reputed; in a secondary sense, tropical",
      "ܒܰܐܦ̈ܐ ܫ̄ or ܒܰܫܐܺܝܠܽܘܬܳܐ in pretence, feignedly; gram. ܡܶܬܚܰܫܚܳܢܽܘܬܳܐ (?Lê) ܫܐܺܝܠܬܳܐ secondary or tropical use."
@@ -57427,6 +58580,37 @@
       "syr": "ܚܰܝ̈ܶܐ ܫܐܺܝ̈ܠܶܐ ܘܥܒܽܘܪ̈ܐ (?Lê)",
       "en": "unreal and fleeting life"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܫܶܐܠܬܳܐ",
+      "governs": [
+       "ܫܶܐܠܬܳܐ"
+      ],
+      "en": "to make a request"
+     },
+     {
+      "pattern": "with ܒܰܩܛܝܪܳܐ",
+      "governs": [
+       "ܒܰܩܛܝܪܳܐ"
+      ],
+      "en": "to extort"
+     },
+     {
+      "pattern": "with ܫܠܳܡܳܐ or ܒܰܫܠܳܡܳܐ",
+      "governs": [
+       "ܫܠܳܡܳܐ",
+       "ܒܰܫܠܳܡܳܐ"
+      ],
+      "en": "to inquire after the health, salute"
+     },
+     {
+      "pattern": "With ܒܢܰܓ̈ܕܶܐ",
+      "governs": [
+       "ܒܢܰܓ̈ܕܶܐ"
+      ],
+      "en": "to examine by torture"
+     }
     ]
    },
    {
@@ -57435,7 +58619,6 @@
     "form": "ܐܶܫܬܐܶܠ",
     "def": [
      "imper. W-Syr. ܐܶܫܬܰܐ̱ܠ to excuse oneself, to decline; to eschew, abstain from; to resign; with ܡܶܢ",
-     "With ܡܶܢ ܡܰܐܟܽܘܠܬܳܐ—ܡܶܢ ܙܽܘܘܳܓܳܐ to abstain from food, from marriage",
      "Legal to refuse to receive a purchase, to disallow, cancel."
     ],
     "labels": [
@@ -57467,6 +58650,18 @@
       "syr": "ܡܶܢ ܦܰܛܪܺܝܰܪܟܽܘܬܳܐ",
       "en": "to resign the office of Patriarch"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܡܶܢ ܡܰܐܟܽܘܠܬܳܐ—ܡܶܢ ܙܽܘܘܳܓܳܐ",
+      "governs": [
+       "ܡܶܢ",
+       "ܡܰܐܟܽܘܠܬܳܐ",
+       "ܡܶܢ",
+       "ܙܽܘܘܳܓܳܐ"
+      ],
+      "en": "to abstain from food, from marriage"
+     }
     ]
    },
    {
@@ -57476,7 +58671,6 @@
     "def": [
      "sometimes with Yudh inserted before ܠ.",
      "a) to ask questions, to inquire, question with ܠ or acc. of the pers., with ܥܰܠ for, about or concerning",
-     "With ܫܽܘܐ̈ܠܐ (?Lê) to propose a question, propound an enigma.",
      "b) to call in question, debate."
     ],
     "labels": [],
@@ -57493,6 +58687,15 @@
       "syr": "ܡܳܪܶܐ ܦܽܘܩܕܳܢܳܐ ܫܰܐܶܠ ܥܰܠ ܓܰܒܪܳܐ",
       "en": "the owner of the deposit asked concerning the man with whom he had left it"
      }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܫܽܘܐ̈ܠܐ",
+      "governs": [
+       "ܫܽܘܐ̈ܠܐ"
+      ],
+      "en": "(?Lê) to propose a question, propound an enigma"
+     }
     ]
    },
    {
@@ -57500,7 +58703,7 @@
     "stem": "Ethpa.",
     "form": "ܐܶܫܬܰܐܰܠ",
     "def": [
-     "a) to be questioned, interrogated, examined, tried at law; with ܒܰܡܫܰܢܩܳܐ to be put to the question.",
+     "a) to be questioned, interrogated, examined, tried at law",
      "b) = Ethpeel to excuse himself, refuse; to abstain; with ܡܶܢ"
     ],
     "labels": [
@@ -57510,6 +58713,15 @@
      {
       "syr": "ܡܶܢ ܦܽܘܠܚܳܢܳܐ (?Lê) ܘܡܶܢ ܚܰܝܠܳܐ ܒܳܥܶܝܢܰܢ ܡܶܫܬܰܐ̱ܠܺܝܢܰܢ (?Lê)",
       "en": "we beg to be excused from military duty and service"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒܰܡܫܰܢܩܳܐ",
+      "governs": [
+       "ܒܰܡܫܰܢܩܳܐ"
+      ],
+      "en": "to be put to the question"
      }
     ]
    },
@@ -58589,17 +59801,22 @@
    "555:124,1143,502,1212"
   ],
   "header": "ܫܒܳܒ, ܫܒܳܒܳܐ, ܫܒܳܒܬܳܐ",
-  "lemma": "ܫܒܳܒ",
+  "lemma": "ܫܒܳܒܳܐ",
   "forms": [
    {
-    "syr": "ܫܒܳܒܳܐ",
-    "label": ""
+    "syr": "ܫܒܳܒ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "ܫܒܳܒܬܳܐ",
     "label": ""
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܫܒܳܒ",
+   "emph": "ܫܒܳܒܳܐ"
+  }
  },
  {
   "hw": "2.ܫܒܒ",
@@ -60146,17 +61363,22 @@
    "556:564,501,945,612"
   ],
   "header": "ܫܒܺܝܠ, ܫܒܺܝܠܳܐ pl. ̈ܶܐ",
-  "lemma": "ܫܒܺܝܠ",
+  "lemma": "ܫܒܺܝܠܳܐ",
   "forms": [
    {
-    "syr": "ܫܒܺܝܠܳܐ",
-    "label": ""
+    "syr": "ܫܒܺܝܠ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "̈ܶܐ",
     "label": "pl."
    }
   ],
+  "states": {
+   "abs": "ܫܒܺܝܠ",
+   "emph": "ܫܒܺܝܠܳܐ"
+  },
   "gender": [
    "masculine"
   ],
@@ -60224,17 +61446,22 @@
    "556:564,628,945,714"
   ],
   "header": "ܫܒܺܝܥܳܝ, ܫܒܺܝܥܳܝܳܐ, ̈ܝܬܳܐ",
-  "lemma": "ܫܒܺܝܥܳܝ",
+  "lemma": "ܫܒܺܝܥܳܝܳܐ",
   "forms": [
    {
-    "syr": "ܫܒܺܝܥܳܝܳܐ",
-    "label": ""
+    "syr": "ܫܒܺܝܥܳܝ",
+    "label": "abs.",
+    "state": "absolute"
    },
    {
     "syr": "̈ܝܬܳܐ",
     "label": ""
    }
-  ]
+  ],
+  "states": {
+   "abs": "ܫܒܺܝܥܳܝ",
+   "emph": "ܫܒܺܝܥܳܝܳܐ"
+  }
  },
  {
   "hw": "ܫܒܝܥܝܘܬܐ",
@@ -60830,13 +62057,13 @@
     "form": "",
     "def": [
      ". a) to leave, go away",
-     "With ܕܡܳܐ to let blood; with ܢܰܦܫܳܐ to expire; also",
+     "also",
      "Otiose with verbs of motion:",
      "b) to leave over, leave behind, leave by will",
      "c) to give leave, allow, let alone",
      "d) to send away, let go, dismiss from school, set free from prison, manumit a slave, put away, repudiate a wife",
      "e) to let go, let loose",
-     "with ܢܽܘܪܳܐ to set fire to. f) to remit, forgive ܚܰܘ̈ܒܶܐ, ܚܰܘܒ̈ܳܬܳܐ debts, ܚܛܳܗ̈ܶܐ sins; ܡܰܟܣ̈ܶܐ taxes. g) to leave, forsake, desert, abandon",
+     "ܡܰܟܣ̈ܶܐ taxes. g) to leave, forsake, desert, abandon",
      "h) to leave out, omit; ܫܒܰܩ ܕ to say nothing about, except."
     ],
     "labels": [],
@@ -60904,6 +62131,29 @@
      {
       "syr": "ܒ̈ܶܥܶܐ ܫܒܺܝ̈ܩܳܬܳܐ",
       "en": "forsaken eggs"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܕܡܳܐ",
+      "governs": [
+       "ܕܡܳܐ"
+      ],
+      "en": "to let blood"
+     },
+     {
+      "pattern": "with ܢܰܦܫܳܐ",
+      "governs": [
+       "ܢܰܦܫܳܐ"
+      ],
+      "en": "to expire"
+     },
+     {
+      "pattern": "with ܢܽܘܪܳܐ",
+      "governs": [
+       "ܢܽܘܪܳܐ"
+      ],
+      "en": "to set fire to. f) to remit, forgive ܚܰܘ̈ܒܶܐ, ܚܰܘܒ̈ܳܬܳܐ debts, ܚܛܳܗ̈ܶܐ sins"
      }
     ]
    },
@@ -62136,10 +63386,19 @@
     "stem": "",
     "form": "",
     "def": [
-     "a) troublesome, disturbing; with ܠܳܐ mild. b) factious, seditious, a partisan, revolutionary. c) soothing."
+     "a) troublesome, disturbing"
     ],
     "labels": [],
-    "ex": []
+    "ex": [],
+    "cx": [
+     {
+      "pattern": "with ܠܳܐ",
+      "governs": [
+       "ܠܳܐ"
+      ],
+      "en": "mild. b) factious, seditious, a partisan, revolutionary. c) soothing"
+     }
+    ]
    }
   ],
   "xrefs": [
@@ -62985,7 +64244,6 @@
     "form": "ܡܫܰܓܢܰܝ",
     "def": [
      "ܡܫܰܓܢܝܳܐ, ܡܫܰܓܢܝܳܬܳܐ different, dissimilar; diverse, various",
-     "With ܠܳܐ immutable.",
      "Ethpahli ܐܶܫܬܰܓܢܺܝ a) to be removed, displaced",
      "cf. ܫܢܳܬ ܚܰܨܳܬܶܗ. b) to become different; to be altered in appearance, to change colour or expression; to disguise oneself",
      "c) to change sides, desert one's party. d) to be distracted, confused",
@@ -63014,6 +64272,15 @@
      {
       "syr": "ܐܶܫܬܰܓܢܺܝ ܗܰܘܢܝ",
       "en": "my mind was distracted"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "With ܠܳܐ",
+      "governs": [
+       "ܠܳܐ"
+      ],
+      "en": "immutable"
      }
     ]
    }
@@ -64659,7 +65926,7 @@
     "stem": "Pael",
     "form": "ܫܰܕܰܪ",
     "def": [
-     "to send, send away, dismiss; to refer; to send forth roots; to send word, a messenger, soldiers; with ܒ, ܠ, ܠܘܳܬ, ܩܕܳܡ; with ܒܳܬܰܪ to send for, summon",
+     "to send, send away, dismiss; to refer; to send forth roots; to send word, a messenger, soldiers; with ܒ, ܠ, ܠܘܳܬ, ܩܕܳܡ",
      "Often with other verbs:"
     ],
     "labels": [],
@@ -64691,6 +65958,15 @@
      {
       "syr": "ܫܰܕܰܪ ܦܣܰܩ ܠܪܺܫܶܗ",
       "en": "he sent and cut off his head"
+     }
+    ],
+    "cx": [
+     {
+      "pattern": "with ܒܳܬܰܪ",
+      "governs": [
+       "ܒܳܬܰܪ"
+      ],
+      "en": "to send for, summon"
      }
     ]
    },
