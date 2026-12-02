@@ -153114,18 +153114,16 @@
   tch:posLabel "n. s." ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0232.webp#xywh=644,457,479,151> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/იშნი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/s0> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "იშნის მოგება (იშნს მოვუგებ), v. n."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "იშნის მოგება (იშნს მოვუგებ), v. n."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/იშნი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "упрекать, попрекать, радоваться чужому несчастію"@ru , "reprocher; tourner en dérision le malheur de qq"@fr .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/f1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/f1> a ontolex:Form ;
+  ontolex:writtenRep "იშნის მოგება (იშნს მოვუგებ)"@ka ;
+  tch:label "v. n." ;
+  tch:gloss "упрекать, попрекать, радоваться чужому несчастію"@ru , "reprocher; tourner en dérision le malheur de qq"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "упрекъ"@ru , "reproche, blâme"@fr ;
-  lexicog:usageExample [ rdf:value "იშნის მოგება (იშნს მოვუგებ), v. n."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/იშნი/mwe1> ] .
+  skos:definition "упрекъ"@ru , "reproche, blâme"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/იშობრივ> a ontolex:LexicalEntry ;
   rdfs:label "იშობრივ"@ka ;
@@ -280667,18 +280665,16 @@
   tch:posLabel "adj." ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0443.webp#xywh=605,1393,479,50> ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0444.webp#xywh=110,193,475,65> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/s0> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "საქვეყნოდ, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "საქვეყნოდ, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "публично"@ru , "publiquement"@fr .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/f1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/f1> a ontolex:Form ;
+  ontolex:writtenRep "საქვეყნოდ"@ka ;
+  tch:label "adj." ;
+  tch:gloss "публично"@ru , "publiquement"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "земный; народный, публичный, явный, гласный"@ru , "terrestre; public"@fr ;
-  lexicog:usageExample [ rdf:value "საქვეყნოდ, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/საქვეყნო/mwe1> ] .
+  skos:definition "земный; народный, публичный, явный, гласный"@ru , "terrestre; public"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/საქურივო> a ontolex:LexicalEntry ;
   rdfs:label "საქურივო"@ka ;
@@ -280814,7 +280810,8 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/f1> a ontolex:Form ;
   ontolex:writtenRep "ვასაქმებ"@ka ;
   tch:label "v. a." ;
@@ -280832,6 +280829,11 @@
   ontolex:writtenRep "ასაქმებს"@ka ;
   tch:label "v. n." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/f4> a ontolex:Form ;
+  ontolex:writtenRep "სასაქმებელი, მასაქმებელი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "слабительный"@ru , "laxatif, purgatif"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "პირიდამ საქმებს"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "პირიდამ საქმებს"@ka ] ;
@@ -280846,21 +280848,13 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe2/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "слабить"@ru , "relâcher le ventre"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "სასაქმებელი, მასაქმებელი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სასაქმებელი, მასაქმებელი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "слабительный"@ru , "laxatif, purgatif"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "слабить"@ru , "relâcher le ventre, purger"@fr ;
   tch:posLabel "v. n." ;
   tch:formsAsPrinted "მასაქმებს, ასაქმებს"@ka ;
   lexicog:usageExample [ rdf:value "პირიდამ საქმებს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ტანიდამ საქმობს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "სასაქმებელი, მასაქმებელი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe3> ] .
+  lexicog:usageExample [ rdf:value "ტანიდამ საქმობს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/საქმებს/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/საქმიანი> a ontolex:LexicalEntry ;
   rdfs:label "საქმიანი"@ka ;
@@ -287593,10 +287587,16 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/f1> ;
   tch:formsAsPrinted "ვასვენებ"@ka ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0455.webp#xywh=70,1123,478,235> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/f1> a ontolex:Form ;
   ontolex:writtenRep "ვასვენებ"@ka ;
   tch:label "v. a." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/f2> a ontolex:Form ;
+  ontolex:writtenRep "სასვენებელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "покой, мѣсто спокойствія"@ru , "repos; lieu de repos"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "სვენებს ხატსა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სვენებს ხატსა"@ka ] ;
@@ -287611,19 +287611,11 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe2/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "полагаю въ гробъ тѣло усопшаго"@ru , "je pose dans le cercueil le corps d'un mort"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "სასვენებელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სასვენებელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "покой, мѣсто спокойствія"@ru , "repos; lieu de repos"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
   skos:definition "полагать, поставлять"@ru , "mettre, poser"@fr ;
   lexicog:usageExample [ rdf:value "სვენებს ხატსა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ვასვენებ კუბო-ში მიცუ̂ალებულის გუ̂ამსა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "სასვენებელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe3> ] .
+  lexicog:usageExample [ rdf:value "ვასვენებ კუბო-ში მიცუ̂ალებულის გუ̂ამსა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-1/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სვენებს-2> a ontolex:LexicalEntry ;
   rdfs:label "სვენებს"@ka ;
@@ -287904,7 +287896,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/f1> a ontolex:Form ;
   ontolex:writtenRep "რთვა"@ka ;
   tch:label "variant" .
@@ -287920,27 +287914,24 @@
   ontolex:writtenRep "ვასთავ"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "სთული, რთული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სთული, რთული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "пряденный"@ru , "filé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "სართველი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სართველი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "прядильный"@ru , "propre à filer"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/f4> a ontolex:Form ;
+  ontolex:writtenRep "სთული, რთული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "пряденный"@ru , "filé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/f5> a ontolex:Form ;
+  ontolex:writtenRep "სართველი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "прядильный"@ru , "propre à filer"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "прясть"@ru , "filer"@fr ;
   tch:posLabel "v. a." ;
-  tch:formsAsPrinted "ვართავ, ვასთავ"@ka ;
-  lexicog:usageExample [ rdf:value "სთული, რთული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "სართველი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სთვა/mwe2> ] .
+  tch:formsAsPrinted "ვართავ, ვასთავ"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სთველი> a ontolex:LexicalEntry ;
   rdfs:label "სთველი"@ka ;
@@ -293422,29 +293413,25 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/f1> ;
   tch:formsAsPrinted "ვასკუ̂ნი"@ka ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0464.webp#xywh=140,990,478,149> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/f1> a ontolex:Form ;
   ontolex:writtenRep "ვასკუ̂ნი"@ka ;
   tch:label "v. a." .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "გვირგვინის სკუ̂ნა (გვირგვინს ვასკუ̂ნი), v. a."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "გვირგვინის სკუ̂ნა (გვირგვინს ვასკუ̂ნი), v. a."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "вѣнчать"@ru , "marier deux personnes"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "— (გვირგვინს ვისკუ̂ნი), v. r."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "— (გვირგვინს ვისკუ̂ნი), v. r."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "вѣнчаться"@ru , "être marié"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/f2> a ontolex:Form ;
+  ontolex:writtenRep "გვირგვინის სკუ̂ნა (გვირგვინს ვასკუ̂ნი)"@ka ;
+  tch:label "v. a." ;
+  tch:gloss "вѣнчать"@ru , "marier deux personnes"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/f3> a ontolex:Form ;
+  ontolex:writtenRep "— (გვირგვინს ვისკუ̂ნი)"@ka ;
+  tch:label "v. r." ;
+  tch:gloss "вѣнчаться"@ru , "être marié"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "рѣшать, положить сентенцію"@ru , "décider, déterminer"@fr ;
-  lexicog:usageExample [ rdf:value "გვირგვინის სკუ̂ნა (გვირგვინს ვასკუ̂ნი), v. a."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "— (გვირგვინს ვისკუ̂ნი), v. r."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სკუ̂ნა-2/mwe2> ] .
+  skos:definition "рѣшать, положить сентенцію"@ru , "décider, déterminer"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სკუნელი> a ontolex:LexicalEntry ;
   rdfs:label "სკუნელი"@ka ;
@@ -293617,7 +293604,11 @@
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/სმა> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f1> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "питье, пить"@ru , "act. de boire"@fr ;
@@ -293625,6 +293616,29 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f1> a ontolex:Form ;
   ontolex:writtenRep "ვსუ̂ამ"@ka ;
   tch:label "v. a." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f2> a ontolex:Form ;
+  ontolex:writtenRep "მსმელი"@ka ;
+  tch:label "p. pr." ;
+  tch:gloss "пьющій"@ru , "qui boit, buvant"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f3> a ontolex:Form ;
+  ontolex:writtenRep "ნასუ̂ამი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "пьяный"@ru , "ivre"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f4> a ontolex:Form ;
+  ontolex:writtenRep "სასმელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "напитки"@ru , "boisson"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/f5> a ontolex:Form ;
+  ontolex:writtenRep "სმული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "испитый"@ru , "bu"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "სმა წყლისა"@ka ;
@@ -293641,40 +293655,12 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "сильно пьетъ"@ru , "il boit beaucoup"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "მსმელი, p. pr."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მსმელი, p. pr."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "пьющій"@ru , "qui boit, buvant"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe4> a ontolex:MultiwordExpression ;
   rdfs:label "ღვინის მსმელი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ღვინის მსმელი"@ka ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe4/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe3/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe3/s1> a ontolex:LexicalSense ;
   skos:definition "человѣкъ пьющій"@ru , "un ivrogne"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe5> a ontolex:MultiwordExpression ;
-  rdfs:label "ნასუ̂ამი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნასუ̂ამი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe5/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe5/s1> a ontolex:LexicalSense ;
-  skos:definition "пьяный"@ru , "ivre"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe6> a ontolex:MultiwordExpression ;
-  rdfs:label "სასმელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სასმელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe6/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe6/s1> a ontolex:LexicalSense ;
-  skos:definition "напитки"@ru , "boisson"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe7> a ontolex:MultiwordExpression ;
-  rdfs:label "სმული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სმული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe7/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe7/s1> a ontolex:LexicalSense ;
-  skos:definition "испитый"@ru , "bu"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "пить, утолять жажду; упиваться; втягивать въ себя влажность"@ru , "boire; s'enivrer; absorber"@fr ;
@@ -293682,11 +293668,7 @@
   tch:formsAsPrinted "ვსუ̂ამ"@ka ;
   lexicog:usageExample [ rdf:value "სმა წყლისა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe1> ] ;
   lexicog:usageExample [ rdf:value "ძლიერ სვამს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "მსმელი, p. pr."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "ღვინის მსმელი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe4> ] ;
-  lexicog:usageExample [ rdf:value "ნასუ̂ამი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe5> ] ;
-  lexicog:usageExample [ rdf:value "სასმელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe6> ] ;
-  lexicog:usageExample [ rdf:value "სმული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe7> ] .
+  lexicog:usageExample [ rdf:value "ღვინის მსმელი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-1/mwe3> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2> a ontolex:LexicalEntry ;
   rdfs:label "სმა"@ka ;
@@ -293700,7 +293682,8 @@
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/სმა> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/f1> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "сажаніе"@ru , "act. de faire asseoir; act. de planter"@fr ;
@@ -293709,19 +293692,19 @@
   ontolex:writtenRep "ვსვამ"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "სმული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სმული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "посаженный; насажденный"@ru , "que l'on a fait asseoir; planté"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/f2> a ontolex:Form ;
+  ontolex:writtenRep "სმული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "посаженный; насажденный"@ru , "que l'on a fait asseoir; planté"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "сажать; полагать, класть; насаждать; ин. вонзать"@ru , "asseoir, faire asseoir; poser, mettre; planter; (qqfois.) enfoncer"@fr ;
   tch:posLabel "v. a." ;
-  tch:formsAsPrinted "ვსვამ"@ka ;
-  lexicog:usageExample [ rdf:value "სმული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-2/mwe1> ] .
+  tch:formsAsPrinted "ვსვამ"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3> a ontolex:LexicalEntry ;
   rdfs:label "სმა"@ka ;
@@ -293735,21 +293718,22 @@
   tch:formsAsPrinted "ვასვამ"@ka ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0464.webp#xywh=629,739,478,60> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/სმა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/f1> a ontolex:Form ;
   ontolex:writtenRep "ვასვამ"@ka ;
   tch:label "v. a." .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "სმული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სმული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "вонзенный"@ru , "enfoncé"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/f2> a ontolex:Form ;
+  ontolex:writtenRep "სმული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "вонзенный"@ru , "enfoncé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "вонзать"@ru , "enfoncer"@fr ;
-  lexicog:usageExample [ rdf:value "სმული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-3/mwe1> ] .
+  skos:definition "вонзать"@ru , "enfoncer"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სმა-4> a ontolex:LexicalEntry ;
   rdfs:label "სმა"@ka ;
@@ -294705,7 +294689,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/f2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/f1> a ontolex:Form ;
   ontolex:writtenRep "სპოლვა"@ka ;
   tch:label "variant" .
@@ -294726,19 +294711,19 @@
   ontolex:writtenRep "ისპობის"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/s3> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "სპობილი, სპოლვილი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სპობილი, სპოლვილი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "истребленный"@ru , "détruit"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/f4> a ontolex:Form ;
+  ontolex:writtenRep "სპობილი, სპოლვილი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "истребленный"@ru , "détruit"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "истребляться, искореняться; прекращаться"@ru , "s'extirper, finir, se terminer"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ისპობის"@ka ;
-  lexicog:usageExample [ rdf:value "სპობილი, სპოლვილი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სპობა/mwe1> ] .
+  tch:formsAsPrinted "ისპობის"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სრა> a ontolex:LexicalEntry ;
   rdfs:label "სრა"@ka ;
@@ -294834,7 +294819,8 @@
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/სრევა> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/f1> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "бросаніе, метаніе, киданіе"@ru , "act. de lancer, jet"@fr ;
@@ -294843,19 +294829,19 @@
   ontolex:writtenRep "ვასრევ"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "სრეული, ნასრევი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სრეული, ნასრევი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "брошенный"@ru , "jeté, lancé"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/f2> a ontolex:Form ;
+  ontolex:writtenRep "სრეული, ნასრევი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "брошенный"@ru , "jeté, lancé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "бросать, кидать, метать"@ru , "jeter, lancer"@fr ;
   tch:posLabel "v. a." ;
-  tch:formsAsPrinted "ვასრევ"@ka ;
-  lexicog:usageExample [ rdf:value "სრეული, ნასრევი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სრევა/mwe1> ] .
+  tch:formsAsPrinted "ვასრევ"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სრელა> a ontolex:LexicalEntry ;
   rdfs:label "სრელა"@ka ;
@@ -294949,7 +294935,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "бросаніе, метаніе, киданіе; стрѣляніе"@ru , "act. de lancer, de jeter ou de tirer d'un arc ou d'une arme à feu"@fr ;
@@ -294966,6 +294953,11 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/f2> a ontolex:Form ;
   ontolex:writtenRep "ვესვრი"@ka ;
   tch:label "v. a." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/f3> a ontolex:Form ;
+  ontolex:writtenRep "სროლილი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "брошенный"@ru , "jeté, lancé"@fr ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "სროლა ყუმბარათა"@ka ;
@@ -295030,19 +295022,12 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe9/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe9/s1> a ontolex:LexicalSense ;
   skos:definition "кидаюсь снѣжками"@ru , "je lance des pelottes de neige"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe10> a ontolex:MultiwordExpression ;
-  rdfs:label "სროლილი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სროლილი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe10/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe10/s1> a ontolex:LexicalSense ;
-  skos:definition "брошенный"@ru , "jeté, lancé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe11> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe10> a ontolex:LexicalEntry ;
   rdfs:label "სასროლი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სასროლი"@ka ] ;
   tch:derivedFrom <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe11/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe11/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe10/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe10/s1> a ontolex:LexicalSense ;
   skos:definition "метательный"@ru , "servant à lancer, propre à être lancé"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
@@ -295058,8 +295043,7 @@
   lexicog:usageExample [ rdf:value "შურდულით ვისვრი ქვებს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe7> ] ;
   lexicog:usageExample [ rdf:value "ისვრის შადრევანი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe8> ] ;
   lexicog:usageExample [ rdf:value "ვისვრი თოვლის გუნდებით"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe9> ] ;
-  lexicog:usageExample [ rdf:value "სროლილი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe10> ] ;
-  lexicog:usageExample [ rdf:value "სასროლი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe11> ] .
+  lexicog:usageExample [ rdf:value "სასროლი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სროლა/mwe10> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სრიალი> a ontolex:LexicalEntry ;
   rdfs:label "სრიალი"@ka ;
@@ -297467,10 +297451,16 @@
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0470.webp#xywh=623,1026,480,178> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/სურვა> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/სურვილ-ი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/f1> a ontolex:Form ;
   ontolex:writtenRep "სურვილი"@ka ;
   tch:label "variant" .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/f2> a ontolex:Form ;
+  ontolex:writtenRep "— (მსურს, ვისურვებ)"@ka ;
+  tch:label "v. a." ;
+  tch:gloss "желать, хотѣть"@ru , "souhaiter, désirer"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "დიდების სურვილი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "დიდების სურვილი"@ka ] ;
@@ -297479,25 +297469,17 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "желать славы"@ru , "désirer la gloire"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "— (მსურს, ვისურვებ), v. a."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "— (მსურს, ვისურვებ), v. a."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "желать, хотѣть"@ru , "souhaiter, désirer"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe3> a ontolex:MultiwordExpression ;
   rdfs:label "მსურს თქუ̂ენი ბედნიერობა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მსურს თქუ̂ენი ბედნიერობა"@ka ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe3/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe2/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "желаю вамъ счастія"@ru , "je souhaite votre bonheur"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
   skos:definition "желаніе"@ru , "souhait, désir"@fr ;
   lexicog:usageExample [ rdf:value "დიდების სურვილი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "— (მსურს, ვისურვებ), v. a."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "მსურს თქუ̂ენი ბედნიერობა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe3> ] .
+  lexicog:usageExample [ rdf:value "მსურს თქუ̂ენი ბედნიერობა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სურვა/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სურიელი> a ontolex:LexicalEntry ;
   rdfs:label "სურიელი"@ka ;
@@ -298195,7 +298177,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/s3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/f3> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/s4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "покупаніе; покупка; продажа"@ru , "act. d'acheter; achat; vendition, act. de vendre"@fr ;
@@ -298226,19 +298209,19 @@
   ontolex:writtenRep "ვიყიდები"@ka ;
   tch:label "v. p." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/s4> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "სყიდული, ნასყიდი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სყიდული, ნასყიდი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "купленный"@ru , "acheté"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/f5> a ontolex:Form ;
+  ontolex:writtenRep "სყიდული, ნასყიდი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "купленный"@ru , "acheté"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/s4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/s4> a ontolex:LexicalSense ;
   tch:senseNumber "4" ;
   skos:definition "продаваться"@ru , "se vendre"@fr ;
   tch:posLabel "v. p." ;
-  tch:formsAsPrinted "ვიყიდები"@ka ;
-  lexicog:usageExample [ rdf:value "სყიდული, ნასყიდი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სყიდვა/mwe1> ] .
+  tch:formsAsPrinted "ვიყიდები"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სძალი> a ontolex:LexicalEntry ;
   rdfs:label "სძალი"@ka ;
@@ -298390,7 +298373,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "науки; ученіе"@ru , "science; leçon, étude"@fr ;
@@ -298407,27 +298392,24 @@
   ontolex:writtenRep "ვისწავლებ"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "სწავლული, ნასწავლი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სწავლული, ნასწავლი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "ученый"@ru , "instruit"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "მასწავლებელი, p. pr."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მასწავლებელი, p. pr."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "учащійся"@ru , "apprenant"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/f4> a ontolex:Form ;
+  ontolex:writtenRep "სწავლული, ნასწავლი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "ученый"@ru , "instruit"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/f5> a ontolex:Form ;
+  ontolex:writtenRep "მასწავლებელი"@ka ;
+  tch:label "p. pr." ;
+  tch:gloss "учащійся"@ru , "apprenant"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "учиться"@ru , "apprendre"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვსწავლობ, ვისწავებ, ვისწავლებ"@ka ;
-  lexicog:usageExample [ rdf:value "სწავლული, ნასწავლი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "მასწავლებელი, p. pr."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლა/mwe2> ] .
+  tch:formsAsPrinted "ვსწავლობ, ვისწავებ, ვისწავლებ"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სწავლულება> a ontolex:LexicalEntry ;
   rdfs:label "სწავლულება"@ka ;
@@ -299074,10 +299056,25 @@
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/სხმა> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/სხმა> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/სხმა-ჲ> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/f1> a ontolex:Form ;
   ontolex:writtenRep "ვასხამ"@ka ;
   tch:label "v. a." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/f2> a ontolex:Form ;
+  ontolex:writtenRep "სხმული, ნასხამი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "налитый"@ru , "versé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/s0> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/f3> a ontolex:Form ;
+  ontolex:writtenRep "სასხმელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "чѣмъ наливаютъ, ковшъ, и т. п."@ru , "avec quoi l'on verse"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "სხმა ოფლისა (ოფლს მასხამს)"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სხმა ოფლისა (ოფლს მასხამს)"@ka ] ;
@@ -299085,34 +299082,18 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "потѣть"@ru , "s'suer"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "სხმული, ნასხამი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სხმული, ნასხამი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "налитый"@ru , "versé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "სასხმელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სასხმელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "чѣмъ наливаютъ, ковшъ, и т. п."@ru , "avec quoi l'on verse"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe4> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe2> a ontolex:LexicalEntry ;
   rdfs:label "მსხმელი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მსხმელი"@ka ] ;
   tch:derivedFrom <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe4/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe2/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "наливатель"@ru , "qui verse"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
   skos:definition "лить, выливать; наливать"@ru , "verser, verser dehors; remplir"@fr ;
   lexicog:usageExample [ rdf:value "სხმა ოფლისა (ოფლს მასხამს)"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "სხმული, ნასხამი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "სასხმელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "მსხმელი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe4> ] .
+  lexicog:usageExample [ rdf:value "მსხმელი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-1/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხმა-2> a ontolex:LexicalEntry ;
   rdfs:label "სხმა"@ka ;
@@ -299446,7 +299427,8 @@
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0473.webp#xywh=583,1026,476,118> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/სხვა> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/ნაირი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/f1> a ontolex:Form ;
   ontolex:writtenRep "სხუ̂ა-გუ̂არი"@ka ;
   tch:label "variant" .
@@ -299456,17 +299438,14 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/f3> a ontolex:Form ;
   ontolex:writtenRep "ნაირი"@ka ;
   tch:label "variant" .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "სხუ̂ა-ფრივ, adv."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სხუ̂ა-ფრივ, adv."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "впрочемъ"@ru , "d'ailleurs"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/f4> a ontolex:Form ;
+  ontolex:writtenRep "სხუ̂ა-ფრივ"@ka ;
+  tch:label "adv." ;
+  tch:gloss "впрочемъ"@ru , "d'ailleurs"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "иный имѣющій отличіе"@ru , "différent d'espèce, différent de couleur"@fr ;
-  lexicog:usageExample [ rdf:value "სხუ̂ა-ფრივ, adv."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/სხუ̂ა-რიგი/mwe1> ] .
+  skos:definition "иный имѣющій отличіе"@ru , "différent d'espèce, différent de couleur"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/სხურება> a ontolex:LexicalEntry ;
   rdfs:label "სხურება"@ka ;
@@ -300660,7 +300639,9 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f4> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f5> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/s4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f6> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f6> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f7> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f8> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f1> a ontolex:Form ;
   ontolex:writtenRep "ვატან"@ka ;
   tch:label "v. a." ;
@@ -300700,6 +300681,19 @@
   ontolex:writtenRep "ვიტან"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/s4> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f7> a ontolex:Form ;
+  ontolex:writtenRep "ტანებული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "отправленный"@ru , "envoyé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/s4> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/f8> a ontolex:Form ;
+  ontolex:writtenRep "ნატანი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "ношенный; пересказанный"@ru , "porté; redit"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/s4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ცარიელს პურს ყველს ატანს"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ცარიელს პურს ყველს ატანს"@ka ] ;
@@ -300715,25 +300709,11 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "онъ отправилъ съ нимъ письмо"@ru , "il envoya la lettre avec lui"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "ტანებული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ტანებული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "отправленный"@ru , "envoyé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe4> a ontolex:MultiwordExpression ;
-  rdfs:label "ნატანი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნატანი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe4/s1> a ontolex:LexicalSense ;
-  skos:definition "ношенный; пересказанный"@ru , "porté; redit"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe5> a ontolex:MultiwordExpression ;
   rdfs:label "სიტყუ̂ა ნატანი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სიტყუ̂ა ნატანი"@ka ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe5/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe5/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe3/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe3/s1> a ontolex:LexicalSense ;
   skos:definition "пересказы"@ru , "paroles redites"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/s4> a ontolex:LexicalSense ;
   tch:senseNumber "4" ;
@@ -300742,9 +300722,7 @@
   tch:formsAsPrinted "ვიტან"@ka ;
   lexicog:usageExample [ rdf:value "ცარიელს პურს ყველს ატანს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe1> ] ;
   lexicog:usageExample [ rdf:value "წიგნი თან გაატანა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "ტანებული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "ნატანი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe4> ] ;
-  lexicog:usageExample [ rdf:value "სიტყუ̂ა ნატანი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe5> ] .
+  lexicog:usageExample [ rdf:value "სიტყუ̂ა ნატანი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანება/mwe3> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანი> a ontolex:LexicalEntry ;
   rdfs:label "ტანი"@ka ;
@@ -300910,7 +300888,9 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/s3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "мученіе; страданіе"@ru , "act. de tourmenter, tourment, souffrance"@fr ;
@@ -300932,6 +300912,19 @@
   ontolex:writtenRep "ვიტანჯები"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/f4> a ontolex:Form ;
+  ontolex:writtenRep "ტანჯული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "замученный"@ru , "tourmenté"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/f5> a ontolex:Form ;
+  ontolex:writtenRep "მტანჯველი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "мучитель"@ru , "tourmenteur, tyran, bourreau"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ტანჯვა უფლისა ჩუ̂ენისა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ტანჯვა უფლისა ჩუ̂ენისა"@ka ] ;
@@ -300939,28 +300932,12 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "страданіе Господа нашего"@ru , "la passion de Notre Seigneur"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "ტანჯული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ტანჯული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "замученный"@ru , "tourmenté"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "მტანჯველი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მტანჯველი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "мучитель"@ru , "tourmenteur, tyran, bourreau"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "мучиться, страдать"@ru , "être tourmenté, souffrir"@fr ;
   tch:posLabel "v. r." ;
   tch:formsAsPrinted "ვეტანჯები, ვიტანჯები"@ka ;
-  lexicog:usageExample [ rdf:value "ტანჯვა უფლისა ჩუ̂ენისა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ტანჯული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "მტანჯველი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe3> ] .
+  lexicog:usageExample [ rdf:value "ტანჯვა უფლისა ჩუ̂ენისა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტანჯვა/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტაო> a ontolex:LexicalEntry ;
   rdfs:label "ტაო"@ka ;
@@ -301463,7 +301440,9 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/f2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "хватаніе"@ru , "act. de saisir"@fr ;
@@ -301485,27 +301464,24 @@
   ontolex:writtenRep "ვეტაცები"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/s3> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ტაცებული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ტაცებული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "похищенный"@ru , "saisi, ravi, enlevé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "ნატაცები, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნატაცები, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "похищенное"@ru , "chose enlevée"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/f4> a ontolex:Form ;
+  ontolex:writtenRep "ტაცებული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "похищенный"@ru , "saisi, ravi, enlevé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/f5> a ontolex:Form ;
+  ontolex:writtenRep "ნატაცები"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "похищенное"@ru , "chose enlevée"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "хвататься"@ru , "saisir, porter les mains sur"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვეტაცები"@ka ;
-  lexicog:usageExample [ rdf:value "ტაცებული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ნატაცები, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტაცება/mwe2> ] .
+  tch:formsAsPrinted "ვეტაცები"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტაძარი> a ontolex:LexicalEntry ;
   rdfs:label "ტაძარი"@ka ;
@@ -302077,7 +302053,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/s3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/f3> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/s4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/f5> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/f6> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "ломаніе; ломъ, боль"@ru , "act. de briser, de rompre; élancement, douleur subite"@fr ;
@@ -302108,6 +302086,16 @@
   ontolex:writtenRep "ვტყდები"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/s4> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/f5> a ontolex:Form ;
+  ontolex:writtenRep "ნატეხი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "отломокъ"@ru , "morceau rompu, fragment"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/s4> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/f6> a ontolex:Form ;
+  ontolex:writtenRep "სატეხი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "ломкій; ломовой"@ru , "fragile; servant à briser"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/s4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "მუცლის ტეხა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მუცლის ტეხა"@ka ] ;
@@ -302122,29 +302110,13 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe2/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "сильная головная боль"@ru , "céphalée"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "ნატეხი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნატეხი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "отломокъ"@ru , "morceau rompu, fragment"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe4> a ontolex:MultiwordExpression ;
-  rdfs:label "სატეხი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სატეხი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe4/s1> a ontolex:LexicalSense ;
-  skos:definition "ломкій; ломовой"@ru , "fragile; servant à briser"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/s4> a ontolex:LexicalSense ;
   tch:senseNumber "4" ;
   skos:definition "ломаться, биться, сокрушаться"@ru , "se briser, se casser, se rompre"@fr ;
   tch:posLabel "v. r." ;
   tch:formsAsPrinted "ვტყდები"@ka ;
   lexicog:usageExample [ rdf:value "მუცლის ტეხა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "თავის ტეხა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "ნატეხი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "სატეხი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe4> ] .
+  lexicog:usageExample [ rdf:value "თავის ტეხა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხა/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტეხური> a ontolex:LexicalEntry ;
   rdfs:label "ტეხური"@ka ;
@@ -302219,7 +302191,9 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f1> a ontolex:Form ;
   ontolex:writtenRep "ვსტვირთავ"@ka ;
   tch:label "v. a." ;
@@ -302237,27 +302211,24 @@
   ontolex:writtenRep "მიტვირთავს"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ტვირთული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ტვირთული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "нагруженный"@ru , "chargé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "მტვირთავი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მტვირთავი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "кто беретъ что на себя"@ru , "qui prend qqc. sur soi"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f4> a ontolex:Form ;
+  ontolex:writtenRep "ტვირთული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "нагруженный"@ru , "chargé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/f5> a ontolex:Form ;
+  ontolex:writtenRep "მტვირთავი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "кто беретъ что на себя"@ru , "qui prend qqc. sur soi"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "нести, брать на себя"@ru , "porter, prendre sur soi"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვიტვირთავ, მიტვირთავს"@ka ;
-  lexicog:usageExample [ rdf:value "ტვირთული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "მტვირთავი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთვა/mwe2> ] .
+  tch:formsAsPrinted "ვიტვირთავ, მიტვირთავს"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტვირთი> a ontolex:LexicalEntry ;
   rdfs:label "ტვირთი"@ka ;
@@ -302612,7 +302583,10 @@
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ტირილ-ი> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f1> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "плачь"@ru , "pleurs"@fr ;
@@ -302620,6 +302594,21 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f1> a ontolex:Form ;
   ontolex:writtenRep "ვსტირი"@ka ;
   tch:label "v. a." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f2> a ontolex:Form ;
+  ontolex:writtenRep "ნატირი, ნატირალი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "плакавшій"@ru , "qui a pleuré"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f3> a ontolex:Form ;
+  ontolex:writtenRep "მტირალი"@ka ;
+  tch:label "p. pr." ;
+  tch:gloss "плачущій"@ru , "pleurant"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/f4> a ontolex:Form ;
+  ontolex:writtenRep "სატირელი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "плачевный"@ru , "qui fait pleurer, lamentable"@fr ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ხმა ტირილისა"@ka ;
@@ -302649,27 +302638,6 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe4/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe4/s1> a ontolex:LexicalSense ;
   skos:definition "оплакивай меня"@ru , "plaignez-moi"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe5> a ontolex:MultiwordExpression ;
-  rdfs:label "ნატირი, ნატირალი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნატირი, ნატირალი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe5/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe5/s1> a ontolex:LexicalSense ;
-  skos:definition "плакавшій"@ru , "qui a pleuré"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe6> a ontolex:MultiwordExpression ;
-  rdfs:label "მტირალი, pr."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მტირალი, pr."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe6/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe6/s1> a ontolex:LexicalSense ;
-  skos:definition "плачущій"@ru , "pleurant"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe7> a ontolex:MultiwordExpression ;
-  rdfs:label "სატირელი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სატირელი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe7/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe7/s1> a ontolex:LexicalSense ;
-  skos:definition "плачевный"@ru , "qui fait pleurer, lamentable"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "плакать"@ru , "pleurer"@fr ;
@@ -302678,10 +302646,7 @@
   lexicog:usageExample [ rdf:value "ხმა ტირილისა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe1> ] ;
   lexicog:usageExample [ rdf:value "ტირილით გულის ამოხუ̂ნა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe2> ] ;
   lexicog:usageExample [ rdf:value "ვსტირი მამასა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "მიტირე"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe4> ] ;
-  lexicog:usageExample [ rdf:value "ნატირი, ნატირალი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe5> ] ;
-  lexicog:usageExample [ rdf:value "მტირალი, pr."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe6> ] ;
-  lexicog:usageExample [ rdf:value "სატირელი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe7> ] .
+  lexicog:usageExample [ rdf:value "მიტირე"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტირილი/mwe4> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტირისდენი> a ontolex:LexicalEntry ;
   rdfs:label "ტირისდენი"@ka ;
@@ -303062,7 +303027,10 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f5> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f6> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f1> a ontolex:Form ;
   ontolex:writtenRep "ვატკენ"@ka ;
   tch:label "v. a." ;
@@ -303085,6 +303053,21 @@
   ontolex:writtenRep "მეტკინება"@ka ;
   tch:label "v. n." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f4> a ontolex:Form ;
+  ontolex:writtenRep "ნატკენი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "ушибъ"@ru , "coup, blessure, contusion"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f5> a ontolex:Form ;
+  ontolex:writtenRep "სატკივარი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "боль"@ru , "maladie"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/f6> a ontolex:Form ;
+  ontolex:writtenRep "გულის ტკენა (გულს ვატკენ)"@ka ;
+  tch:label "v. a." ;
+  tch:gloss "огорчить"@ru , "affliger, chagriner"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "თავს ნუ იტკენთ"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "თავს ნუ იტკენთ"@ka ] ;
@@ -303092,36 +303075,12 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "не безпокойтесь"@ru , "ne vous touchez pas"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "ნატკენი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნატკენი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "ушибъ"@ru , "coup, blessure, contusion"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "სატკივარი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სატკივარი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "боль"@ru , "maladie"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe4> a ontolex:MultiwordExpression ;
-  rdfs:label "გულის ტკენა (გულს ვატკენ), v. a."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "გულის ტკენა (გულს ვატკენ), v. a."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe4/s1> a ontolex:LexicalSense ;
-  skos:definition "огорчить"@ru , "affliger, chagriner"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "больно, досадительно мнѣ"@ru , "il me fait mal, chagrin"@fr ;
   tch:posLabel "v. n." ;
   tch:formsAsPrinted "მეტკინება"@ka ;
-  lexicog:usageExample [ rdf:value "თავს ნუ იტკენთ"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ნატკენი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "სატკივარი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "გულის ტკენა (გულს ვატკენ), v. a."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe4> ] .
+  lexicog:usageExample [ rdf:value "თავს ნუ იტკენთ"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკენა/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა> a ontolex:LexicalEntry ;
   rdfs:label "ტკეპნა"@ka ;
@@ -303136,7 +303095,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "топтаніе"@ru , "act. de fouler, d'écraser"@fr ;
@@ -303154,6 +303114,14 @@
   ontolex:writtenRep "ვიტკეპნები"@ka ;
   tch:label "v. p." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/f3> a ontolex:Form ;
+  ontolex:writtenRep "ტკეპნილი, ნატკეპნი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "топтанный"@ru , "foulé, écrasé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ტკეპნა გზისა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ტკეპნა გზისა"@ka ] ;
@@ -303168,21 +303136,13 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe2/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "топтать землю [[R. 1271.]]"@ru , "fouler la terre [[R. 1271.]]"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "ტკეპნილი, ნატკეპნი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ტკეპნილი, ნატკეპნი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "топтанный"@ru , "foulé, écrasé"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "быть топтану"@ru , "être foulé"@fr ;
   tch:posLabel "v. p." ;
   tch:formsAsPrinted "ვიტკეპნები"@ka ;
   lexicog:usageExample [ rdf:value "ტკეპნა გზისა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ტკეპნა მიწისა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "ტკეპნილი, ნატკეპნი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe3> ] .
+  lexicog:usageExample [ rdf:value "ტკეპნა მიწისა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეპნა/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტკეცება> a ontolex:LexicalEntry ;
   rdfs:label "ტკეცება"@ka ;
@@ -304097,7 +304057,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/s1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/f1> a ontolex:Form ;
   ontolex:writtenRep "ვატრიალებ"@ka ;
   tch:label "v. a." ;
@@ -304111,6 +304073,19 @@
   ontolex:writtenRep "ვტრიალებ"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/f3> a ontolex:Form ;
+  ontolex:writtenRep "ტრიალებული, ნატრიალები"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "вороченный"@ru , "tourné"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/f4> a ontolex:Form ;
+  ontolex:writtenRep "მატრიალებელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "кто вертитъ"@ru , "qui tourne"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ურმის თუ̂ალი ტრიალებს"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ურმის თუ̂ალი ტრიალებს"@ka ] ;
@@ -304118,36 +304093,20 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "колесо ворочается"@ru , "la roue tourne"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "ტრიალებული, ნატრიალები, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ტრიალებული, ნატრიალები, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "вороченный"@ru , "tourné"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe3> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe2> a ontolex:LexicalEntry ;
   rdfs:label "სატრიალებელი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "სატრიალებელი"@ka ] ;
   tch:derivedFrom <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe3/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe2/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "служащій къ вертѣнію"@ru , "servant à tourner"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe4> a ontolex:MultiwordExpression ;
-  rdfs:label "მატრიალებელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მატრიალებელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe4/s1> a ontolex:LexicalSense ;
-  skos:definition "кто вертитъ"@ru , "qui tourne"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "ворочаться, вертѣться"@ru , "se tourner"@fr ;
   tch:posLabel "v. r." ;
   tch:formsAsPrinted "ვტრიალებ"@ka ;
   lexicog:usageExample [ rdf:value "ურმის თუ̂ალი ტრიალებს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ტრიალებული, ნატრიალები, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "სატრიალებელი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "მატრიალებელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe4> ] .
+  lexicog:usageExample [ rdf:value "სატრიალებელი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალება/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტრიალი> a ontolex:LexicalEntry ;
   rdfs:label "ტრიალი"@ka ;
@@ -305498,21 +305457,19 @@
   tch:formsAsPrinted "ვატყუებ"@ka ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0483.webp#xywh=106,841,474,89> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ტყუება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/f1> a ontolex:Form ;
   ontolex:writtenRep "ვატყუებ"@ka ;
   tch:label "v. a." .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "მატყუარი, მატყუებელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მატყუარი, მატყუებელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "обманщикъ"@ru , "trompeur"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/f2> a ontolex:Form ;
+  ontolex:writtenRep "მატყუარი, მატყუებელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "обманщикъ"@ru , "trompeur"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "обманывать"@ru , "tromper"@fr ;
-  lexicog:usageExample [ rdf:value "მატყუარი, მატყუებელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუება/mwe1> ] .
+  skos:definition "обманывать"@ru , "tromper"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ტყუპი> a ontolex:LexicalEntry ;
   rdfs:label "ტყუპი"@ka ;
@@ -312890,7 +312847,13 @@
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0495.webp#xywh=82,478,476,286> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/უქმი> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/უქმ-ი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/f1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/f1> a ontolex:Form ;
+  ontolex:writtenRep "უქმად"@ka ;
+  tch:label "adv." ;
+  tch:gloss "праздно"@ru , "dans l'oisiveté, sans rien faire"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "უქმი ადგილი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "უქმი ადგილი"@ka ] ;
@@ -312912,20 +312875,12 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe3/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe3/s1> a ontolex:LexicalSense ;
   skos:definition "праздное слово"@ru , "parole oiseuse"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe4> a ontolex:MultiwordExpression ;
-  rdfs:label "უქმად, adv."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "უქმად, adv."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe4/s1> a ontolex:LexicalSense ;
-  skos:definition "праздно"@ru , "dans l'oisiveté, sans rien faire"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
   skos:definition "праздный, досужный, свободный отъ дѣла; пустой, порожній, ничѣмъ не занятый"@ru , "oisif, de loisir, qui est sans occupation, désoeuvré; vide, vacant, qui n'est pas occupé"@fr ;
   lexicog:usageExample [ rdf:value "უქმი ადგილი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe1> ] ;
   lexicog:usageExample [ rdf:value "უქმი დრო"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "უქმი სიტყუ̂ა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "უქმად, adv."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe4> ] .
+  lexicog:usageExample [ rdf:value "უქმი სიტყუ̂ა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უქმი-2/mwe3> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/უქმება> a ontolex:LexicalEntry ;
   rdfs:label "უქმება"@ka ;
@@ -313230,7 +313185,13 @@
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0495.webp#xywh=569,853,476,116> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/უღონო> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/უღონო-ჲ> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/f1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/f1> a ontolex:Form ;
+  ontolex:writtenRep "— (უღონო ვიქმნები)"@ka ;
+  tch:label "v. r." ;
+  tch:gloss "обезсиливаться"@ru , "s'affaiblir"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "უღონო ქმნა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "უღონო ქმნა"@ka ] ;
@@ -313238,18 +313199,10 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "обезсиливать"@ru , "affaiblir, débiliter"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "— (უღონო ვიქმნები), v. r."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "— (უღონო ვიქმნები), v. r."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "обезсиливаться"@ru , "s'affaiblir"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
   skos:definition "безсильный, немощный"@ru , "faible, sans force, débile"@fr ;
-  lexicog:usageExample [ rdf:value "უღონო ქმნა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "— (უღონო ვიქმნები), v. r."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe2> ] .
+  lexicog:usageExample [ rdf:value "უღონო ქმნა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უღონო/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/უღონოება> a ontolex:LexicalEntry ;
   rdfs:label "უღონოება"@ka ;
@@ -313867,10 +313820,16 @@
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0496.webp#xywh=642,929,476,206> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/უჩინარი> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/უჩინო-ჲ> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/f1> a ontolex:Form ;
   ontolex:writtenRep "უჩინო"@ka ;
   tch:label "variant" .
+<https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/f2> a ontolex:Form ;
+  ontolex:writtenRep "უჩინო ყოფა (— ვჰყოფ)"@ka ;
+  tch:label "v. a." ;
+  tch:gloss "скрывать"@ru , "cacher"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "უჩინარ ქმნა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "უჩინარ ქმნა"@ka ] ;
@@ -313885,19 +313844,11 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe2/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "спрячься"@ru , "cachez-vous"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "უჩინო ყოფა (— ვჰყოფ), v. a."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "უჩინო ყოფა (— ვჰყოფ), v. a."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "скрывать"@ru , "cacher"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
   skos:definition "невидный, непримѣтный; безвѣстный, скрытый"@ru , "invisible, imperceptible; inconnu, caché"@fr ;
   lexicog:usageExample [ rdf:value "უჩინარ ქმნა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "თავი უჩინო ჰქმენ"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "უჩინო ყოფა (— ვჰყოფ), v. a."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe3> ] .
+  lexicog:usageExample [ rdf:value "თავი უჩინო ჰქმენ"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარი/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/უჩინარობა> a ontolex:LexicalEntry ;
   rdfs:label "უჩინარობა"@ka ;
@@ -314910,7 +314861,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "извѣстіе"@ru , "nouvelle; connaissance"@fr ;
@@ -314928,6 +314881,19 @@
   ontolex:writtenRep "ვაუწყებ"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/f3> a ontolex:Form ;
+  ontolex:writtenRep "უწყებული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "извѣстный"@ru , "connu"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/f4> a ontolex:Form ;
+  ontolex:writtenRep "მაუწყებელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "извѣститель"@ru , "messager"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ღმერთ-მან უწყის"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ღმერთ-მან უწყის"@ka ] ;
@@ -314935,28 +314901,12 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "Богъ вѣдаетъ"@ru , "Dieu le sait"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "უწყებული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "უწყებული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "извѣстный"@ru , "connu"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "მაუწყებელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მაუწყებელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "извѣститель"@ru , "messager"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "извѣщать, увѣдомлять"@ru , "faire connaître, savoir, notifier, dire"@fr ;
   tch:posLabel "v. a." ;
   tch:formsAsPrinted "ვაუწყებ"@ka ;
-  lexicog:usageExample [ rdf:value "ღმერთ-მან უწყის"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "უწყებული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "მაუწყებელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe3> ] .
+  lexicog:usageExample [ rdf:value "ღმერთ-მან უწყის"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/უწყება/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/უწყლო> a ontolex:LexicalEntry ;
   rdfs:label "უწყლო"@ka ;
@@ -316646,7 +316596,9 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/f2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/s3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/f5> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/f6> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "покрываніе"@ru , "act. de couvrir"@fr ;
@@ -316672,27 +316624,24 @@
   ontolex:writtenRep "ვეფარვი"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/s3> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ფარული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფარული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "скрытый; покрытый, накрытый"@ru , "occulte, conservé; couvert"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "საფარებელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "საფარებელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "крыша; покрывало"@ru , "couverture"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/f5> a ontolex:Form ;
+  ontolex:writtenRep "ფარული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "скрытый; покрытый, накрытый"@ru , "occulte, conservé; couvert"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/f6> a ontolex:Form ;
+  ontolex:writtenRep "საფარებელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "крыша; покрывало"@ru , "couverture"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "покрываться; укрываться, прятаться"@ru , "se couvrir; se cacher"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვიფარვი, ვეფარვი"@ka ;
-  lexicog:usageExample [ rdf:value "ფარული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "საფარებელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვა/mwe2> ] .
+  tch:formsAsPrinted "ვიფარვი, ვეფარვი"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფარვანა> a ontolex:LexicalEntry ;
   rdfs:label "ფარვანა"@ka ;
@@ -317182,7 +317131,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/s1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/f1> a ontolex:Form ;
   ontolex:writtenRep "ვაფასებ"@ka ;
   tch:label "v. a." ;
@@ -317196,19 +317146,19 @@
   ontolex:writtenRep "ვფასდები"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ფასებული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფასებული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "оцѣненный"@ru , "évalué"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/f3> a ontolex:Form ;
+  ontolex:writtenRep "ფასებული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "оцѣненный"@ru , "évalué"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "цѣниться"@ru , "être évalué"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვფასდები"@ka ;
-  lexicog:usageExample [ rdf:value "ფასებული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფასება/mwe1> ] .
+  tch:formsAsPrinted "ვფასდები"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფას-დაუდებელი> a ontolex:LexicalEntry ;
   rdfs:label "ფას-დაუდებელი"@ka ;
@@ -317649,13 +317599,19 @@
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0502.webp#xywh=631,1360,473,65> ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0503.webp#xywh=108,187,463,118> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/ფეთქა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/f1> a ontolex:Form ;
   ontolex:writtenRep "უფეთქს"@ka ;
   tch:label "v. n." .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/f2> a ontolex:Form ;
   ontolex:writtenRep "უფეთქს"@ka ;
   tch:label "v. n." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/f3> a ontolex:Form ;
+  ontolex:writtenRep "(ჰფეთქს, იფეთქს)"@ka ;
+  tch:label "v. n." ;
+  tch:gloss "(говоря о порохѣ) вспыхнуть"@ru , "(en parlant de la poudre) prendre feu, s'enflammer"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "გული მიფეთქს"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "გული მიფეთქს"@ka ] ;
@@ -317663,18 +317619,10 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "у меня сердце бьется"@ru , "mon coeur palpite"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "(ჰფეთქს, იფეთქს), v. n."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "(ჰფეთქს, იფეთქს), v. n."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "(говоря о порохѣ) вспыхнуть"@ru , "(en parlant de la poudre) prendre feu, s'enflammer"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
   skos:definition "трепетать, биться"@ru , "palpiter"@fr ;
-  lexicog:usageExample [ rdf:value "გული მიფეთქს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "(ჰფეთქს, იფეთქს), v. n."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe2> ] .
+  lexicog:usageExample [ rdf:value "გული მიფეთქს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფეთქა/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფეიქარი> a ontolex:LexicalEntry ;
   rdfs:label "ფეიქარი"@ka ;
@@ -317754,7 +317702,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/s3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/f3> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/s4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "стланіе; развѣшиваніе"@ru , "act. d'étendre; de suspendre"@fr ;
@@ -317785,35 +317734,35 @@
   ontolex:writtenRep "ვიფინები"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/s4> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ფენილი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფენილი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "постланный"@ru , "étendu"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe2> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/f5> a ontolex:Form ;
+  ontolex:writtenRep "ფენილი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "постланный"@ru , "étendu"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/s4> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe1> a ontolex:LexicalEntry ;
   rdfs:label "ქვა-ფენილი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქვა-ფენილი"@ka ] ;
   tch:derivedFrom <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe2/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe1/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "мощеный"@ru , "pavé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe3> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe2> a ontolex:LexicalEntry ;
   rdfs:label "ნაფენი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაფენი"@ka ] ;
   tch:derivedFrom <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe3/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe2/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "постланный"@ru , "étendu"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/s4> a ontolex:LexicalSense ;
   tch:senseNumber "4" ;
   skos:definition "разстилаться, распространяться"@ru , "s'étendre, se répandre"@fr ;
   tch:posLabel "v. r." ;
   tch:formsAsPrinted "ვიფინები"@ka ;
-  lexicog:usageExample [ rdf:value "ფენილი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ქვა-ფენილი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "ნაფენი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe3> ] .
+  lexicog:usageExample [ rdf:value "ქვა-ფენილი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe1> ] ;
+  lexicog:usageExample [ rdf:value "ნაფენი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფენა/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფენდილი> a ontolex:LexicalEntry ;
   rdfs:label "ფენდილი"@ka ;
@@ -320149,7 +320098,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/s1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/f1> a ontolex:Form ;
   ontolex:writtenRep "ვჰფლავ"@ka ;
   tch:label "v. a." ;
@@ -320163,19 +320113,19 @@
   ontolex:writtenRep "ვიფლვი"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ფლვილი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფლვილი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "зарытый"@ru , "enterré"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/f3> a ontolex:Form ;
+  ontolex:writtenRep "ფლვილი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "зарытый"@ru , "enterré"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "зарываться; вязнуть"@ru , "s'embourber"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვიფლვი"@ka ;
-  lexicog:usageExample [ rdf:value "ფლვილი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფლვა/mwe1> ] .
+  tch:formsAsPrinted "ვიფლვი"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფლიდი> a ontolex:LexicalEntry ;
   rdfs:label "ფლიდი"@ka ;
@@ -320864,7 +320814,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/f1> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "летаніе; полетъ"@ru , "act. de voler; vol, essor"@fr ;
@@ -320877,27 +320828,24 @@
   ontolex:writtenRep "ვაფრინებ"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/f3> a ontolex:Form ;
+  ontolex:writtenRep "ფრენით"@ka ;
+  tch:label "adv." ;
+  tch:gloss "летомъ, скоро, поспѣшно"@ru , "rapidement, très-vite"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ფრენით, adv."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფრენით, adv."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "летомъ, скоро, поспѣшно"@ru , "rapidement, très-vite"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe2> a ontolex:MultiwordExpression ;
   rdfs:label "ფრენილი, ნაფრენი"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფრენილი, ნაფრენი"@ka ] ;
   decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe2/s1> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe1/s1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "летавшій"@ru , "envolé"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "пускать летать; заставить кого бѣжать"@ru , "faire voler; faire courir avec vitesse"@fr ;
   tch:posLabel "v. a." ;
   tch:formsAsPrinted "ვაფრენ, ვაფრინებ"@ka ;
-  lexicog:usageExample [ rdf:value "ფრენით, adv."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ფრენილი, ნაფრენი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe2> ] .
+  lexicog:usageExample [ rdf:value "ფრენილი, ნაფრენი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფრენა/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფრეწა> a ontolex:LexicalEntry ;
   rdfs:label "ფრეწა"@ka ;
@@ -322070,21 +322018,19 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/f1> ;
   tch:formsAsPrinted "ვაფურთხებ"@ka ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0510.webp#xywh=127,486,480,88> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/f1> a ontolex:Form ;
   ontolex:writtenRep "ვაფურთხებ"@ka ;
   tch:label "v. n." .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ნაფურთხი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაფურთხი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "плеванный; плевокъ"@ru , "craché; crachat"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/f2> a ontolex:Form ;
+  ontolex:writtenRep "ნაფურთხი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "плеванный; плевокъ"@ru , "craché; crachat"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "плевать"@ru , "cracher"@fr ;
-  lexicog:usageExample [ rdf:value "ნაფურთხი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხება/mwe1> ] .
+  skos:definition "плевать"@ru , "cracher"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფურთხიანება> a ontolex:LexicalEntry ;
   rdfs:label "ფურთხიანება"@ka ;
@@ -322686,7 +322632,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "молотье"@ru , "mouture, act. de moudre"@fr ;
@@ -322704,19 +322651,19 @@
   ontolex:writtenRep "ვიფქვები"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/s3> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ფქვილი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფქვილი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "молотый"@ru , "moulu"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/f3> a ontolex:Form ;
+  ontolex:writtenRep "ფქვილი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "молотый"@ru , "moulu"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "молоться"@ru , "se moudre"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვიფქვები"@ka ;
-  lexicog:usageExample [ rdf:value "ფქვილი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვა/mwe1> ] .
+  tch:formsAsPrinted "ვიფქვები"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფქვილა> a ontolex:LexicalEntry ;
   rdfs:label "ფქვილა"@ka ;
@@ -322806,7 +322753,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/s1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/f1> a ontolex:Form ;
   ontolex:writtenRep "ვაფქუ̂რევ"@ka ;
   tch:label "v. a." ;
@@ -322820,6 +322768,14 @@
   ontolex:writtenRep "ვიფრქვევი"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/f3> a ontolex:Form ;
+  ontolex:writtenRep "ფქუ̂რეული"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "разсыпанный, разбросанный"@ru , "dispersé, répandu"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ფრქვევა ცრემლთა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფრქვევა ცრემლთა"@ka ] ;
@@ -322827,20 +322783,12 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "проливать слезы"@ru , "verser des larmes"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "ფქუ̂რეული, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფქუ̂რეული, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "разсыпанный, разбросанный"@ru , "dispersé, répandu"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "сыпаться, разбрасываться"@ru , "être dispersé, jeté çà et là"@fr ;
   tch:posLabel "v. r." ;
   tch:formsAsPrinted "ვიფრქვევი"@ka ;
-  lexicog:usageExample [ rdf:value "ფრქვევა ცრემლთა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ფქუ̂რეული, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe2> ] .
+  lexicog:usageExample [ rdf:value "ფრქვევა ცრემლთა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფქუ̂რევა/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფშა> a ontolex:LexicalEntry ;
   rdfs:label "ფშა"@ka ;
@@ -323088,7 +323036,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/s1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/f1> a ontolex:Form ;
   ontolex:writtenRep "ვჰფცქუ̂ნი"@ka ;
   tch:label "v. a." ;
@@ -323102,27 +323052,24 @@
   ontolex:writtenRep "ვიფცქუ̂ნები"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ფრცქვნილი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ფრცქვნილი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "лупленный"@ru , "pelé, écorcé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "ნაფრცქვენი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაფრცქვენი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "облупленная кожа, очистки"@ru , "pelure"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/f3> a ontolex:Form ;
+  ontolex:writtenRep "ფრცქვნილი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "лупленный"@ru , "pelé, écorcé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/f4> a ontolex:Form ;
+  ontolex:writtenRep "ნაფრცქვენი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "облупленная кожа, очистки"@ru , "pelure"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "лупиться"@ru , "se peler"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვიფცქუ̂ნები"@ka ;
-  lexicog:usageExample [ rdf:value "ფრცქვნილი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ნაფრცქვენი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფცქვნა/mwe2> ] .
+  tch:formsAsPrinted "ვიფცქუ̂ნები"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფხა> a ontolex:LexicalEntry ;
   rdfs:label "ფხა"@ka ;
@@ -323259,7 +323206,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/s1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/f1> a ontolex:Form ;
   ontolex:writtenRep "ვჰფხეკ"@ka ;
   tch:label "v. a." ;
@@ -323273,27 +323222,21 @@
   ontolex:writtenRep "ვიფხიკები"@ka ;
   tch:label "v. p." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ნაფხეკი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაფხეკი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "соскобленное"@ru , "rature"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "საფხეკი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "საფხეკი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "скобель"@ru , "rabot; doloire"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/f3> a ontolex:Form ;
+  ontolex:writtenRep "ნაფხეკი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "соскобленное"@ru , "rature"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/f4> a ontolex:Form ;
+  ontolex:writtenRep "საფხეკი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "скобель"@ru , "rabot; doloire"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "скоблиться"@ru , "être râclé, raturé"@fr ;
   tch:posLabel "v. p." ;
-  tch:formsAsPrinted "ვიფხიკები"@ka ;
-  lexicog:usageExample [ rdf:value "ნაფხეკი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "საფხეკი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ფხეკა/mwe2> ] .
+  tch:formsAsPrinted "ვიფხიკები"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ფხიზელი> a ontolex:LexicalEntry ;
   rdfs:label "ფხიზელი"@ka ;
@@ -323470,7 +323413,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "проповѣдываніе; проповѣдь, поученіе"@ru , "prédication, instruction, sermon"@fr ;
@@ -323488,27 +323433,24 @@
   ontolex:writtenRep "იქადაგების"@ka ;
   tch:label "v. p." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/s3> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ქადაგებული, ნაქადაგები, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქადაგებული, ნაქადაგები, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "проповѣданный"@ru , "annoncé, prêché"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "მქადაგებელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მქადაგებელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "проповѣдникъ"@ru , "prédicateur, prêcheur"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/f3> a ontolex:Form ;
+  ontolex:writtenRep "ქადაგებული, ნაქადაგები"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "проповѣданный"@ru , "annoncé, prêché"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/f4> a ontolex:Form ;
+  ontolex:writtenRep "მქადაგებელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "проповѣдникъ"@ru , "prédicateur, prêcheur"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "быть проповѣдану"@ru , "être annoncé, prêché"@fr ;
   tch:posLabel "v. p." ;
-  tch:formsAsPrinted "იქადაგების"@ka ;
-  lexicog:usageExample [ rdf:value "ქადაგებული, ნაქადაგები, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "მქადაგებელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგება/mwe2> ] .
+  tch:formsAsPrinted "იქადაგების"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქადაგი> a ontolex:LexicalEntry ;
   rdfs:label "ქადაგი"@ka ;
@@ -323551,7 +323493,8 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/f2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/s4> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/f5> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "обѣщаніе; угрозы; хвастовство"@ru , "promesse; menace; fanfaronade"@fr ;
@@ -323583,19 +323526,16 @@
   ontolex:writtenRep "ვექადები"@ka ;
   tch:label "v. r." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/s4> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ნაქადები, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაქადები, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "обѣщанный"@ru , "promis"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/f5> a ontolex:Form ;
+  ontolex:writtenRep "ნაქადები"@ka ;
+  tch:label "adj." ;
+  tch:gloss "обѣщанный"@ru , "promis"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/s4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/s4> a ontolex:LexicalSense ;
   tch:senseNumber "4" ;
   skos:definition "обѣщаться; угрожать"@ru , "se promettre; menacer"@fr ;
   tch:posLabel "v. r." ;
-  tch:formsAsPrinted "ვექადი, ვექადები"@ka ;
-  lexicog:usageExample [ rdf:value "ნაქადები, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქადება/mwe1> ] .
+  tch:formsAsPrinted "ვექადი, ვექადები"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქადილი> a ontolex:LexicalEntry ;
   rdfs:label "ქადილი"@ka ;
@@ -325380,7 +325320,10 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/s2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/s3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f3> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f5> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f6> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f1> a ontolex:Form ;
   ontolex:writtenRep "ქებულება"@ka ;
   tch:label "variant" .
@@ -325401,6 +325344,21 @@
   ontolex:writtenRep "ვიქები"@ka ;
   tch:label "v. p." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f4> a ontolex:Form ;
+  ontolex:writtenRep "ქებული, ნაქები"@ka ;
+  tch:label "p. p. et adj." ;
+  tch:gloss "хваленый, прославленный"@ru , "loué, célébré"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f5> a ontolex:Form ;
+  ontolex:writtenRep "საქებელი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "достохвальный"@ru , "digne de louange"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/s3> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/f6> a ontolex:Form ;
+  ontolex:writtenRep "მაქებელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "хвалитель"@ru , "celui qui donne des louanges"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/s3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ქებით შესხმა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქებით შესხმა"@ka ] ;
@@ -325415,37 +325373,13 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe2/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe2/s1> a ontolex:LexicalSense ;
   skos:definition "книга Царя Соломона, Пѣснь Пѣсней"@ru , "le Cantique des cantiques"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "ქებული, ნაქები, p. p. et adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქებული, ნაქები, p. p. et adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "хваленый, прославленный"@ru , "loué, célébré"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe4> a ontolex:MultiwordExpression ;
-  rdfs:label "საქებელი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "საქებელი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe4/s1> a ontolex:LexicalSense ;
-  skos:definition "достохвальный"@ru , "digne de louange"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe5> a ontolex:MultiwordExpression ;
-  rdfs:label "მაქებელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მაქებელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქება> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe5/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe5/s1> a ontolex:LexicalSense ;
-  skos:definition "хвалитель"@ru , "celui qui donne des louanges"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/s3> a ontolex:LexicalSense ;
   tch:senseNumber "3" ;
   skos:definition "хвалиться, превозноситься"@ru , "être loué, glorifié"@fr ;
   tch:posLabel "v. p." ;
   tch:formsAsPrinted "ვიქები"@ka ;
   lexicog:usageExample [ rdf:value "ქებით შესხმა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ქება ქებათა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "ქებული, ნაქები, p. p. et adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "საქებელი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe4> ] ;
-  lexicog:usageExample [ rdf:value "მაქებელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe5> ] .
+  lexicog:usageExample [ rdf:value "ქება ქებათა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქება/mwe2> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქედანი> a ontolex:LexicalEntry ;
   rdfs:label "ქედანი"@ka ;
@@ -328061,7 +327995,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/s3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/f15> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/s4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/f16> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/f16> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/f17> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/f18> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/f1> a ontolex:Form ;
   ontolex:writtenRep "ქნა"@ka ;
   tch:label "variant" .
@@ -328139,6 +328075,19 @@
   ontolex:writtenRep "ვაქნევ"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/s4> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/f17> a ontolex:Form ;
+  ontolex:writtenRep "ქმნილი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "сдѣланный; сотворенный; въ грам. прошедшее время"@ru , "fait, créé; (dans la gramm.) le temps passé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/s4> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/f18> a ontolex:Form ;
+  ontolex:writtenRep "ნაქმარი, ნაქნარი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "сдѣланный"@ru , "fait"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/s4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ქმნა ცისა და ქუ̂ეყანისა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქმნა ცისა და ქუ̂ეყანისა"@ka ] ;
@@ -328195,20 +328144,6 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe8/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe8/s1> a ontolex:LexicalSense ;
   skos:definition "что ты будешь дѣлать съ этимъ"@ru , "que feras-tu de cela?"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe9> a ontolex:MultiwordExpression ;
-  rdfs:label "ქმნილი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქმნილი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe9/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe9/s1> a ontolex:LexicalSense ;
-  skos:definition "сдѣланный; сотворенный; въ грам. прошедшее время"@ru , "fait, créé; (dans la gramm.) le temps passé"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe10> a ontolex:MultiwordExpression ;
-  rdfs:label "ნაქმარი, ნაქნარი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაქმარი, ნაქნარი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe10/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe10/s1> a ontolex:LexicalSense ;
-  skos:definition "сдѣланный"@ru , "fait"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/s4> a ontolex:LexicalSense ;
   tch:senseNumber "4" ;
   skos:definition "дѣлать"@ru , "employer"@fr ;
@@ -328221,9 +328156,7 @@
   lexicog:usageExample [ rdf:value "იქნება, იქმნების"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe5> ] ;
   lexicog:usageExample [ rdf:value "დღეს იმას-თან ვიქმნები"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe6> ] ;
   lexicog:usageExample [ rdf:value "და ჰსთქუ̂ა ღმერთ-მან იქმნენინ ნათელი, და იქმნა ნათელი"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe7> ] ;
-  lexicog:usageExample [ rdf:value "რას აქნევ"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe8> ] ;
-  lexicog:usageExample [ rdf:value "ქმნილი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe9> ] ;
-  lexicog:usageExample [ rdf:value "ნაქმარი, ნაქნარი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe10> ] .
+  lexicog:usageExample [ rdf:value "რას აქნევ"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნა/mwe8> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქმნადი> a ontolex:LexicalEntry ;
   rdfs:label "ქმნადი"@ka ;
@@ -328626,7 +328559,9 @@
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ქონება-ჲ> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/f3> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/f4> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/f1> a ontolex:Form ;
   ontolex:writtenRep "ქონება"@ka ;
   tch:label "variant" .
@@ -328637,6 +328572,19 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/f2> a ontolex:Form ;
   ontolex:writtenRep "მაქუ̂ს"@ka ;
   tch:label "v. a." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/f3> a ontolex:Form ;
+  ontolex:writtenRep "ქონებული, ნაქონი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "имѣвшій"@ru , "eu"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/f4> a ontolex:Form ;
+  ontolex:writtenRep "მქონი, მქონებელი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "кто имѣетъ что"@ru , "qui a qqc."@fr ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "ფული თან არა მაქუ̂ს"@ka ;
@@ -328659,20 +328607,6 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe3/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe3/s1> a ontolex:LexicalSense ;
   skos:definition "имѣть дѣло съ кѣмъ"@ru , "avoir une affaire avec qq."@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe4> a ontolex:MultiwordExpression ;
-  rdfs:label "ქონებული, ნაქონი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქონებული, ნაქონი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe4/s1> a ontolex:LexicalSense ;
-  skos:definition "имѣвшій"@ru , "eu"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe5> a ontolex:MultiwordExpression ;
-  rdfs:label "მქონი, მქონებელი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მქონი, მქონებელი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe5/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe5/s1> a ontolex:LexicalSense ;
-  skos:definition "кто имѣетъ что"@ru , "qui a qqc."@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "имѣть, владѣть"@ru , "avoir, posséder"@fr ;
@@ -328680,9 +328614,7 @@
   tch:formsAsPrinted "მაქუ̂ს"@ka ;
   lexicog:usageExample [ rdf:value "ფული თან არა მაქუ̂ს"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe1> ] ;
   lexicog:usageExample [ rdf:value "გულის ქონება ვის-ზედ-მე"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "ქონება საქმისა ვის-თანმე"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe3> ] ;
-  lexicog:usageExample [ rdf:value "ქონებული, ნაქონი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe4> ] ;
-  lexicog:usageExample [ rdf:value "მქონი, მქონებელი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe5> ] .
+  lexicog:usageExample [ rdf:value "ქონება საქმისა ვის-თანმე"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქონა/mwe3> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქონდარი> a ontolex:LexicalEntry ;
   rdfs:label "ქონდარი"@ka ;
@@ -329793,7 +329725,9 @@
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/ქსოვა> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/f1> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "тканіе; вязаніе"@ru , "act. de tisser; de tricoter"@fr ;
@@ -329802,6 +329736,16 @@
   ontolex:writtenRep "ვჰქსოვ"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/f2> a ontolex:Form ;
+  ontolex:writtenRep "ქსოვილი, ნაქსოვი"@ka ;
+  tch:label "p. p. et adj." ;
+  tch:gloss "тканный; вязанный"@ru , "tissu; tricoté"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/f3> a ontolex:Form ;
+  ontolex:writtenRep "მქსოველი"@ka ;
+  tch:label "n. s." ;
+  tch:gloss "ткачъ"@ru , "tisserand"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "წინდის ქსოვა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "წინდის ქსოვა"@ka ] ;
@@ -329809,28 +329753,12 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe1/s1> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe1/s1> a ontolex:LexicalSense ;
   skos:definition "вязать чулки"@ru , "tricoter les bas"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe2> a ontolex:MultiwordExpression ;
-  rdfs:label "ქსოვილი, p. p. et ნაქსოვი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქსოვილი, p. p. et ნაქსოვი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe2/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe2/s1> a ontolex:LexicalSense ;
-  skos:definition "тканный; вязанный"@ru , "tissu; tricoté"@fr .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe3> a ontolex:MultiwordExpression ;
-  rdfs:label "მქსოველი, n. s."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "მქსოველი, n. s."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe3/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe3/s1> a ontolex:LexicalSense ;
-  skos:definition "ткачъ"@ru , "tisserand"@fr .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "ткать; вязать"@ru , "tisser, tramer, faire un tissu; tricoter"@fr ;
   tch:posLabel "v. a." ;
   tch:formsAsPrinted "ვჰქსოვ"@ka ;
-  lexicog:usageExample [ rdf:value "წინდის ქსოვა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe1> ] ;
-  lexicog:usageExample [ rdf:value "ქსოვილი, p. p. et ნაქსოვი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe2> ] ;
-  lexicog:usageExample [ rdf:value "მქსოველი, n. s."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe3> ] .
+  lexicog:usageExample [ rdf:value "წინდის ქსოვა"@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქსოვა/mwe1> ] .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქსუ> a ontolex:LexicalEntry ;
   rdfs:label "ქსუ"@ka ;
@@ -330151,21 +330079,22 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/f1> ;
   tch:formsAsPrinted "ვჰქურდავ"@ka ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0522.webp#xywh=620,925,472,61> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/f1> a ontolex:Form ;
   ontolex:writtenRep "ვჰქურდავ"@ka ;
   tch:label "v. a." .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ნაქურდი, p. p."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაქურდი, p. p."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "ворованный"@ru , "volé"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/f2> a ontolex:Form ;
+  ontolex:writtenRep "ნაქურდი"@ka ;
+  tch:label "p. p." ;
+  tch:gloss "ворованный"@ru , "volé"@fr ;
+  lexinfo:verbFormMood lexinfo:participle ;
+  lexinfo:voice lexinfo:passiveVoice ;
+  lexinfo:tense lexinfo:past ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "воровать, красть"@ru , "voler"@fr ;
-  lexicog:usageExample [ rdf:value "ნაქურდი, p. p."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდვა/mwe1> ] .
+  skos:definition "воровать, красть"@ru , "voler"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდი> a ontolex:LexicalEntry ;
   rdfs:label "ქურდი"@ka ;
@@ -330199,7 +330128,8 @@
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0522.webp#xywh=620,1043,472,92> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/f1> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/s1> a ontolex:LexicalSense ;
   tch:senseNumber "1" ;
   skos:definition "воровство"@ru , "vol"@fr ;
@@ -330208,19 +330138,16 @@
   ontolex:writtenRep "ვჰქურდობ"@ka ;
   tch:label "v. a." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ქურდულად, adv."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქურდულად, adv."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "воровски"@ru , "furtivement, en voleur"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/f2> a ontolex:Form ;
+  ontolex:writtenRep "ქურდულად"@ka ;
+  tch:label "adv." ;
+  tch:gloss "воровски"@ru , "furtivement, en voleur"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "воровать"@ru , "voler"@fr ;
   tch:posLabel "v. a." ;
-  tch:formsAsPrinted "ვჰქურდობ"@ka ;
-  lexicog:usageExample [ rdf:value "ქურდულად, adv."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდობა/mwe1> ] .
+  tch:formsAsPrinted "ვჰქურდობ"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქურდული> a ontolex:LexicalEntry ;
   rdfs:label "ქურდული"@ka ;
@@ -330817,7 +330744,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/s1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/f1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/s2> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/f3> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/f1> a ontolex:Form ;
   ontolex:writtenRep "ვაქცევ"@ka ;
   tch:label "v. a." ;
@@ -330831,19 +330759,16 @@
   ontolex:writtenRep "ვიქცევი"@ka ;
   tch:label "v. p." ;
   tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/s2> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ნაქცევი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაქცევი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "разрушенный"@ru , "démoli, ruiné"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/f3> a ontolex:Form ;
+  ontolex:writtenRep "ნაქცევი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "разрушенный"@ru , "démoli, ruiné"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/s2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/s2> a ontolex:LexicalSense ;
   tch:senseNumber "2" ;
   skos:definition "ломаться, рушиться; разоряться"@ru , "se démolir, se dévaster"@fr ;
   tch:posLabel "v. p." ;
-  tch:formsAsPrinted "ვიქცევი"@ka ;
-  lexicog:usageExample [ rdf:value "ნაქცევი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-1/mwe1> ] .
+  tch:formsAsPrinted "ვიქცევი"@ka .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2> a ontolex:LexicalEntry ;
   rdfs:label "ქცევა"@ka ;
@@ -330859,21 +330784,19 @@
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/ქცევა> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ქცევა> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ქცევა-ჲ> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/s0> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/s0> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/f2> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/f1> a ontolex:Form ;
   ontolex:writtenRep "ვაქცევ"@ka ;
   tch:label "v. a." .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/mwe1> a ontolex:MultiwordExpression ;
-  rdfs:label "ნაქცევი, adj."@ka ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ნაქცევი, adj."@ka ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/mwe1/s1> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/mwe1/s1> a ontolex:LexicalSense ;
-  skos:definition "пролитый"@ru , "versé"@fr .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/f2> a ontolex:Form ;
+  ontolex:writtenRep "ნაქცევი"@ka ;
+  tch:label "adj." ;
+  tch:gloss "пролитый"@ru , "versé"@fr ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/s0> .
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/s0> a ontolex:LexicalSense ;
   tch:senseNumber "0" ;
-  skos:definition "лить, проливать"@ru , "verser"@fr ;
-  lexicog:usageExample [ rdf:value "ნაქცევი, adj."@ka ; tch:phrase <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-2/mwe1> ] .
+  skos:definition "лить, проливать"@ru , "verser"@fr .
 
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-3> a ontolex:LexicalEntry ;
   rdfs:label "ქცევა"@ka ;
@@ -330955,16 +330878,28 @@
 <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5> a ontolex:LexicalEntry ;
   rdfs:label "ქცევა"@ka ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ქცევა"@ka ] ;
-  tch:header "ქცევა, n. s." ;
+  tch:header "ქცევა" ;
   dct:bibliographicCitation "Tchoubinof 1840, p. 523–524" ;
   tch:homonymNumber 5 ;
   lexinfo:partOfSpeech lexinfo:noun ;
-  tch:posLabel "n. s." ;
+  lexinfo:partOfSpeech lexinfo:verb ;
   tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/t0523.webp#xywh=589,1384,474,52> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/kac/e/ქცევა> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ქცევა> ;
   rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/agwb/e/ქცევა-ჲ> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/s0> .
-<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/s0> a ontolex:LexicalSense ;
-  tch:senseNumber "0" ;
-  skos:definition "перемѣна тона"@ru , "changement de …"@fr .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/s2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/f1> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/s1> a ontolex:LexicalSense ;
+  tch:senseNumber "1" ;
+  skos:definition "перемѣна тона"@ru , "changement de ton"@fr ;
+  tch:posLabel "n. s." .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/f1> a ontolex:Form ;
+  ontolex:writtenRep "ვუქცევ"@ka ;
+  tch:label "v." ;
+  tch:inSense <https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/s2> .
+<https://kimserge.github.io/lexeikon/lod/tch/e/ქცევა-5/s2> a ontolex:LexicalSense ;
+  tch:senseNumber "2" ;
+  skos:definition "перемѣнять тонъ"@ru , "changer de ton"@fr ;
+  tch:posLabel "v." ;
+  tch:formsAsPrinted "ვუქცევ"@ka .
