@@ -21,8 +21,8 @@ import json, re, sys, os, unicodedata, difflib
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'data')
 KA = re.compile(r'[\u10a0-\u10ff\u0302]+(?:-[\u10a0-\u10ff\u0302]+)*')   # \u0302: უ̂ of the book
-ETY = re.compile(r'\b(arm|pers|per|grec|gr|lat|hébr|ar|arab|turc|tat)\.\s*')
-ETYL = {'arm': 'hy', 'pers': 'fa', 'per': 'fa', 'ar': 'ar', 'gr': 'grc', 'grec': 'grc', 'lat': 'la', 'hébr': 'he', 'arab': 'ar', 'turc': 'tr', 'tat': 'tt'}
+ETY = re.compile(r'\b(arm|pers|per|grec|gr|lat|hébr|hebr|ar|arab|turc|tat)\.\s*')
+ETYL = {'arm': 'hy', 'pers': 'fa', 'per': 'fa', 'ar': 'ar', 'gr': 'grc', 'grec': 'grc', 'lat': 'la', 'hébr': 'he', 'hebr': 'he', 'arab': 'ar', 'turc': 'tr', 'tat': 'tt'}
 POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb', 'v. act.': 'verb',
        'v. n.': 'verb', 'v. r.': 'verb', 'interj.': 'interjection', 'interj. pop.': 'interjection',
        'adv.': 'adverb', 'pron.': 'pronoun', 'conj.': 'conjunction', 'praep.': 'preposition',
@@ -101,7 +101,7 @@ def etyma(h):
         if m.group(1) in ETYL:
             out.append({'lang': ETYL[m.group(1)], 'abbr': m.group(1) + '.', 'form': m.group(2)})
     h = re.sub(r'\{\{.*?\}\}', '', h)
-    for m in re.finditer(r'\(([^()]*\b(?:arm|pers|per|grec|gr|lat|hébr|ar|arab|turc|tat)\.[^()]*)\)', h):
+    for m in re.finditer(r'\(([^()]*\b(?:arm|pers|per|grec|gr|lat|hébr|hebr|ar|arab|turc|tat)\.[^()]*)\)', h):
         parts = ETY.split(m.group(1))
         for i in range(1, len(parts) - 1, 2):
             if parts[i + 1].strip(' ,'):
@@ -169,11 +169,11 @@ def card(b, lang):
             # etymology -> its own grey span (\x0e…\x0f, etymon in \x10…\x11); POS -> chip line (as in Crum)
             ety = []
             def cut(m):
-                ety.append(re.sub(r'((?:arm|pers|per|grec|gr|lat|hébr|ar|arab|turc|tat)\.)\s*([^,]+?)(?=\s+(?:arm|pers|per|grec|gr|lat|hébr|ar|arab|turc|tat)\.|,|$)',
+                ety.append(re.sub(r'((?:arm|pers|per|grec|gr|lat|hébr|hebr|ar|arab|turc|tat)\.)\s*([^,]+?)(?=\s+(?:arm|pers|per|grec|gr|lat|hébr|hebr|ar|arab|turc|tat)\.|,|$)',
                                   lambda n: n.group(1) + ' \x10' + n.group(2).strip() + '\x11' if n.group(2).strip() else n.group(1), m.group(1)))
                 return ''
             h = re.sub(r'\s*\{\{(.*?)\}\}', lambda m: ety.append(re.sub(r'([\u0590-\u06ff][\u0590-\u06ff ]*[\u0590-\u06ff]|[\u0590-\u06ff])', '\x10\\1\x11', m.group(1))) or '', rest)
-            h = re.sub(r'\s*\(([^()]*\b(?:arm|pers|per|grec|gr|lat|hébr|ar|arab|turc|tat)\.[^()]*)\)', cut, h)
+            h = re.sub(r'\s*\(([^()]*\b(?:arm|pers|per|grec|gr|lat|hébr|hebr|ar|arab|turc|tat)\.[^()]*)\)', cut, h)
             m = re.search(r',?\s*((?:_[^_]+_\s*)+)$', h)
             pos = ''
             if m and all(pos_ok(x) for x in labels(m.group(1))):
