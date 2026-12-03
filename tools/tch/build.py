@@ -334,8 +334,10 @@ def syn_links(blocks):
                 seen.append(w)
         if seen:
             g['lines'] = g['lines'] + [('R', '↗ ' + ', '.join(seen))]
+        gk = re.sub(r'^\d+\.', '', g['hw'])
         for w in seen:
-            main[w]['lines'] = main[w]['lines'] + [('R', 'синонимы ↗ ' + re.sub(r'^\d+\.', '', g['hw']))]
+            other = [x for x in seen if x != w]
+            main[w]['lines'] = main[w]['lines'] + [('R', 'Синонимы: ' + ('↗ ' + ', '.join(other) + '; ' if other else '') + '↗ ' + gk)]
 
 def main(argv):
     dry = '-n' in argv
