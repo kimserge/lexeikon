@@ -126,9 +126,23 @@ def split_loci(t):
 
 
 def pieces(t):
-    """a sense line -> [(gloss, loci)] by its sub-senses (a. b. c.)"""
-    parts = re.split(r'(?:(?<=;)|(?<=^))\s*(?=_?[a-g]\._?\s)', t)
-    return [split_loci(x) for x in parts if x.strip()]
+    """a sense line -> [(sub, gloss, loci)]: the head of the sense (number, labels, forms) and its
+    sub-senses a. b. c. … in alphabetical sequence (a «f.» out of sequence stays a label)"""
+    cuts, exp = [], 'a'
+    for m in re.finditer(r'(?:^|(?<=\s))_?([a-h])\._?(?=\s)', t):
+        if m.group(1) == exp:
+            cuts.append(m.start()); exp = chr(ord(exp) + 1)
+    if not cuts:
+        return [('',) + split_loci(t)]
+    out = []
+    head = t[:cuts[0]].strip()
+    if head:
+        out.append(('',) + split_loci(head))
+    for i, c in enumerate(cuts):
+        seg = t[c:cuts[i + 1] if i + 1 < len(cuts) else len(t)].strip()
+        seg = re.sub(r'^_([a-h]\.)_', r'\1', seg)
+        out.append((seg[0],) + split_loci(seg))
+    return out
 
 
 def struct(b):
@@ -154,7 +168,12 @@ def struct(b):
                 base = e['senses'][-1]['stem'] if e['senses'] and not stem else stem
                 e['senses'].append({'n': (m.group(1) if m else '0'), 'stem': base or '', 'def': '', 'loci': []})
             s = e['senses'][-1]
-            for g, loc in pieces(rest[m.end():] if m else rest):
+            for sub, g, loc in pieces(rest[m.end():] if m else rest):
+                if sub:                         # sub-sense a. b. …: a sense of its own (n = 1a, 1b …)
+                    s = {'n': e['senses'][-1]['n'].rstrip('abcdefgh') + sub, 'stem': e['senses'][-1]['stem'],
+                         'def': '', 'loci': [], 'sub': True}
+                    e['senses'].append(s)
+                    g = re.sub(r'^[a-h]\.\s*', '', g)
                 s['def'] = nodot((s['def'] + ' ' + plain(g)).strip()) if g else s['def']
                 s['loci'] += loci(plain(loc))
         elif tag == 'N':
@@ -184,15 +203,16 @@ def card(b):
         if t.startswith('G'):                   # gloss line; its loci on their own line under it (technical, grey)
             stem = t[2:].replace('\u00a0', ' ') if t.startswith('G#') else ''
             first = True
-            for g, loc in pieces(r):
+            for sub, g, loc in pieces(r):       # sub-senses a. b. …: indented lines (\ue051), loci under them
                 g, loc = nodot(g), nodot(loc)
+                ind = '\ue051' if sub else ''
                 if g:
-                    out.append(('\x02' + stem + '\x03 ' if stem and first else '') + mark(g))
+                    out.append(ind + ('\x02' + stem + '\x03 ' if stem and first else '') + mark(g))
                     first = False
                 if loc:
                     if first and stem:
                         out.append('\x02' + stem + '\x03'); first = False
-                    out.append('\x0b' + mark(loc) + '\x0c')
+                    out.append(ind + '\x0b' + mark(loc) + '\x0c')
         elif t == 'N':
             out.append('\x0e' + mark(r.strip()) + '\x0f')
     a, c = b['page']

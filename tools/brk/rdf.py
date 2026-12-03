@@ -101,6 +101,9 @@ def entry_ttl(e, keys, index):
             st.append(f'  brk:stem {lit(s["stem"])} ;')
         if s['n'] != '0':
             st.append(f'  brk:senseNumber {lit(s["n"])} ;')
+        if s.get('sub'):                                    # 1a is a sub-sense of 1
+            par = re.sub(r'[a-h]$', '', sid)
+            st.append(f'  brk:subSenseOf <{BASE}/e/{k}/{par}> ;')
         st += [f'  frac:attestation [ a frac:Attestation ; frac:locus {lit(x)} ] ;' for x in s['loci']]
         body.append(close(st))
     return close(t) + ''.join(body)
