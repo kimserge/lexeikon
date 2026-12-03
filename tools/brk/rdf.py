@@ -64,7 +64,8 @@ def entry_ttl(e, keys, index):
     E = f'<{BASE}/e/{k}>'
     t = [f'{E} a ontolex:LexicalEntry ;',
          f'  rdfs:label {lit(e["lemma"], "syc")} ;',
-         f'  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep {lit(e["lemma"], "syc")} ] ;',
+         f'  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep {lit(e["lemma"], "syc")}'
+         + (f' , {lit(e["vocalized"], "syc")}' if e.get('vocalized') else '') + ' ] ;',
          f'  dct:bibliographicCitation {lit("Brockelmann 1928, p. " + "–".join(str(p) for p in sorted(set(e["page"]))))} ;']
     t += [f'  lexinfo:partOfSpeech lexinfo:{p} ;' for p in e.get('pos', [])]
     t += [f'  lexinfo:gender lexinfo:{g} ;' for g in e.get('gender', [])]

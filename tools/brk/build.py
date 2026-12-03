@@ -167,7 +167,9 @@ def struct(b):
     e = {'hw': b['hw'], 'lemma': re.sub(r'^\d+\.', '', b['hw']), 'page': b['page'], 'labels': [], 'gender': [],
          'pos': [], 'senses': [], 'notes': [], 'scan': []}
     for tag, rest in b['lines']:
-        if tag == 'H':
+        if tag == 'W':
+            e['vocalized'] = rest.strip()
+        elif tag == 'H':
             e['header'] = plain(rest)
             e['forms'] = [{'syr': w, 'label': l.strip()} for l, w in re.findall(r'_([^_]+)_\s*(' + SYW + ')', rest)]
         elif tag == 'P':
@@ -211,7 +213,7 @@ def card(b):
     """header; labels chip (+ vowel class) and the book's parenthesis in grey; senses (stem as a chip at
     the line start); notes in grey; blank line; page + scan."""
     hw = re.sub(r'^\d+\.', '', b['hw'])
-    head = [mark(r) for t, r in b['lines'] if t == 'H'] or [hw]
+    head = [mark(r) for t, r in b['lines'] if t == 'H'] or [r.strip() for t, r in b['lines'] if t == 'W'] or [hw]
     out = [head[0]]
     P = ' '.join(mark(r) for t, r in b['lines'] if t == 'P')
     V = ' '.join('\x02' + r.strip() + '\x03' for t, r in b['lines'] if t == 'V')
