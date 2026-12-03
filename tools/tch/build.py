@@ -172,6 +172,9 @@ def struct(b):
         elif tag == 'F':
             lab, form, g = [x.strip() for x in rest.split('|', 2)]
             e['senses'][-1]['der'].append({'label': lab, 'ka': form, 'ru': pair(g, 'ru'), 'fr': pair(g, 'fr')})
+        elif tag == 'M':
+            ka, _, g = rest.partition(' | ')
+            e.setdefault('members', []).append({'ka': ka.strip(), 'ru': pair(g.strip(), 'ru'), 'fr': pair(g.strip(), 'fr')})
         elif tag == 'R':
             e['xrefs'] += [x.strip() for x in re.sub(r'\[\[[^\]]*\]\]', '', rest).replace('↗', '').split(',') if x.strip()]
     e['xrefs'] += [w for w in links if w not in e['xrefs']]
@@ -210,14 +213,16 @@ def card(b, lang):
             tail = ' '.join(x for x in [mark(pos, lang) if pos else '', ' '.join(SIC_NOTE.format(n) for n in notes), ('\x0e' + '; '.join(ety) + '\x0f') if ety else ''] if x)
             if tail:
                 out.append(tail)
+            if b['hw'].endswith(SYN):
+                out.append('\x02синонимы · synonymes\x03')
         elif tag.startswith('G'):
             n = tag[2:] if tag.startswith('G#') else ''
             rest = re.sub(r'\}\.(?=\s*(?:\[\[|$))', '}', rest)   # no full stop after a gloss (the card is a list)
             out.append((n + ') ' if n else '') + mark(rest, lang))
-        elif tag == 'X':
+        elif tag in ('X', 'M'):
             ka, _, g = rest.partition(' | ')
             loc = ' '.join(re.findall(r'\[\[[^\]]+\]\]', g)); g = re.sub(r'\s*\[\[[^\]]+\]\]', '', g)
-            out.append(f'\u2063{mark(ka.strip(), lang)} ‘{mark(g.strip(), lang)}’' + (' ' + mark(loc, lang) if loc else ''))
+            out.append(f'\u2063{mark(ka.strip(), lang)}' + (f' ‘{mark(g.strip(), lang)}’' if g.strip() else '') + (' ' + mark(loc, lang) if loc else ''))
         elif tag == 'F':
             lab, form, g = [x.strip() for x in rest.split('|', 2)]
             out.append(f'\u2063\x02{lab}\x03 {form} ‘{mark(g, lang)}’')
@@ -304,12 +309,41 @@ def inherit(blocks):
         if 0 <= k < len(blocks):
             b['lines'] = b['lines'] + [('R', '↗ ' + re.sub(r'^\d+\.', '', blocks[k]['hw']))]
 
+SYN = ' (син.)'
+
+
+def syn_links(blocks):
+    """Synonym groups (appendix, «X (син.)»): ↗ from the group to the members found in the
+    dictionary, and «синонимы ↗ X (син.)» back from each member's entry."""
+    main = {}
+    for b in blocks:
+        if not b['hw'].endswith(SYN):
+            main.setdefault(re.sub(r'^\d+\.', '', b['hw']), b)
+    for g in blocks:
+        if not g['hw'].endswith(SYN):
+            continue
+        words = []
+        for t, r in g['lines']:
+            if t == 'H':
+                words += KA.findall(re.sub(r'\{\{.*?\}\}|\([^()]*\)|_[^_]*_', '', r))
+            elif t == 'M':
+                words += KA.findall(r.partition(' | ')[0])
+        seen = []
+        for w in words:
+            if w in main and w not in seen:
+                seen.append(w)
+        if seen:
+            g['lines'] = g['lines'] + [('R', '↗ ' + ', '.join(seen))]
+        for w in seen:
+            main[w]['lines'] = main[w]['lines'] + [('R', 'синонимы ↗ ' + re.sub(r'^\d+\.', '', g['hw']))]
+
 def main(argv):
     dry = '-n' in argv
     files = [a for a in argv if a != '-n']
     blocks = [b for f in files for b in parse(f if os.path.isabs(f) else os.path.join(os.path.dirname(__file__), f)
                                                if not os.path.exists(f) else f)]
     inherit(blocks)
+    syn_links(blocks)
     R = refs()
     entries, model, report = [], [], []
     for b in blocks:

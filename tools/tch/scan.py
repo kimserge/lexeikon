@@ -76,6 +76,10 @@ def segment(im):
     body = a[int(H * .2):int(H * .85)]
     v = body.sum(0) > body.shape[0] * .04   # margins with pencil marks stay out
     cols = sorted(runs(v, 40), key=lambda r: r[0] - r[1])[:2]      # two widest runs
+    if len(cols) < 2:   # a title across both columns (p. 693): look lower down
+        body = a[int(H * .6):int(H * .9)]
+        v = body.sum(0) > body.shape[0] * .04
+        cols = sorted(runs(v, 40), key=lambda r: r[0] - r[1])[:2]
     cols = sorted((int(x0), int(x1)) for x0, x1 in cols)
     full = lines_of(a, cols[0][0], cols[1][1])
     top = [(s_, e) for s_, e in full if e < H * .13 and e - s_ > 50]   # thin rules/specks are not text
