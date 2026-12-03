@@ -187,7 +187,8 @@ body[data-tl=en] .tlb .en,body[data-tl=fr] .tlb .fr,body[data-tl=de] .tlb .de{co
 .pop .popb{padding:4px 10px;font-size:13px;flex:none}.pop .ph{display:flex;align-items:baseline;gap:10px;justify-content:space-between;position:sticky;top:-14px;background:var(--bg);padding:6px 0}
 .pop .pt{font-size:14px;color:var(--mut)}
 .pop .ph .pcx{padding:0 8px;min-width:32px;font-size:20px;line-height:1;flex:none}
-.pop .ph .xcd{margin-left:auto;white-space:nowrap}.pop .ph .xcd+.btn{margin-left:0}
+.pop .ph .xcd{margin-left:auto;white-space:nowrap}
+.syn{display:inline-block;font:600 11.5px/1.5 'Noto Sans',sans-serif;font-style:normal;letter-spacing:.06em;color:var(--rub);border:1px solid color-mix(in srgb,var(--rub) 45%,transparent);border-radius:9px;padding:0 7px;margin-inline-end:6px;vertical-align:1px}.pop .ph .xcd+.btn{margin-left:0}
 .hit.xcdhl{outline:2px solid var(--lap);outline-offset:4px;border-radius:6px;transition:outline-color .6s}
 .pop .pt b{font:700 20px var(--lex);color:var(--rub)}
 .lt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 13px 'Noto Sans',sans-serif;color:var(--mut);margin:4px 0 8px}
@@ -1343,7 +1344,7 @@ function formatDef0(raw,L,hw,noRoot){
     else if(!cls&&/^[A-H]\)\s/.test(l)){cls=' s';l=l.replace(/^([A-H]\))\s/,'<b class="sn">$1</b> ')}
     if(cls===' s2 sa')sub=true;else if(cls===' s'||cls===' s2'||cls===' s3')sub=false;else if(sub&&!/^\x0b/.test(l))cls+=' si';
     if(L==='gez'&&!noRoot&&li===0&&l.length<40&&!/[ሀ-፿\x02-\x07]/.test(l)&&/[a-zʾʿḥḫṣśṭḍ']/.test(l)){return ''}
-    if(l.startsWith('\x01')){l=l.slice(1);if(!ex&&!g){return `<span class="l x"><span class="ex">${l.replace(/[\u1200-\u137F][\u1200-\u137F፡\s]*[\u1200-\u137F፡]|[\u1200-\u137F]/g,'\x06$&\x07').replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>').replace(/\uE040/g,'<span class="gq">').replace(/\uE041/g,'</span>').replace(/\uE060/g,'<span class="sicx">').replace(/\uE061/g,'</span>').replace(/\uE062/g,'<span class="sicn">').replace(/\uE063/g,'</span>')}</span></span>`}}
+    if(l.startsWith('\x01')){l=l.slice(1);if(!ex&&!g){return `<span class="l x"><span class="ex">${l.replace(/[\u1200-\u137F][\u1200-\u137F፡\s]*[\u1200-\u137F፡]|[\u1200-\u137F]/g,'\x06$&\x07').replace(/\x02syn\.\x03/g,'<span class="syn">syn.</span>').replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>').replace(/\uE040/g,'<span class="gq">').replace(/\uE041/g,'</span>').replace(/\uE060/g,'<span class="sicx">').replace(/\uE061/g,'</span>').replace(/\uE062/g,'<span class="sicn">').replace(/\uE063/g,'</span>')}</span></span>`}}
     if(FMD==='b-che'&&!ex&&!g){const m=l.match(/^\x02(II|III|IV|V|VI|VII|VIII|IX|X)\x03\s*/);if(m){cls=' s';l='<b class="sn kch">'+m[1]+'</b> '+l.slice(m[0].length)}else{const sub=l.startsWith('\uE050');if(sub){l=l.slice(1);cls=/^\s*\x04/.test(l)?' x si':' f si'}else if(li>0&&/^(?:\x02[^\x03]*\x03\s*)*\uE000/.test(l))cls=' f'}}
     if(/^@\s*/.test(l)){cls=' f';l=l.replace(/^@\s*(.*)$/,'<b class="fm">$1</b>')}
     if(L==='syr'){const SY='[\\u0700-\\u074F\\u0300-\\u036F]+';
@@ -1397,7 +1398,7 @@ function formatDef0(raw,L,hw,noRoot){
     if(l.indexOf('(?Lê)')>=0)l=l.replace(/\(\?Lê\)/g,'(?<sup class="le">Lê</sup>)');
     if(/\x14/.test(l))l=l.replace(/\x0b([^\x0c]*)\x0c\x14(\d+)\x15/g,'<a class="mo srzs" href="https://oldrusdict.ru/images/$2.jpg" target="_blank" rel="noopener">$1 · скан ↗</a>');
     if(/\x12/.test(l))l=l.replace(/\x0b([^\x0c]*)\x0c\x12([^\x13]*)\x13/g,(m,a,sc)=>'<span class="mo psc" role="button" tabindex="0" data-s="'+sc+'">'+a+'</span>').replace(/\x12[^\x13]*\x13/g,'');
-    l=pre+l.replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0b/g,'<span class="mo">').replace(/\x0c/g,'</span>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>').replace(/\uE040/g,'<span class="gq">').replace(/\uE041/g,'</span>').replace(/\uE060/g,'<span class="sicx">').replace(/\uE061/g,'</span>').replace(/\uE062/g,'<span class="sicn">').replace(/\uE063/g,'</span>')+(ex?'</span>':'')+(g?'</i>':'')+(et?'</span>':'');
+    l=pre+l.replace(/\x02syn\.\x03/g,'<span class="syn">syn.</span>').replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0b/g,'<span class="mo">').replace(/\x0c/g,'</span>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>').replace(/\uE040/g,'<span class="gq">').replace(/\uE041/g,'</span>').replace(/\uE060/g,'<span class="sicx">').replace(/\uE061/g,'</span>').replace(/\uE062/g,'<span class="sicn">').replace(/\uE063/g,'</span>')+(ex?'</span>':'')+(g?'</i>':'')+(et?'</span>':'');
     if(L==='syr')l=l.replace(/<span class="ex">([\s\S]*?)<\/span>/g,(m,t)=>'<span class="ex">'+t.replace(/[\u0700-\u074F](?:[\u0700-\u074F\u0300-\u036F\s]*[\u0700-\u074F\u0300-\u036F])?/g,'<b class="exb">$&</b>')+'</span>');
     const cp0=cpanS;cpanS='';return cp0+`<span class="l${cls}">${l.trim()?l:'&nbsp;'}</span>`;
   }).join('')+(FMD==='b-kun'?kfl():'')+(cfb?'</div>':'');
@@ -1756,7 +1757,7 @@ const XB=new RegExp(`(${XWS})(?=[,;.]?\\s*↗(?![\\s\\x02-\\x07\\u2060]*[\\d.]*[
 function markXr(raw){if(!raw||!raw.includes('↗'))return raw;
   const mk=w=>''+w+'';
   return raw.split('\n').map(l=>{if(!l.includes('↗'))return l;
-    l=l.replace(XB,mk).replace(/↗\s*([^\s,;↗()\ue020\ue021]+ \(син\.\))/g,(m,w)=>'↗ '+mk(w));
+    l=l.replace(XB,mk).replace(/↗\s*([^\s,;↗()\ue020\ue021]+ \((?:син|syn)\.\))/g,(m,w)=>'↗ '+mk(w));
     return l.replace(XL,(m,li)=>'↗'+li.replace(/\([^()\n]*\)/g,x=>''+encodeURIComponent(x)+'').replace(new RegExp(`\\uE020[^\\uE021]*\\uE021|${XWS}`,'gu'),w=>w[0]===''?w:mk(w)).replace(/([^]*)/g,(x,y)=>decodeURIComponent(y)))}).join('\n')}
 function linkXr(html,d){return html.replace(/((?:[^<]|<[^>]*>)*)/g,(m,w)=>{const t=w.replace(/<[^>]*>/g,'').replace(/^-?[\d.]+/,'');return `<span class="xr" data-x="${esc(t)}" data-d="${d.id}">${w}</span>`})}
 function xrFind(w,did){const n=x=>norm(String(x).replace(/^[\d.]+/,'').replace(/[-‐()]/g,'')),k=n(w);

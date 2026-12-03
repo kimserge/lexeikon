@@ -214,7 +214,7 @@ def card(b, lang):
             if tail:
                 out.append(tail)
             if b['hw'].endswith(SYN):
-                out.append('\x02синонимы · synonymes\x03')
+                out.append('\x02syn.\x03')
         elif tag.startswith('G'):
             n = tag[2:] if tag.startswith('G#') else ''
             rest = re.sub(r'\}\.(?=\s*(?:\[\[|$))', '}', rest)   # no full stop after a gloss (the card is a list)
@@ -309,12 +309,12 @@ def inherit(blocks):
         if 0 <= k < len(blocks):
             b['lines'] = b['lines'] + [('R', '↗ ' + re.sub(r'^\d+\.', '', blocks[k]['hw']))]
 
-SYN = ' (син.)'
+SYN = ' (syn.)'
 
 
 def syn_links(blocks):
-    """Synonym groups (appendix, «X (син.)»): ↗ from the group to the members found in the
-    dictionary, and «синонимы ↗ X (син.)» back from each member's entry."""
+    """Synonym groups (appendix, «X (syn.)»): ↗ from the group to the members found in the
+    dictionary, and «syn. ↗ … ; ↗ X (syn.)» back from each member's entry."""
     main = {}
     for b in blocks:
         if not b['hw'].endswith(SYN):
@@ -337,7 +337,7 @@ def syn_links(blocks):
         gk = re.sub(r'^\d+\.', '', g['hw'])
         for w in seen:
             other = [x for x in seen if x != w]
-            main[w]['lines'] = main[w]['lines'] + [('R', 'Синонимы: ' + ('↗ ' + ', '.join(other) + '; ' if other else '') + '↗ ' + gk)]
+            main[w]['lines'] = main[w]['lines'] + [('R', '\x02syn.\x03 ' + ('↗ ' + ', '.join(other) + '; ' if other else '') + '↗ ' + gk)]
 
 def main(argv):
     dry = '-n' in argv
