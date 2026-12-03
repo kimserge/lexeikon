@@ -185,7 +185,7 @@ body[data-tl=en] .tlb .en,body[data-tl=fr] .tlb .fr,body[data-tl=de] .tlb .de{co
 .lw:hover,.xr:hover{color:var(--lap)}.lw.pmk,.xr.pmk{color:var(--rub);font-weight:inherit}.xr{unicode-bidi:isolate;cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--lap) 55%,transparent);text-underline-offset:3px}.pop .xs{margin-top:8px}body[data-trm=both] .tbo .lw{text-decoration:none}
 .pop{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgb(0 0 0/.18);max-height:33.3vh;max-height:33.3dvh;overflow:auto;padding:14px max(5vw,16px) 22px;border-radius:16px 16px 0 0}
 .pop .popb{padding:4px 10px;font-size:13px;flex:none}.pop .ph{display:flex;align-items:baseline;gap:10px;justify-content:space-between;position:sticky;top:-14px;background:var(--bg);padding:6px 0}
-.pop .pt{font-size:14px;color:var(--mut);min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.pop .pt{font-size:14px;color:var(--mut)}
 .pop .ph .pcx{padding:0 8px;min-width:32px;font-size:20px;line-height:1;flex:none}
 .pop .ph .xcd{margin-left:auto;white-space:nowrap}.pop .ph .xcd+.btn{margin-left:0}
 .hit.xcdhl{outline:2px solid var(--lap);outline-offset:4px;border-radius:6px;transition:outline-color .6s}
@@ -1170,7 +1170,7 @@ function renderSug(){if(document.body.classList.contains('coarse')){sugHide();re
   const m=new Map();
   for(const r of results){if(r[0]>2)continue;const d=r[2],e=d.entries[r[3]],L=elang(d,r[3]),k=e[0]+'\u0001'+L;if(!m.has(k)){if(m.size>=30)continue;m.set(k,{w:e[0],L,s:r[0],ds:new Set()})}m.get(k).ds.add(sgl(d))}
   sugItems=[...m.values()];if(!sugItems.length){sugHide();return}
-  $('#sug').innerHTML=`<li class="sx" role="presentation"><button type="button" id="sugX" aria-label="${esc(I.close)}" title="${esc(I.close)}">×</button></li>`+sugItems.map((it,j)=>`<li role="option" id="sg${j}" data-j="${j}" aria-selected="${j===sugIdx}" class="${j===sugIdx?'act':''}"><span class="w" dir="auto">${hlHead(it.w,it.s,it.L)}</span>${trTag(it.w,it.L)}<span class="m">${esc(LANGS[it.L]?LANGS[it.L][1]:'')} · ${esc([...it.ds].join(', '))}</span></li>`).join('');
+  $('#sug').innerHTML=`<li class="sx" role="presentation"><button type="button" id="sugX" aria-label="${esc(I.close)}">×</button></li>`+sugItems.map((it,j)=>`<li role="option" id="sg${j}" data-j="${j}" aria-selected="${j===sugIdx}" class="${j===sugIdx?'act':''}"><span class="w" dir="auto">${hlHead(it.w,it.s,it.L)}</span>${trTag(it.w,it.L)}<span class="m">${esc(LANGS[it.L]?LANGS[it.L][1]:'')} · ${esc([...it.ds].join(', '))}</span></li>`).join('');
   $('#sug').hidden=false;document.body.classList.add('sugo');q.setAttribute('aria-expanded','true');sugPos();
 }
 function sugMove(n){if($('#sug').hidden)return;const c=sugItems.length;sugIdx+=n;if(sugIdx>=c)sugIdx=-1;else if(sugIdx<-1)sugIdx=c-1;
@@ -1715,7 +1715,7 @@ function showLat(w,t){
   if(!d)return;
   const lt=`<div class="lt" role="group">Lat <span aria-hidden="true">→</span> ${['fr','en','ru','de'].map(k=>`<button type="button" data-lt="${k}" class="${k===shown?'on':''}" aria-pressed="${k===shown}">${k[0].toUpperCase()+k[1]}</button>`).join('')}</div>`;
   const lem=[...new Set(ix.map(i=>d.entries[i][0]))].join(', ');
-  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b>${esc(w)}</b>${ix.length&&norm(lem)!==norm(w)?' → '+esc(lem):''} · ${esc(sgl(d))}</span><button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}" title="${esc(I.close)}">×</button></div>`+lt+
+  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b>${esc(w)}</b>${ix.length&&norm(lem)!==norm(w)?' → '+esc(lem):''} · ${esc(sgl(d))}</span><button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}">×</button></div>`+lt+
     (ix.length?ix.map(i=>`<article><div class="hd"><span class="hw">${esc(d.entries[i][0])}</span></div><div class="def">${formatDef(d.entries[i][1],'la',d.entries[i][0])}</div></article>`).join(''):'<p class="note">—</p>');
   $('#pop').hidden=false;
 }
@@ -1745,7 +1745,7 @@ function showGer(w){
   lastGer=w;const t=gerT(),r=geLookup(w,t);
   const lt=`<div class="lt" role="group">De <span aria-hidden="true">→</span> ${Object.keys(GERD).map(k=>`<button type="button" data-gt="${k}" class="${k===t?'on':''}" aria-pressed="${k===t}">${k[0].toUpperCase()+k[1]}</button>`).join('')}</div>`;
   const lem=[...new Set(r.map(([d,i])=>d.entries[i][0]))].join(', ');
-  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b>${esc(w)}</b>${r.length&&lem.toLowerCase()!==w.toLowerCase()?' → '+esc(lem):''}</span><button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}" title="${esc(I.close)}">×</button></div>`+lt+
+  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b>${esc(w)}</b>${r.length&&lem.toLowerCase()!==w.toLowerCase()?' → '+esc(lem):''}</span><button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}">×</button></div>`+lt+
     (r.length?r.map(([d,i])=>`<article><div class="hd"><span class="hw">${esc(d.entries[i][0])}</span> <span class="tag"><abbr class="sgt" title="${esc(d.src||'')}">${esc(d.sig||'')}</abbr></span></div><div class="def">${formatDef(d.entries[i][1],'xx',d.entries[i][0])}</div></article>`).join(''):'<p class="note">—</p>')+
     `<p class="note fds">${[...new Set(r.map(([d])=>d.src))].map(esc).join('<br>')}</p>`;
   $('#pop').hidden=false;$('#pop').scrollTop=0;
@@ -1806,7 +1806,7 @@ function wordAt(e){let r=null;if(document.caretRangeFromPoint)r=document.caretRa
 async function showLem(w){const L=scriptLang(w),ls=[w,...(await lemmas(w)).filter(l=>norm(l)!==norm(w))],seen=new Set(),r=[];
   for(const l of ls)for(const x of lemHits(l,L)){const id=x[0].id+'|'+x[1];if(!seen.has(id)){seen.add(id);r.push(x)}}
   {const q=popSort(r);r.length=0;r.push(...q)}
-  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b dir="auto">${esc(w)}</b>${ls.length>1?` → ${ls.slice(1).map(l=>`<span dir="auto">${esc(l)}</span>`).join(', ')}`:''}</span><button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}" title="${esc(I.close)}">×</button></div>`+
+  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b dir="auto">${esc(w)}</b>${ls.length>1?` → ${ls.slice(1).map(l=>`<span dir="auto">${esc(l)}</span>`).join(', ')}`:''}</span><button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}">×</button></div>`+
     (r.length?r.map(([d,i])=>{const e=d.entries[i];return `<article><div class="hd"><span class="hw" dir="auto">${esc(e[0])}</span>${trTag(elang(d,i)==='syr'?syrHead(d,i):d.id==='b-che'?arHead(d,i):e[0],elang(d,i))} <span class="tag"><abbr class="sgt" title="${esc(fullN(d))}">${esc(sgl(d))}</abbr></span></div><div class="def" dir="${L==='ar'&&!LATDEF.has(d.id)?ddir(e[1]):'ltr'}">${defHtml(d,e,elang(d,i))}</div></article>`}).join(''):'<p class="note">—</p>')+
     `<p class="xs"><button type="button" class="btn ghost" data-xs="${esc(ls[1]||w)}">${I.search||'Search'} → ${esc(ls[1]||w)}</button></p>`;
   $('#pop').hidden=false;$('#pop').scrollTop=0}
@@ -1822,7 +1822,7 @@ async function showXr(w,did){
   let r=popSort(xrFind(w,did)),fm=0;
   if(scriptLang(w)==='cop'){const lr=[];const seen=new Set(r.map(x=>x[0].id+'|'+x[1]));for(const l of await copLem(w))for(const x of xrFind(l,did)){const id=x[0].id+'|'+x[1];if(!seen.has(id)){seen.add(id);lr.push(x)}}
     if(lr.length){fm=1;const own=x=>x[0].id===did?0:1;r=[...r,...lr].map((x,n)=>[x,n]).sort((a,b)=>own(a[0])-own(b[0])||a[1]-b[1]).map(x=>x[0])}}
-  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b>${esc(w)}</b></span>${r.length?`<button class="btn ghost xcd" id="popCard" data-cd="${esc(r[0][0].id)}" data-ci="${r[0][1]}">${esc(I.xcard||'Show entry')}</button>`:''}<button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}" title="${esc(I.close)}">×</button></div>`+
+  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b>${esc(w)}</b></span>${r.length?`<button class="btn ghost xcd" id="popCard" data-cd="${esc(r[0][0].id)}" data-ci="${r[0][1]}">${esc(I.xcard||'Show entry')}</button>`:''}<button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}">×</button></div>`+
     (r.length?r.map(([d,i])=>{const e=d.entries[i];return `<article><div class="hd"><span class="hw" dir="auto">${esc(e[0])}</span>${trTag(elang(d,i)==='syr'?syrHead(d,i):d.id==='b-che'?arHead(d,i):e[0],elang(d,i))} <span class="tag"><abbr class="sgt" title="${esc(fullN(d))}">${esc(sgl(d))}</abbr></span></div><div class="def">${defHtml(d,e,elang(d,i))}</div></article>`}).join(''):'<p class="note">—</p>')+
     `<p class="xs"><button type="button" class="btn ghost" data-xs="${esc(w)}">${I.search||'Search'} → ${esc(w)}</button></p>`;
   $('#pop').hidden=false;$('#pop').scrollTop=0;
