@@ -1413,3 +1413,8 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 665 | ჭიჭილა | no part of speech printed | |
 | 666 | ჭოლოწავი / ჭრჭალი / ჭრტინვა | heads read from small print, uncertain | |
 | 667 | ხავლაშნი | head read from small print (ხავლაშნი?) | |
+| 668 | ხალისობა | v. r. (ვხალისობ) has only a French gloss (Russian not printed) | |
+| 668 | ხალისი | Arabic etymon printed خلاص (same as ხალასი) | |
+| 668 | ხაზაზა / ხათრითი / ხალბადე | heads read from small print | |
+| 669 | ხალიჩა / ხამხა / ხანაგი | Turkish/Persian etymons read approximately | |
+| 670 | ხარის-ძლიქი / ხარისა / ხარი-პარია | heads read from small print | |
