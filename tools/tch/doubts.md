@@ -1441,3 +1441,4 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 695–696 | synonym groups | heads ზუმილი, ზუჩი and many list words read from small print | |
 | 697–698 | synonym groups | many list words read from small print; p. 698 «მწარე, горькій» stands before მსხალი (alphabet suggests another spelling) | |
 | 699–700 | synonym groups (bread, time units, ropes, senses, music instruments, vessels, weights, measures) | list words in small print, many uncertain; numbers as printed | |
+| 701–703 | synonym groups (house, meals, walking, seats, gems, carpets, weeping, osier, forest, carts, colours, hens, wind, bark, stone, wine, grapes, fire, horse) | many list words from small print | |
