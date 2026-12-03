@@ -1438,3 +1438,4 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 691 | ფანტაზია | printed with ფ (not ჶ) among the ჶ words; kept | |
 | 692 | ჶინიჶტი / ჶელდცეხმეისტერი / ჶორრეიტორი | ჶ-words read from small print; v.-targets of ჶინიკი/ჶინიჶტი uncertain | |
 | 693–694 | synonym groups | many member words read from small print (e.g. ხოთხეველი, ხახვეპელი, კელავარაკი, ხაქუფთე); only members found in the dictionary get ↗ | |
+| 695–696 | synonym groups | heads ზუმილი, ზუჩი and many list words read from small print | |
