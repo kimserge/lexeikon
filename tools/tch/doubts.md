@@ -1391,3 +1391,7 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 650 | 2.წელი / 3.წელი | Arabic etymons read سال (year; Persian) and سل (?), print small | |
 | 650 | 1.წესება | the ascender letter read as ს (cf. 2.წესება p. 651, ვაწესებ) | |
 | 651 | წესი | Armenian etymon read ծէս; the Luke I, 8 quotation (და იყო მღუ̂დელობასა-მას … დღეღის) read from small print | |
+| 652 | წვეროვანი | head print damaged (წვეროვანი?) | |
+| 653 | წიდოვანი / წიდოვნება | heads read წიდ- (кровоточный); 3rd letter uncertain | |
+| 654 | წილ-კავი | read კავი («hook»); ვ and კ close in this font | |
+| 654 | წინა-აღრჩევა | head printed წანა-აღრჩევა | |
