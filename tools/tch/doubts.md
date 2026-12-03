@@ -1381,3 +1381,5 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 634 | წამოკეცა | form (წამოვჰკეცა) with final ა; kept | |
 | 635 | წამორვა | form printed (წავჰმორავ); kept | |
 | 637 | წამოხედვა | form printed (წავხედავ); kept | |
+| 638 | წამოხმა / წამოჯდომა | ს/ხ of this font hard to tell in the forms (წამოვიხვამ, წამოვსჯდები) | |
+| 640 | წარკვეთა | «(სასოს წარვიკვეთ), v. r. отчаяваться, désespoir» — French printed as noun (désespoir), probably for «se désespérer»; kept | |
