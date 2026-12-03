@@ -1427,3 +1427,4 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 678 | ხიდვა | French printed «mettre la ponte», corrected to «le pont» | |
 | 678 | ხილინდარი / ხინმვა / ხირაგლი | heads read from small print | |
 | 679 | 1.ხმა | form (ვამხვამ) read from print (ვამხვამ? ვხვამ?) | |
+| 681 | ხოხმიკი / ხრატუკი / ხოხოზიკი | heads read from print, uncertain | |
