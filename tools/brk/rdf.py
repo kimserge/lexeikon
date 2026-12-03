@@ -12,7 +12,8 @@ Model
     ontolex:otherForm                       forms of the header (pl. …)
   ontolex:LexicalSense <…/s{n}>             senses of the book in order: s1, s2 … (s0 = one sense);
                                             verbal stems: s-Pa, s-Etpa-2 … with brk:stem;
-                                            skos:definition @la; brk:locus "Gn 27₁₁" for each locus
+                                            skos:definition @la (gloss without its loci);
+                                            frac:attestation [ frac:locus "Gn 27₁₁" ] for each locus
   ety:Etymology                             the book's parenthesis (etymology, cognates, grammar) as
                                             rdfs:comment
   skos:note                                 notes of the book ((cont. p.), … leg. …)
@@ -26,6 +27,7 @@ BASE = SITE + '/lod/brk'
 PFX = """@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix frac: <http://www.w3.org/ns/lemon/frac#> .
 @prefix ety: <http://lari-datasets.ilc.cnr.it/lemonEty#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
@@ -57,7 +59,7 @@ def scan_iri(s):
     return f'<{SITE}/data/brk-scan/{pg}.webp#xywh={round(x1)},{round(y1)},{round(x2 - x1)},{round(y2 - y1)}>'
 
 
-def entry_ttl(e, keys):
+def entry_ttl(e, keys, index):
     k = keys[id(e)]
     E = f'<{BASE}/e/{k}>'
     t = [f'{E} a ontolex:LexicalEntry ;',
@@ -70,6 +72,8 @@ def entry_ttl(e, keys):
     if e.get('vowelClass'):
         t.append(f'  brk:vowelClass {lit(e["vowelClass"])} ;')
     t += [f'  skos:note {lit(n, "la")} ;' for n in e.get('notes', [])]
+    for x in dict.fromkeys(e.get('xrefs', [])):            # ↗ id. / i. q. / leg. / cf.
+        t.append(f'  rdfs:seeAlso <{BASE}/e/{index[x]}> ;' if x in index else f'  brk:xref {lit(x, "syc")} ;')
     t += [f'  brk:scan {scan_iri(s)} ;' for s in e.get('scan', [])]
     body = []
     for i, f in enumerate(e.get('forms', []), 1):
@@ -97,7 +101,7 @@ def entry_ttl(e, keys):
             st.append(f'  brk:stem {lit(s["stem"])} ;')
         if s['n'] != '0':
             st.append(f'  brk:senseNumber {lit(s["n"])} ;')
-        st += [f'  brk:locus {lit(x)} ;' for x in s['loci']]
+        st += [f'  frac:attestation [ a frac:Attestation ; frac:locus {lit(x)} ] ;' for x in s['loci']]
         body.append(close(st))
     return close(t) + ''.join(body)
 
@@ -111,13 +115,16 @@ def main(argv):
     for e in S:                         # same headword twice (two pages, homographs): -2, -3 …
         k = key(e['hw']); used[k] = used.get(k, 0) + 1
         keys[id(e)] = k if used[k] == 1 else f'{k}-p{e["page"][0]}' + ('' if used[k] == 2 else f'-{used[k]}')
+    index = {}
+    for e in S:
+        index.setdefault(e['lemma'], keys[id(e)])
     head = [f'<{BASE}> a lime:Lexicon ;', '  lime:language "syc" ;',
             '  dct:language <http://lexvo.org/id/iso639-3/syc> , <http://lexvo.org/id/iso639-3/lat> ;',
             '  dct:title "Lexicon Syriacum"@la ;', '  dct:creator "Carl Brockelmann" ;',
             '  dct:publisher "Halle: Max Niemeyer, 1928 (editio secunda)" ;', '  dct:source "OCR LexEikôn" ;',
             f'  lime:lexicalEntries {len(S)} ;']
     head += [f'  lime:entry <{BASE}/e/{keys[id(e)]}> ;' for e in S]
-    txt = PFX + close(head) + '\n' + '\n'.join(entry_ttl(e, keys) for e in S)
+    txt = PFX + close(head) + '\n' + '\n'.join(entry_ttl(e, keys, index) for e in S)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(txt)
     print(f'{len(S)} entries -> {os.path.relpath(out, ROOT)}')

@@ -76,11 +76,59 @@ def nodot(t):
 
 
 def loci(s):
-    """'Gn 27₁₁ (חָלָק), cf. Philox 97₁₀' -> ['Gn 27₁₁', 'Philox 97₁₀'] (source abbreviation + place)"""
-    out = []
-    for m in re.finditer(r'((?:[A-ZÄÖÜŠψ0-9][\wÄÖÜäöüšŠ²ψ]*\.?\s?){1,4}?)\s?(\d+[a-d]?(?:[₀-₉]+(?:\.[₀-₉]+)*|u|pu|apu)|\d+[A-F](?![a-z])|\d+[a-d]?[₀-₉]+)', s):
-        out.append((m.group(1) + ' ' + m.group(2)).replace('  ', ' ').strip())
+    """'ON 87₂₁, 127₄, Bh ad Ex 25₆' -> ['ON 87₂₁', 'ON 127₄', 'Bh ad Ex 25₆']: each place (page with line
+    number, column A–F, u / pu) with the siglum run before it; a bare place takes the last siglum"""
+    out, sig, buf = [], '', []
+    for w in re.sub(r'\([^()]*\)', ' ', s).split():
+        buf.append(w)
+        if is_place(w):
+            j = len(buf) - 1
+            while j > 0 and sig_like(buf[j - 1]) and buf[j - 1] not in ('=', 'cf.') and not re.search(r'[ܐ-ݏ\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]', buf[j - 1]):
+                j -= 1
+            head = ' '.join(buf[j:-1])
+            if head and not re.fullmatch(r'[\d\s]+', head):
+                sig = head
+            elif sig:                       # «4 13₇» after «am 3 364₅»: new volume, same siglum
+                head = (re.sub(r'\s+\d+$', '', sig) + ' ' + head) if head else sig
+            out.append((head + ' ' + w.rstrip(',;.)')).strip())
+            buf = []
     return out
+
+
+LOW = {'am', 'asd', 'dap', 'apap', 'to', 'car', 'chr', 'ce', 'gr', 'comt', 'ad', 'an', 'ed', 'min', 'in', 'de', 'af',
+       'ib.', 'cf.', 'l.', 'v.', 's.', 'sap.', 'div.', 'Ap', '='}
+NUM = re.compile(r'^\(?\d+[a-d*]?(?:[₀-₉]+(?:\.[₀-₉]+)*|u|pu|apu)?[A-F]?[,;.)]*$|^[₀-₉]+[,;.)]*$')
+
+
+def is_place(t):
+    return bool(re.match(r'^\d+[a-d*]?(?:[₀-₉]+(?:\.[₀-₉]+)*|u|pu|apu|[A-F])[,;.)]*$', t))
+
+
+def sig_like(t):
+    t = t.rstrip(',;')
+    return (t in LOW or bool(NUM.match(t)) or bool(re.match(r'^[A-ZÄÖÜŠψ][A-Za-zÄÖÜäöüŠšŞŞ²³.ʿʾ]*$', t))
+            or bool(re.match(r'^\d+[A-Za-z]+$', t)))          # 2Mcc, 1Sm
+
+
+def split_loci(t):
+    """'tussis Geop 104₂₀, Dion T 116₆' -> ('tussis', 'Geop 104₂₀, Dion T 116₆'): the loci begin at the
+    first source siglum (with its volume) that leads to a place (page with line number, column A–F, u/pu)"""
+    w = t.split(' ')
+    for k, x in enumerate(w):
+        if is_place(x):
+            j = k
+            while j > 0 and sig_like(w[j - 1]) and not re.search(r'[ܐ-ݏ\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]', w[j - 1]):
+                j -= 1
+            if j == k:              # a bare number: part of the text
+                continue
+            return ' '.join(w[:j]).strip(), ' '.join(w[j:]).strip()
+    return t.strip(), ''
+
+
+def pieces(t):
+    """a sense line -> [(gloss, loci)] by its sub-senses (a. b. c.)"""
+    parts = re.split(r'(?:(?<=;)|(?<=^))\s*(?=_?[a-g]\._?\s)', t)
+    return [split_loci(x) for x in parts if x.strip()]
 
 
 def struct(b):
@@ -106,11 +154,13 @@ def struct(b):
                 base = e['senses'][-1]['stem'] if e['senses'] and not stem else stem
                 e['senses'].append({'n': (m.group(1) if m else '0'), 'stem': base or '', 'def': '', 'loci': []})
             s = e['senses'][-1]
-            txt = plain(rest[m.end():] if m else rest).strip()
-            s['def'] = nodot((s['def'] + ' ' + txt).strip())
-            s['loci'] += loci(txt)
+            for g, loc in pieces(rest[m.end():] if m else rest):
+                s['def'] = nodot((s['def'] + ' ' + plain(g)).strip()) if g else s['def']
+                s['loci'] += loci(plain(loc))
         elif tag == 'N':
             e['notes'].append(plain(rest))
+        if tag.startswith('G') or tag in ('N', 'E'):
+            e.setdefault('xrefs', []).extend(re.findall(r'↗\s*(' + SYW + ')', rest))
         elif tag == 'S':
             e['scan'] = [x for x in rest.split(';') if x]
     if not e['pos'] and e['gender']:
@@ -131,9 +181,18 @@ def card(b):
     if lab or E:
         out.append(' '.join(x for x in [lab, ('\x0e' + mark(E) + '\x0f') if E else ''] if x))
     for t, r in b['lines']:
-        if t.startswith('G'):
-            stem = t[2:].replace(' ', ' ') if t.startswith('G#') else ''
-            out.append(('\x02' + stem + '\x03 ' if stem else '') + nodot(mark(r)))
+        if t.startswith('G'):                   # gloss line; its loci on their own line under it (technical, grey)
+            stem = t[2:].replace('\u00a0', ' ') if t.startswith('G#') else ''
+            first = True
+            for g, loc in pieces(r):
+                g, loc = nodot(g), nodot(loc)
+                if g:
+                    out.append(('\x02' + stem + '\x03 ' if stem and first else '') + mark(g))
+                    first = False
+                if loc:
+                    if first and stem:
+                        out.append('\x02' + stem + '\x03'); first = False
+                    out.append('\x0b' + mark(loc) + '\x0c')
         elif t == 'N':
             out.append('\x0e' + mark(r.strip()) + '\x0f')
     a, c = b['page']
@@ -142,10 +201,30 @@ def card(b):
     return '\n'.join(out)
 
 
+XR = re.compile(r'\b(i\. q\.|leg\.|cf\.|l\.|v\.)\s+(?=[ܐ-ܯ])')
+
+
+def xrefs(blocks):
+    """«id.» -> «id. ↗ previous headword» (as Tchoubinof); i. q. / leg. / cf. / v. + Syriac -> ↗ before the word"""
+    for i, b in enumerate(blocks):
+        prev = re.sub(r'^\d+\.', '', blocks[i - 1]['hw']) if i else ''
+        L = []
+        for t, r in b['lines']:
+            if t.startswith('G') or t in ('N', 'E'):
+                r = XR.sub(lambda m: m.group(1) + ' ↗ ', r)
+                if prev and t.startswith('G'):
+                    r = re.sub(r'^((?:\d+\.\s*)?)id\.(?=\s|$)', lambda m: m.group(1) + 'id. ↗ ' + prev, r)
+            L.append((t, r))
+        b['lines'] = L
+
+
 def main(argv):
     dry = '-n' in argv
     files = [a for a in argv if a != '-n'] or sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt')))
-    blocks = [b for f in files for b in parse(f)]
+    allb = [b for f in sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt'))) for b in parse(f)]
+    xrefs(allb)
+    keep = {(b['hw'], tuple(b['page'])) for f in files for b in parse(f)}
+    blocks = [b for b in allb if (b['hw'], tuple(b['page'])) in keep]
     entries = [[re.sub(r'^\d+\.', '', b['hw']), card(b)] for b in blocks]
     model = [struct(b) for b in blocks]
     if dry:

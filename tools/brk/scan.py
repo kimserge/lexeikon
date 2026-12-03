@@ -38,8 +38,8 @@ def lines(im):
     col = a[300:H - 100].sum(0)
     mid = 800 + int(np.argmin(col[800:1000]))
     g = [x for x in range(mid - 40, mid + 40) if a[:, x].sum() > 380]      # column rule
-    if g:
-        a[:, min(g) - 3:max(g) + 4] = False
+    rule = (min(g) - 3, max(g) + 4) if g else (mid, mid)
+    a[:, rule[0]:rule[1]] = False
     top = int(H * 0.075)
     out = []
     for c, (x0, x1) in enumerate(((40, mid), (mid, W - 20))):
@@ -72,7 +72,7 @@ def lines(im):
             xs = np.where(dense & (prof > 0))[0]
             if len(xs) and e - s >= 12:
                 out.append({'c': c, 'y0': s + top, 'y1': e + top, 'x0': x0 + int(xs[0]), 'x1': x0 + int(xs[-1])})
-    return out, W, mid - 2
+    return out, W, rule[1]
 
 
 COLGAP = 675                 # level 0 of the right column minus level 0 of the left one (300 dpi)
@@ -137,7 +137,7 @@ def fragments(page, L, W, units, mid):
             if not s:
                 continue
             x0 = min(l['x0'] for l in s) - 12
-            x1 = max(l['x1'] for l in s) + 18 if c else max(max(l['x1'] for l in s) + 18, mid - 6)
+            x1 = max(l['x1'] for l in s) + 18 if c else max(max(l['x1'] for l in s) + 18, mid)   # left column: up to the rule
             y0, y1 = s[0]['y0'] - 8, s[-1]['y1'] + 8
             frag.setdefault(key, []).append(f'b{page:04d}:' + ','.join(str(round(v * 1000 / W)) for v in (x0, y0, x1, y1)))
     return frag, None
