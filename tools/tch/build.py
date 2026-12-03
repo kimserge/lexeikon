@@ -314,11 +314,13 @@ SYN = ' (syn.)'
 
 def syn_links(blocks):
     """Synonym groups (appendix, «X (syn.)»): ↗ from the group to the members found in the
-    dictionary, and «syn. ↗ … ; ↗ X (syn.)» back from each member's entry."""
+    dictionary, and one «syn. ↗ a, ↗ b; ↗ X (syn.)» line in each member's entry
+    (all its groups merged, every word once)."""
     main = {}
     for b in blocks:
         if not b['hw'].endswith(SYN):
             main.setdefault(re.sub(r'^\d+\.', '', b['hw']), b)
+    acc = {}
     for g in blocks:
         if not g['hw'].endswith(SYN):
             continue
@@ -333,11 +335,17 @@ def syn_links(blocks):
             if w in main and w not in seen:
                 seen.append(w)
         if seen:
-            g['lines'] = g['lines'] + [('R', '↗ ' + ', '.join(seen))]
+            g['lines'] = g['lines'] + [('R', ', '.join('↗ ' + w for w in seen))]
         gk = re.sub(r'^\d+\.', '', g['hw'])
         for w in seen:
-            other = [x for x in seen if x != w]
-            main[w]['lines'] = main[w]['lines'] + [('R', '\x02syn.\x03 ' + ('↗ ' + ', '.join(other) + '; ' if other else '') + '↗ ' + gk)]
+            a = acc.setdefault(w, ([], []))
+            a[0].extend(x for x in seen if x != w and x not in a[0])
+            if gk not in a[1]:
+                a[1].append(gk)
+    for w, (ws, gs) in acc.items():
+        line = ', '.join('↗ ' + x for x in ws)
+        line = (line + '; ' if line else '') + ', '.join('↗ ' + x for x in gs)
+        main[w]['lines'] = main[w]['lines'] + [('R', '\x02syn.\x03 ' + line)]
 
 def main(argv):
     dry = '-n' in argv
