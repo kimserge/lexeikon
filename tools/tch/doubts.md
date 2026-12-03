@@ -1395,3 +1395,5 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 653 | წიდოვანი / წიდოვნება | heads read წიდ- (кровоточный); 3rd letter uncertain | |
 | 654 | წილ-კავი | read კავი («hook»); ვ and კ close in this font | |
 | 654 | წინა-აღრჩევა | head printed წანა-აღრჩევა | |
+| 656 | 1.წირვა | Armenian etymon not legible (looks like ժերել?) — left empty | |
+| 656 | წიფება / წიფვა | heads and the example words მიწიფვა, გელ-მწიფება read from small print | |
