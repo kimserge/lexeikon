@@ -1383,3 +1383,8 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 637 | წამოხედვა | form printed (წავხედავ); kept | |
 | 638 | წამოხმა / წამოჯდომა | ს/ხ of this font hard to tell in the forms (წამოვიხვამ, წამოვსჯდები) | |
 | 640 | წარკვეთა | «(სასოს წარვიკვეთ), v. r. отчаяваться, désespoir» — French printed as noun (désespoir), probably for «se désespérer»; kept | |
+| 642 | წაროსინება | 4th letter (after ო) has an ascender: ს or ხ (წაროხინება?); meaning «пронести» | |
+| 643 | წასკუ̂ნა | head read letter by letter ს-კ-უ̂-ნ-ა (alphabetical place წასი…წასლ); «развязывать» suggests წაჴსნა; kept as read | |
+| 643 | წასივება | French «se méfier» for «распухнуть» (probably for «se gonfler»); kept | |
+| 643 | 2.წარცემა | homonym of 1.წარცემა (p. 642) | |
+| 644 | წასხნა / წასუსხვა | ს/ხ readings uncertain (წახსნა? წასუსხვა form წავსუსხამ) | |
