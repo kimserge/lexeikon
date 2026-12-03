@@ -1418,3 +1418,5 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 668 | ხაზაზა / ხათრითი / ხალბადე | heads read from small print | |
 | 669 | ხალიჩა / ხამხა / ხანაგი | Turkish/Persian etymons read approximately | |
 | 670 | ხარის-ძლიქი / ხარისა / ხარი-პარია | heads read from small print | |
+| 671 | 1./2.ხასგიანი | both heads read ხასგიანი (2nd «дама», perhaps ხასაგიანი) | |
+| 672 | 2.ხდა | cross-reference printed ხახადა (?) | |
