@@ -272,7 +272,7 @@ def choose(cand, strong, est, n):
     entries as close as possible to their estimates from the text; leaving out a strong head costs more
     than leaving out a weak one"""
     need = len(est)
-    if not cand or len(cand) < need:
+    if not need or not cand or len(cand) < need:
         return []
     cost = lambda e, k: (k - e) ** 2 / max(e, 1)
     skip = lambda c: 3.0 if c in strong else 0.3
