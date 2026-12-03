@@ -1408,3 +1408,6 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 662 | ჭარმალი / ჭარმავოსანი | heads read from print (ჭარმაგი? ჭარმაგოსანი?) | |
 | 663 | ჭერამი / ჭეშმარიტება | Armenian etymons read ծիրան, ճշմարիտ (print: ճշմարիտ?) | |
 | 663 | ჭვავი | French printed «clime du sable», corrected to élyme | |
+| 664 | ჭირვა | 2 Cor. IV, 8 quotation: Georgian partly illegible (… იწროებ გვიჩნს წარღათუწირულ …), read approximately | |
+| 665 | ჭირი | Persian etymon read چیر; example «თქუ̂ენი ჭირის ხანაცუ̂ლი წაიღო» read from print | |
+| 665 | ჭიჭილა | no part of speech printed | |
