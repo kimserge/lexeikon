@@ -1368,3 +1368,11 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 627 | ძნეული, ძნიად, ძონძროხი (→ ზორზოხი), ძოლან, ძოლანდელი, 2.ძრობა, 2.ძრვა | H | чтение неуверенно |
 | 628 | ძურწა, ძუღან, ძუძუს-მტე, ძღვამლი (→ კრივინა), ძღვანება; 1.წ — примеры чередования прочитаны неуверенно | H | чтение неуверенно |
 | 629 | წაბალთვა, წაბეყვა, წაბლიგვება (→ წაბლაგვება), წაბრეცა, წაბრჯენა, წაბუება, წაბღალვა, წაბღნეჯა, წაბძანება, წაგლა | H | чтение неуверенно |
+| 630 | წადგომა | (წავსდგები): ს of this font has an ascender, read as ს (not ხ) | |
+| 630 | წავარცხნა | form printed (წავვარცხნა), kept | |
+| 630 | წათხრა | form (წავსთხრი): a stray mark between თ and ხ | |
+| 631 | წალკატი | final letter damaged; read ი (KAC წალკატი) | |
+| 631 | წალკატი / წალკოტი | stray line «вая роща» printed in the gloss of წალკატი, probably belongs to წალკოტი («фруктовая роща»); omitted, წალკოტი kept as printed «фрукто-садъ» | |
+| 631 | წალკოტი | Armenian etymon read ձաղկաւէտ (uncertain) | |
+| 631 | წამალი | Arabic etymon read سام «poison» (print blurred) | |
+| 633 | 3.წამოზიდვა | head second letter after ზ damaged (ზადვა?); read წამოზიდვა as the two preceding homonyms | |
