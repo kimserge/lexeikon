@@ -1388,3 +1388,6 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 643 | წასივება | French «se méfier» for «распухнуть» (probably for «se gonfler»); kept | |
 | 643 | 2.წარცემა | homonym of 1.წარცემა (p. 642) | |
 | 644 | წასხნა / წასუსხვა | ს/ხ readings uncertain (წახსნა? წასუსხვა form წავსუსხამ) | |
+| 650 | 2.წელი / 3.წელი | Arabic etymons read سال (year; Persian) and سل (?), print small | |
+| 650 | 1.წესება | the ascender letter read as ს (cf. 2.წესება p. 651, ვაწესებ) | |
+| 651 | წესი | Armenian etymon read ծէս; the Luke I, 8 quotation (და იყო მღუ̂დელობასა-მას … დღეღის) read from small print | |
