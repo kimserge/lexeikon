@@ -1402,3 +1402,9 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 658 | უმაწვილი | printed უმაწვილი in the p. p. line of წოვა (= ყმაწვილი?) | |
 | 660 | 1.წყენა | example «მეწყე ნება, досадно мнѣ» read as მეწყინება (print: მეწყე ნება?) | |
 | 660 | წუხვა | Armenian etymon read սուգ | |
+| 661 | ჭა / ჭაბაკი | Persian/Arabic etymons (چاه, طاس) read from blurred print | |
+| 662 | 2.ჭანგი | printed «ჭანგი ჭანგი, кислый, aigre» (second word perhaps ჭაჩგი?); kept as printed | |
+| 662 | ჭამა | Armenian etymon read ճաշ (print blurred) | |
+| 662 | ჭარმალი / ჭარმავოსანი | heads read from print (ჭარმაგი? ჭარმაგოსანი?) | |
+| 663 | ჭერამი / ჭეშმარიტება | Armenian etymons read ծիրան, ճշմարիտ (print: ճշմարիտ?) | |
+| 663 | ჭვავი | French printed «clime du sable», corrected to élyme | |
