@@ -1422,3 +1422,5 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 672 | 2.ხდა | cross-reference printed ხახადა (?) | |
 | 673 | ხელზარი | head read from print | |
 | 674 | ხელის-ხწრობა / ხელის-უმბარი / ხელ-მახწარა | heads read from small print, uncertain | |
+| 676 | ხვალმე | example «ვხაქმობდი ხოლმე, я работалъ» read as printed (ვხაქმობდი?) | |
+| 677 | ხვაშიადი | Persian etymon read خواس باد (?) | |
