@@ -1424,3 +1424,6 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 674 | ხელის-ხწრობა / ხელის-უმბარი / ხელ-მახწარა | heads read from small print, uncertain | |
 | 676 | ხვალმე | example «ვხაქმობდი ხოლმე, я работалъ» read as printed (ვხაქმობდი?) | |
 | 677 | ხვაშიადი | Persian etymon read خواس باد (?) | |
+| 678 | ხიდვა | French printed «mettre la ponte», corrected to «le pont» | |
+| 678 | ხილინდარი / ხინმვა / ხირაგლი | heads read from small print | |
+| 679 | 1.ხმა | form (ვამხვამ) read from print (ვამხვამ? ვხვამ?) | |
