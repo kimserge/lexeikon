@@ -287,36 +287,22 @@ IDRE = re.compile(r',\s*(id|et)\.?\s*(\[\[[^\]]*\]\])?\s*$')
 
 
 def inherit(blocks):
-    """Stubs «X, id.» / «X, et» carry no gloss: copy the gloss of the neighbour
-    (previous for id., next for et, or the target of an existing ↗) and add the arrow."""
+    """Stubs «X, id.» / «X, et» carry no gloss of their own: give them a ↗ arrow
+    to the neighbour they refer to (previous for id., next for et)."""
     def bare(b):
-        return not any(t in ('G', 'X', 'F') or t.startswith('G#') for t, _ in b['lines'])
+        return not any(t in ('G', 'X', 'F', 'R') or t.startswith('G#') for t, _ in b['lines'])
     def h(b):
         return next((r for t, r in b['lines'] if t == 'H'), '')
     for i, b in enumerate(blocks):
         m = IDRE.search(h(b))
         if not m or not bare(b):
             continue
-        rs = [r for t, r in b['lines'] if t == 'R']
-        tgt = re.sub(r'^↗\s*', '', rs[0]).strip() if rs else None
-        j = None
-        if tgt:
-            cand = [k for k, c in enumerate(blocks) if re.sub(r'^\d+\.', '', c['hw']) == tgt and not bare(c)]
-            j = min(cand, key=lambda k: abs(k - i)) if cand else None
-        else:
-            d = -1 if m.group(1) == 'id' else 1
-            k = i + d
-            while 0 <= k < len(blocks) and bare(blocks[k]) and IDRE.search(h(blocks[k])):
-                k += d
-            j = k if 0 <= k < len(blocks) else None
-        if j is None:
-            continue
-        src = blocks[j]
-        gl = [(t, r) for t, r in src['lines'] if t == 'G' or t.startswith('G#')]
-        if not gl:
-            continue
-        b['lines'] = [x for x in b['lines'] if x[0] != 'R'] + gl + (
-            [('R', r) for r in rs] if rs else [('R', '↗ ' + re.sub(r'^\d+\.', '', src['hw']))])
+        d = -1 if m.group(1) == 'id' else 1
+        k = i + d
+        while 0 <= k < len(blocks) and bare(blocks[k]) and IDRE.search(h(blocks[k])):
+            k += d
+        if 0 <= k < len(blocks):
+            b['lines'] = b['lines'] + [('R', '↗ ' + re.sub(r'^\d+\.', '', blocks[k]['hw']))]
 
 def main(argv):
     dry = '-n' in argv
