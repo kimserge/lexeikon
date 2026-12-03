@@ -104,6 +104,11 @@ def entry_ttl(e, keys, index):
         if s.get('sub'):                                    # 1a is a sub-sense of 1
             par = re.sub(r'[a-h]$', '', sid)
             st.append(f'  brk:subSenseOf <{BASE}/e/{k}/{par}> ;')
+        for cx in s.get('cx', []):                          # s. ܒ / s. ܢܦܫܗ et abs.: sequente
+            st.append(f'  brk:construction {lit("s. " + cx["governs"], "syc")} ;')
+            st.append(f'  brk:governs {lit(cx["governs"], "syc")} ;')
+            if cx['absolute']:
+                st.append('  brk:alsoAbsolute true ;')
         st += [f'  frac:attestation [ a frac:Attestation ; frac:locus {lit(x)} ] ;' for x in s['loci']]
         body.append(close(st))
     return close(t) + ''.join(body)

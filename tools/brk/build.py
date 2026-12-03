@@ -125,6 +125,24 @@ def split_loci(t):
     return t.strip(), ''
 
 
+SEQ = re.compile(r'(?<![\w.])s\.\s+(?=[ܐ-ܯ])')
+
+
+def sequente(t):
+    """«s. ܒ cruciavit», «s. ܢܦܫܗ et abs. insaniam simulavit»: s. = sequente, the verb with its preposition or
+    object — a sense with its construction (as «with ܡܶܢ» in Payne Smith), not an example: «s.» as a label"""
+    return SEQ.sub('_s._ ', t)
+
+
+def constructions(t):
+    """[(governed Syriac, also absolute?)] of a gloss"""
+    out = []
+    for m in re.finditer(r'(?<![\w.])_?s\._?\s+(' + SYW + r'(?:\s+' + SYW + r')?)', t):
+        tail = t[m.end():m.end() + 14]
+        out.append((m.group(1), bool(re.match(r'\s*(?:et|vel)\s+_?abs\.', tail))))
+    return out
+
+
 def pieces(t):
     """a sense line -> [(sub, gloss, loci)]: the head of the sense (number, labels, forms) and its
     sub-senses a. b. c. … in alphabetical sequence (a «f.» out of sequence stays a label)"""
@@ -175,6 +193,8 @@ def struct(b):
                     e['senses'].append(s)
                     g = re.sub(r'^[a-h]\.\s*', '', g)
                 s['def'] = nodot((s['def'] + ' ' + plain(g)).strip()) if g else s['def']
+                for gov, ab in constructions(g or ''):
+                    s.setdefault('cx', []).append({'governs': gov, 'absolute': ab})
                 s['loci'] += loci(plain(loc))
         elif tag == 'N':
             e['notes'].append(plain(rest))
@@ -207,7 +227,7 @@ def card(b):
                 g, loc = nodot(g), nodot(loc)
                 ind = '\ue051' if sub else ''
                 if g:
-                    out.append(ind + ('\x02' + stem + '\x03 ' if stem and first else '') + mark(g))
+                    out.append(ind + ('\x02' + stem + '\x03 ' if stem and first else '') + mark(sequente(g)))
                     first = False
                 if loc:
                     if first and stem:

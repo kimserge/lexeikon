@@ -1044,7 +1044,7 @@ async function loadUserDicts(){
   loadEdits();
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
-const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot'],BVER=179;const LAZY={lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot'],BVER=180;const LAZY={lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1315,7 +1315,7 @@ function formatDef0(raw,L,hw,noRoot){
   if(L==='gez')src=src.replace(/\[[^\[\]]*\]/g,m=>'\x0e'+m.replace(/[\u0370-\u03FF\u1F00-\u1FFF\u0590-\u06FF\u0700-\u074F\u1200-\u137F\u0300-\u036F](?:[\u0370-\u03FF\u1F00-\u1FFF\u0590-\u06FF\u0700-\u074F\u1200-\u137F\u0300-\u036F፡ ]*[\u0370-\u03FF\u1F00-\u1FFF\u0590-\u06FF\u0700-\u074F\u1200-\u137F\u0300-\u036F፡])?/g,'\x10$&\x11')+'\x0f');
   if(L==='gez')src=src.split('\n').map(ln=>ln.replace(/([\p{L}:.;\]])\s+((?:[a-p]|[α-ω])\)\s)/gu,(m,p,mk,o,str)=>{let d=0;for(const ch of str.slice(0,o)){if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d=Math.max(0,d-1)}return d?m:p+'\n'+mk})).join('\n');
   if(L==='gez')src=src.replace(/([;:])((?:\x05)?)[ \t]+(?=[\u1200-\u137F])/g,(m,p,x,o,str)=>{let d=0;for(const ch of str.slice(0,o)){if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d=Math.max(0,d-1)}if(d)return m;if(/^[\u1200-\u137F]+፡\s*(?:,|\x02|$)/.test(str.slice(o+m.length)))return /^\s*$/.test(str.slice(0,o))?'':p+x+'\n';return p+x+'\n\x01'});
-  if(L==='syr')src=src.replace(/(\.)((?:[ \t]|\x05)+)((?:\x02[^\x03]*\x03\s*)*)(?=[\u0710-\u074F])/g,(m,a,w,b,o,str)=>{let d=0;for(const ch of str.slice(0,o)){if(ch==='(')d++;else if(ch===')')d=Math.max(0,d-1)}return d?m:a+(w.includes('\x05')?'\x05':'')+'\n'+b});
+  if(L==='syr'&&FMD!=='b-brk')src=src.replace(/(\.)((?:[ \t]|\x05)+)((?:\x02[^\x03]*\x03\s*)*)(?=[\u0710-\u074F])/g,(m,a,w,b,o,str)=>{let d=0;for(const ch of str.slice(0,o)){if(ch==='(')d++;else if(ch===')')d=Math.max(0,d-1)}return d?m:a+(w.includes('\x05')?'\x05':'')+'\n'+b});
   if(L==='ka'||L==='hy')src=src.replace(/\x04([^\x05]*)\x05/g,(m,t)=>{if(t.includes('\u2060'))return m;let r='',gap='';for(const part of t.split(/(\x06[^\x07]*\x07)/)){if(part.startsWith('\x06')){if(r&&/[A-Za-zА-Яа-яЁё]{2}|[а-яё]/.test(gap.replace(/\x02[^\x03]*\x03/g,'').replace(/\([^()]*\)/g,'')))r=r.replace(/\s+$/,'')+'\n';r+=part;gap=''}else{r+=part;gap+=part}}return '\x04'+r+'\x05'});
   if(FMD==='b-kun')src=src.split('\n').map(ln=>/^\s*\x04/.test(ln)?ln:((r,o)=>r.replace(/(?:;|,?\s+cf\.)\s+(?=(?:cf\.\s*)?(?:Mt|Mk|Lk|Jh)\.?\s*\d{1,2},[\d,.\-–a-dEM]*(?:\s+(?:(?:Mt|Mk|Lk|Jh)\.?\s*)?\d{1,2},[\d,.\-–a-dEM]*)*:)/g,(m,k)=>k<25?m:';\n\x1c'))(ln)).join('\n');
   for(const line of src.split('\n')){
@@ -1351,7 +1351,7 @@ function formatDef0(raw,L,hw,noRoot){
       if(FMD==='b-psm'&&/^\s*\x04/.test(l))l=l.replace(new RegExp(SY+'(?:\\s+'+SY+')*','g'),'<b class="exb">$&</b>');
       else if(rx.test(l)){if(li===0){cls=' f';l=l.replace(rx,(m,a,b)=>a+b.replace(new RegExp(SY,'g'),'<b class="fm">$&</b>'))}
         else if(FMD==='b-psm'){l=l.replace(new RegExp('^((?:\\x02[^\\x03]*\\x03\\s*)*)('+SY+'(?:[\\s,]+'+SY+')*)'),(m,a,b)=>a+'<b class="fm">'+b+'</b>');if(/\x02pl\.\x03/.test(l)){cls=' f';l=l.replace(new RegExp('(\\x02pl\\.\\x03\\s*)('+SY+'(?:[\\s,]+'+SY+')*)','g'),'$1<b class="fm">$2</b>')}}
-        else{cls=' x';l='<span class="ex">'+l.replace(new RegExp(SY,'g'),'<b class="exb">$&</b>')+'</span>'}}}
+        else if(FMD==='b-brk'){/* structured card: Syriac opening a line is a form or a construction (s. ܢܦܫܗ), not an example */}else{cls=' x';l='<span class="ex">'+l.replace(new RegExp(SY,'g'),'<b class="exb">$&</b>')+'</span>'}}}
     if(L==='gez'){
       if(/^[ሀ-፿]+፡/.test(l)){cls=' f';l=l.replace(/^[ሀ-፿]+፡(?:,?\s+(?:et|vel|sive|seu|aut|nec non|et rarius)\s+[ሀ-፿]+፡)*/,m=>m.replace(/[ሀ-፿]+፡/g,'<b class="fm">$&</b>'))}
       l=l.replace(/(\x02pl\.\x03\s+)([ሀ-፿]+፡)((?:,?\s+(?:et|vel|sive)\s+[ሀ-፿]+፡)*)/g,(m,a,b,c)=>a+'<b class="fm">'+b+'</b>'+c.replace(/[ሀ-፿]+፡/g,'<b class="fm">$&</b>'));
