@@ -35,7 +35,7 @@ POS = {'n. s.': 'noun', 'n. act.': 'noun', 'adj.': 'adjective', 'v. a.': 'verb',
 def pair(s, lang):
     def f(m):
         ru, fr = m.group(1), m.group(2)
-        return {'ru': ru, 'fr': fr, 'bo': ru + ' / ' + fr}[lang]
+        return {'ru': ru, 'fr': fr, 'bo': ru + ' / \ue002' + fr + '\ue003'}[lang]
     return re.sub(r'\{([^{}|]*)\|([^{}]*)\}', f, s)
 
 
