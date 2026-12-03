@@ -1411,3 +1411,5 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 664 | ჭირვა | 2 Cor. IV, 8 quotation: Georgian partly illegible (… იწროებ გვიჩნს წარღათუწირულ …), read approximately | |
 | 665 | ჭირი | Persian etymon read چیر; example «თქუ̂ენი ჭირის ხანაცუ̂ლი წაიღო» read from print | |
 | 665 | ჭიჭილა | no part of speech printed | |
+| 666 | ჭოლოწავი / ჭრჭალი / ჭრტინვა | heads read from small print, uncertain | |
+| 667 | ხავლაშნი | head read from small print (ხავლაშნი?) | |
