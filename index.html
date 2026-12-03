@@ -977,7 +977,7 @@ const idb={db:null,
 let dicts=[];const off=new Set(LS.get('offv',[]));
 let cloud=null;
 function setSync(t){$('#sync').textContent=t}
-function keys(d){if(!d.hk){d.hk=d.entries.map(e=>norm(e[0]));d.dk=d.entries.map(e=>words(norm((e[1]||'')+(e[3]&&e[3].pair?' '+e[3].de.replace(/[\uE002\uE003]/g,''):''))));d.sk=d.entries.map((e,i)=>{const L=elang(d,i);return CL[L]&&CL[L].sem?semKey(e[0],L):null})}}
+function keys(d){if(!d.hk){d.hk=d.entries.map(e=>norm(String(e[0]).replace(/^\s*\d+[.)]\s*/,'')));d.dk=d.entries.map(e=>words(norm((e[1]||'')+(e[3]&&e[3].pair?' '+e[3].de.replace(/[\uE002\uE003]/g,''):''))));d.sk=d.entries.map((e,i)=>{const L=elang(d,i);return CL[L]&&CL[L].sem?semKey(e[0],L):null})}}
 
 async function upload(d){
   if(!cloud||d.demo)return;
