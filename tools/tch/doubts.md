@@ -1436,3 +1436,4 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 688 | ჯილა / ჯილლა / ჯილლაო / ჯიშვილა | heads read from small print (ჯილდა? ჯილლაო?) | |
 | 690 | ჰალავი / ჰანი / ჰასაკი | Armenian etymons read approximately | |
 | 691 | ფანტაზია | printed with ფ (not ჶ) among the ჶ words; kept | |
+| 692 | ჶინიჶტი / ჶელდცეხმეისტერი / ჶორრეიტორი | ჶ-words read from small print; v.-targets of ჶინიკი/ჶინიჶტი uncertain | |
