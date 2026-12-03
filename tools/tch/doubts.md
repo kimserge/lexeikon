@@ -1376,3 +1376,8 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 631 | წალკოტი | Armenian etymon read ձաղկաւէտ (uncertain) | |
 | 631 | წამალი | Arabic etymon read سام «poison» (print blurred) | |
 | 633 | 3.წამოზიდვა | head second letter after ზ damaged (ზადვა?); read წამოზიდვა as the two preceding homonyms | |
+| 634 | წამოკლება | form printed (წავამოკლებ), probably for წამოვაკლებ; kept | |
+| 634 | წამომზუ̂ლევა | head printed without ღ (form has წამოიმზღუ̂ლევის); kept as printed | |
+| 634 | წამოკეცა | form (წამოვჰკეცა) with final ა; kept | |
+| 635 | წამორვა | form printed (წავჰმორავ); kept | |
+| 637 | წამოხედვა | form printed (წავხედავ); kept | |
