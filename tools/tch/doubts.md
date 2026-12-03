@@ -1429,3 +1429,6 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 679 | 1.ხმა | form (ვამხვამ) read from print (ვამხვამ? ვხვამ?) | |
 | 681 | ხოხმიკი / ხრატუკი / ხოხოზიკი | heads read from print, uncertain | |
 | 683 | ხუზვა / ხუმლა / ხუთო | heads read from small print | |
+| 684 | ხუჩხუჩი | head read ხუჩხუჩი (alphabetical place; print unclear) | |
+| 684 | 2.ხუმირა | «ხუმირა v. ხვიმირა» while p. 677 has «ხვიმირა v. ხუმირა» — circular reference in the book | |
+| 685 | ჯაზვალი / ჯალეჭი / ჯავარი ხისა | heads read from print (ჯადვალი?) | |
