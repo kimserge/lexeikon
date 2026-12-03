@@ -1433,3 +1433,4 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 684 | 2.ხუმირა | «ხუმირა v. ხვიმირა» while p. 677 has «ხვიმირა v. ხუმირა» — circular reference in the book | |
 | 685 | ჯაზვალი / ჯალეჭი / ჯავარი ხისა | heads read from print (ჯადვალი?) | |
 | 686 | ჯამთასი / ჯეჯმი / ჯეირანი / ჯებირი | heads read from small print, uncertain | |
+| 688 | ჯილა / ჯილლა / ჯილლაო / ჯიშვილა | heads read from small print (ჯილდა? ჯილლაო?) | |
