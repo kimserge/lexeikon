@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Brockelmann (b-brk): page scans and per-entry scan fragments.
 
-usage: scan.py --pdf <Brockelmann PDF> [--apply] [--force] 791 792 …
+usage: scan.py (--img <folder of HighRes_32882013057610_NNNN.jp2> | --pdf <Brockelmann PDF>) [--apply] 791 792 …
+  the archive.org JP2 scan (grey) is preferred: sharper type, vowel signs and subscripts
   - renders the page (PDF page = page + 18, 300 dpi, bitonal), writes data/brk-scan/bNNNN.webp (1200 px)
   - finds the lines of both columns and the entry heads by their indentation, matches them with the
     entries of tools/brk/src/pNNN.txt and prints the fragments (page:x0,y0,x1,y1 in thousandths of the
@@ -25,6 +26,23 @@ from build import parse      # noqa: E402
 STEP = 22                    # indentation step at 300 dpi
 
 
+LEAF = 11                   # archive.org scan (HighRes_32882013057610_NNNN.jp2): leaf = page + 11
+
+
+def load(src, page):
+    """page image: archive.org JP2 (grey, ~1914 px; preferred) or the PDF (bitonal, 300 dpi); scaled to
+    to the text-block width the indentation constants are set for"""
+    if not os.path.isdir(src):
+        return render(src, page)                    # the PDF: 300 dpi, the constants' own scale
+    im = Image.open(os.path.join(src, f'HighRes_32882013057610_{page + LEAF:04d}.jp2')).convert('L')
+    a = np.array(im) < 150                      # scale so that the text block is as wide as in the PDF (1310 px)
+    H0 = a.shape[0]
+    cols = np.where(a[H0 // 7:H0 * 6 // 7].sum(0) > 20)[0]
+    k = 1310 / (cols.max() - cols.min()) if len(cols) else 1
+    W, H = im.size
+    return im if abs(k - 1) < 0.01 else im.resize((round(W * k), round(H * k)), Image.LANCZOS)
+
+
 def render(pdf, page):
     d = tempfile.mkdtemp()
     subprocess.run(['pdftoppm', '-r', '300', '-f', str(page + 18), '-l', str(page + 18), '-png', '-singlefile', pdf,
@@ -37,9 +55,18 @@ def lines(im):
     H, W = a.shape
     col = a[300:H - 100].sum(0)
     mid = 800 + int(np.argmin(col[800:1000]))
-    g = [x for x in range(mid - 40, mid + 40) if a[:, x].sum() > 380]      # column rule
-    rule = (min(g) - 3, max(g) + 4) if g else (mid, mid)
-    a[:, rule[0]:rule[1]] = False
+    def vrun(x):                                   # longest vertical ink run in column x
+        c = np.concatenate(([0], a[:, x].astype(np.int8), [0])); d = np.diff(c)
+        st, en = np.where(d == 1)[0], np.where(d == -1)[0]
+        return (en - st).max() if len(st) else 0
+    runs = {x: vrun(x) for x in range(mid - 60, mid + 60)}
+    g = [x for x, r in runs.items() if r > 150]    # column rule: long vertical strokes only
+    if g:
+        mid = (min(g) + max(g)) // 2
+        rule = (min(g) - 2, max(g) + 3)
+        a[:, rule[0]:rule[1]] = False
+    else:
+        rule = (mid, mid)
     top = int(H * 0.075)
     out = []
     for c, (x0, x1) in enumerate(((40, mid), (mid, W - 20))):
@@ -98,16 +125,25 @@ def heads(L):
     (a root entry set without hanging indent)."""
     cols = [[l for l in L if l['c'] == c] for c in (0, 1)]
     D = [deskew(C) if C else ([], []) for C in cols]
-    cand = sorted(list(D[0][0]) + [x - COLGAP for x in D[1][0]])
+    gap = COLGAP
+    if cols[0] and cols[1]:                         # this scan's column offset: both columns' commonest indentation
+        mode = lambda xs: max(xs, key=lambda x: sum(abs(y - x) <= 3 for y in xs))
+        g2 = mode(D[1][0]) - mode(D[0][0])
+        if abs(g2 - COLGAP) <= 35:
+            gap = g2
+    cand = sorted(list(D[0][0]) + [x - gap for x in D[1][0]])
     o = cand[1] if len(cand) > 1 and cand[1] - cand[0] > 8 else cand[0]
     for c, (C, (xs, x1s)) in enumerate(zip(cols, D)):
         if not C:
             continue
-        l0 = o + c * COLGAP
+        l0 = o + c * gap
         right = sorted(x1s)[int(len(C) * 0.8)]
+        near = lambda t, r: [x for x in xs if abs(x - t) <= r]
+        r0 = near(l0, 0.5 * STEP); l0 = sorted(r0)[len(r0) // 2] if r0 else l0      # refine the levels on the
+        r1 = near(l0 + 2 * STEP, 0.6 * STEP); l1 = sorted(r1)[len(r1) // 2] if r1 else l0 + 2 * STEP   # lines themselves
         for k, (l, x) in enumerate(zip(C, xs)):
-            top = x <= l0 + 0.5 * STEP
-            level = top or abs(x - (l0 + 2 * STEP)) <= 0.5 * STEP
+            top = x <= l0 + 0.4 * STEP
+            level = top or abs(x - l1) <= 0.4 * STEP
             same = top and k and abs(x - xs[k - 1]) <= 0.4 * STEP and x1s[k - 1] >= right - 8
             l['head'] = bool(level and not same)
             l['weak'] = bool(level and same)       # a head only if the count of entries asks for it
@@ -184,18 +220,18 @@ def write_scans(f, blocks, frag, done):
 
 
 def main(a):
-    pdf = a[a.index('--pdf') + 1]
+    pdf = a[a.index('--pdf') + 1] if '--pdf' in a else a[a.index('--img') + 1]
     pages = [int(x) for x in a if x.isdigit()]
     os.makedirs(os.path.join(ROOT, 'data', 'brk-scan'), exist_ok=True)
     files = sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt')))
     B = [(f, parse(f)) for f in files]
     frag, done = {}, set()
     for page in pages:
-        im = render(pdf, page)
+        im = load(pdf, page)
         W, H = im.size
         im.resize((1200, round(H * 1200 / W)), Image.LANCZOS).save(os.path.join(ROOT, 'data', 'brk-scan', f'b{page:04d}.webp'),
                                                                 quality=60)
-        L, W, mid = lines(im)
+        L, W, mid = lines(im.point(lambda v: 0 if v < 150 else 255))
         U = units_of(page, B)
         fr, err = fragments(page, heads(L), W, U, mid)
         if err:
