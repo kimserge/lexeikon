@@ -14,7 +14,7 @@ one step; a derived entry begins one step further in (level 1) and continues two
 notes «(X … leg. Y q. v.)» are set as paragraphs at level 1 too; they belong to the entry before them
 (N lines of the source). An entry carried over from the previous page has no head: it begins at the top.
 """
-import glob, os, re, sys, subprocess, tempfile
+import glob, json, os, re, sys, subprocess, tempfile
 import numpy as np
 from PIL import Image
 
@@ -67,6 +67,30 @@ def lines(im):
         a[:, rule[0]:rule[1]] = False
     else:
         rule = (mid, mid)
+    # a slanted rule: vertical strokes long only when followed across neighbouring columns
+    x0r, x1r = mid - 60, mid + 60
+    band = a[:, x0r:x1r]
+    S = band.copy()
+    for d in (1, 2):
+        S[:, d:] |= band[:, :-d]; S[:, :-d] |= band[:, d:]
+    for x in range(S.shape[1]):
+        c = np.concatenate(([0], S[:, x].astype(np.int8), [0])); dd = np.diff(c)
+        for st, en in zip(np.where(dd == 1)[0], np.where(dd == -1)[0]):
+            if en - st > 150:
+                band[st:en, max(0, x - 2):x + 3] = False
+    # a dashed rule: thin (≤ 3 px) vertical dashes stacked in one column of the gap
+    thin = band.copy()
+    for d in (4,):
+        wide = band[:, :-d] & band[:, d:]          # ink 4 px apart on one row: not a hairline
+        thin[:, :-d] &= ~wide; thin[:, d:] &= ~wide
+    for x in range(thin.shape[1]):                 # a hairline running down 40 px or more: the rule
+        c = np.concatenate(([0], thin[:, x].astype(np.int8), [0])); dd = np.diff(c)
+        rr = list(zip(np.where(dd == 1)[0], np.where(dd == -1)[0]))
+        if any(en - st >= 40 for st, en in rr):
+            for st, en in rr:
+                if en - st >= 10:
+                    band[st:en, x] = False
+    a[:, x0r:x1r] = band
     top = int(H * 0.075)
     out = []
     for c, (x0, x1) in enumerate(((40, mid), (mid, W - 20))):
@@ -118,6 +142,26 @@ def deskew(C):
     return [l['x0'] - sl * (l['y0'] - ym) for l in C], [l['x1'] - sl * (l['y0'] - ym) for l in C]
 
 
+
+def unshift(xs, x1s):
+    """a stretch of a column shifted sideways on the scan (a fold): where the right margin of the justified
+    lines and the left edge both move by the same amount, move the lines back"""
+    xs, x1s = list(xs), list(x1s)
+    n = len(xs)
+    if n < 10:
+        return xs, x1s
+    right = sorted(x1s)[int(n * 0.8)]
+    lo = sorted(xs)[n // 2]
+    out = []
+    for k in range(n):
+        w1 = sorted(x1s[max(0, k - 6):k + 7]); sh = (w1[-2] if len(w1) > 1 else w1[-1]) - right
+        w0 = xs[max(0, k - 6):k + 7]
+        if abs(sh) > 0.8 * STEP and sum(abs((x - sh) - lo) <= 1.6 * STEP for x in w0) >= len(w0) * 0.6:
+            out.append(sh)
+        else:
+            out.append(0)
+    return [x - d for x, d in zip(xs, out)], [x - d for x, d in zip(x1s, out)]
+
 def heads(L):
     """Skew per column (deskew). Level 0 of the page: the leftmost line of either column (the right column
     shifted by COLGAP; a lone numeral I, II … further left ignored). A head begins at level 0 (or left of
@@ -131,6 +175,11 @@ def heads(L):
         g2 = mode(D[1][0]) - mode(D[0][0])
         if abs(g2 - COLGAP) <= 35:
             gap = g2
+        else:                                       # the columns' level 0: their leftmost lines
+            lo = lambda xs: (lambda w: w[1] if w[1] - w[0] > 8 else w[0])(sorted(xs))
+            g3 = lo(D[1][0]) - lo(D[0][0])
+            if abs(g3 - COLGAP) <= 45:
+                gap = g3
     cand = sorted(list(D[0][0]) + [x - gap for x in D[1][0]])
     o = cand[1] if len(cand) > 1 and cand[1] - cand[0] > 8 else cand[0]
     for c, (C, (xs, x1s)) in enumerate(zip(cols, D)):
@@ -141,26 +190,139 @@ def heads(L):
         near = lambda t, r: [x for x in xs if abs(x - t) <= r]
         r0 = near(l0, 0.5 * STEP); l0 = sorted(r0)[len(r0) // 2] if r0 else l0      # refine the levels on the
         r1 = near(l0 + 2 * STEP, 0.6 * STEP); l1 = sorted(r1)[len(r1) // 2] if r1 else l0 + 2 * STEP   # lines themselves
+        local = lambda k, l0=l0: l0
         for k, (l, x) in enumerate(zip(C, xs)):
-            top = x <= l0 + 0.4 * STEP
-            level = top or abs(x - l1) <= 0.4 * STEP
+            lk = local(k); l1k = l1 + (lk - l0)
+            top = x <= lk + 0.4 * STEP
+            level = top or abs(x - l1k) <= 0.4 * STEP
             same = top and k and abs(x - xs[k - 1]) <= 0.4 * STEP and x1s[k - 1] >= right - 8
             l['head'] = bool(level and not same)
             l['weak'] = bool(level and same)       # a head only if the count of entries asks for it
     return L
 
 
-def fragments(page, L, W, units, mid):
+
+
+def latin(t):
+    """the Latin letters and digits of a text, as OCR of the scan line would give them"""
+    t = re.sub(r'_([^_]+)_', r'\1', t)
+    t = re.sub(r'[\u0700-\u074f\u0590-\u05ff\u0600-\u06ff\u0370-\u03ff\u1f00-\u1fff⟨⟩]+', ' ', t)
+    t = t.translate(str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789'))
+    return re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip()
+
+
+def ocr_lines(im, L):
+    import pytesseract
+    out = []
+    for l in L:
+        c = im.crop((l['x0'] - 4, l['y0'] - 4, l['x1'] + 4, l['y1'] + 4))
+        try:
+            t = pytesseract.image_to_string(c, lang='eng', config='--psm 7')
+        except Exception:
+            t = ''
+        out.append(latin(t))
+    return out
+
+
+def align(texts, starts, cand):
+    """heads by the text: each entry's head is the line whose OCR begins like the entry's text; lines
+    in order; candidate lines (by indentation) preferred"""
+    from difflib import SequenceMatcher
+    n, m = len(texts), len(starts)
+    def sc(k, u):
+        if k not in cand:
+            return -5.0
+        a, b = texts[k][:36], starts[u][:36]
+        if not a or not b:
+            return 0.0
+        r = max(SequenceMatcher(None, a[i:i + len(b)], b).ratio() for i in range(0, min(12, len(a)) + 1, 2))
+        return r
+    NEG = -1e9
+    dp = [[NEG] * n for _ in range(m)]; bk = [[-1] * n for _ in range(m)]
+    for k in range(n):
+        dp[0][k] = sc(k, 0)
+    for u in range(1, m):
+        best, arg = NEG, -1
+        for k in range(n):
+            if k > 0 and dp[u - 1][k - 1] > best:
+                best, arg = dp[u - 1][k - 1], k - 1
+            if best > NEG:
+                dp[u][k] = best + sc(k, u); bk[u][k] = arg
+    k = max(range(n), key=lambda k: dp[m - 1][k]); path = []
+    for u in range(m - 1, -1, -1):
+        path.append(k); k = bk[u][k]
+    return path[::-1], dp[m - 1][path[-1] if False else max(range(n), key=lambda k: dp[m - 1][k])] / max(m, 1)
+
+
+def show_lines(im, L, fn):
+    """the page with its lines numbered (the numbers heads.json refers to); heads found marked"""
+    from PIL import ImageDraw, ImageFont
+    c = im.convert('RGB'); d = ImageDraw.Draw(c)
+    try:
+        f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 22)
+    except Exception:
+        f = None
+    for k, l in enumerate(L):
+        col = (220, 0, 0) if l.get('head') else ((0, 120, 220) if l.get('weak') else (0, 160, 0))
+        d.text((l['x0'] - 48 if l['c'] == 0 else l['x1'] + 6, l['y0']), str(k), fill=col, font=f)
+    c.save(fn)
+
+def choose(cand, strong, est, n):
+    """the heads among the candidate lines: as many as entries expected, the lengths (lines) of the
+    entries as close as possible to their estimates from the text; leaving out a strong head costs more
+    than leaving out a weak one"""
+    need = len(est)
+    if not cand or len(cand) < need:
+        return []
+    cost = lambda e, k: (k - e) ** 2 / max(e, 1)
+    skip = lambda c: 3.0 if c in strong else 0.3
+    m = len(cand)
+    pre = [0.0]
+    for c in cand:
+        pre.append(pre[-1] + skip(c))
+    INF = float('inf')
+    # dp[j][i]: best cost with the j-th head at candidate i (heads 0..j chosen)
+    dp = [[INF] * m for _ in range(need)]
+    bk = [[-1] * m for _ in range(need)]
+    for i in range(m):
+        dp[0][i] = pre[i]                                   # candidates before the first head skipped
+    for j in range(1, need):
+        for i2 in range(j, m):
+            for i in range(j - 1, i2):
+                if dp[j - 1][i] == INF:
+                    continue
+                v = dp[j - 1][i] + cost(est[j - 1], cand[i2] - cand[i]) + (pre[i2] - pre[i + 1])
+                if v < dp[j][i2]:
+                    dp[j][i2], bk[j][i2] = v, i
+    best = min(range(m), key=lambda i: dp[need - 1][i] + (pre[m] - pre[i + 1]))
+    path, j, i = [], need - 1, best
+    while j >= 0:
+        path.append(cand[i]); i = bk[j][i]; j -= 1
+    return path[::-1]
+
+def fragments(page, L, W, units, mid, texts=None):
     """units: [(key, head expected)] in page order -> {key: [bNNNN:x0,y0,x1,y1, …]}"""
     hs = [k for k, l in enumerate(L) if l['head']]
-    need = sum(1 for _, h in units if h)
+    need = sum(1 for _, h, *_ in units if h)
     weak = [k for k, l in enumerate(L) if l.get('weak')]
     if len(hs) < need and len(hs) + len(weak) == need:
         hs = sorted(hs + weak)
+    if texts is not None and need:
+        hu = [u for u in units if u[1]]
+        path, q = align(texts, [u[3] for u in hu], set(hs) | set(weak))
+        if q > 0.3:
+            hs = path
+    if len(hs) != need:                            # a head line begins with a Syriac word
+        cand = sorted(set(hs) | set(weak))
+        syr = [k for k in cand if L[k].get('syr', 1) >= 0.55]
+        if len(syr) == need:
+            hs = syr
+        elif len(cand) >= need:
+            hs = choose(cand, set(hs) & set(syr), [u[2] for u in units if u[1]], len(L)) or hs
     if len(hs) != need:
         return None, f'p. {page}: {len(hs)} heads found (+{len(weak)} weak), {need} expected'
     starts, j = [], 0
-    for key, h in units:
+    for key, h, *_ in units:
         if h:
             starts.append((key, hs[j])); j += 1
         else:
@@ -168,8 +330,11 @@ def fragments(page, L, W, units, mid):
     frag = {}
     for n, (key, k) in enumerate(starts):
         end = starts[n + 1][1] if n + 1 < len(starts) else len(L)
+        hmed = sorted(l['y1'] - l['y0'] for l in L)[len(L) // 2] if L else 0
+        foot = {id(l) for c in (0, 1) for l in [x for x in L if x['c'] == c][-1:] if l['y1'] - l['y0'] < 0.75 * hmed
+                and l['y0'] > max(x['y0'] for x in L) - 3 * hmed}      # the page's footer (signature) line
         for c in (0, 1):
-            s = [l for l in L[k:end] if l['c'] == c]
+            s = [l for l in L[k:end] if l['c'] == c and id(l) not in foot]
             if not s:
                 continue
             x0 = min(l['x0'] for l in s) - 12
@@ -191,9 +356,11 @@ def units_of(page, blocks_by_file):
             first = f.endswith(f'p{page}.txt')
             cont = not first or any(t == 'N' and r.startswith('(cont. p.') and int(re.findall(r'\d+', r)[0]) < page
                                     for t, r in b['lines'][:1])
-            U.append(((f, i), not cont))
-            if first:
-                U += [((f, i), True) for t, r in b['lines'] if t == 'N' and re.search(r'\bleg\.|\bl\. ', r)]
+            notes = [r for t, r in b['lines'] if t == 'N' and re.search(r'\bleg\.|\bl\. ', r)] if first else []
+            body = sum(len(r) for t, r in b['lines'] if t not in 'SW' and r not in notes) + len(b['hw']) + 2
+            first_txt = next((r for t, r in b['lines'] if t[:1] in 'GEP' and r.strip()), '')
+            U.append(((f, i), not cont, max(1, round(body / 40)), latin(first_txt)))
+            U += [((f, i), True, max(1, round(len(r) / 40)), latin(r)) for r in notes]
     return U
 
 
@@ -231,15 +398,31 @@ def main(a):
         W, H = im.size
         im.resize((1200, round(H * 1200 / W)), Image.LANCZOS).save(os.path.join(ROOT, 'data', 'brk-scan', f'b{page:04d}.webp'),
                                                                 quality=60)
-        L, W, mid = lines(im.point(lambda v: 0 if v < 150 else 255))
+        bw = im.point(lambda v: 0 if v < 150 else 255)
+        L, W, mid = lines(bw)
+        A = np.array(bw) < 128
+        for l in L:                                 # Syriac at the line start: one connected baseline stroke
+            r = A[l['y0']:l['y1'], l['x0']:l['x0'] + 90]
+            if r.size:
+                base = int(np.argmax(r.sum(1)))
+                l['syr'] = float(r[max(0, base - 2):base + 3].any(0).mean())
         U = units_of(page, B)
-        fr, err = fragments(page, heads(L), W, U, mid)
+        texts = ocr_lines(bw, L) if '--ocr' in a else None
+        L = heads(L)
+        hf = os.path.join(HERE, 'heads.json')       # head lines set by hand (numbers as --show draws them)
+        HJ = json.load(open(hf)) if os.path.exists(hf) else {}
+        if str(page) in HJ:
+            for k, l in enumerate(L):
+                l['head'] = k in HJ[str(page)]; l['weak'] = False
+        if '--show' in a:
+            show_lines(bw, L, f'/tmp/lines_{page}.png')
+        fr, err = fragments(page, L, W, U, mid, texts if str(page) not in HJ else None)
         if err:
             print(err); continue
         done.add(page)
         for k, v in fr.items():
             frag.setdefault(k, []).extend(v)
-        for (f, i), _ in U:
+        for (f, i), *_ in U:
             print(page, dict(B)[f][i]['hw'], ';'.join(x for x in frag.get((f, i), []) if x.startswith(f'b{page:04d}')))
     if '--apply' in a:
         for f, blocks in B:

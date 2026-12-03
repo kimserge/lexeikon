@@ -57,7 +57,7 @@ def lines_of(hw, text):
             n = paren(l)
             if n:
                 out.append(('E', l[:n])); l = l[n:].strip()
-            if re.fullmatch(r'[a-z]', l.split(' ')[0] if l else '') and len(l.split(' ')[0]) == 1:   # verb class a / o / e
+            if re.fullmatch(r'[aeiou]', l.split(' ')[0] if l else '') and len(l.split(' ')[0]) == 1:   # verb class a / o / e
                 out.append(('V', l[0])); l = l[1:].strip()
             if l:
                 out.append(('G', l))
