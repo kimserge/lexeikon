@@ -1397,3 +1397,8 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 654 | წინა-აღრჩევა | head printed წანა-აღრჩევა | |
 | 656 | 1.წირვა | Armenian etymon not legible (looks like ժերել?) — left empty | |
 | 656 | წიფება / წიფვა | heads and the example words მიწიფვა, გელ-მწიფება read from small print | |
+| 658 | წრე | Armenian etymon read ջրջ (print small) | |
+| 658 | წრიმლი / 1.წრიპი | heads read from small print (წრიმლი «пискъ»?) | |
+| 658 | უმაწვილი | printed უმაწვილი in the p. p. line of წოვა (= ყმაწვილი?) | |
+| 660 | 1.წყენა | example «მეწყე ნება, досадно мнѣ» read as მეწყინება (print: მეწყე ნება?) | |
+| 660 | წუხვა | Armenian etymon read սուգ | |
