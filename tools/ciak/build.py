@@ -16,24 +16,56 @@ BASE = 'https://kimserge.github.io/lexeikon/lod/ciak'
 SCAN = 'https://kimserge.github.io/lexeikon/data/ciak-scan'
 PAGE_W = 4099
 COLX = {'a': (280, 1450), 'b': (1440, 2625), 'c': (2615, 3800)}
-LAT = re.compile(r"[A-Za-zÀ-ÿ\ue070\ue071][A-Za-zÀ-ÿ'’ ,;.\-\ue070\ue071]*[A-Za-zÀ-ÿ.\ue070\ue071]|[A-Za-zÀ-ÿ]")
-# Armenian «or» printed inside Italian text: {կմ̃} (abbreviated) / {կամ} (full) -> \ue070 / \ue071
-OR_IT = {'\ue070': 'o', '\ue071': 'o'}
-OR_PR = {'\ue070': 'կմ̃', '\ue071': 'կամ'}
+# ---- abbreviations: {X} in the source = abbreviation as printed (tools/ciak/abbr.tsv) -> one placeholder char U+F000+i
+ABBR = {}
+for ln in open(os.path.join(HERE, 'abbr.tsv'), encoding='utf-8'):
+    if ln.startswith('#') or not ln.strip():
+        continue
+    f = ln.rstrip('\n').split('\t')
+    ABBR[f[0]] = {'hy': f[1], 'it': f[2], 'ru': f[3], 'en': f[4], 'de': f[5], 'fr': f[6]}
+PH = []          # placeholder index -> printed form
 
 
-def it_norm(t):
-    return re.sub('[\ue070\ue071]', lambda m: OR_IT[m.group(0)], t)
+def ph(x):
+    if x not in PH:
+        PH.append(x)
+        if x not in ABBR:
+            print('  ! abbreviation not in abbr.tsv:', x)
+    return chr(0xF000 + PH.index(x))
 
 
-def it_printed(t):
-    return re.sub('[\ue070\ue071]', lambda m: OR_PR[m.group(0)], t)
+PHR = '[-]'
+TITLO = {'կմ̃', 'կամ', 'ք̃', 'ը̃ս', 'ա̃', 'զ̃', 'աշ̃', 'ա̃ծ'}   # word abbreviations (expanded in normalised text)
+GRAMSET = None  # every placeholder in a head counts as a label
+LAT = re.compile(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’ ,;.\--]*[A-Za-zÀ-ÿ.]|[A-Za-zÀ-ÿ]")
 
 
-def it_app(t):
-    """app: the Armenian word as printed, marked \ue07a…\ue07b (hover/tap = translation into the UI language)"""
-    return re.sub('[\ue070\ue071]', lambda m: '\ue07a' + OR_PR[m.group(0)] + '\ue07b', t)
-GRAM = {'ա.': 'ածական', 'գ.': 'գոյական', 'գոյ.': 'գոյական', 'մ.': 'մակբայ', 'ն.': 'ներգործական', 'չ.': 'չէզոք', 'ռ.': 'ռամկօրէն', 'Տ.': 'Տես'}
+def pr(c):
+    return PH[ord(c) - 0xF000]
+
+
+def t_printed(t):
+    return re.sub(PHR, lambda m: pr(m.group(0)), t)
+
+
+def t_it(t):
+    """Italian literal: Armenian «or» -> o, other marks as printed"""
+    return re.sub(PHR, lambda m: 'o' if pr(m.group(0)) in ('կմ̃', 'կամ') else pr(m.group(0)), t)
+
+
+def t_hy(t):
+    """Armenian literal: titlo words expanded, labels as printed"""
+    def f(m):
+        x = pr(m.group(0))
+        return ABBR[x]['hy'].lower() if x in TITLO and x in ABBR else x
+    return re.sub(PHR, f, t)
+
+
+def t_app(t):
+    return re.sub(PHR, lambda m: '' + pr(m.group(0)) + '', t)
+
+
+GRAM = {k: v['hy'] for k, v in ABBR.items()}
 
 
 def blocks():
@@ -55,7 +87,7 @@ def blocks():
                     segs.append((col, y0, y1))
                 cur = {'hw': hw, 'page': page, 'segs': segs, 'flags': flags, 'lines': []}
             elif ln.strip() and cur:
-                cur['lines'].append(ln.strip().replace('{կմ̃}', '\ue070').replace('{կամ}', '\ue071'))
+                cur['lines'].append(re.sub(r'\{([^{}]+)\}', lambda m: ph(m.group(1)), ln.strip()))
         if cur:
             yield cur
 
@@ -90,7 +122,7 @@ def split_line(t):
     return out
 
 
-GRX = re.compile(r'(?<![Ա-և])(գոյ\.|ա\.|գ\.|մ\.|ն\.|չ\.|ռ\.)')
+GRX = re.compile(PHR)
 
 
 def is_example(hy, hw):
@@ -127,10 +159,8 @@ def split_def(d):
 
 
 def labels(t):
-    """grammar labels -> \x02…\x03; Տ. X and Տես X are cross-references -> ↗ X (clickable in the app)"""
-    t = re.sub(r'(?<![Ա-և])Տ\.\s*', '\x02Տ.\x03 ↗ ', t)
-    t = re.sub(r'(?<![Ա-և])ռ\.', '\x02ռ.\x03', t)
-    return re.sub(r'(?<![Ա-և])Տես\s+(?!↗)', 'Տես ↗ ', t)
+    """Տ. (Տես, vedi) X -> Տ. ↗ X : clickable cross-reference"""
+    return re.sub(PHR + r'\s*(?!↗)', lambda m: m.group(0).rstrip() + (' ↗ ' if pr(m.group(0)[0]) == 'Տ.' else ' '), t).replace('  ', ' ')
 
 
 def green(t):
@@ -154,7 +184,7 @@ def parse(b):
         h, colon, rest = runs[0][1].partition('։')
         head = h.strip(' ,')
         runs = ([('hy', rest)] if rest.strip(' ։.') else []) + runs[1:]
-    gram = GRX.findall(head)
+    gram = [pr(c) for c in GRX.findall(head)]
     hd = re.sub(r'\s*,\s*,', ',', GRX.sub('', head).replace(' եւ ', ' ')).strip(' ,')
     senses = chunks(runs, hw)
     for s in senses:
@@ -175,7 +205,7 @@ def parse(b):
         cs = chunks(r, hw) or [{'def': '', 'it': '', 'ex': []}]
         for c in cs:
             c['def'], c['coll'] = split_def(c['def'])
-        g = GRX.findall(ph)
+        g = [pr(c) for c in GRX.findall(ph)]
         ph = re.sub(r'\s+', ' ', GRX.sub('', ph).replace(' եւ ', ' ')).strip(' ,')
         if ph == hw:
             s = cs[0]
@@ -190,6 +220,10 @@ def parse(b):
 
 
 def chip(g):
+    return ' '.join('\x02' + ph(x) + '\x03' for x in g)
+
+
+def _chip_old(g):
     return ' '.join('\x02%s\x03' % x for x in g)
 
 
@@ -203,7 +237,8 @@ def render(P, mode):
         if mode == 'hy':
             return g(hy) or (it if alone else '')
         if mode == 'it':
-            refs = re.findall(r'(?:\x02Տ\.\x03 |Տես )↗ [^\s,;()։.]+(?: [^\s,;()։.]+)*', hy)
+            refs = [m.group(0) for m in re.finditer(PHR + r' (?:↗ )?[^\s,;()։.]+(?: [^\s,;()։.\uf000-\uf0ff]+)*', hy)
+                    if pr(m.group(0)[0]) in ('Տ.', 'տ.')]
             return (it + ('; ' + '; '.join(refs) if refs else '')) if it else hy
         if hy and it:
             return it + ' / ' + g(hy)
@@ -240,7 +275,7 @@ def render(P, mode):
             out.append(pre + (' ։ ' + t if t else ''))
             for p in ph['parts']:
                 out += exs(p)
-    return it_app('\n'.join(out).replace('(?)', '⟨?⟩'))
+    return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
 
 
 def app_entries(bs):
@@ -284,23 +319,25 @@ def rdf(structs):
     def sense_rdf(ms, s, phrase=None, gram=()):
         t = [ms + ' a ontolex:LexicalSense ;']
         if phrase:
-            t.append('  ciak:phrase ' + lit(phrase, 'xcl') + ' ;')
+            t.append('  ciak:phrase ' + lit(t_hy(phrase), 'xcl') + ' ;')
         for g in gram:
             t.append('  ciak:grammar ' + lit(GRAM.get(g, g), 'hy') + ' ;')
         if s['def']:
-            t.append('  skos:definition ' + lit(s['def'], 'xcl') + ' ;')
+            t.append('  skos:definition ' + lit(t_hy(s['def']), 'xcl') + ' ;')
+            if t_printed(s['def']) != t_hy(s['def']):
+                t.append('  ciak:printedText ' + lit(t_printed(s['def'])) + ' ;')
         if s['it']:
-            t.append('  skos:definition ' + lit(it_norm(s['it']), 'it') + ' ;')
-            if it_printed(s['it']) != it_norm(s['it']):
-                t.append('  ciak:printedText ' + lit(it_printed(s['it'])) + ' ;')
+            t.append('  skos:definition ' + lit(t_it(s['it']), 'it') + ' ;')
+            if t_printed(s['it']) != t_it(s['it']):
+                t.append('  ciak:printedText ' + lit(t_printed(s['it'])) + ' ;')
         for c in s['coll']:
-            t.append('  ciak:collocation ' + lit(c, 'xcl') + ' ;')
+            t.append('  ciak:collocation ' + lit(t_hy(c), 'xcl') + ' ;')
         for x in s['ex']:
-            parts = ['rdf:value ' + lit(x['hy'], 'xcl')]
+            parts = ['rdf:value ' + lit(t_hy(x['hy']), 'xcl')]
             if x['it']:
-                parts.append('ciak:translation ' + lit(it_norm(x['it']), 'it'))
-                if it_printed(x['it']) != it_norm(x['it']):
-                    parts.append('ciak:printedText ' + lit(it_printed(x['it'])))
+                parts.append('ciak:translation ' + lit(t_it(x['it']), 'it'))
+                if t_printed(x['it']) != t_it(x['it']):
+                    parts.append('ciak:printedText ' + lit(t_printed(x['it'])))
             t.append('  lexicog:usageExample [ a lexicog:UsageExample ; ' + ' ; '.join(parts) + ' ] ;')
         t[-1] = t[-1][:-2] + ' .'
         return '\n'.join(t)
@@ -340,7 +377,8 @@ def rdf(structs):
 def main():
     bs = list(blocks())
     E = app_entries(bs)
-    json.dump({'id': 'b-ciak', 'name': 'Ciakciak, Dizionario armeno-italiano (1837)', 'lang': 'hy', 'entries': E},
+    json.dump({'id': 'b-ciak', 'name': 'Ciakciak, Dizionario armeno-italiano (1837)', 'lang': 'hy', 'entries': E,
+               'abbr': {x: ABBR[x] for x in PH if x in ABBR}},
               open(os.path.join(ROOT, 'data', 'ciak.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     S, seen = [], {}
     for b in bs:
@@ -351,15 +389,18 @@ def main():
                   'scan': ['%s/q%04d.webp#xywh=%d,%d,%d,%d' % (SCAN, b['page'], COLX[c][0], y0, COLX[c][1] - COLX[c][0], y1 - y0)
                            for c, y0, y1 in b['segs']],
                   **parse(b)})
-    def norm_it(o):
+    def norm_it(o, key=None):
         if isinstance(o, dict):
-            o = {k: norm_it(v) for k, v in o.items()}
-            if isinstance(o.get('it'), str) and re.search('[\ue070\ue071]', o['it']):
-                o['itPrinted'] = it_printed(o['it'])
-                o['it'] = it_norm(o['it'])
-            return o
+            r = {}
+            for k, v in o.items():
+                r[k] = norm_it(v, k)
+                if isinstance(v, str) and re.search(PHR, v):
+                    r[k + 'Printed'] = t_printed(v)
+            return r
         if isinstance(o, list):
-            return [norm_it(x) for x in o]
+            return [norm_it(x, key) for x in o]
+        if isinstance(o, str):
+            return t_it(o) if key == 'it' else t_hy(o)
         return o
     open(os.path.join(ROOT, 'data', 'lod', 'ciak.ttl'), 'w').write(rdf(S))
     S = norm_it(S)
