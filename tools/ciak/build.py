@@ -17,7 +17,7 @@ SCAN = 'https://kimserge.github.io/lexeikon/data/ciak-scan'
 PAGE_W = 4099
 COLX = {'a': (280, 1450), 'b': (1440, 2625), 'c': (2615, 3800)}
 LAT = re.compile(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’ ,;.\-]*[A-Za-zÀ-ÿ.]|[A-Za-zÀ-ÿ]")
-GRAM = {'ա.': 'ածական', 'գ.': 'գոյական', 'գոյ.': 'գոյական', 'մ.': 'մակբայ', 'ն.': 'ներգործական', 'չ.': 'չէզոք'}
+GRAM = {'ա.': 'ածական', 'գ.': 'գոյական', 'գոյ.': 'գոյական', 'մ.': 'մակբայ', 'ն.': 'ներգործական', 'չ.': 'չէզոք', 'ռ.': 'ռամկօրէն', 'փ.': 'փոխառեալ(?)'}
 
 
 def blocks():
@@ -74,56 +74,147 @@ def split_line(t):
     return out
 
 
-def sense_of(line, hw):
-    sub = line.startswith('— ')
-    t = line[2:] if sub else line
-    runs = split_line(t)
-    s = {'text': line, 'sub': sub}
-    if runs and runs[0][0] == 'hy':
-        hy = runs[0][1]
-        # head (+ grammar) : definition — collocations
-        head, _, rest = hy.partition('։')
-        if not _:
-            head, rest = hy, ''
-        g = [GRAM[x] for x in re.findall(r'(?<!\S)(ա\.|գոյ\.|գ\.|մ\.|ն\.|չ\.)', head)]
-        if g:
-            s['gram'] = g
-        if sub:
-            s['phrase'] = head.split(',')[0].strip()
-        defn, dash, coll = rest.partition('—')
-        defn = defn.strip(' ։.')
-        if defn:
-            s['def'] = defn
-        if dash and coll.strip(' ։.'):
-            s['coll'] = [c.strip(' ։.') for c in coll.split(',') if c.strip(' ։.')]
-        runs = runs[1:]
-    if runs and runs[0][0] == 'it':
-        s['it'] = runs[0][1].rstrip('.')
-        runs = runs[1:]
-    ex = []
-    while runs:
-        if runs[0][0] == 'hy':
-            a = runs[0][1].strip(' ։.')
-            it = runs[1][1].rstrip('.') if len(runs) > 1 and runs[1][0] == 'it' else ''
-            ex.append({'hy': a, 'it': it})
-            runs = runs[2:] if it else runs[1:]
+GRX = re.compile(r'(?<![Ա-և])(գոյ\.|ա\.|գ\.|մ\.|ն\.|չ\.|ռ\.|փ\.)')
+
+
+def is_example(hy, hw):
+    """Ciakciak prints the headword with a capital inside quotations (յԱւելորդաց, Աւելորդն …)."""
+    k = hw[0] + hw[1:3].lower()
+    return k in hy
+
+
+def chunks(runs, hw):
+    """(hy, it) runs -> senses; an Armenian run containing the capitalised headword is an example of the current sense."""
+    out = []
+    i = 0
+    while i < len(runs):
+        k, v = runs[i]
+        it = runs[i + 1][1] if k == 'hy' and i + 1 < len(runs) and runs[i + 1][0] == 'it' else ''
+        if k == 'it':
+            hy, it, i = '', v, i + 1
         else:
-            ex.append({'hy': '', 'it': runs[0][1]})
-            runs = runs[1:]
-    if ex:
-        s['ex'] = ex
-    return s
+            hy, i = v, i + (2 if it else 1)
+        hy, it = hy.strip(' ։.'), it.rstrip('.').strip()
+        if out and hy and is_example(hy, hw):
+            out[-1]['ex'].append({'hy': hy, 'it': it})
+        elif out and not hy:
+            out[-1]['it'] = (out[-1]['it'] + '; ' + it) if out[-1]['it'] else it
+        else:
+            out.append({'def': hy, 'it': it, 'ex': []})
+    return out
+
+
+def split_def(d):
+    """'definition ։ — collocations' -> (definition, [collocations])"""
+    x, dash, c = d.partition('—')
+    return x.strip(' ։.'), [y.strip(' ։.') for y in c.split(',') if y.strip(' ։.')] if dash else []
+
+
+def labels(t):
+    return re.sub(r'(?<![Ա-և])(ռ\.|փ\.)', '\x02\\1\x03', t)
+
+
+def parse(b):
+    """-> {hw, head, gram, senses:[{def,coll,it,ex,gram,phrases:[{phrase,gram,parts:[{def,coll,it,ex}]}]}]}
+    A line '— Headword [labels] ։ …' (the bare headword) opens a new numbered sense; any other '— phrase' line
+    is a phrase/idiom under the current sense."""
+    hw = b['hw'].rstrip('²³')
+    L = b['lines']
+    runs = split_line(L[0])
+    head = hw
+    if runs and runs[0][0] == 'hy' and not L[0].startswith('…'):
+        h, colon, rest = runs[0][1].partition('։')
+        head = h.strip(' ,')
+        runs = ([('hy', rest)] if rest.strip(' ։.') else []) + runs[1:]
+    gram = GRX.findall(head)
+    hd = re.sub(r'\s*,\s*,', ',', GRX.sub('', head).replace(' եւ ', ' ')).strip(' ,')
+    senses = chunks(runs, hw)
+    for s in senses:
+        s['def'], s['coll'] = split_def(s['def'])
+        s['gram'], s['phrases'] = [], []
+    for ln in L[1:]:
+        t = ln[2:] if ln.startswith('— ') else ln
+        r = split_line(t)
+        ph = ''
+        if r and r[0][0] == 'hy':
+            h, colon, rest = r[0][1].partition('։')
+            if colon:
+                ph = h.strip(' ,')
+                r = ([('hy', rest)] if rest.strip(' ։.') else []) + r[1:]
+            else:
+                ph = h.strip(' ։.')
+                r = r[1:]
+        cs = chunks(r, hw) or [{'def': '', 'it': '', 'ex': []}]
+        for c in cs:
+            c['def'], c['coll'] = split_def(c['def'])
+        g = GRX.findall(ph)
+        ph = re.sub(r'\s+', ' ', GRX.sub('', ph).replace(' եւ ', ' ')).strip(' ,')
+        if ph == hw:
+            s = cs[0]
+            s['gram'], s['phrases'] = g, []
+            s['more'] = cs[1:]
+            senses.append(s)
+        else:
+            if not senses:
+                senses.append({'def': '', 'it': '', 'ex': [], 'coll': [], 'gram': [], 'phrases': []})
+            senses[-1]['phrases'].append({'phrase': ph, 'gram': g, 'parts': cs})
+    return {'hw': hw, 'head': hd, 'gram': gram, 'senses': senses}
+
+
+def chip(g):
+    return ' '.join('\x02%s\x03' % x for x in g)
+
+
+def render(P, mode):
+    """mode: hy | it | bo"""
+    def one(s, alone):
+        hy = labels(s['def'] + (' ։ — ' + ', '.join(s['coll']) if s['coll'] else ''))
+        it = s['it']
+        if mode == 'hy':
+            return hy or (it if alone else '')
+        if mode == 'it':
+            return it or hy
+        if hy and it:
+            return hy + ' / ' + it + ''
+        return hy or ('' + it + '' if it else '')
+
+    def exs(s):
+        return ['⁣' + x['hy'] + ('' if mode == 'hy' or not x['it'] else ' ‘' + x['it'] + '’') for x in s['ex']]
+
+    out = [P['hw'] + (', ' + P['head'][len(P['hw']):].lstrip(' ,') if P['head'].startswith(P['hw']) and P['head'] != P['hw'] else '')]
+    if P['gram']:
+        out.append(chip(P['gram']))
+    S = [s for s in P['senses'] if s['def'] or s['it'] or s['ex'] or s.get('more')]
+    many = len(S) > 1
+    n = 0
+    for s in P['senses']:
+        if s in S:
+            n += 1
+            parts = [s] + s.get('more', [])
+            t = '; '.join(x for x in (one(p, True) for p in parts) if x)
+            if s['gram']:
+                t = chip(s['gram']) + ' ' + t
+            out.append(('%d) ' % n if many else '') + t)
+            for p in parts:
+                out += exs(p)
+        for ph in s['phrases']:
+            t = '; '.join(x for x in (one(p, False) for p in ph['parts']) if x)
+            pre = '— ' + ph['phrase'] + (' ' + chip(ph['gram']) if ph['gram'] else '')
+            out.append(pre + (' ։ ' + t if t else ''))
+            for p in ph['parts']:
+                out += exs(p)
+    return '\n'.join(out).replace('(?)', '⟨?⟩')
 
 
 def app_entries(bs):
     E = []
     for b in bs:
-        txt = '\n'.join(b['lines'])
-        txt = re.sub(r'\(\?\)', '⟨?⟩', txt)
+        P = parse(b)
         p0 = b['page'] - 1 if 'cont' in b['flags'] else b['page']
         p1 = b['page'] + 1 if 'cont-next' in b['flags'] else b['page']
-        pg = 'p. %d' % p0 + ('–%d' % p1 if p1 != p0 else '')
-        E.append([b['hw'].rstrip('²³'), txt + '\n\n\x0b' + pg + '\x0c\x12' + scanref(b) + '\x13', None, {}])
+        tail = '\n\n\x0bp. %d' % p0 + ('–%d' % p1 if p1 != p0 else '') + '\x0c\x12' + scanref(b) + '\x13'
+        E.append([P['hw'], render(P, 'hy') + tail, None,
+                  {'pair': ['Hy', 'It'], 'de': render(P, 'it') + tail, 'bo': render(P, 'bo') + tail}])
     return E
 
 
@@ -150,43 +241,58 @@ def rdf(structs):
     out.append('<%s> a lime:Lexicon ;\n  lime:language "xcl" ;\n  dct:title "Dizionario armeno-italiano / Բառգիրք ի բարբառ հայ եւ իտալական" ;\n'
                '  dct:creator "Emmanuele Ciakciak (Մանուէլ Ջախջախեան)" ;\n  dct:publisher "Tipografia di S. Lazzaro, Venezia 1837" ;\n'
                '  dct:source "OCR LexEikôn" ;\n%s .\n' % (BASE, ' ;\n'.join('  lime:entry ' + i for i in ids)))
-    POS = {'ածական': 'adjective', 'գոյական': 'noun', 'մակբայ': 'adverb'}
+    POS = {'ա.': 'adjective', 'գ.': 'noun', 'գոյ.': 'noun', 'մ.': 'adverb', 'ն.': 'verb', 'չ.': 'verb'}
+    VOICE = {'ն.': 'ciak:active', 'չ.': 'ciak:neuter'}
+
+    def sense_rdf(ms, s, phrase=None, gram=()):
+        t = [ms + ' a ontolex:LexicalSense ;']
+        if phrase:
+            t.append('  ciak:phrase ' + lit(phrase, 'xcl') + ' ;')
+        for g in gram:
+            t.append('  ciak:grammar ' + lit(GRAM.get(g, g), 'hy') + ' ;')
+        if s['def']:
+            t.append('  skos:definition ' + lit(s['def'], 'xcl') + ' ;')
+        if s['it']:
+            t.append('  skos:definition ' + lit(s['it'], 'it') + ' ;')
+        for c in s['coll']:
+            t.append('  ciak:collocation ' + lit(c, 'xcl') + ' ;')
+        for x in s['ex']:
+            parts = ['rdf:value ' + lit(x['hy'], 'xcl')]
+            if x['it']:
+                parts.append('ciak:translation ' + lit(x['it'], 'it'))
+            t.append('  lexicog:usageExample [ a lexicog:UsageExample ; ' + ' ; '.join(parts) + ' ] ;')
+        t[-1] = t[-1][:-2] + ' .'
+        return '\n'.join(t)
+
     for e in structs:
         me = iri('e', e['id'])
         t = [me + ' a ontolex:LexicalEntry ;', '  rdfs:label ' + lit(e['hw'], 'xcl') + ' ;',
              '  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep ' + lit(e['hw'], 'xcl') + ' ] ;']
-        pos = {POS[g] for s in e['senses'] for g in s.get('gram', []) if g in POS and not s['sub']}
-        for p in sorted(pos):
+        if e['head'] != e['hw']:
+            t.append('  ciak:headLine ' + lit(e['head'], 'xcl') + ' ;')
+        for p in sorted({POS[g] for g in e['gram'] if g in POS}):
             t.append('  lexinfo:partOfSpeech lexinfo:' + p + ' ;')
+        for g in e['gram']:
+            t.append('  ciak:grammar ' + lit(GRAM.get(g, g), 'hy') + ' ;')
         t.append('  ciak:page %d ;' % e['page'])
         for sc in e['scan']:
             t.append('  ciak:scan <%s> ;' % sc)
+        S = []
         for i, s in enumerate(e['senses']):
-            t.append('  ontolex:sense ' + iri('e', e['id'], 's%d' % (i + 1)) + ' ;')
+            base = iri('e', e['id'], 's%d' % (i + 1))
+            if s['def'] or s['it'] or s['ex']:
+                S.append((base, s, None, s['gram']))
+            for k, m in enumerate(s.get('more', [])):
+                S.append((iri('e', e['id'], 's%d_%d' % (i + 1, k + 2)), m, None, s['gram']))
+            for j, ph in enumerate(s['phrases']):
+                for k, p in enumerate(ph['parts']):
+                    S.append((iri('e', e['id'], 's%d' % (i + 1), 'p%d' % (j + 1) + ('_%d' % (k + 1) if k else '')), p, ph['phrase'], ph['gram']))
+        for ms, *_ in S:
+            t.append('  ontolex:sense ' + ms + ' ;')
         t[-1] = t[-1][:-2] + ' .'
         out.append('\n'.join(t))
-        for i, s in enumerate(e['senses']):
-            ms = iri('e', e['id'], 's%d' % (i + 1))
-            t = [ms + ' a ontolex:LexicalSense ;']
-            if s.get('phrase'):
-                t.append('  ciak:phrase ' + lit(s['phrase'], 'xcl') + ' ;')
-            for g in s.get('gram', []):
-                t.append('  ciak:grammar ' + lit(g, 'hy') + ' ;')
-            if s.get('def'):
-                t.append('  skos:definition ' + lit(s['def'], 'xcl') + ' ;')
-            if s.get('it'):
-                t.append('  skos:definition ' + lit(s['it'], 'it') + ' ;')
-            for c in s.get('coll', []):
-                t.append('  ciak:collocation ' + lit(c, 'xcl') + ' ;')
-            for x in s.get('ex', []):
-                parts = []
-                if x['hy']:
-                    parts.append('rdf:value ' + lit(x['hy'], 'xcl'))
-                if x['it']:
-                    parts.append('ciak:translation ' + lit(x['it'], 'it'))
-                t.append('  lexicog:usageExample [ a lexicog:UsageExample ; ' + ' ; '.join(parts) + ' ] ;')
-            t.append('  ciak:sourceText ' + lit(s['text'], 'xcl') + ' .')
-            out.append('\n'.join(t))
+        for x in S:
+            out.append(sense_rdf(*x))
     return '\n\n'.join(out) + '\n'
 
 
@@ -203,7 +309,7 @@ def main():
         S.append({'id': sid, 'hw': hw.rstrip('²³'), 'page': b['page'],
                   'scan': ['%s/q%04d.webp#xywh=%d,%d,%d,%d' % (SCAN, b['page'], COLX[c][0], y0, COLX[c][1] - COLX[c][0], y1 - y0)
                            for c, y0, y1 in b['segs']],
-                  'senses': [sense_of(l, hw) for l in b['lines']]})
+                  **parse(b)})
     json.dump({'source': 'Ciakciak 1837', 'entries': S}, open(os.path.join(ROOT, 'data', 'ciak-struct.json'), 'w'),
               ensure_ascii=False, indent=0)
     open(os.path.join(ROOT, 'data', 'lod', 'ciak.ttl'), 'w').write(rdf(S))
