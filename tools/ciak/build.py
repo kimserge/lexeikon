@@ -17,7 +17,7 @@ SCAN = 'https://kimserge.github.io/lexeikon/data/ciak-scan'
 PAGE_W = 4099
 COLX = {'a': (280, 1450), 'b': (1440, 2625), 'c': (2615, 3800)}
 LAT = re.compile(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’ ,;.\-]*[A-Za-zÀ-ÿ.]|[A-Za-zÀ-ÿ]")
-GRAM = {'ա.': 'ածական', 'գ.': 'գոյական', 'գոյ.': 'գոյական', 'մ.': 'մակբայ', 'ն.': 'ներգործական', 'չ.': 'չէզոք', 'ռ.': 'ռամկօրէն', 'փ.': 'փոխառեալ(?)'}
+GRAM = {'ա.': 'ածական', 'գ.': 'գոյական', 'գոյ.': 'գոյական', 'մ.': 'մակբայ', 'ն.': 'ներգործական', 'չ.': 'չէզոք', 'ռ.': 'ռամկօրէն', 'Տ.': 'Տես'}
 
 
 def blocks():
@@ -74,7 +74,7 @@ def split_line(t):
     return out
 
 
-GRX = re.compile(r'(?<![Ա-և])(գոյ\.|ա\.|գ\.|մ\.|ն\.|չ\.|ռ\.|փ\.)')
+GRX = re.compile(r'(?<![Ա-և])(գոյ\.|ա\.|գ\.|մ\.|ն\.|չ\.|ռ\.)')
 
 
 def is_example(hy, hw):
@@ -111,8 +111,8 @@ def split_def(d):
 
 
 def labels(t):
-    """grammar labels -> \x02…\x03; փ. X and Տես X are cross-references -> ↗ X (clickable in the app)"""
-    t = re.sub(r'(?<![Ա-և])փ\.\s*', '\x02փ.\x03 ↗ ', t)
+    """grammar labels -> \x02…\x03; Տ. X and Տես X are cross-references -> ↗ X (clickable in the app)"""
+    t = re.sub(r'(?<![Ա-և])Տ\.\s*', '\x02Տ.\x03 ↗ ', t)
     t = re.sub(r'(?<![Ա-և])ռ\.', '\x02ռ.\x03', t)
     return re.sub(r'(?<![Ա-և])Տես\s+(?!↗)', 'Տես ↗ ', t)
 
@@ -121,9 +121,9 @@ def green(t):
     """Armenian text in the green (secondary) colour; cross-reference targets stay outside the span so they link."""
     if not t:
         return t
-    t = '' + t + ''
-    t = re.sub(r'(↗ [^\s,;()]+)', '\\1', t)
-    return t.replace('', '')
+    t = '\ue002' + t + '\ue003'
+    t = re.sub(r'(↗ [^\s,;()։.\ue002\ue003]+(?: [^\s,;()։.\ue002\ue003]+)*)', '\ue003\\1\ue002', t)
+    return t.replace('\ue002\ue003', '')
 
 
 def parse(b):
@@ -187,7 +187,7 @@ def render(P, mode):
         if mode == 'hy':
             return g(hy) or (it if alone else '')
         if mode == 'it':
-            refs = re.findall(r'(?:\x02փ\.\x03 |Տես )↗ [^\s,;()]+', hy)
+            refs = re.findall(r'(?:\x02Տ\.\x03 |Տես )↗ [^\s,;()։.]+(?: [^\s,;()։.]+)*', hy)
             return (it + ('; ' + '; '.join(refs) if refs else '')) if it else hy
         if hy and it:
             return it + ' / ' + g(hy)
@@ -197,9 +197,9 @@ def render(P, mode):
         out = []
         for x in s['ex']:
             if mode == 'hy':
-                out.append('⁣' + g(x['hy']))
+                out.append('\u2063' + g(labels(x['hy'])))
             else:
-                out.append('⁣' + x['hy'] + (' ‘' + x['it'] + '’' if x['it'] else ''))
+                out.append('\u2063' + labels(x['hy']) + (' ‘' + x['it'] + '’' if x['it'] else ''))
         return out
 
     out = [P['hw'] + (', ' + P['head'][len(P['hw']):].lstrip(' ,') if P['head'].startswith(P['hw']) and P['head'] != P['hw'] else '')]
