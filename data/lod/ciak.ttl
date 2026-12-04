@@ -426,7 +426,7 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ախտունակ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԽՐԻՁԱՆ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ախյիփեփից> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԾ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԾ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ածք> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ածական> ;
@@ -458,7 +458,7 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ածումն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ածուն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ածք_2> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿԱԹԻՍ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿԱՀ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿԱՂՁԵԱԼ> ;
@@ -512,7 +512,7 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՃԻՌ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակմբահոյլ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակմբիմ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակն_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակն⁴> ;
@@ -8002,20 +8002,25 @@
   skos:definition "անկարգ, խառնագնաց ։ ռ. ափեղցփեղ"@xcl ;
   skos:definition "Scostumato, libertino, licenzióso"@it .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԾ> a ontolex:LexicalEntry ;
-  rdfs:label "ԱԾ"@xcl ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱԾ"@xcl ] ;
-  ciak:headLine "ԱԾ. իբր ածանցական մասնիկ յաւելեալ 'ի վերջ նախադասեալ անուան, այնպէս փոխէ զնշանակութիւն նր̃.  Գործ, գործած"@xcl ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ> a ontolex:LexicalEntry ;
+  rdfs:label "-ԱԾ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "-ԱԾ"@xcl ] ;
   ciak:page 12 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0012.webp#xywh=2679,2969,1149,854> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԾ/s1> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p2> .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԾ/s1> a ontolex:LexicalSense ;
-  skos:definition "Արկ, արկած ։ Շէն, շինած ։ Ողորմ, ողորմած"@xcl ;
-  ciak:collocation "Ըստ նշանակութեն՝ բազմ̃ անգամ գոյական թողու զանունն"@xcl ;
-  ciak:collocation "բայց երբեմն փոխէ եւ յածական"@xcl ;
-  ciak:collocation "իբր անցեալ ընդունելութե նշանակելով. զոր օրինակ Խափանած՝ նշանակէ խափանումն"@xcl ;
-  ciak:collocation "եւ խափանեալ ։ Տես 'ի Նոր Քերականութեան"@xcl .
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1> a ontolex:LexicalSense ;
+  skos:definition "իբր ածանցական մասնիկ յաւելեալ 'ի վերջ նախադասեալ անուան, այնպէս փոխէ զնշանակութիւն նր̃"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p1> a ontolex:LexicalSense ;
+  ciak:phrase "զոր օրինակ Գործ, գործած"@xcl ;
+  skos:definition "Արկ, արկած ։ Շէն, շինած ։ Ողորմ, ողորմած"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p2> a ontolex:LexicalSense ;
+  ciak:phrase "Ըստ նշանակութեն՝ բազմ̃ անգամ գոյական թողու զանունն, բայց երբեմն փոխէ եւ յածական, իբր անցեալ ընդունելութե նշանակելով. զոր օրինակ Խափանած՝ նշանակէ խափանումն, եւ խափանեալ"@xcl ;
+  skos:definition "Տես 'ի Նոր Քերականութեան"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԾ_1> a ontolex:LexicalEntry ;
   rdfs:label "ԱԾ"@xcl ;
@@ -8886,51 +8891,62 @@
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ածք_2/s1> a ontolex:LexicalSense ;
   skos:definition "Տես Ած անուն"@xcl .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ> a ontolex:LexicalEntry ;
-  rdfs:label "ԱԿ"@xcl ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱԿ"@xcl ] ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ> a ontolex:LexicalEntry ;
+  rdfs:label "-ԱԿ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "-ԱԿ"@xcl ] ;
   ciak:page 14 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0014.webp#xywh=1506,268,1159,855> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s3> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s4> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s5> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s6> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s7> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p1_2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p2_2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p5> .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s1> a ontolex:LexicalSense ;
-  skos:definition "մասնիկ ածանցական. իբր Գործողական. Խնդրակ. այսինքն խնդրօղ"@xcl ;
-  ciak:printedText "մասնիկ ածանցական. իբր Գործողական. Խնդրակ. ա̃ խնդրօղ" ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1> a ontolex:LexicalSense ;
+  skos:definition "մասնիկ ածանցական"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p1> a ontolex:LexicalSense ;
+  ciak:phrase "իբր Գործողական"@xcl ;
+  skos:definition "Խնդրակ. այսինքն խնդրօղ"@xcl ;
+  ciak:printedText "Խնդրակ. ա̃ խնդրօղ" ;
   skos:definition "Cercatóre"@it .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s2> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p1_2> a ontolex:LexicalSense ;
+  ciak:phrase "իբր Գործողական"@xcl ;
   skos:definition "Երգակ. այսինքն երգօղ"@xcl ;
   ciak:printedText "Երգակ. ա̃ երգօղ" ;
   skos:definition "cantatore, cantatríce"@it .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s3> a ontolex:LexicalSense ;
-  skos:definition "իբր Ընդունակական. զոր օրինակ. Այլայլակ. այսինքն այլայլելի"@xcl ;
-  ciak:printedText "իբր Ընդունակական. զ̃. Այլայլակ. ա̃ այլայլելի" ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p2> a ontolex:LexicalSense ;
+  ciak:phrase "իբր Ընդունակական"@xcl ;
+  skos:definition "զոր օրինակ Այլայլակ. այսինքն այլայլելի"@xcl ;
+  ciak:printedText "զ̃ Այլայլակ. ա̃ այլայլելի" ;
   skos:definition "variábile"@it .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s4> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p2_2> a ontolex:LexicalSense ;
+  ciak:phrase "իբր Ընդունակական"@xcl ;
   skos:definition "Կամակ. այսինքն ախորժելի"@xcl ;
   ciak:printedText "Կամակ. ա̃ ախորժելի" ;
   skos:definition "piacévole"@it .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s5> a ontolex:LexicalSense ;
-  skos:definition "իբր Տեղական. զոր օրինակ. Դիտակ. այսինքն դիտանոց"@xcl ;
-  ciak:printedText "իբր Տեղական. զ̃. Դիտակ. ա̃ դիտանոց" ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p3> a ontolex:LexicalSense ;
+  ciak:phrase "իբր Տեղական"@xcl ;
+  skos:definition "զոր օրինակ Դիտակ. այսինքն դիտանոց"@xcl ;
+  ciak:printedText "զ̃ Դիտակ. ա̃ դիտանոց" ;
   skos:definition "osservatório"@it .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s6> a ontolex:LexicalSense ;
-  skos:definition "իբր Նուաստական. զոր օրինակ. Լիճ, եւ Լճակ"@xcl ;
-  ciak:printedText "իբր Նուաստական. զ̃. Լիճ, եւ Լճակ" ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p4> a ontolex:LexicalSense ;
+  ciak:phrase "իբր Նուաստական"@xcl ;
+  skos:definition "զոր օրինակ Լիճ, եւ Լճակ"@xcl ;
+  ciak:printedText "զ̃ Լիճ, եւ Լճակ" ;
   skos:definition "lago, laghetto"@it .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿ/s7> a ontolex:LexicalSense ;
-  skos:definition "իբր Նոյնական. Խառն եւ խառնակ"@xcl ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p5> a ontolex:LexicalSense ;
+  ciak:phrase "իբր Նոյնական"@xcl ;
+  skos:definition "Խառն եւ խառնակ"@xcl ;
   skos:definition "confuso"@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿԱԹԻՍ> a ontolex:LexicalEntry ;
@@ -9837,16 +9853,19 @@
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակմբիմ/s1> a ontolex:LexicalSense ;
   skos:definition "Տ. Ակըմբիմ"@xcl .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ> a ontolex:LexicalEntry ;
-  rdfs:label "ԱԿՆ"@xcl ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱԿՆ"@xcl ] ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ> a ontolex:LexicalEntry ;
+  rdfs:label "-ԱԿՆ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "-ԱԿՆ"@xcl ] ;
   ciak:page 15 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0015.webp#xywh=2668,3719,1155,238> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ/s1> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1/p1> .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ/s1> a ontolex:LexicalSense ;
-  skos:definition "մասնիկ ածանցական՝ որ ոչ այլայլէ զնշանակութիւն նախադասին. զոր օրինակ Դի, եւ դիակն"@xcl ;
-  ciak:printedText "մասնիկ ածանցական՝ որ ոչ այլայլէ զնշանակութիւն նախադասին. զ̃ Դի, եւ դիակն" ;
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1> a ontolex:LexicalSense ;
+  skos:definition "մասնիկ ածանցական՝ որ ոչ այլայլէ զնշանակութիւն նախադասին"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1/p1> a ontolex:LexicalSense ;
+  ciak:phrase "զոր օրինակ Դի, եւ դիակն"@xcl ;
   skos:definition "Cadávere"@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1> a ontolex:LexicalEntry ;

@@ -292,6 +292,8 @@ def render(P, mode):
         it = s['it']
         if mode == 'hy':
             return g(hy) or (it if alone else '')
+        if mode == 'it' and not alone and P['hw'].startswith('-') and hy and it:
+            return hy + ' ‘' + it + '’'
         if mode == 'it':
             refs = [m.group(0) for m in re.finditer(PHR + r' (?:↗ )?[^\s,;()։.]+(?: [^\s,;()։.\uf000-\uf0ff]+)*', hy)
                     if pr(m.group(0)[0]) in ('Տ.', 'տ.')]
