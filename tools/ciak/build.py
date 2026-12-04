@@ -35,7 +35,7 @@ def ph(x):
 
 
 PHR = '[\uf000-\uf0ff]'
-TITLO = {'կմ̃', 'կամ', 'ք̃', 'ը̃ս', 'ա̃', 'որ̃', 'աշ̃', 'ա̃ծ', 'թբ̃', 'ուբ̃', 'թե̃', 'թէ̃'}   # word abbreviations (expanded in normalised text)
+TITLO = {'կմ̃', 'կամ', 'ք̃', 'ը̃ս', 'ա̃', 'զր̃', 'աշ̃', 'ա̃ծ', 'թբ̃', 'ուբ̃', 'թե̃', 'թէ̃'}   # word abbreviations (expanded in normalised text)
 GRAMSET = None  # every placeholder in a head counts as a label
 LAT = re.compile("[A-Za-z\u00c0-\u00ff][A-Za-z\u00c0-\u00ff'\u2019 ,;:.!?\\-\uf000-\uf0ff]*[A-Za-z\u00c0-\u00ff.!?]|[A-Za-z\u00c0-\u00ff]")
 
@@ -214,7 +214,7 @@ def split_def(d):
 
 def labels(t):
     """Տ. (Տես, vedi) X -> Տ. ↗ X : clickable cross-reference"""
-    return re.sub(PHR + r'\s*(?!↗)', lambda m: m.group(0).rstrip() + (' ↗ ' if pr(m.group(0)[0]) == 'Տ.' else ' '), t).replace('  ', ' ')
+    return re.sub(PHR + r'\s*(?!↗)', lambda m: (m.group(0).rstrip() + ' ↗ ') if pr(m.group(0)[0]) == 'Տ.' else m.group(0), t).replace('  ', ' ')
 
 
 def green(t):
@@ -265,7 +265,7 @@ def parse(b):
             if c['it'] and ' ։ ' in c['def']:
                 head_, tail = c['def'].rsplit(' ։ ', 1)
                 t0 = tail.strip()
-                lead = t0[:1] and re.match(PHR, t0[:1]) and pr(t0[0]) == 'ա̃'
+                lead = t0[:1] and re.match(PHR, t0[:1]) and pr(t0[0]) in ('ա̃', 'զր̃')
                 if lead or stem in t0.lower():
                     t0 = t0[1:].strip() if lead else t0
                     c['ex'].insert(0, {'hy': t0, 'it': c['it']})
