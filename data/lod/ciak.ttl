@@ -1,0 +1,662 @@
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+
+@prefix lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#> .
+
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+
+@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+@prefix dct: <http://purl.org/dc/terms/> .
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+@prefix ciak: <https://kimserge.github.io/lexeikon/lod/ciak/vocab#> .
+
+
+
+<https://kimserge.github.io/lexeikon/lod/ciak> a lime:Lexicon ;
+  lime:language "xcl" ;
+  dct:title "Dizionario armeno-italiano / Բառգիրք ի բարբառ հայ եւ իտալական" ;
+  dct:creator "Emmanuele Ciakciak (Մանուէլ Ջախջախեան)" ;
+  dct:publisher "Tipografia di S. Lazzaro, Venezia 1837" ;
+  dct:source "OCR LexEikôn" ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդաբար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդագործ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդատացութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելոց_ելանել> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուածութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելում> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելում_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւեղծեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԵՏ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբեր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբերական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագիր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագոչ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագրեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագրութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետալից> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետալուր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետածին> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաճեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետամատոյց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետապատճէն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետապարգեւ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետատու> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանաբար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանագիր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանագործ> .
+
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելի"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=280,240,1170,480> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի/s1> a ontolex:LexicalSense ;
+  skos:definition "Più, maggiormente, massimamente, sopra tutto, piuttosto"@it ;
+  ciak:collocation "աշխատ առնել"@xcl ;
+  ciak:collocation "խնդալ"@xcl ;
+  ciak:sourceText "… լաւագոյն(?), առաւել եւս ։ — աշխատ առնել, խնդալ. Più, maggiormente, massimamente, sopra tutto, piuttosto."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի/s2> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելի իմն է"@xcl ;
+  skos:definition "Anzi, anzi che"@it ;
+  ciak:sourceText "— Աւելի իմն է, զի. (այսինքն մանաւանդ զի, առաւել եւս.) Anzi, anzi che."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելհոգութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելհոգութիւն"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=280,740,1170,120> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "աւելորդ հոգ"@xcl ;
+  skos:definition "Cura sovérchia, ansiosità"@it ;
+  ciak:sourceText "Աւելհոգութիւն ։ աւելորդ հոգ. Cura sovérchia, ansiosità."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելորդ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելորդ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=280,865,1170,4545> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,240,1185,310> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s9> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s10> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s11> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s12> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s13> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s14> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s15> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s1> a ontolex:LexicalSense ;
+  ciak:grammar "ածական"@hy ;
+  ciak:grammar "գոյական"@hy ;
+  skos:definition "այն որ արտաքոյ է քան զպէտս կամ քան զպատշաճն, ոչ հարկաւոր, ոչ պիտանացու, ընդունայն, անօգուտ, անպիտան"@xcl ;
+  skos:definition "Sovérchio, sopérchio, supérfluo, vano, inútile, non necessário"@it ;
+  ciak:collocation "բանք"@xcl ;
+  ciak:collocation "իրք"@xcl ;
+  ciak:collocation "բոյս"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ամենեքին յԱւելորդաց իւրեանց արկին"@xcl ; ciak:translation "tutti hanno dato di quel, che loro sopravanzava"@it ] ;
+  ciak:sourceText "Աւելորդ, աց, ա. եւ գ. ։ այն որ արտաքոյ է քան զպէտս կամ քան զպատշաճն, ոչ հարկաւոր, ոչ պիտանացու, ընդունայն, անօգուտ, անպիտան ։ — բանք, իրք, բոյս. Sovérchio, sopérchio, supérfluo, vano, inútile, non necessário. ամենեքին յԱւելորդաց իւրեանց արկին. tutti hanno dato di quel, che loro sopravanzava."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s2> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ է"@xcl ;
+  skos:definition "ոչ է հարկ"@xcl ;
+  skos:definition "Non è necessário"@it ;
+  ciak:sourceText "— Աւելորդ է ։ ոչ է հարկ. Non è necessário."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s3> a ontolex:LexicalSense ;
+  ciak:phrase "զառանց Աւելորդաց կեանս տանել."@xcl ;
+  skos:definition "Menar vita sóbria"@it ;
+  ciak:sourceText "— զառանց Աւելորդաց կեանս տանել. Menar vita sóbria."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s4> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ"@xcl ;
+  ciak:grammar "ածական"@hy ;
+  ciak:grammar "գոյական"@hy ;
+  skos:definition "ստորոտք կամ ծայրք հանդերձի կամ վարագուրի կամ խորանի, որք կախեալ մնան կամ ձգեալք 'ի գետնի, եւն. ըստ այսմ կոչի եւ Ապարում(?)"@xcl ;
+  skos:definition "L'estremità, o la coda de' vestimenti o delle tende o delle cortine"@it ;
+  ciak:collocation "փեղկին. կիսով փեղկին աւելորդաւ միացելով"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւելորդն երկայնութեան փեղկից"@xcl ; ciak:translation "il di più della lunghezza delle cortine"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զԱւելորդ ոսկին"@xcl ; ciak:translation "l'oro avanzato"@it ] ;
+  ciak:sourceText "— Աւելորդ, ա. եւ գ. ։ ստորոտք կամ ծայրք հանդերձի կամ վարագուրի կամ խորանի, որք կախեալ մնան կամ ձգեալք 'ի գետնի, եւն. ըստ այսմ կոչի եւ Ապարում(?) ։ — փեղկին. կիսով փեղկին աւելորդաւ միացելով. L'estremità, o la coda de' vestimenti o delle tende o delle cortine. Աւելորդն երկայնութեան փեղկից. il di più della lunghezza delle cortine. զԱւելորդ ոսկին. l'oro avanzato."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s5> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ թրքածք"@xcl ;
+  skos:definition "յաւելուածք կերակրոյ, կամ մնացուածք ապականեալ նիւթոյ"@xcl ;
+  skos:definition "Escremento, merda"@it ;
+  ciak:sourceText "— Աւելորդ թրքածք, կամ Աւելորդ աղտ ։ յաւելուածք կերակրոյ, կամ մնացուածք ապականեալ նիւթոյ. Escremento, merda."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s6> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ"@xcl ;
+  ciak:grammar "գոյական"@hy ;
+  skos:definition "յաւելեալն յիմեքէ, յաւելեալ մասն, մնացորդ, մնացեալն, այլ, այլք ։ (այսինքն զաւելորդն թողուցուք յամանս. աւելորդ աւարին. աւելորդն Գաղաադու(?). աւելորդք ժողովրդեանն. աւելորդքն զտեղի(?) առին(?). աւելորդքն յաղդ եւ 'ի բազմութիւն աճեցեալ. այսինքն մնացեալ որդիքն ։)"@xcl ;
+  skos:definition "Restante, resíduo, avanzato, l'avanzo, il resto, che è di più degli altri"@it ;
+  ciak:sourceText "— Աւելորդ, գ. ։ յաւելեալն յիմեքէ, յաւելեալ մասն, մնացորդ, մնացեալն, այլ, այլք ։ (այսինքն զաւելորդն թողուցուք յամանս. աւելորդ աւարին. աւելորդն Գաղաադու(?). աւելորդք ժողովրդեանն. աւելորդքն զտեղի(?) առին(?). աւելորդքն յաղդ եւ 'ի բազմութիւն աճեցեալ. այսինքն մնացեալ որդիքն ։) Restante, resíduo, avanzato, l'avanzo, il resto, che è di più degli altri."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s7> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ"@xcl ;
+  skos:definition "առաւելագանց, անչափ, յոյժ"@xcl ;
+  skos:definition "Eccessivo, eccedente, smisurato, troppo"@it ;
+  ciak:collocation "ոգնոյն(?)"@xcl ;
+  ciak:sourceText "— Աւելորդ ։ առաւելագանց, անչափ, յոյժ ։ — ոգնոյն(?). Eccessivo, eccedente, smisurato, troppo."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s8> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ"@xcl ;
+  skos:definition "աւելի ինչ, (այսինքն գերազանց, վսեմական, առաւելագոյն ։)"@xcl ;
+  skos:definition "Eccellente, sublime, eccelso, superióre"@it ;
+  ciak:collocation "քան զիմն"@xcl ;
+  ciak:sourceText "— Աւելորդ ։ աւելի ինչ, (այսինքն գերազանց, վսեմական, առաւելագոյն ։) — քան զիմն. Eccellente, sublime, eccelso, superióre."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s9> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ 'ի մասնէ լուսոյն"@xcl ;
+  skos:definition "զուրկ, անմասն"@xcl ;
+  skos:definition "Privo della luce"@it ;
+  ciak:sourceText "— Աւելորդ 'ի մասնէ լուսոյն ։ զուրկ, անմասն. Privo della luce."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s10> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ"@xcl ;
+  ciak:grammar "գոյական"@hy ;
+  skos:definition "յաւելուած, յաւելումն"@xcl ;
+  skos:definition "Aggiúnta, addizióne"@it ;
+  ciak:sourceText "— Աւելորդ, գ. ։ յաւելուած, յաւելումն. Aggiúnta, addizióne."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s11> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ"@xcl ;
+  skos:definition "սուտ, թիւր ։ (այսինքն աւելո՛րդ է կարծել. զաւելորդսն խօսիլ ընդդէմ Հոգւոյն ։)"@xcl ;
+  skos:definition "Falso, erróneo"@it ;
+  ciak:sourceText "— Աւելորդ ։ սուտ, թիւր ։ (այսինքն աւելո՛րդ է կարծել. զաւելորդսն խօսիլ ընդդէմ Հոգւոյն ։) Falso, erróneo."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s12> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ"@xcl ;
+  ciak:grammar "գոյական"@hy ;
+  skos:definition "թիւն միակ"@xcl ;
+  skos:definition "L'único, l'uno"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եւ՝ կոճատ կամ անզոյգ թիւ ։ փ. թէք"@xcl ; ciak:translation "Impar, caffo"@it ] ;
+  ciak:sourceText "— Աւելորդ, գ. ։ թիւն միակ. L'único, l'uno. եւ՝ կոճատ կամ անզոյգ թիւ ։ փ. թէք. Impar, caffo."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s13> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ"@xcl ;
+  ciak:grammar "մակբայ"@hy ;
+  skos:definition "վայրապար"@xcl ;
+  skos:definition "In vano, indarno"@it ;
+  ciak:collocation "ընդդիմաբանել"@xcl ;
+  ciak:sourceText "— Աւելորդ, մ. ։ վայրապար ։ — ընդդիմաբանել. In vano, indarno."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s14> a ontolex:LexicalSense ;
+  ciak:phrase "Աւելորդ 'ի նոցանէ"@xcl ;
+  skos:definition "բաց 'ի նոցանէ"@xcl ;
+  skos:definition "Da quelli in fuori"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կամ Առաւելք քան զնոսա"@xcl ; ciak:translation "più di quelli"@it ] ;
+  ciak:sourceText "— Աւելորդ 'ի նոցանէ, [...](?) ։ բաց 'ի նոցանէ ։ Da quelli in fuori. կամ Առաւելք քան զնոսա. più di quelli."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s15> a ontolex:LexicalSense ;
+  ciak:phrase "յԱւելորդագոյն"@xcl ;
+  skos:definition "առաւելապէս, եւս քան զեւս"@xcl ;
+  skos:definition "Maggiormente, di più"@it ;
+  ciak:sourceText "— յԱւելորդագոյն, Եբր. Դ. ։ առաւելապէս, եւս քան զեւս. Maggiormente, di più."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդաբար> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելորդաբար"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելորդաբար"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,590,1185,330> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդաբար/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդաբար/s1> a ontolex:LexicalSense ;
+  ciak:grammar "մակբայ"@hy ;
+  skos:definition "յոչ պէտս"@xcl ;
+  skos:definition "Soverchiamente, superfluamente, in vano"@it ;
+  ciak:collocation "քան զպէտսն 'ի նմ[ա](?) մատչիլ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առատագոյնս, լիով ։ — ունել ինչ"@xcl ; ciak:translation "soprabbondantemente"@it ] ;
+  ciak:sourceText "Աւելորդաբար, մ. ։ յոչ պէտս ։ — քան զպէտսն 'ի նմ[ա](?) մատչիլ. Soverchiamente, superfluamente, in vano. Առատագոյնս, լիով ։ — ունել ինչ. soprabbondantemente."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդագործ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելորդագործ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելորդագործ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,940,1185,300> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդագործ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդագործ/s1> a ontolex:LexicalSense ;
+  skos:definition "գործօղ աւելորդ իրի, ունայնաջան(?)"@xcl ;
+  skos:definition "Che ópera delle cose supérflue, che fatica inutilmente o in darno"@it ;
+  ciak:sourceText "Աւելորդագործ, ի ։ գործօղ աւելորդ իրի, ունայնաջան(?). Che ópera delle cose supérflue, che fatica inutilmente o in darno."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդատացութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելորդատացութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելորդատացութիւն"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,1290,1185,110> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդատացութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդատացութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Աւելստացութիւն"@xcl ;
+  ciak:sourceText "Աւելորդատացութիւն ։ Տես Աւելստացութիւն ։"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելորդութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելորդութիւն"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,1450,1185,480> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "աւելորդ իր կամ բան, անշահութիւն, անպիտանութիւն"@xcl ;
+  skos:definition "Superfluità, sovérchio, sopérchio, inutilità, cosa sovérchia o vana o fútile"@it ;
+  ciak:collocation "են ամենայն բանք ձեր"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւելութիւն, յաւելուած"@xcl ; ciak:translation "aggiúnta"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Չափազանցութիւն 'ի բանս"@xcl ; ciak:translation "ipérbola, esagerazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւելորդութիւն առնել"@xcl ; ciak:translation "esagerare, iperboleggiáre"@it ] ;
+  ciak:sourceText "Աւելորդութիւն ։ աւելորդ իր կամ բան, անշահութիւն, անպիտանութիւն ։ — են ամենայն բանք ձեր. Superfluità, sovérchio, sopérchio, inutilità, cosa sovérchia o vana o fútile. Առաւելութիւն, յաւելուած. aggiúnta. Չափազանցութիւն 'ի բանս. ipérbola, esagerazióne. Աւելորդութիւն առնել. esagerare, iperboleggiáre."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելոց_ելանել> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելոց ելանել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելոց ելանել"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,1960,1185,200> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելոց_ելանել/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելոց_ելանել/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի բաց ոստնուլ, ստորանուլ(?), փախչիլ, կամ 'ի բաց վարել"@xcl ;
+  skos:definition "Rimbalzare, fuggire, fuggírsene, ricusare"@it ;
+  ciak:collocation "ոգւոյն"@xcl ;
+  ciak:sourceText "Աւելոց ելանել ։ 'ի բաց ոստնուլ, ստորանուլ(?), փախչիլ, կամ 'ի բաց վարել ։ — ոգւոյն. Rimbalzare, fuggire, fuggírsene, ricusare."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուածութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելուածութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելուածութիւն"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,2430,1185,190> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուածութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուածութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "աւելորդութիւն իրաց, աւելստացութիւն"@xcl ;
+  skos:definition "Superfluità, o lusso"@it ;
+  ciak:sourceText "Աւելուածութիւն ։ աւելորդութիւն իրաց, աւելստացութիւն. Superfluità, o lusso."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուկ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելուկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելուկ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,2640,1185,360> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուկ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուկ/s1> a ontolex:LexicalSense ;
+  skos:definition "բանջար ինչ ուտելի ։ ռ. աւելուկ, եւելիկ ։ փ. աչքուն օթի ։ ընտանի Աւելուկ"@xcl ;
+  skos:definition "Lapázio"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Վայրի Աւելուկ ։ փ. թաշտէսթ"@xcl ; ciak:translation "rómice, rómbice"@it ] ;
+  ciak:sourceText "Աւելուկ ։ բանջար ինչ ուտելի ։ ռ. աւելուկ, եւելիկ ։ փ. աչքուն օթի ։ ընտանի Աւելուկ. Lapázio. Վայրի Աւելուկ ։ փ. թաշտէսթ. rómice, rómbice."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելում> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելում"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելում"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,3030,1185,45> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելում/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելում/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Յաւելում"@xcl ;
+  ciak:sourceText "Աւելում ։ Տես Յաւելում ։"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելում_1> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելում"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելում"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,3095,1185,60> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելում_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելում_1/s1> a ontolex:LexicalSense ;
+  skos:definition "աւել ածել"@xcl ;
+  skos:definition "Scopare"@it ;
+  ciak:sourceText "Աւելում ։ աւել ածել. Scopare."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուք> a ontolex:LexicalEntry ;
+  rdfs:label "Աւելուք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւելուք"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,3180,1185,100> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելուք/s1> a ontolex:LexicalSense ;
+  ciak:grammar "գոյական"@hy ;
+  skos:definition "ռ. աւլուքը"@xcl ;
+  skos:definition "Scovíglia"@it ;
+  ciak:sourceText "Աւելուք, գոյ. ։ ռ. աւլուքը. Scovíglia."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւեղծեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւեղծեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւեղծեմ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,3300,1185,180> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւեղծեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւեղծեմ/s1> a ontolex:LexicalSense ;
+  ciak:grammar "չէզոք"@hy ;
+  skos:definition "գթալ, ափսոսալ"@xcl ;
+  skos:definition "Aver compassióne, compatire"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Լինել թշուառ"@xcl ; ciak:translation "esser miserábile"@it ] ;
+  ciak:sourceText "Աւեղծեմ, չ. ։ գթալ, ափսոսալ. Aver compassióne, compatire. Լինել թշուառ. esser miserábile."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԵՏ> a ontolex:LexicalEntry ;
+  rdfs:label "ԱՒԵՏ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱՒԵՏ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,3580,1185,170> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԵՏ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԵՏ/s1> a ontolex:LexicalSense ;
+  skos:definition "է արմատ Աւետիք բառին"@xcl ;
+  skos:definition "Buóna nuóva"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ողջոյն ։ ռ. բարեւ"@xcl ; ciak:translation "Salute"@it ] ;
+  ciak:sourceText "ԱՒԵՏ, կամ Աւէտ ։ է արմատ Աւետիք բառին. Buóna nuóva. Ողջոյն ։ ռ. բարեւ. Salute."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբան> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետաբան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետաբան"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,3780,1185,140> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբան/s1> a ontolex:LexicalSense ;
+  skos:definition "աւետօղ"@xcl ;
+  skos:definition "Annunziatore, che dà buóna nuóva"@it ;
+  ciak:sourceText "* Աւետաբան, ից ։ աւետօղ. Annunziatore, che dà buóna nuóva."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետաբանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետաբանեմ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,3940,1185,180> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբանեմ/s1> a ontolex:LexicalSense ;
+  ciak:grammar "ներգործական"@hy ;
+  ciak:grammar "չէզոք"@hy ;
+  skos:definition "աւետել"@xcl ;
+  skos:definition "Annunziáre, dare buóna nuóva"@it ;
+  ciak:collocation "զծնունդ նորա"@xcl ;
+  ciak:sourceText "Աւետաբանեմ, ն. եւ չ. ։ աւետել ։ — զծնունդ նորա. Annunziáre, dare buóna nuóva."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբեր> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետաբեր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետաբեր"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,4130,1185,870> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբեր/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբեր/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբեր/s1> a ontolex:LexicalSense ;
+  skos:definition "ա. եւ գ. ։ բերօղ կամ տուօղ աւետեաց"@xcl ;
+  skos:definition "Annunziatore, che porta o dà buóne nuóve, buon messo"@it ;
+  ciak:collocation "աւետարան"@xcl ;
+  ciak:collocation "տառք աստուածեղէնք"@xcl ;
+  ciak:collocation "անօրէնութեանց(?) քո(?)"@xcl ;
+  ciak:collocation "լինել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ուրախացուցիչ, զուարճալի ։ — փրկութիւն(?), տօն"@xcl ; ciak:translation "giocóndo, liéto, fáusto"@it ] ;
+  ciak:sourceText "Աւետաբեր, աց, կամ ից ։ ա. եւ գ. ։ բերօղ կամ տուօղ աւետեաց ։ — աւետարան, տառք աստուածեղէնք, անօրէնութեանց(?) քո(?), լինել. Annunziatore, che porta o dà buóne nuóve, buon messo. Ուրախացուցիչ, զուարճալի ։ — փրկութիւն(?), տօն. giocóndo, liéto, fáusto."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբեր/s2> a ontolex:LexicalSense ;
+  ciak:phrase "եւ՝ Աւետեօք պարգեւեալ"@xcl ;
+  skos:definition "այսինքն Աւետաբեր երկիր. (այսինքն երկիրն աւետեաց.)"@xcl ;
+  skos:definition "La terra di promessa, la terra annunziáta"@it ;
+  ciak:sourceText "— եւ՝ Աւետեօք պարգեւեալ ։ այսինքն Աւետաբեր երկիր. (այսինքն երկիրն աւետեաց.) La terra di promessa, la terra annunziáta."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբերական> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետաբերական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետաբերական"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,5040,1185,55> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբերական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաբերական/s1> a ontolex:LexicalSense ;
+  ciak:collocation "տառ ։ Նոյն է"@xcl ;
+  ciak:sourceText "Աւետաբերական ։ — տառ ։ Նոյն է ։"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագիր> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետագիր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետագիր"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=1440,5120,1185,320> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,235,1185,115> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագիր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագիր/s1> a ontolex:LexicalSense ;
+  skos:definition "գրօղ կամ յայտնիչ աւետեաց կամ ուրախութեան"@xcl ;
+  skos:definition "Che scrive o mostra buóne nuóve, messaggiére"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւետագիր թուղթ"@xcl ; ciak:translation "léttera di buóne nuóve, o di liéta novella"@it ] ;
+  ciak:sourceText "Աւետագիր, գրաց ։ գրօղ կամ յայտնիչ աւետեաց կամ ուրախութեան. Che scrive o mostra buóne nuóve, messaggiére. Աւետագիր թուղթ. léttera di buóne nuóve, o di liéta novella."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագոչ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետագոչ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետագոչ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,390,1185,130> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագոչ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագոչ/s1> a ontolex:LexicalSense ;
+  skos:definition "ազդօղ աւետեաց"@xcl ;
+  skos:definition "Che grida buóne nuóve, o liéte novelle"@it ;
+  ciak:collocation "բան"@xcl ;
+  ciak:sourceText "Աւետագոչ ։ ազդօղ աւետեաց ։ — բան. Che grida buóne nuóve, o liéte novelle."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագրեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետագրեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետագրեմ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,550,1185,150> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագրեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագրեմ/s1> a ontolex:LexicalSense ;
+  ciak:grammar "ներգործական"@hy ;
+  skos:definition "գրել աւետիս կամ բանս ուրախութեան"@xcl ;
+  skos:definition "Scrívere buóne nuóve, o cose di letízia"@it ;
+  ciak:sourceText "Աւետագրեմ, ն. ։ գրել աւետիս կամ բանս ուրախութեան. Scrívere buóne nuóve, o cose di letízia."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագրութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետագրութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետագրութիւն"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,740,1185,310> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագրութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետագրութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "գրութիւն բանից աւետեաց կամ ուրախութեան"@xcl ;
+  skos:definition "Lo scrívere buóne nuóve, scrittura delle liéte novelle"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կամ Գրութիւն Աւետարանի"@xcl ; ciak:translation "lo scrívere il Vangelo"@it ] ;
+  ciak:sourceText "Աւետագրութիւն ։ գրութիւն բանից աւետեաց կամ ուրախութեան. Lo scrívere buóne nuóve, scrittura delle liéte novelle. կամ Գրութիւն Աւետարանի. lo scrívere il Vangelo."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետալից> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետալից"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետալից"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,1100,1185,400> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետալից/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետալից/s1> a ontolex:LexicalSense ;
+  skos:definition "լցեալ աւետեօք, ուրախալից"@xcl ;
+  skos:definition "Piéno di buóne nuóve, consolante, liéto, fáusto"@it ;
+  ciak:collocation "բանք"@xcl ;
+  ciak:sourceText "Աւետալից ։ լցեալ աւետեօք, ուրախալից ։ — բանք. Piéno di buóne nuóve, consolante, liéto, fáusto."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետալուր> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետալուր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետալուր"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,1520,1185,440> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետալուր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետալուր/s1> a ontolex:LexicalSense ;
+  ciak:grammar "ածական"@hy ;
+  skos:definition "որ լսելի առնէ զաւետիս"@xcl ;
+  skos:definition "Che fa sentire buóne nuóve"@it ;
+  ciak:collocation "ձայն հրեշտակի"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եւ մ. ։ Լսելի առնելով զաւետիս ։ — հնչեցուցանել զ տիեզերս(?)"@xcl ; ciak:translation "Far rimbombare l'universo di liéte nuóve"@it ] ;
+  ciak:sourceText "Աւետալուր, ա. ։ որ լսելի առնէ զաւետիս ։ — ձայն հրեշտակի. Che fa sentire buóne nuóve. եւ մ. ։ Լսելի առնելով զաւետիս ։ — հնչեցուցանել զ տիեզերս(?). Far rimbombare l'universo di liéte nuóve."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետածին> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետածին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետածին"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,2000,1185,170> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետածին/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետածին/s1> a ontolex:LexicalSense ;
+  skos:definition "աւետեօք հրեշտակի ծնեալ"@xcl ;
+  skos:definition "Nato per l'annúnzio dell'Angelo"@it ;
+  ciak:collocation "լինել"@xcl ;
+  ciak:sourceText "Աւետածին, ծնի ։ աւետեօք հրեշտակի ծնեալ ։ — լինել. Nato per l'annúnzio dell'Angelo."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաճեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետաճեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետաճեմ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,2200,1185,300> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաճեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետաճեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "յաւէտ՝ այսինքն յոյժ աճել, զօրացեալ, ստուարացեալ"@xcl ;
+  skos:definition "Molto cresciúto, rigoglióso"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ստամբակք"@xcl ; ciak:translation "prepotente"@it ] ;
+  ciak:sourceText "Աւետաճեմ ։ յաւէտ՝ այսինքն յոյժ աճել, զօրացեալ, ստուարացեալ. Molto cresciúto, rigoglióso. — ստամբակք. prepotente."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետամատոյց> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետամատոյց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետամատոյց"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,2540,1185,175> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետամատոյց/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետամատոյց/s1> a ontolex:LexicalSense ;
+  skos:definition "աւետաբեր"@xcl ;
+  skos:definition "Apportatore delle buóne nuóve, annunziánte"@it ;
+  ciak:collocation "փառաց գալստեան"@xcl ;
+  ciak:sourceText "Աւետամատոյց ։ աւետաբեր ։ — փառաց գալստեան. Apportatore delle buóne nuóve, annunziánte."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետապատճէն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետապատճէն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետապատճէն"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,2740,1185,335> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետապատճէն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետապատճէն/s1> a ontolex:LexicalSense ;
+  skos:definition "ունօղ կամ կրօղ գիր աւետեաց"@xcl ;
+  skos:definition "Apportatore della léttera delle buóne nuóve, buon messaggiére, núnzio liéto"@it ;
+  ciak:collocation "սուրհանդակ"@xcl ;
+  ciak:sourceText "Աւետապատճէն ։ ունօղ կամ կրօղ գիր աւետեաց ։ — սուրհանդակ. Apportatore della léttera delle buóne nuóve, buon messaggiére, núnzio liéto."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետապարգեւ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետապարգեւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետապարգեւ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,3100,1185,355> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետապարգեւ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետապարգեւ/s1> a ontolex:LexicalSense ;
+  skos:definition "տուօղ աւետեաց, ուրախարար"@xcl ;
+  skos:definition "Che dà o annúnzia buóne nuóve"@it ;
+  ciak:collocation "վարդապետութիւն(?)"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւետեօք շնորհեալ ։ Աւետապարգեւ երկիր"@xcl ; ciak:translation "la terra promessa"@it ] ;
+  ciak:sourceText "Աւետապարգեւ ։ տուօղ աւետեաց, ուրախարար ։ — վարդապետութիւն(?). Che dà o annúnzia buóne nuóve. Աւետեօք շնորհեալ ։ Աւետապարգեւ երկիր. la terra promessa."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետատու> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետատու"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետատու"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,3480,1185,95> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետատու/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետատու/s1> a ontolex:LexicalSense ;
+  ciak:collocation "յարութիւն(?) ։ Նոյն է ընդ առաջին(?) նշանակ"@xcl ;
+  ciak:sourceText "Աւետատու ։ — յարութիւն(?) ։ Նոյն է ընդ առաջին(?) նշանակ ։"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարան> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետարան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետարան"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,3580,1185,890> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարան/s1> a ontolex:LexicalSense ;
+  skos:definition "բարի աւետարան ։ փ. ինճիլ"@xcl ;
+  skos:definition "Vangelo, evangélio"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Քարոզութիւն հաւատոյն Քրիստոսի, կամ հռչակումն նորոյ օրինացն. կամ հաւատ եւ վիճակ նորոյ օրինաց"@xcl ; ciak:translation "la predicazióne della fede di Gesù Cristo, o del Vangelo, pubblicazióne della nuóva legge di Gesù Cristo, la fede della Nuóva Legge, Cristianésimo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գիր կամ բան աւետեաց"@xcl ; ciak:translation "léttera o parola di nuóve buóne"@it ] ;
+  ciak:sourceText "Աւետարան, աց ։ բարի աւետարան ։ փ. ինճիլ. Vangelo, evangélio. Քարոզութիւն հաւատոյն Քրիստոսի, կամ հռչակումն նորոյ օրինացն. կամ հաւատ եւ վիճակ նորոյ օրինաց. la predicazióne della fede di Gesù Cristo, o del Vangelo, pubblicazióne della nuóva legge di Gesù Cristo, la fede della Nuóva Legge, Cristianésimo. Գիր կամ բան աւետեաց. léttera o parola di nuóve buóne."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանաբար> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետարանաբար"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետարանաբար"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,4520,1185,260> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանաբար/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանաբար/s1> a ontolex:LexicalSense ;
+  ciak:grammar "մակբայ"@hy ;
+  skos:definition "ըստ աւետարանին"@xcl ;
+  skos:definition "Confórme il Vangelo, giústa le mássime vangéliche"@it ;
+  ciak:collocation "վարել զուարճացուցանել(?)"@xcl ;
+  ciak:sourceText "Աւետարանաբար, մ. ։ ըստ աւետարանին ։ — վարել զուարճացուցանել(?). Confórme il Vangelo, giústa le mássime vangéliche."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանագիր> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետարանագիր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետարանագիր"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,4810,1185,260> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանագիր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանագիր/s1> a ontolex:LexicalSense ;
+  skos:definition "գրօղ աւետարանին, աւետարանիչ"@xcl ;
+  skos:definition "Vangelista, evangelizzante"@it ;
+  ciak:collocation "այրք"@xcl ;
+  ciak:collocation "հարք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գիրք աւետարանին"@xcl ; ciak:translation "il Vangelo, l'Evangélio"@it ] ;
+  ciak:sourceText "Աւետարանագիր, գրաց ։ գրօղ աւետարանին, աւետարանիչ ։ — այրք, հարք. Vangelista, evangelizzante. Գիրք աւետարանին. il Vangelo, l'Evangélio."@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանագործ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւետարանագործ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւետարանագործ"@xcl ] ;
+  ciak:page 263 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0263.webp#xywh=2615,5100,1185,300> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանագործ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւետարանագործ/s1> a ontolex:LexicalSense ;
+  skos:definition "ըստ աւետարանին գործեալ, աւետարանական"@xcl ;
+  skos:definition "Operato o fatto confórme al Vangelo, vangélico"@it ;
+  ciak:collocation "վարդապետութիւն"@xcl ;
+  ciak:collocation "կրօնք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", …"@xcl ] ;
+  ciak:sourceText "Աւետարանագործ ։ ըստ աւետարանին գործեալ, աւետարանական ։ — վարդապետութիւն, կրօնք. Operato o fatto confórme al Vangelo, vangélico, …"@xcl .
