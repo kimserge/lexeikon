@@ -49,7 +49,7 @@ def scanref(b):
     for col, y0, y1 in b['segs']:
         x0, x1 = COLX[col]
         k = 1000 / PAGE_W
-        out.append('q%04d:%d,%d,%d,%d' % (b['page'], x0 * k, max(0, y0 - 15) * k, x1 * k, (y1 + 15) * k))
+        out.append('q%04d:%d,%d,%d,%d' % (b['page'], x0 * k, max(0, y0 - 20) * k, x1 * k, (y1 + 4) * k))
     return ';'.join(out)
 
 
