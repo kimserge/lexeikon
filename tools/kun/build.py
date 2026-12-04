@@ -74,6 +74,7 @@ def gline(s, lang):
         fr, de = m.group(1), m.group(2)
         return {'fr': fr, 'de': de, 'bo': fr + ' / ' + de}[lang]
     s = re.sub(r'\{([^{}|]*)\|([^{}]*)\}', pair, s)
+    s = re.sub(r'\{([^{}|]*)\}', r'\1', s)  # French only, no German pair
     s = re.sub(r'_([^_]+)_', '\x02\\1\x03', s)
     return s
 
@@ -212,9 +213,28 @@ def greek_lines(t):
 
 XREF = re.compile(r'^(?:\[?\s*(?:↗|cf\.?\s*`[^`]+`\s*↗)|\[↗)')
 
+def splitdash(lines):
+    """Künzle's inline bullets ' - ' in a G line -> one G line per item (top level only)."""
+    out = []
+    for l in lines:
+        if not l.startswith('G') or ' - ' not in l:
+            out.append(l); continue
+        parts, d, bt, cur, i = [], 0, False, '', 0
+        while i < len(l):
+            c = l[i]
+            if c == '`': bt = not bt
+            elif not bt and c in '([{': d += 1
+            elif not bt and c in ')]}': d = max(0, d - 1)
+            if not bt and d == 0 and l.startswith(' - ', i) and not re.fullmatch(r'G(?:#[^ {]*(?:\{[^}]*\})?)?\s*(?:\d+[a-z]?\)\s*)?', cur):
+                parts.append(cur.rstrip()); cur = 'G - '; i += 3; continue
+            cur += c; i += 1
+        parts.append(cur)
+        out += parts
+    return out
+
 def build(block):
     lines = block.strip('\n').split('\n')
-    lines = lines[:1] + regroup(lines[1:])
+    lines = lines[:1] + regroup(splitdash(lines[1:]))
     merged = []
     for l in lines:
         if merged and l.startswith('F ') and merged[-1].startswith('F ') and ' | ' in l and ' | ' in merged[-1] \
@@ -239,6 +259,7 @@ def build(block):
             elif t == 'G': out.append(greek_lines(gline(body, lang)))
             elif t == 'F':
                 lab, forms = body.split(' | ', 1)
+                lab = re.sub(r'~([^~]+)~', ns, lab).replace('«', '').replace('»', '')
                 lab = re.sub(r"\[(ē|ēr|ēn|ein|en|em|es|ēk'|ic'ē|kayr|ēi)\]", lambda m: '[' + tr(m.group(1)) + ']', lab.strip())
                 out.append('\x04\u2060\x02' + lab + ':\x03 ' + auto(forms.strip()) + '\x05')
             elif t == '#' or not l.strip(): continue
