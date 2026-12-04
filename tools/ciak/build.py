@@ -34,10 +34,10 @@ def ph(x):
     return chr(0xF000 + PH.index(x))
 
 
-PHR = '[-]'
+PHR = '[\uf000-\uf0ff]'
 TITLO = {'կմ̃', 'կամ', 'ք̃', 'ը̃ս', 'ա̃', 'զ̃', 'աշ̃', 'ա̃ծ'}   # word abbreviations (expanded in normalised text)
 GRAMSET = None  # every placeholder in a head counts as a label
-LAT = re.compile(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’ ,;.\--]*[A-Za-zÀ-ÿ.]|[A-Za-zÀ-ÿ]")
+LAT = re.compile("[A-Za-z\u00c0-\u00ff][A-Za-z\u00c0-\u00ff'\u2019 ,;:.!?\\-\uf000-\uf0ff]*[A-Za-z\u00c0-\u00ff.!?]|[A-Za-z\u00c0-\u00ff]")
 
 
 def pr(c):
@@ -62,42 +62,89 @@ def t_hy(t):
 
 
 def t_app(t):
-    return re.sub(PHR, lambda m: '' + pr(m.group(0)) + '', t)
+    return re.sub(PHR, lambda m: '\ue07a' + pr(m.group(0)) + '\ue07b', t)
 
 
 GRAM = {k: v['hy'] for k, v in ABBR.items()}
 
 
+LEGACY_COLX = {'a': (280, 1450), 'b': (1440, 2625), 'c': (2615, 3800)}   # p. 263 (numeric y ranges)
+
+
+def page_layout(page):
+    f = os.path.join(HERE, 'pages', 'p%04d.json' % page)
+    if not os.path.exists(f):
+        return None
+    return json.load(open(f))
+
+
 def blocks():
+    raw = []
     for f in sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt'))):
         page = int(re.search(r'p(\d+)', os.path.basename(f)).group(1))
+        lay = page_layout(page)
         cur = None
+        pb = []
         for ln in open(f, encoding='utf-8'):
             ln = ln.rstrip('\n')
             if ln.startswith('#'):
                 continue
             if ln.startswith('= '):
-                if cur:
-                    yield cur
                 hw, pos, *flags = [x.strip() for x in ln[2:].split('|')]
                 segs = []
                 for sg in pos.split(';'):
-                    col, ys = sg.split()
-                    y0, y1 = map(int, ys.split('-'))
-                    segs.append((col, y0, y1))
+                    sg = sg.strip()
+                    m = re.match(r'([abc])\s*(\d+)-(\d+)$', sg)
+                    if m:
+                        segs.append([page, m.group(1), int(m.group(2)), int(m.group(3))])
+                    else:
+                        m = re.match(r'([abc])(\d+)$', sg)
+                        segs.append([page, m.group(1), int(m.group(2)), None])
                 cur = {'hw': hw, 'page': page, 'segs': segs, 'flags': flags, 'lines': []}
+                pb.append(cur)
             elif ln.strip() and cur:
                 cur['lines'].append(re.sub(r'\{([^{}]+)\}', lambda m: ph(m.group(1)), ln.strip()))
-        if cur:
-            yield cur
+        if lay:   # line indices -> y ranges: a segment ends where the next one in the same column starts
+            L = lay['lines']
+            starts = {c: sorted(sg[2] for b in pb for sg in b['segs'] if sg[1] == c and sg[3] is None) for c in 'abc'}
+            for b in pb:
+                for sg in b['segs']:
+                    if sg[3] is None:
+                        c, i = sg[1], sg[2]
+                        nxt = [j for j in starts[c] if j > i]
+                        sg[2] = L[c][i][0]
+                        sg[3] = L[c][nxt[0]][0] if nxt else lay['bot']
+        for b in pb:
+            b['colx'] = {c: tuple(v) for c, v in lay['cols'].items()} if lay else LEGACY_COLX
+            for sg in b['segs']:
+                sg.append(b['colx'][sg[1]])
+        raw += pb
+    # merge page-crossing entries: '| cont' block continues the previous one
+    out = []
+    for b in raw:
+        if 'cont' in b['flags'] and out and 'cont-next' in out[-1]['flags'] and out[-1]['hw'] == b['hw']:
+            p = out[-1]
+            p['segs'] += b['segs']
+            p['flags'] = [f for f in p['flags'] if f != 'cont-next'] + [f for f in b['flags'] if f != 'cont']
+            p['page_to'] = b['page']
+            if b['lines']:
+                first = b['lines'][0]
+                if first.startswith('— ') or not p['lines']:
+                    p['lines'] += b['lines']
+                else:
+                    last = p['lines'][-1]
+                    p['lines'][-1] = (last[:-1] + first) if last.endswith('-') else (last + ' ' + first)
+                    p['lines'] += b['lines'][1:]
+            continue
+        out.append(b)
+    return out
 
 
 def scanref(b):
     out = []
-    for col, y0, y1 in b['segs']:
-        x0, x1 = COLX[col]
+    for page, col, y0, y1, (x0, x1) in b['segs']:
         k = 1000 / PAGE_W
-        out.append('q%04d:%d,%d,%d,%d' % (b['page'], x0 * k, max(0, y0 - 20) * k, x1 * k, (y1 + 4) * k))
+        out.append('q%04d:%d,%d,%d,%d' % (page, x0 * k, max(0, y0 - 20) * k, x1 * k, (y1 + 4) * k))
     return ';'.join(out)
 
 
@@ -123,6 +170,13 @@ def split_line(t):
 
 
 GRX = re.compile(PHR)
+NOLABEL = TITLO | {'ը̃', 'Տ.', 'տ.', 'S.', 'SS.', 'G. C.'}
+
+
+def take_labels(t):
+    g = [pr(c) for c in GRX.findall(t) if pr(c) not in NOLABEL]
+    t = re.sub(PHR, lambda m: '' if pr(m.group(0)) not in NOLABEL else m.group(0), t)
+    return g, t
 
 
 def is_example(hy, hw):
@@ -184,8 +238,9 @@ def parse(b):
         h, colon, rest = runs[0][1].partition('։')
         head = h.strip(' ,')
         runs = ([('hy', rest)] if rest.strip(' ։.') else []) + runs[1:]
-    gram = [pr(c) for c in GRX.findall(head)]
-    hd = re.sub(r'\s*,\s*,', ',', GRX.sub('', head).replace(' եւ ', ' ')).strip(' ,')
+    head = re.sub('(' + PHR + r') եւ (?=' + PHR + ')', r'\1 ', head)
+    gram, head = take_labels(head)
+    hd = re.sub(r'\s+', ' ', re.sub(r'\s*,\s*,', ',', head)).strip(' ,')
     senses = chunks(runs, hw)
     for s in senses:
         s['def'], s['coll'] = split_def(s['def'])
@@ -205,8 +260,9 @@ def parse(b):
         cs = chunks(r, hw) or [{'def': '', 'it': '', 'ex': []}]
         for c in cs:
             c['def'], c['coll'] = split_def(c['def'])
-        g = [pr(c) for c in GRX.findall(ph)]
-        ph = re.sub(r'\s+', ' ', GRX.sub('', ph).replace(' եւ ', ' ')).strip(' ,')
+        ph = re.sub('(' + PHR + r') եւ (?=' + PHR + ')', r'\1 ', ph)
+        g, ph = take_labels(ph) if colon else ([], ph)
+        ph = re.sub(r'\s+', ' ', ph).strip(' ,')
         if ph == hw:
             s = cs[0]
             s['gram'], s['phrases'] = g, []
@@ -283,7 +339,7 @@ def app_entries(bs):
     for b in bs:
         P = parse(b)
         p0 = b['page'] - 1 if 'cont' in b['flags'] else b['page']
-        p1 = b['page'] + 1 if 'cont-next' in b['flags'] else b['page']
+        p1 = b.get('page_to', b['page']) + (1 if 'cont-next' in b['flags'] else 0)
         tail = '\n\n\x0bp. %d' % p0 + ('–%d' % p1 if p1 != p0 else '') + '\x0c\x12' + scanref(b) + '\x13'
         E.append([P['hw'], render(P, 'it') + tail, None,
                   {'pair': ['It', 'Hy'], 'two': 1, 'de': render(P, 'hy') + tail, 'bo': render(P, 'bo') + tail}])
@@ -386,8 +442,8 @@ def main():
         n = seen[hw] = seen.get(hw, 0) + 1
         sid = hw.rstrip('²³') + ('_%d' % n if n > 1 or hw[-1] in '²³' else '')
         S.append({'id': sid, 'hw': hw.rstrip('²³'), 'page': b['page'],
-                  'scan': ['%s/q%04d.webp#xywh=%d,%d,%d,%d' % (SCAN, b['page'], COLX[c][0], y0, COLX[c][1] - COLX[c][0], y1 - y0)
-                           for c, y0, y1 in b['segs']],
+                  'scan': ['%s/q%04d.webp#xywh=%d,%d,%d,%d' % (SCAN, pg, x0, y0, x1 - x0, y1 - y0)
+                           for pg, c, y0, y1, (x0, x1) in b['segs']],
                   **parse(b)})
     def norm_it(o, key=None):
         if isinstance(o, dict):
