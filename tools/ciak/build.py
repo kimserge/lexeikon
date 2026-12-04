@@ -258,8 +258,18 @@ def parse(b):
                 ph = h.strip(' ։.')
                 r = r[1:]
         cs = chunks(r, hw) or [{'def': '', 'it': '', 'ex': []}]
+        stem = hw.lstrip('-').lower()[:3]
         for c in cs:
             c['def'], c['coll'] = split_def(c['def'])
+            # 'definition ։ [ա̃] usage-phrase' + Italian: the Italian translates the usage, not the definition
+            if c['it'] and ' ։ ' in c['def']:
+                head_, tail = c['def'].rsplit(' ։ ', 1)
+                t0 = tail.strip()
+                lead = t0[:1] and re.match(PHR, t0[:1]) and pr(t0[0]) == 'ա̃'
+                if lead or stem in t0.lower():
+                    t0 = t0[1:].strip() if lead else t0
+                    c['ex'].insert(0, {'hy': t0, 'it': c['it']})
+                    c['def'], c['it'] = head_.strip(' ։.'), ''
         ph = re.sub('(' + PHR + r') եւ (?=' + PHR + ')', r'\1 ', ph)
         g, ph = take_labels(ph) if colon else ([], ph)
         ph = re.sub(r'\s+', ' ', ph).strip(' ,')
@@ -328,15 +338,24 @@ def render(P, mode):
             for p in parts:
                 out += exs(p)
         for ph in s['phrases']:
-            t = '; '.join(x for x in (one(p, False) for p in ph['parts']) if x)
+            t = one(ph['parts'][0], False)
             pre = ph['phrase'] + (' ' + chip(ph['gram']) if ph['gram'] else '')
             t = t.replace('‘', '«').replace('’', '»')
             if not pre:
                 out.append('\u2063' + t)
             else:
                 out.append('\u2063' + pre + (' ‘' + t + '’' if t else ''))
-            for p in ph['parts']:
-                out += exs(p)
+            out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(ph['parts'][0])]
+            for p in ph['parts'][1:]:   # further usages of the same phrase: own lines, Armenian + translation
+                hy = labels(p['def'] + (' ։ — ' + ', '.join(p['coll']) if p['coll'] else ''))
+                it = p['it']
+                if mode == 'hy':
+                    line = g(hy) if hy else ''
+                else:
+                    line = (hy + (' ‘' + it + '’' if it else '')) if hy else it
+                if line:
+                    out.append('\u2063\u00a0\u00a0' + line)
+                out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(p)]
     return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
 
 
