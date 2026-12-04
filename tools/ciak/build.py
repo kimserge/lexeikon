@@ -16,7 +16,23 @@ BASE = 'https://kimserge.github.io/lexeikon/lod/ciak'
 SCAN = 'https://kimserge.github.io/lexeikon/data/ciak-scan'
 PAGE_W = 4099
 COLX = {'a': (280, 1450), 'b': (1440, 2625), 'c': (2615, 3800)}
-LAT = re.compile(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’ ,;.\-]*[A-Za-zÀ-ÿ.]|[A-Za-zÀ-ÿ]")
+LAT = re.compile(r"[A-Za-zÀ-ÿ\ue070\ue071][A-Za-zÀ-ÿ'’ ,;.\-\ue070\ue071]*[A-Za-zÀ-ÿ.\ue070\ue071]|[A-Za-zÀ-ÿ]")
+# Armenian «or» printed inside Italian text: {կմ̃} (abbreviated) / {կամ} (full) -> \ue070 / \ue071
+OR_IT = {'\ue070': 'o', '\ue071': 'o'}
+OR_PR = {'\ue070': 'կմ̃', '\ue071': 'կամ'}
+
+
+def it_norm(t):
+    return re.sub('[\ue070\ue071]', lambda m: OR_IT[m.group(0)], t)
+
+
+def it_printed(t):
+    return re.sub('[\ue070\ue071]', lambda m: OR_PR[m.group(0)], t)
+
+
+def it_app(t):
+    """app: the Armenian word as printed, marked \ue07a…\ue07b (hover/tap = translation into the UI language)"""
+    return re.sub('[\ue070\ue071]', lambda m: '\ue07a' + OR_PR[m.group(0)] + '\ue07b', t)
 GRAM = {'ա.': 'ածական', 'գ.': 'գոյական', 'գոյ.': 'գոյական', 'մ.': 'մակբայ', 'ն.': 'ներգործական', 'չ.': 'չէզոք', 'ռ.': 'ռամկօրէն', 'Տ.': 'Տես'}
 
 
@@ -39,7 +55,7 @@ def blocks():
                     segs.append((col, y0, y1))
                 cur = {'hw': hw, 'page': page, 'segs': segs, 'flags': flags, 'lines': []}
             elif ln.strip() and cur:
-                cur['lines'].append(ln.strip())
+                cur['lines'].append(ln.strip().replace('{կմ̃}', '\ue070').replace('{կամ}', '\ue071'))
         if cur:
             yield cur
 
@@ -224,7 +240,7 @@ def render(P, mode):
             out.append(pre + (' ։ ' + t if t else ''))
             for p in ph['parts']:
                 out += exs(p)
-    return '\n'.join(out).replace('(?)', '⟨?⟩')
+    return it_app('\n'.join(out).replace('(?)', '⟨?⟩'))
 
 
 def app_entries(bs):
@@ -274,13 +290,17 @@ def rdf(structs):
         if s['def']:
             t.append('  skos:definition ' + lit(s['def'], 'xcl') + ' ;')
         if s['it']:
-            t.append('  skos:definition ' + lit(s['it'], 'it') + ' ;')
+            t.append('  skos:definition ' + lit(it_norm(s['it']), 'it') + ' ;')
+            if it_printed(s['it']) != it_norm(s['it']):
+                t.append('  ciak:printedText ' + lit(it_printed(s['it'])) + ' ;')
         for c in s['coll']:
             t.append('  ciak:collocation ' + lit(c, 'xcl') + ' ;')
         for x in s['ex']:
             parts = ['rdf:value ' + lit(x['hy'], 'xcl')]
             if x['it']:
-                parts.append('ciak:translation ' + lit(x['it'], 'it'))
+                parts.append('ciak:translation ' + lit(it_norm(x['it']), 'it'))
+                if it_printed(x['it']) != it_norm(x['it']):
+                    parts.append('ciak:printedText ' + lit(it_printed(x['it'])))
             t.append('  lexicog:usageExample [ a lexicog:UsageExample ; ' + ' ; '.join(parts) + ' ] ;')
         t[-1] = t[-1][:-2] + ' .'
         return '\n'.join(t)
@@ -331,9 +351,20 @@ def main():
                   'scan': ['%s/q%04d.webp#xywh=%d,%d,%d,%d' % (SCAN, b['page'], COLX[c][0], y0, COLX[c][1] - COLX[c][0], y1 - y0)
                            for c, y0, y1 in b['segs']],
                   **parse(b)})
+    def norm_it(o):
+        if isinstance(o, dict):
+            o = {k: norm_it(v) for k, v in o.items()}
+            if isinstance(o.get('it'), str) and re.search('[\ue070\ue071]', o['it']):
+                o['itPrinted'] = it_printed(o['it'])
+                o['it'] = it_norm(o['it'])
+            return o
+        if isinstance(o, list):
+            return [norm_it(x) for x in o]
+        return o
+    open(os.path.join(ROOT, 'data', 'lod', 'ciak.ttl'), 'w').write(rdf(S))
+    S = norm_it(S)
     json.dump({'source': 'Ciakciak 1837', 'entries': S}, open(os.path.join(ROOT, 'data', 'ciak-struct.json'), 'w'),
               ensure_ascii=False, indent=0)
-    open(os.path.join(ROOT, 'data', 'lod', 'ciak.ttl'), 'w').write(rdf(S))
     print(len(E), 'entries;', sum(len(s['senses']) for s in S), 'senses')
 
 
