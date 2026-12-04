@@ -53,7 +53,7 @@ def t_it(t):
     return re.sub(PHR, lambda m: 'o' if pr(m.group(0)) in ('կմ̃', 'կամ') else pr(m.group(0)), t)
 
 
-KEEP = {'ա̃', 'զր̃', 'կմ̃', 'կամ', 'ը̃', 'ը̃ս', 'ք̃', 'բզմ̃'}   # signs / technical abbreviations kept as printed in the app
+KEEP = {'ա̃', 'զր̃', 'կմ̃', 'կամ', 'ը̃', 'բզմ̃'}   # signs / technical abbreviations kept as printed in the app
 
 
 def _exp(t, m):
