@@ -35,7 +35,7 @@ def ph(x):
 
 
 PHR = '[\uf000-\uf0ff]'
-TITLO = {'կմ̃', 'կամ', 'ք̃', 'ը̃ս', 'ա̃', 'օր̃', 'աշ̃', 'ա̃ծ'}   # word abbreviations (expanded in normalised text)
+TITLO = {'կմ̃', 'կամ', 'ք̃', 'ը̃ս', 'ա̃', 'որ̃', 'աշ̃', 'ա̃ծ'}   # word abbreviations (expanded in normalised text)
 GRAMSET = None  # every placeholder in a head counts as a label
 LAT = re.compile("[A-Za-z\u00c0-\u00ff][A-Za-z\u00c0-\u00ff'\u2019 ,;:.!?\\-\uf000-\uf0ff]*[A-Za-z\u00c0-\u00ff.!?]|[A-Za-z\u00c0-\u00ff]")
 
