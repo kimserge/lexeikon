@@ -329,8 +329,12 @@ def render(P, mode):
                 out += exs(p)
         for ph in s['phrases']:
             t = '; '.join(x for x in (one(p, False) for p in ph['parts']) if x)
-            pre = '— ' + (g(ph['phrase']) if mode == 'hy' else ph['phrase']) + (' ' + chip(ph['gram']) if ph['gram'] else '')
-            out.append(pre + (' ։ ' + t if t else ''))
+            pre = ph['phrase'] + (' ' + chip(ph['gram']) if ph['gram'] else '')
+            t = t.replace('‘', '«').replace('’', '»')
+            if not pre:
+                out.append('\u2063' + t)
+            else:
+                out.append('\u2063' + pre + (' ‘' + t + '’' if t else ''))
             for p in ph['parts']:
                 out += exs(p)
     return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
