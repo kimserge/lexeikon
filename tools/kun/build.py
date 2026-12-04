@@ -261,7 +261,8 @@ def main(files, dry=False):
     if dry:
         for e in new: print(e[0]); print(e[1]); print('DE:', e[3]['de'] if len(e) > 2 else '-'); print('----')
         return
-    key = lambda e: (e[0], re.search(r'\x0bp\. ([^\x0c]+)', e[1]).group(1))
+    # hw + first page: a changed page range (e.g. '683–' -> '683–684') replaces the old entry
+    key = lambda e: (e[0], re.search(r'\x0bp\. (\d*)', e[1]).group(1))
     keys = {key(e) for e in new}
     ents = [e for e in d['entries'] if key(e) not in keys] + new
     d['entries'] = ents
