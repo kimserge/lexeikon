@@ -235,7 +235,7 @@ def app_entries(bs):
         p1 = b['page'] + 1 if 'cont-next' in b['flags'] else b['page']
         tail = '\n\n\x0bp. %d' % p0 + ('–%d' % p1 if p1 != p0 else '') + '\x0c\x12' + scanref(b) + '\x13'
         E.append([P['hw'], render(P, 'it') + tail, None,
-                  {'pair': ['It', 'Hy'], 'de': render(P, 'hy') + tail, 'bo': render(P, 'bo') + tail}])
+                  {'pair': ['It', 'Hy'], 'two': 1, 'de': render(P, 'hy') + tail, 'bo': render(P, 'bo') + tail}])
     return E
 
 
