@@ -53,21 +53,33 @@ def t_it(t):
     return re.sub(PHR, lambda m: 'o' if pr(m.group(0)) in ('կմ̃', 'կամ') else pr(m.group(0)), t)
 
 
+KEEP = {'ա̃', 'զր̃', 'կմ̃', 'կամ', 'ը̃', 'ը̃ս', 'ք̃', 'բզմ̃'}   # signs / technical abbreviations kept as printed in the app
+
+
+def _exp(t, m):
+    x = pr(m.group(0))
+    if x in ('է̃', 'թէ̃', 'ե̃', 'թե̃'):     # -ութեան (gen./dat.) or, after յ / 'ի, -ութենէ (abl.)
+        pre = t[:m.start()]
+        w = re.search(r"(\S*)$", pre).group(1)
+        abl = w.startswith('յ') or re.search(r"'ի\s+\S*$", pre)
+        return 'թենէ' if abl else 'թեան'
+    e = ABBR[x]['hy']
+    return e[0].lower() + e[1:] if x[0].islower() else e
+
+
 def t_hy(t):
     """Armenian literal: titlo words expanded, labels as printed"""
-    def f(m):
-        x = pr(m.group(0))
-        if x in ('է̃', 'թէ̃', 'ե̃', 'թե̃'):     # -ութեան (gen./dat.) or, after յ / 'ի, -ութենէ (abl.)
-            pre = t[:m.start()]
-            w = re.search(r"(\S*)$", pre).group(1)
-            abl = w.startswith('յ') or re.search(r"'ի\s+\S*$", pre)
-            return 'թենէ' if abl else 'թեան'
-        return ABBR[x]['hy'].lower() if x in TITLO and x in ABBR else x
-    return re.sub(PHR, f, t)
+    return re.sub(PHR, lambda m: _exp(t, m) if pr(m.group(0)) in TITLO and pr(m.group(0)) in ABBR else pr(m.group(0)), t)
 
 
 def t_app(t):
-    return re.sub(PHR, lambda m: '\ue07a' + pr(m.group(0)) + '\ue07b', t)
+    """app text: word-internal / word abbreviations expanded, technical signs and labels marked"""
+    def f(m):
+        x = pr(m.group(0))
+        if x in TITLO and x not in KEEP and x in ABBR:
+            return _exp(t, m)
+        return '\ue07a' + x + '\ue07b'
+    return re.sub(PHR, f, t)
 
 
 GRAM = {k: v['hy'] for k, v in ABBR.items()}
