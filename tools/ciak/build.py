@@ -111,7 +111,19 @@ def split_def(d):
 
 
 def labels(t):
-    return re.sub(r'(?<![Ա-և])(ռ\.|փ\.)', '\x02\\1\x03', t)
+    """grammar labels -> \x02…\x03; փ. X and Տես X are cross-references -> ↗ X (clickable in the app)"""
+    t = re.sub(r'(?<![Ա-և])փ\.\s*', '\x02փ.\x03 ↗ ', t)
+    t = re.sub(r'(?<![Ա-և])ռ\.', '\x02ռ.\x03', t)
+    return re.sub(r'(?<![Ա-և])Տես\s+(?!↗)', 'Տես ↗ ', t)
+
+
+def green(t):
+    """Armenian text in the green (secondary) colour; cross-reference targets stay outside the span so they link."""
+    if not t:
+        return t
+    t = '' + t + ''
+    t = re.sub(r'(↗ [^\s,;()]+)', '\\1', t)
+    return t.replace('', '')
 
 
 def parse(b):
@@ -166,20 +178,29 @@ def chip(g):
 
 
 def render(P, mode):
-    """mode: hy | it | bo"""
+    """mode: it (default, black) | hy (Armenian only, green) | bo (Italian, then Armenian in green)"""
+    g = green if mode in ('hy', 'bo') else (lambda x: x)
+
     def one(s, alone):
         hy = labels(s['def'] + (' ։ — ' + ', '.join(s['coll']) if s['coll'] else ''))
         it = s['it']
         if mode == 'hy':
-            return hy or (it if alone else '')
+            return g(hy) or (it if alone else '')
         if mode == 'it':
-            return it or hy
+            refs = re.findall(r'(?:\x02փ\.\x03 |Տես )↗ [^\s,;()]+', hy)
+            return (it + ('; ' + '; '.join(refs) if refs else '')) if it else hy
         if hy and it:
-            return hy + ' / ' + it + ''
-        return hy or ('' + it + '' if it else '')
+            return it + ' / ' + g(hy)
+        return it or g(hy)
 
     def exs(s):
-        return ['⁣' + x['hy'] + ('' if mode == 'hy' or not x['it'] else ' ‘' + x['it'] + '’') for x in s['ex']]
+        out = []
+        for x in s['ex']:
+            if mode == 'hy':
+                out.append('⁣' + g(x['hy']))
+            else:
+                out.append('⁣' + x['hy'] + (' ‘' + x['it'] + '’' if x['it'] else ''))
+        return out
 
     out = [P['hw'] + (', ' + P['head'][len(P['hw']):].lstrip(' ,') if P['head'].startswith(P['hw']) and P['head'] != P['hw'] else '')]
     if P['gram']:
@@ -199,7 +220,7 @@ def render(P, mode):
                 out += exs(p)
         for ph in s['phrases']:
             t = '; '.join(x for x in (one(p, False) for p in ph['parts']) if x)
-            pre = '— ' + ph['phrase'] + (' ' + chip(ph['gram']) if ph['gram'] else '')
+            pre = '— ' + (g(ph['phrase']) if mode == 'hy' else ph['phrase']) + (' ' + chip(ph['gram']) if ph['gram'] else '')
             out.append(pre + (' ։ ' + t if t else ''))
             for p in ph['parts']:
                 out += exs(p)
@@ -213,8 +234,8 @@ def app_entries(bs):
         p0 = b['page'] - 1 if 'cont' in b['flags'] else b['page']
         p1 = b['page'] + 1 if 'cont-next' in b['flags'] else b['page']
         tail = '\n\n\x0bp. %d' % p0 + ('–%d' % p1 if p1 != p0 else '') + '\x0c\x12' + scanref(b) + '\x13'
-        E.append([P['hw'], render(P, 'hy') + tail, None,
-                  {'pair': ['Hy', 'It'], 'de': render(P, 'it') + tail, 'bo': render(P, 'bo') + tail}])
+        E.append([P['hw'], render(P, 'it') + tail, None,
+                  {'pair': ['It', 'Hy'], 'de': render(P, 'hy') + tail, 'bo': render(P, 'bo') + tail}])
     return E
 
 
