@@ -35,7 +35,7 @@ def ph(x):
 
 
 PHR = '[\uf000-\uf0ff]'
-TITLO = {'կմ̃', 'կամ', 'ք̃', 'ը̃ս', 'ա̃', 'զր̃', 'աշ̃', 'ա̃ծ', 'Ա̃ծ', 'Ա̃յ', 'յԱ̃յ', 'Քն̃', 'պէ̃պս', 'թբ̃', 'ուբ̃', 'թե̃', 'թէ̃', 'թի̃', 'վրդ̃պետ', 'վ̃', 'ի̃', 'է̃', 'ե̃', 'տր̃', 'ժմ̃կ', 'Իսրյէլի̃', 'բզմ̃', 'քղքի̃', 'ժբ̃', 'երկդ̃', 'վր̃', 'բ̃'}   # word abbreviations (expanded in normalised text)
+TITLO = {'կմ̃', 'կամ', 'ք̃', 'ը̃ս', 'ա̃', 'զր̃', 'աշ̃', 'ա̃ծ', 'Ա̃ծ', 'Ա̃յ', 'յԱ̃յ', 'Քն̃', 'սբ̃', 'ատմ̃', 'տրու̃թի', 'տրու̃է', 'պէ̃պս', 'թբ̃', 'ուբ̃', 'թե̃', 'թէ̃', 'թի̃', 'վրդ̃պետ', 'վ̃', 'ի̃', 'է̃', 'ե̃', 'տր̃', 'ժմ̃կ', 'Իսրյէլի̃', 'բզմ̃', 'քղքի̃', 'ժբ̃', 'երկդ̃', 'վր̃', 'բ̃'}   # word abbreviations (expanded in normalised text)
 GRAMSET = None  # every placeholder in a head counts as a label
 LAT = re.compile("[A-Za-z\u00c0-\u00ff][A-Za-z\u00c0-\u00ff'\u2019 ,;:.!?\\-\uf000-\uf0ff]*[A-Za-z\u00c0-\u00ff.!?]|[A-Za-z\u00c0-\u00ff]")
 
@@ -57,6 +57,11 @@ def t_hy(t):
     """Armenian literal: titlo words expanded, labels as printed"""
     def f(m):
         x = pr(m.group(0))
+        if x in ('է̃', 'թէ̃', 'ե̃', 'թե̃'):     # -ութեան (gen./dat.) or, after յ / 'ի, -ութենէ (abl.)
+            pre = t[:m.start()]
+            w = re.search(r"(\S*)$", pre).group(1)
+            abl = w.startswith('յ') or re.search(r"'ի\s+\S*$", pre)
+            return 'թենէ' if abl else 'թեան'
         return ABBR[x]['hy'].lower() if x in TITLO and x in ABBR else x
     return re.sub(PHR, f, t)
 
