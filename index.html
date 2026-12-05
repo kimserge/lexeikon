@@ -1045,7 +1045,7 @@ async function loadUserDicts(){
   loadEdits();
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
-const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak'],BVER=250;const LAZY={lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak'],BVER=251;const LAZY={lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1201,7 +1201,7 @@ function markHits(html){
 const OR_={ru:'или',en:'or',de:'oder',fr:'ou',it:'o'},cabr=(h,d)=>h.replace(/\uE07A([^\uE07B]*)\uE07B/g,(m,w)=>{const A=d&&d.abbr&&d.abbr[w];const t=A?(A.hy.toLowerCase()===w.toLowerCase()?'':A.hy+' — ')+(A[UIL]||A.it):(w==='կամ'?'':w+' = ')+'կամ = '+(OR_[UIL]||'or');return `<abbr class="cabr" tabindex="0" title="${esc(t)}">${w}</abbr>`});
 const trLang=e=>{const t=e[3];return !t?null:t.pair?'de':t[UIL]?UIL:t.en?'en':null},trOf=e=>{const l=trLang(e);return l?e[3][l]:null},pSw=e=>!!(e[3]&&e[3].pair&&UIL===String(e[3].pair[1]).toLowerCase()),trBtn=e=>{const l=trLang(e),p=e[3].pair,a=p?p[pSw(e)?1:0]:'Lat',b=p?p[pSw(e)?0:1]:l[0].toUpperCase()+l.slice(1);return `<button class="trb${p?' pp':''}${p&&e[3].two?' pq':''}" type="button" aria-label="${a} / ${b}"><span class="a">${a}</span>/<span class="b">${b}</span></button>`};
 function defHtml(d,e,l){if(d.user)return linkXr(defHtml0(d,e,l),d);if(!JSON.stringify(e).includes('↗'))return defHtml0(d,e,l);const t=e[3]&&typeof e[3]==='object'?Object.fromEntries(Object.entries(e[3]).map(([k,v])=>[k,typeof v==='string'?markXr(v):v])):e[3];return linkXr(defHtml0(d,[e[0],markXr(e[1]),e[2],t],l),d)}
-let FMD='';
+let FMD='',KLOC=0,KLN=0;
 function defHtml0(d,e,l){FMD=d.id;
   if(e[3]&&e[3].pair){const f=x=>cabr(formatDef(x,l,e[0]).replace(/\uE07C([^\uE07D]*)\uE07D/g,'<span class="kedt">$1</span>').replace(/\uE002/g,'<span class="dege">').replace(/\uE003/g,'</span>'),d);const g=x=>GERDEF.has(d.id)?linkGer(x):x,A=pSw(e)?g(f(e[3].de)):f(e[1]),B=pSw(e)?f(e[1]):g(f(e[3].de));return `<div class="pp${e[3].two?' pq':''}"><div class="tv tla">${A}</div><div class="tv tru">${B}</div><div class="tv tbo">${g(f(e[3].bo))}</div></div>`}
   const base=x=>LATDEF.has(d.id)?linkLat(x):GERDEF.has(d.id)?linkGer(x):x,la=base(formatDef(e[1],l,e[0])),r=trOf(e);if(!r)return la;
