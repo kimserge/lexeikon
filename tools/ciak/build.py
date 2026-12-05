@@ -355,7 +355,7 @@ def render(P, mode):
     g = green if mode in ('hy', 'bo') else (lambda x: x)
 
     def one(s, alone):
-        hy = labels(s['def'] if alone else s['def'] + (' ։ — ' + ', '.join(s['coll']) if s['coll'] else ''))
+        hy = labels(s['def'])
         it = s['it']
         if mode == 'hy':
             return g(hy) or (it if alone else '')
@@ -376,10 +376,17 @@ def render(P, mode):
                 m = KMRE.match(it_)
                 out.append('\u2063' + (m.group(1) or '') + '~ ' + g(labels(m.group(2))))
         for x in s['ex']:
+            hy, us = x['hy'], []
+            m = re.search(r'\s*։\s*—\s*', hy)
+            if m:   # '… ։ — a, b' inside the example: usages on their own lines
+                hy, us = hy[:m.start()], _usages([hy[m.end():]])
             if mode == 'hy':
-                out.append('\u2063' + g(labels(x['hy'])))
+                out.append('\u2063' + g(labels(hy)))
             else:
-                out.append('\u2063' + labels(x['hy']) + (' ‘' + x['it'] + '’' if x['it'] else ''))
+                out.append('\u2063' + labels(hy) + (' ‘' + x['it'] + '’' if x['it'] else ''))
+            for u in us:
+                k = KMRE.match(u)
+                out.append('\u2063\u00a0\u00a0' + (k.group(1) or '') + '~ ' + g(labels(k.group(2))))
         return out
 
     out = [P['hw'] + (', ' + P['head'][len(P['hw']):].lstrip(' ,') if P['head'].startswith(P['hw']) and P['head'] != P['hw'] else '')]
@@ -400,15 +407,22 @@ def render(P, mode):
                 out += exs(p, True)
         for ph in s['phrases']:
             t = one(ph['parts'][0], False)
-            pre = ph['phrase'] + (' ' + chip(ph['gram']) if ph['gram'] else '')
+            pre, us = ph['phrase'], []
+            m = re.search(r'\s*։\s*—\s*', pre)
+            if m:   # '… ։ — a, b' inside the phrase: usages on their own lines
+                pre, us = pre[:m.start()], _usages([pre[m.end():]])
+            pre += ' ' + chip(ph['gram']) if ph['gram'] else ''
             t = t.replace('‘', '«').replace('’', '»')
             if not pre:
                 out.append('\u2063' + t)
             else:
                 out.append('\u2063' + pre + (' ‘' + t + '’' if t else ''))
-            out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(ph['parts'][0])]
+            for u in us:
+                m = KMRE.match(u)
+                out.append('\u2063\u00a0\u00a0' + (m.group(1) or '') + '~ ' + g(labels(m.group(2))))
+            out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(ph['parts'][0], True)]
             for p in ph['parts'][1:]:   # further usages of the same phrase: own lines, Armenian + translation
-                hy = labels(p['def'] + (' ։ — ' + ', '.join(p['coll']) if p['coll'] else ''))
+                hy = labels(p['def'])
                 it = p['it']
                 if mode == 'hy':
                     line = g(hy) if hy else ''
@@ -416,7 +430,7 @@ def render(P, mode):
                     line = (hy + (' ‘' + it + '’' if it else '')) if hy else it
                 if line:
                     out.append('\u2063\u00a0\u00a0' + line)
-                out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(p)]
+                out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(p, True)]
     return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
 
 
