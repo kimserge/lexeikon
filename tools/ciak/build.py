@@ -260,7 +260,7 @@ def parse(b):
     """-> {hw, head, gram, senses:[{def,coll,it,ex,gram,phrases:[{phrase,gram,parts:[{def,coll,it,ex}]}]}]}
     A line '— Headword [labels] ։ …' (the bare headword) opens a new numbered sense; any other '— phrase' line
     is a phrase/idiom under the current sense."""
-    hw = b['hw'].rstrip('²³')
+    hw = b['hw'].rstrip('¹²³⁴⁵⁶⁷⁸⁹')
     L, notes = [], []
 
     def note(m):   # '⁂ Armenian ⁑ Italian (editorial translation) [⁂]': grammatical note of the author
@@ -553,15 +553,34 @@ def _note_lines(n, mode, g):
         return out
 
 
+SUPS = '¹²³⁴⁵⁶⁷⁸⁹'
+
+
+def homkey(h):
+    return h.rstrip(SUPS).lstrip('-').lower()
+
+
 def app_entries(bs):
     E = []
-    for b in bs:
-        P = parse(b)
+    Ps = [parse(b) for b in bs]
+    grp = {}
+    for P in Ps:
+        grp.setdefault(homkey(P['hw']), []).append(P)
+    for b, P in zip(bs, Ps):
+        hs = grp[homkey(P['hw'])]
+        foot, sup = '', ''
+        if len(hs) > 1:   # homonyms: numbered, each card points to the others
+            k = hs.index(P)
+            sup = SUPS[k]
+            foot = '\n\u2066' + ', '.join('↗ ' + h['hw'] + SUPS[i] for i, h in enumerate(hs) if i != k)
         p0 = b['page'] - 1 if 'cont' in b['flags'] else b['page']
         p1 = b.get('page_to', b['page']) + (1 if 'cont-next' in b['flags'] else 0)
         tail = '\n\n\x0bp. %d' % p0 + ('–%d' % p1 if p1 != p0 else '') + '\x0c\x12' + scanref(b) + '\x13'
-        E.append([P['hw'], render(P, 'it') + tail, None,
-                  {'pair': ['It', 'Hy'], 'two': 1, 'de': render(P, 'hy') + tail, 'bo': render(P, 'bo') + tail}])
+        R = {m: render(P, m) for m in ('it', 'hy', 'bo')}
+        if sup:
+            R = {m: (P['hw'] + sup + v[len(P['hw']):] if v.startswith(P['hw']) else v) + foot for m, v in R.items()}
+        E.append([P['hw'], R['it'] + tail, None,
+                  {'pair': ['It', 'Hy'], 'two': 1, 'de': R['hy'] + tail, 'bo': R['bo'] + tail}])
     return E
 
 
@@ -664,8 +683,8 @@ def main():
     for b in bs:
         hw = b['hw']
         n = seen[hw] = seen.get(hw, 0) + 1
-        sid = hw.rstrip('²³') + ('_%d' % n if n > 1 or hw[-1] in '²³' else '')
-        S.append({'id': sid, 'hw': hw.rstrip('²³'), 'page': b['page'],
+        sid = hw.rstrip('¹²³⁴⁵⁶⁷⁸⁹') + ('_%d' % n if n > 1 or hw[-1] in '¹²³⁴⁵⁶⁷⁸⁹' else '')
+        S.append({'id': sid, 'hw': hw.rstrip('¹²³⁴⁵⁶⁷⁸⁹'), 'page': b['page'],
                   'scan': ['%s/q%04d.webp#xywh=%d,%d,%d,%d' % (SCAN, pg, x0, y0, x1 - x0, y1 - y0)
                            for pg, c, y0, y1, (x0, x1) in b['segs']],
                   **parse(b)})
