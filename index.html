@@ -1045,7 +1045,7 @@ async function loadUserDicts(){
   loadEdits();
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
-const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak'],BVER=251;const LAZY={lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak'],BVER=252;const LAZY={lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1406,7 +1406,7 @@ function formatDef0(raw,L,hw,noRoot){
 }
 const GLOSS={'b-srz':'ru','b-crum':'en','b-bar':'ru','b-bailly':'fr','b-lane':'en','b-psm':'en','b-graf':'de','b-brk':'la','b-ml':'en','b-kun':'fr de','b-che':'la','b-agwb':'de','b-cos':'fr','b-ccl':'en de fr','b-dil':'la','b-gez':'la','b-grc':'ru','b-hy':'en','b-heb':'en','b-hyf':'fr','b-dyach':'ru','b-ka':'ru','b-kac':'ru','b-tch':'ru fr','b-la':'ru','b-laen':'en','b-lafr':'fr','b-lade':'de','b-mis':'la','b-rai':'it','b-ciak':'it','b-syr':'la'};
 const LATDEF=new Set(['b-syr','b-brk','b-gez','b-dil','b-mis','b-che']);
-const plain=s=>String(s||'').replace(/[\uE07A\uE07B]/g,'').replace(/\x12[^\x13]*\x13/g,'').replace(/\s*\uE062[^\uE063]*\uE063/g,'').replace(/[\uE060\uE061]/g,'').replace(/\uE030([^\uE031]*)\uE031\uE032([^\uE033]*)\uE033\uE034([^\uE035]*)\uE035/g,(m,a,b,c)=>({en:a,fr:b,de:c})[document.body.dataset.tl]||a).replace(/\uE036([^\uE037]*)\uE037/g,(m,a)=>document.body.dataset.tk==='ru'?'':a).replace(/\uE038([^\uE039]*)\uE039/g,(m,a)=>document.body.dataset.tk==='ka'?'':a).replace(/\uE010[0-2]/g,'').replace(/[\x02-\x07\x0b\x0c\u2060\u2063\uE000-\uE013\uE040\uE041\uE051]/g,'').replace(/^[ \t]*—[ \t]*$\n?/gm,'');
+const plain=s=>String(s||'').replace(/[\uE07A\uE07B]/g,'').replace(/\x12[^\x13]*\x13/g,'').replace(/\s*\uE062[^\uE063]*\uE063/g,'').replace(/[\uE060\uE061]/g,'').replace(/\uE030([^\uE031]*)\uE031\uE032([^\uE033]*)\uE033\uE034([^\uE035]*)\uE035/g,(m,a,b,c)=>({en:a,fr:b,de:c})[document.body.dataset.tl]||a).replace(/\uE036([^\uE037]*)\uE037/g,(m,a)=>document.body.dataset.tk==='ru'?'':a).replace(/\uE038([^\uE039]*)\uE039/g,(m,a)=>document.body.dataset.tk==='ka'?'':a).replace(/\uE010[0-2]/g,'').replace(/\u2065(\d+)/g,'— $1 —').replace(/[\x02-\x07\x0b\x0c\u2060\u2063\u2064\uE000-\uE013\uE07C\uE07D\uE040\uE041\uE051]/g,'').replace(/^[ \t]*—[ \t]*$\n?/gm,'');
 
 /* ---------- UI rendering ---------- */
 function langsPresent(){const s=new Set();for(const d of dicts){if(d.lang==='mix')d.entries.forEach(e=>s.add(e[2]));else s.add(d.lang)}return Object.keys(LANGS).filter(k=>s.has(k))}

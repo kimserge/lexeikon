@@ -8516,18 +8516,14 @@
   ciak:page 12 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0012.webp#xywh=2679,2969,1149,854> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p2> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p1> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1> a ontolex:LexicalSense ;
   skos:definition "իբր ածանցական մասնիկ յաւելեալ 'ի վերջ նախադասեալ անուան, այնպէս փոխէ զնշանակութիւն նր̃"@xcl ;
-  ciak:printedText "իբր ածանցական մասնիկ յաւելեալ 'ի վերջ նախադասեալ անուան, այնպէս փոխէ զնշանակուի̃ նր̃" .
+  ciak:printedText "իբր ածանցական մասնիկ յաւելեալ 'ի վերջ նախադասեալ անուան, այնպէս փոխէ զնշանակուի̃ նր̃" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զոր օրինակ Գործ, գործած"@xcl ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p1> a ontolex:LexicalSense ;
-  ciak:phrase "զոր օրինակ Գործ, գործած"@xcl ;
-  skos:definition "Արկ, արկած ։ Շէն, շինած ։ Ողորմ, ողորմած"@xcl .
-
-<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p2> a ontolex:LexicalSense ;
   ciak:phrase "Ըստ նշանակութեն՝ բազմ̃ անգամ գոյական թողու զանունն, բայց երբեմն փոխէ եւ յածական, իբր անցեալ ընդունելութեան նշանակելով. զոր օրինակ Խափանած՝ նշանակէ խափանումն, եւ խափանեալ"@xcl ;
   skos:definition "Տես 'ի Նոր Քերականութեան"@xcl ;
   ciak:printedText "Տես 'ի Նոր Քերականուէ̃" .
@@ -10377,16 +10373,13 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "-ԱԿՆ"@xcl ] ;
   ciak:page 15 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0015.webp#xywh=2668,3719,1155,238> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1/p1> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1> a ontolex:LexicalSense ;
   skos:definition "մասնիկ ածանցական՝ որ ոչ այլայլէ զնշանակութիւն նախադասին"@xcl ;
-  ciak:printedText "մասնիկ ածանցական՝ որ ոչ այլայլէ զնշանակուի̃ նախադասին" .
-
-<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿՆ/s1/p1> a ontolex:LexicalSense ;
-  ciak:phrase "զոր օրինակ Դի, եւ դիակն"@xcl ;
-  skos:definition "Cadávere"@it .
+  ciak:printedText "մասնիկ ածանցական՝ որ ոչ այլայլէ զնշանակուի̃ նախադասին" ;
+  skos:definition "suffisso derivativo che non altera il significato della parola a cui si aggiunge (tr. Lê)"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զոր օրինակ Դի; եւ դիակն"@xcl ; ciak:translation "Cadávere"@it ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1> a ontolex:LexicalEntry ;
   rdfs:label "ԱԿՆ"@xcl ;

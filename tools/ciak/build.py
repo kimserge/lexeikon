@@ -51,7 +51,7 @@ def t_printed(t):
 
 def t_it(t):
     """Italian literal: Armenian «or» -> o, other marks as printed"""
-    return re.sub(PHR, lambda m: 'o' if pr(m.group(0)) in ('կմ̃', 'կամ') else pr(m.group(0)), t)
+    return re.sub(PHR, lambda m: 'o' if pr(m.group(0)) in ('կմ̃', 'կամ') else pr(m.group(0)), t).replace('\ue07c', '').replace('\ue07d', '')
 
 
 KEEP = {'ա̃', 'զր̃', 'կմ̃', 'կամ', 'ը̃', 'բզմ̃'}   # signs / technical abbreviations kept as printed in the app
@@ -215,6 +215,8 @@ def chunks(runs, hw):
         else:
             hy, i = v, i + (2 if it else 1)
         hy, it = hy.strip(' ։.'), it.rstrip('.').strip()
+        if hy.endswith('⁑'):   # 'Armenian ⁑ Italian': editorial translation where the author gives none
+            hy, it = hy[:-1].strip(' ։.'), '\ue07c' + it.strip(' ։.') + ' (tr. Lê)\ue07d'
         m0 = re.match(re.escape(hw) + r'\s*։\s*', hy)
         if out and m0:   # 'Headword ։ …' inside the article: a new sense of the same word
             out.append({'def': hy[m0.end():], 'it': it, 'ex': []})
@@ -223,7 +225,8 @@ def chunks(runs, hw):
         elif out and hy and is_example(hy, hw):
             out[-1]['ex'].append({'hy': hy, 'it': it})
         elif out and not hy:
-            out[-1]['it'] = (out[-1]['it'] + '; ' + it) if out[-1]['it'] else it
+            if it.strip(' ։.;'):
+                out[-1]['it'] = (out[-1]['it'] + '; ' + it) if out[-1]['it'] else it
         else:
             out.append({'def': hy, 'it': it, 'ex': []})
     return out
@@ -247,6 +250,10 @@ def green(t):
     t = '\ue002' + t + '\ue003'
     t = re.sub(r'(↗ [^\s,;()։.\ue002\ue003]+(?: [^\s,;()։.\ue002\ue003]+)*)', '\ue003\\1\ue002', t)
     return t.replace('\ue002\ue003', '')
+
+
+def ph_(k):
+    return ph(k)
 
 
 def parse(b):
@@ -307,6 +314,9 @@ def parse(b):
         ph = re.sub('(' + PHR + r') եւ (?=' + PHR + ')', r'\1 ', ph)
         g, ph = take_labels(ph) if colon else ([], ph)
         ph = re.sub(r'\s+', ' ', ph).strip(' ,')
+        if ph.startswith(ph_('զր̃')) and senses and not g:   # '— զր̃ …': an example (per esempio), not a locution
+            senses[-1]['ex'].append({'hy': ph, 'it': cs[0]['it']})
+            continue
         if ph.lower() == hw.lower():
             s = cs[0]
             s['gram'], s['phrases'] = g, []
@@ -594,7 +604,8 @@ def rdf(structs):
         if s['it']:
             t.append('  skos:definition ' + lit(t_it(s['it']), 'it') + ' ;')
             if t_printed(s['it']) != t_it(s['it']):
-                t.append('  ciak:printedText ' + lit(t_printed(s['it'])) + ' ;')
+                if '\ue07c' not in s['it']:
+                    t.append('  ciak:printedText ' + lit(t_printed(s['it'])) + ' ;')
         for c in s['coll']:
             t.append('  ciak:collocation ' + lit(t_hy(c), 'xcl') + ' ;')
         for x in s['ex']:
