@@ -307,7 +307,7 @@ def parse(b):
         ph = re.sub('(' + PHR + r') եւ (?=' + PHR + ')', r'\1 ', ph)
         g, ph = take_labels(ph) if colon else ([], ph)
         ph = re.sub(r'\s+', ' ', ph).strip(' ,')
-        if ph == hw:
+        if ph.lower() == hw.lower():
             s = cs[0]
             s['gram'], s['phrases'] = g, []
             s['more'] = cs[1:]
@@ -476,6 +476,7 @@ def render(P, mode):
         out.append(chip(P['gram']))
     S = [s for s in P['senses'] if s['def'] or s['it'] or s['ex'] or s.get('more')]
     many = len(S) > 1
+    loc = []
     n = 0
     for s in P['senses']:
         if s in S:
@@ -490,6 +491,7 @@ def render(P, mode):
         if s in S:
             for p in parts:
                 out += exs(p, True)
+        o0 = len(out)
         for ph in s['phrases']:
             t = one(ph['parts'][0], False)
             pre, us = ph['phrase'], []
@@ -518,6 +520,11 @@ def render(P, mode):
                 if line:
                     out.append('\u2063\u00a0\u00a0' + line)
                 out += ['\u2063\u00a0\u00a0' + x[1:] if x[0] == '\u2063' else x for x in exs(p, True)]
+        loc += out[o0:]
+        del out[o0:]
+    if loc:   # locutions: a block of their own after the senses
+        out.append('\u2065%d' % sum(1 for ph in P['senses'] for ph in ph['phrases']))
+        out += loc
     for k in P.get('enotes', []):
         out += note_lines(P['notes'][k])
     return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
