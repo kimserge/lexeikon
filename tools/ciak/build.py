@@ -468,7 +468,7 @@ GRAM_IT = {'ա.': 'adj', 'ած.': 'adj', 'գ.': 's', 'գոյ.': 's', 'մ.': 'adv
            'ձ.': 'medp', 'յ': 'medp', 'կ.': 'pass', 'կր.': 'pass', 'մջ.': 'interj', "մջ''": 'interj',
            'նխ.': 'prep', 'յք.': 'pl', 'յ.': 'gr', 'յն.': 'gr', 'ե.': 'ebr', 'եբ.': 'ebr', 'լտ.': 'lat',
            'տ.': 'turc', 'տճ.': 'turc', 'ռ.': 'volg', 'ռմկ.': 'volg', 'գառ.': 'prov', 'տաղաչ.': 'poet',
-           'փլս.': 'filos', 'քեր.': 'gramm', 'այլազգ.': 'forest', 'հ.': 'com', 'նշ.': 'signif'}   # label -> key of GABR in index.html
+           'փլս.': 'filos', 'քեր.': 'gramm', 'այլազգ.': 'forest', 'հ.': 'com', 'նշ.': 'signif', 'կմ̃': 'or', 'կամ': 'or'}   # label -> key of GABR in index.html
 
 
 def it_gram(t):
