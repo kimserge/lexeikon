@@ -482,6 +482,9 @@ def render(P, mode):
     def one(s, alone):
         hy = labels(s['def'])
         it = s['it']
+        if s['coll'] and s['coll'][0].startswith('»') and it and mode != 'hy':   # the Italian translates the usage
+            us = '~ ' + g(labels(', '.join(c.lstrip('» ') for c in s['coll'])))
+            it = us + ' ‘' + it + '’'
         if mode == 'hy':
             return g(hy) or (it if alone else '')
         if mode == 'it' and not alone and P['hw'].startswith('-') and hy and it:
@@ -505,8 +508,8 @@ def render(P, mode):
 
     def exs(s, coll=False):
         out = []
-        if coll and s['coll']:   # '— …' usages after the definition: examples without translation
-            out += uline(_usages(s['coll']))
+        if coll and s['coll'] and not (s['coll'][0].startswith('»') and s['it'] and mode != 'hy'):   # '— …' usages after the definition: examples without translation
+            out += uline(_usages([c.lstrip('» ') for c in s['coll']]))
         for x in s['ex']:
             hy, us = x['hy'], []
             m = re.search(r'\s*։\s*—\s*', hy)
@@ -566,7 +569,8 @@ def render(P, mode):
         for ph in s['phrases']:
             t = one(ph['parts'][0], False)
             pre, us = ph['phrase'], []
-            base[0] = '\ue07e' + phbase(pre) + '\ue07f'
+            pb = phbase(pre)
+            base[0] = '' if re.fullmatch(r'(?:Եւ\s+)?\S{1,5}\.?', t_app(pb)) else '\ue07e' + pb + '\ue07f'
             m = re.search(r'\s*։\s*—\s*', pre)
             if m:   # '… ։ — a, b' inside the phrase: usages on their own lines
                 pre, us = pre[:m.start()], _usages([pre[m.end():]])
