@@ -218,6 +218,8 @@ def chunks(runs, hw):
         m0 = re.match(re.escape(hw) + r'\s*։\s*', hy)
         if out and m0:   # 'Headword ։ …' inside the article: a new sense of the same word
             out.append({'def': hy[m0.end():], 'it': it, 'ex': []})
+        elif out and hy.startswith('»'):   # explicit example mark in the source
+            out[-1]['ex'].append({'hy': hy[1:].strip(), 'it': it})
         elif out and hy and is_example(hy, hw):
             out[-1]['ex'].append({'hy': hy, 'it': it})
         elif out and not hy:
@@ -252,7 +254,13 @@ def parse(b):
     A line '— Headword [labels] ։ …' (the bare headword) opens a new numbered sense; any other '— phrase' line
     is a phrase/idiom under the current sense."""
     hw = b['hw'].rstrip('²³')
-    L = b['lines']
+    L, notes = [], []
+    for ln in b['lines']:   # '⁂ …': editorial/grammatical note of the author, not a sense or example
+        ln, _, nt = ln.partition('⁂')
+        if nt.strip():
+            notes.append(nt.strip(' ։.'))
+        if ln.strip():
+            L.append(ln.rstrip())
     runs = split_line(L[0])
     head = hw
     if runs and runs[0][0] == 'hy' and not L[0].startswith('…'):
@@ -303,7 +311,7 @@ def parse(b):
             if not senses:
                 senses.append({'def': '', 'it': '', 'ex': [], 'coll': [], 'gram': [], 'phrases': []})
             senses[-1]['phrases'].append({'phrase': ph, 'gram': g, 'parts': cs})
-    return {'hw': hw, 'head': hd, 'gram': gram, 'senses': senses}
+    return {'hw': hw, 'head': hd, 'gram': gram, 'senses': senses, 'notes': notes}
 
 
 def chip(g):
@@ -456,6 +464,7 @@ def render(P, mode):
                 if line:
                     out.append('\u2063\u00a0\u00a0' + line)
                 out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(p, True)]
+    out += ['\u2064' + labels(n) for n in P.get('notes', [])]
     return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
 
 
@@ -548,6 +557,8 @@ def rdf(structs):
                     S.append((iri('e', e['id'], 's%d' % (i + 1), 'p%d' % (j + 1) + ('_%d' % (k + 1) if k else '')), p, ph['phrase'], ph['gram']))
         for ms, *_ in S:
             t.append('  ontolex:sense ' + ms + ' ;')
+        for n in e.get('notes', []):
+            t.append('  skos:note ' + lit(t_hy(n), 'xcl') + ' ;')
         t[-1] = t[-1][:-2] + ' .'
         out.append('\n'.join(t))
         for x in S:

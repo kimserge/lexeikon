@@ -11408,17 +11408,13 @@
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0017.webp#xywh=1497,5414,1157,137> ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0017.webp#xywh=2670,277,1138,399> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակնկալեմ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակնկալեմ/s2> .
+  skos:note "Այլ ժամանակք եւ եղանակք բային՝ վարին ընդ բային Ակն ունիմ. ակն կալայ, եւն"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակնկալեմ/s1> a ontolex:LexicalSense ;
   skos:definition "սպասել յուսով, կալ մնալ երկայնմտութեամբ"@xcl ;
   ciak:printedText "սպասել յուսով, կալ մնալ երկայնմտութբ̃" ;
-  skos:definition "Aspettare, atténdere, sperare"@it .
-
-<https://kimserge.github.io/lexeikon/lod/ciak/e/Ակնկալեմ/s2> a ontolex:LexicalSense ;
-  skos:definition "ակնկալեսցէ"@xcl ;
-  skos:definition "si aspetterà"@it ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Այլ ժմ̃կք եւ եղանակք բային՝ վարին ըստ բային Ակն ունիմ. ակն կալայ, եւն"@xcl ] .
+  skos:definition "Aspettare, atténdere, sperare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ակնկալեսցի էր(?)"@xcl ; ciak:translation "si aspetterà"@it ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ակնկալի> a ontolex:LexicalEntry ;
   rdfs:label "Ակնկալի"@xcl ;
