@@ -534,7 +534,8 @@ def render(P, mode):
                     out.append('\u2063\u2062‘' + gl + '’')
             else:
                 out.append('\u2063' + labels(ex) + (' ‘' + gl + '’' if gl else ''))
-            b0, base[0] = base[0], '\ue07e' + phbase(ex) + '\ue07f'
+            pb = phbase(ex)
+            b0, base[0] = base[0], ('' if re.fullmatch(r'(?:Եւ\s+)?\S{1,5}\.?', re.sub(r'[\ue07a\ue07b]', '', t_app(pb))) else '\ue07e' + pb + '\ue07f')
             out += uline(us, '\u00a0\u00a0')
             base[0] = b0
             for k in x.get('notes', []):
