@@ -333,7 +333,7 @@ def render(P, mode):
     def exs(s, coll=False):
         out = []
         if coll and s['coll']:   # '— …' usages after the definition: examples without translation
-            out.append('\u2063' + g(labels(', '.join(s['coll']))))
+            out.append('\u2063~ ' + g(labels(', '.join(s['coll']))))
         for x in s['ex']:
             if mode == 'hy':
                 out.append('\u2063' + g(labels(x['hy'])))
