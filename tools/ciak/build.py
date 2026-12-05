@@ -316,7 +316,7 @@ def render(P, mode):
     g = green if mode in ('hy', 'bo') else (lambda x: x)
 
     def one(s, alone):
-        hy = labels(s['def'] + (' ։ — ' + ', '.join(s['coll']) if s['coll'] else ''))
+        hy = labels(s['def'] if alone else s['def'] + (' ։ — ' + ', '.join(s['coll']) if s['coll'] else ''))
         it = s['it']
         if mode == 'hy':
             return g(hy) or (it if alone else '')
@@ -330,8 +330,10 @@ def render(P, mode):
             return it + ' / ' + g(hy)
         return it or g(hy)
 
-    def exs(s):
+    def exs(s, coll=False):
         out = []
+        if coll and s['coll']:   # '— …' usages after the definition: examples without translation
+            out.append('\u2063' + g(labels(', '.join(s['coll']))))
         for x in s['ex']:
             if mode == 'hy':
                 out.append('\u2063' + g(labels(x['hy'])))
@@ -354,7 +356,7 @@ def render(P, mode):
                 t = chip(s['gram']) + ' ' + t
             out.append(('%d) ' % n if many else '') + t)
             for p in parts:
-                out += exs(p)
+                out += exs(p, True)
         for ph in s['phrases']:
             t = one(ph['parts'][0], False)
             pre = ph['phrase'] + (' ' + chip(ph['gram']) if ph['gram'] else '')
