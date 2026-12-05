@@ -1119,7 +1119,8 @@
   skos:note "'ի համառօտ գրչութիւնս եւս սովորութիւն կրճատել զերկու տեղունն, գրելով (·) որ եւ սիւն կոչի, եւ 'ի մէջ բառից առաւել գտանի այսպէս. անապ·կն(?), անօր·ս(?)"@xcl, "Nella scrittura abbreviata si usa anche troncare la parola scrivendo (·), che si chiama pure սիւն; si trova soprattutto in mezzo alle parole."@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա/s1> a ontolex:LexicalSense ;
-  skos:definition "Առաջին 'ի հայկական նշանագիրս եւ 'ի ձայնաւոր տառս. որ հեգիւ արտասանի այբ."@xcl .
+  skos:definition "Առաջին 'ի հայկական նշանագիրս եւ 'ի ձայնաւոր տառս. որ հեգիւ արտասանի այբ"@xcl ;
+  skos:definition "prima lettera dell'alfabeto armeno e prima delle vocali; si pronuncia ayb (tr. Lê)"@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա՛> a ontolex:LexicalEntry ;
   rdfs:label "Ա՛"@xcl ;
@@ -1184,14 +1185,19 @@
   ciak:page 1 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0001.webp#xywh=1491,3006,1159,224> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԲԱՍ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԲԱՍ/s2> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԲԱՍ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԲԱՍ/s3> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԲԱՍ/s1> a ontolex:LexicalSense ;
   skos:definition "հայր"@xcl ;
   skos:definition "Padre"@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԲԱՍ/s2> a ontolex:LexicalSense ;
-  skos:definition "Ասի եւ զմիանձանց ։ տես Աբբայ"@xcl .
+  skos:definition "Ասի եւ զմիանձանց"@xcl ;
+  skos:definition "si dice anche dei monaci (tr. Lê)"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԲԱՍ/s3> a ontolex:LexicalSense ;
+  skos:definition "տես Աբբայ"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԲԱՐԲԻ> a ontolex:LexicalEntry ;
   rdfs:label "ԱԲԱՐԲԻ"@xcl ;
@@ -1494,9 +1500,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ագահանամ/s1> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ագահանամ/s1> a ontolex:LexicalSense ;
-  skos:definition "յաւելորդս ցանկալ ընչից եւ այլոց իրաց ։ Տես 'ի Ագահեմ"@xcl ;
-  ciak:collocation "յուտելն եւ յըմպելն"@xcl ;
-  ciak:collocation "'ի պաճարս հօտից(?)"@xcl .
+  skos:definition "յաւելորդս ցանկալ ընչից եւ այլոց իրաց"@xcl ;
+  skos:definition "desiderare oltre misura beni e altre cose; essere avido (tr. Lê)"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յուտելն եւ յըմպելն, 'ի պաճարս հօտից(?) ։ Տես 'ի Ագահեմ"@xcl ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ագահեմ> a ontolex:LexicalEntry ;
   rdfs:label "Ագահեմ"@xcl ;
@@ -2281,14 +2287,11 @@
   ciak:page 2 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0002.webp#xywh=2686,4717,1127,230> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԴԵՆ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԴԵՆ/s2> .
+  skos:note "Ադին դրախտ ։ նոյն է"@xcl, "Ադին դրախտ: lo stesso."@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԴԵՆ/s1> a ontolex:LexicalSense ;
   skos:definition "դրախտն Ադամայ"@xcl ;
   skos:definition "Il paradiso terrestre, Eden"@it .
-
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԴԵՆ/s2> a ontolex:LexicalSense ;
-  skos:definition "Ադին դրախտ ։ նոյն է"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ադենաբուխ> a ontolex:LexicalEntry ;
   rdfs:label "Ադենաբուխ"@xcl ;
@@ -5703,11 +5706,12 @@
   ciak:headLine "ԱԹԻԹ  ԱՅԹԻԹ"@xcl ;
   ciak:page 8 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0008.webp#xywh=282,3288,1210,305> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԹԻԹ/s1> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԹԻԹ/s1> ;
+  skos:note "Վարի կից ընդ Ակճիռ(?) բառին. տես անդ"@xcl, "Si usa insieme con la parola Ակճիռ(?); vedi lì."@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԹԻԹ/s1> a ontolex:LexicalSense ;
-  skos:definition "Թուի նշանակել՝ պատրաստական, կազմ ։ ռ. հատիր ։ Վարի կից ընդ Ակճիռ(?) բառին. տես անդ"@xcl ;
-  ciak:printedText "Թուի նշանակել՝ պատրաստական, կազմ ։ ռ. հատիր ։ Վարի կից ը̃ Ակճիռ(?) բառին. տես անդ" .
+  skos:definition "Թուի նշանակել՝ պատրաստական, կազմ ։ ռ. հատիր"@xcl ;
+  skos:definition "sembra significare: pronto, preparato (tr. Lê)"@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԹԽԱՐ> a ontolex:LexicalEntry ;
   rdfs:label "ԱԹԽԱՐ"@xcl ;
@@ -7303,7 +7307,8 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ախորժաճաշակ/s1> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ախորժաճաշակ/s1> a ontolex:LexicalSense ;
-  skos:definition "քաղցր 'ի ճաշակել ։ Նոյն է"@xcl .
+  skos:definition "քաղցր 'ի ճաշակել"@xcl ;
+  skos:definition "dolce al gusto, saporito (tr. Lê)"@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ախորժամ> a ontolex:LexicalEntry ;
   rdfs:label "Ախորժամ"@xcl ;
@@ -8546,17 +8551,11 @@
   ciak:page 12 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0012.webp#xywh=2679,2969,1149,854> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p1> .
+  skos:note "իբր ածանցական մասնիկ յաւելեալ 'ի վերջ նախադասեալ անուան, այնպէս փոխէ զնշանակութիւն նր̃"@xcl, "Suffisso derivativo: aggiunto alla fine del nome che precede, ne modifica così il significato."@it ;
+  skos:note "Ըստ նշանակութեն՝ բազմաց / բազում անգամ գոյական թողու զանունն, բայց երբեմն փոխէ եւ յածական, իբր անցեալ ընդունելութեան նշանակելով. զոր օրինակ Խափանած՝ նշանակէ խափանումն, եւ խափանեալ ։ Տես 'ի Նոր Քերականութեան"@xcl, "Quanto al significato, spesso lascia il nome sostantivo, ma talvolta lo muta in aggettivo, con valore di participio passato: p. es. խափանած significa sia խափանումն ‘impedimento’ sia խափանեալ ‘impedito’. Vedi la Nuova Grammatica."@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1> a ontolex:LexicalSense ;
-  skos:definition "իբր ածանցական մասնիկ յաւելեալ 'ի վերջ նախադասեալ անուան, այնպէս փոխէ զնշանակութիւն նր̃"@xcl ;
-  ciak:printedText "իբր ածանցական մասնիկ յաւելեալ 'ի վերջ նախադասեալ անուան, այնպէս փոխէ զնշանակուի̃ նր̃" ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զոր օրինակ Գործ, գործած"@xcl ] .
-
-<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԾ/s1/p1> a ontolex:LexicalSense ;
-  ciak:phrase "Ըստ նշանակութեն՝ բազմ̃ անգամ գոյական թողու զանունն, բայց երբեմն փոխէ եւ յածական, իբր անցեալ ընդունելութեան նշանակելով. զոր օրինակ Խափանած՝ նշանակէ խափանումն, եւ խափանեալ"@xcl ;
-  skos:definition "Տես 'ի Նոր Քերականութեան"@xcl ;
-  ciak:printedText "Տես 'ի Նոր Քերականուէ̃" .
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զոր օրինակ Գործ, գործած. Արկ, արկած. Շէն, շինած. Ողորմ, ողորմած"@xcl ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԾ_1> a ontolex:LexicalEntry ;
   rdfs:label "ԱԾ"@xcl ;
@@ -9434,17 +9433,14 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "-ԱԿ"@xcl ] ;
   ciak:page 14 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0014.webp#xywh=1506,268,1159,855> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p1_2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p2_2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p3> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p4> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p5> .
-
-<https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1> a ontolex:LexicalSense ;
-  skos:definition "մասնիկ ածանցական"@xcl .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p5> ;
+  skos:note "մասնիկ ածանցական"@xcl, "Suffisso derivativo."@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/-ԱԿ/s1/p1> a ontolex:LexicalSense ;
   ciak:phrase "իբր Գործողական"@xcl ;
@@ -9763,9 +9759,9 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ականակուռ/s1> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ականակուռ/s1> a ontolex:LexicalSense ;
-  skos:definition "ակամբք կռեալ՝ զարդարեալ ։ Տ. Ականակապ"@xcl ;
-  ciak:collocation "կամար"@xcl ;
-  ciak:collocation "պաղպաջունք"@xcl .
+  skos:definition "ակամբք կռեալ՝ զարդարեալ"@xcl ;
+  skos:definition "incastonato, ornato di gemme (tr. Lê)"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— կամար, պաղպաջունք ։ Տ. Ականակապ"@xcl ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ականահանդէս> a ontolex:LexicalEntry ;
   rdfs:label "Ականահանդէս"@xcl ;
@@ -19947,7 +19943,8 @@
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s3> a ontolex:LexicalSense ;
   ciak:grammar "Գոյական"@hy ;
   skos:definition "յաւելեալն յիմեքէ, յաւելեալ մասն, մնացորդ, մնացեալն, այլ, այլք"@xcl ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "(այսինքն զաւելորդն թողուցուք յամանս. աւելորդ աւարին. աւելորդն Գաղաադու(?). աւելորդք ժողովրդեանն. աւելորդքն զտեղի(?) առին(?). աւելորդքն յաղդ եւ 'ի բազմութիւն աճեցեալ. այսինքն մնացեալ որդիքն ։)"@xcl ; ciak:translation "Restante, resíduo, avanzato, l'avanzo, il resto, che è di più degli altri"@it ] .
+  skos:definition "Restante, resíduo, avanzato, l'avanzo, il resto, che è di più degli altri"@it ;
+  ciak:collocation "զաւելորդն թողուցուք յամանս. աւելորդ աւարին. աւելորդն Գաղաադու(?). աւելորդք ժողովրդեանն. աւելորդքն զտեղի(?) առին(?). աւելորդքն յաղդ եւ 'ի բազմութիւն աճեցեալ (այսինքն մնացեալ որդիքն)"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ/s4> a ontolex:LexicalSense ;
   skos:definition "առաւելագանց, անչափ, յոյժ"@xcl ;
