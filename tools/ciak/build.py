@@ -385,11 +385,18 @@ def render(P, mode):
             if m and x['it']:   # 'phrase ։ Armenian explanation' + Italian translation of it
                 ex, ds = hy[:m.start()], hy[m.end():]
             if mode == 'hy':
-                out.append('\u2063' + labels(ex) + (' ‘' + g(labels(ds)) + '’' if ds else ''))
+                gl = g(labels(ds)) if ds else ''
             elif mode == 'bo' and ds:
-                out.append('\u2063' + labels(ex) + ' ‘' + x['it'] + ' / ' + g(labels(ds)) + '’')
+                gl = x['it'] + ' / ' + g(labels(ds))
             else:
-                out.append('\u2063' + labels(ex) + (' ‘' + x['it'] + '’' if x['it'] else ''))
+                gl = x['it']
+            vs = [v.strip() for v in ex.split('¦')]
+            if len(vs) > 1:   # variants sharing one translation: a bracketed group, translation on its own line
+                out += ['\u2063\u2062' + labels(v) for v in vs]
+                if gl:
+                    out.append('\u2063\u2062‘' + gl + '’')
+            else:
+                out.append('\u2063' + labels(ex) + (' ‘' + gl + '’' if gl else ''))
             for u in us:
                 k = KMRE.match(u)
                 out.append('\u2063\u00a0\u00a0' + (k.group(1) or '') + '~ ' + g(labels(k.group(2))))
@@ -495,7 +502,7 @@ def rdf(structs):
         for c in s['coll']:
             t.append('  ciak:collocation ' + lit(t_hy(c), 'xcl') + ' ;')
         for x in s['ex']:
-            parts = ['rdf:value ' + lit(t_hy(x['hy']), 'xcl')]
+            parts = ['rdf:value ' + lit(t_hy(x['hy']).replace(' ¦ ', '; '), 'xcl')]
             if x['it']:
                 parts.append('ciak:translation ' + lit(t_it(x['it']), 'it'))
                 if t_printed(x['it']) != t_it(x['it']):
