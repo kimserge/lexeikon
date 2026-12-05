@@ -311,6 +311,7 @@ def _chip_old(g):
     return ' '.join('\x02%s\x03' % x for x in g)
 
 
+AREX = re.compile(r'\.?\s*\((?=' + re.escape(ph('ա̃')) + ')')
 KMRE = re.compile('((?:' + '|'.join(re.escape(ph(k)) for k in ('կմ̃', 'կամ') if k in ABBR) + r')\s+)?(.*)', re.S)
 
 
@@ -381,9 +382,11 @@ def render(P, mode):
             if m:   # '… ։ — a, b' inside the example: usages on their own lines
                 hy, us = hy[:m.start()], _usages([hy[m.end():]])
             ex, ds = hy, ''
-            m = re.search(r'\s*։\s*', hy)
-            if m and x['it']:   # 'phrase ։ Armenian explanation' + Italian translation of it
+            ms = [k for k in (re.search(r'\s*։\s*', hy), AREX.search(hy)) if k]
+            m = min(ms, key=lambda k: k.start()) if ms else None
+            if m and x['it']:   # 'phrase ։ Armenian explanation' / 'phrase. (ա̃ explanation ։)' + Italian translation
                 ex, ds = hy[:m.start()], hy[m.end():]
+                ds = re.sub(r'\s*։?\s*\)\s*', ' ։ ', ds).strip(' ։')
             if mode == 'hy':
                 gl = g(labels(ds)) if ds else ''
             elif mode == 'bo' and ds:
