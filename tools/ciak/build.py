@@ -257,8 +257,9 @@ def parse(b):
     L, notes = [], []
     for ln in b['lines']:   # '⁂ …': editorial/grammatical note of the author, not a sense or example
         ln, _, nt = ln.partition('⁂')
-        if nt.strip():
-            notes.append(nt.strip(' ։.'))
+        if nt.strip():   # '⁂ Armenian ⁑ Italian (editorial translation)'
+            h, _, i = nt.partition('⁑')
+            notes.append({'hy': h.strip(' ։.'), 'it': i.strip()})
         if ln.strip():
             L.append(ln.rstrip())
     runs = split_line(L[0])
@@ -464,7 +465,14 @@ def render(P, mode):
                 if line:
                     out.append('\u2063\u00a0\u00a0' + line)
                 out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(p, True)]
-    out += ['\u2064' + labels(n) for n in P.get('notes', [])]
+    for n in P.get('notes', []):
+        hy, it = labels(n['hy']), n['it']
+        if mode == 'hy' or not it:
+            out.append('\u2064' + g(hy))
+        elif mode == 'bo':
+            out.append('\u2064' + it + ' / ' + g(hy))
+        else:
+            out.append('\u2064' + it)
     return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
 
 
@@ -558,7 +566,7 @@ def rdf(structs):
         for ms, *_ in S:
             t.append('  ontolex:sense ' + ms + ' ;')
         for n in e.get('notes', []):
-            t.append('  skos:note ' + lit(t_hy(n), 'xcl') + ' ;')
+            t.append('  skos:note ' + lit(t_hy(n['hy']), 'xcl') + (', ' + lit(n['it'], 'it') if n['it'] else '') + ' ;')
         t[-1] = t[-1][:-2] + ' .'
         out.append('\n'.join(t))
         for x in S:
