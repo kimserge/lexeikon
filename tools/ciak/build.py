@@ -255,13 +255,17 @@ def parse(b):
     is a phrase/idiom under the current sense."""
     hw = b['hw'].rstrip('²³')
     L, notes = [], []
-    for ln in b['lines']:   # '⁂ …': editorial/grammatical note of the author, not a sense or example
-        ln, _, nt = ln.partition('⁂')
-        if nt.strip():   # '⁂ Armenian ⁑ Italian (editorial translation)'
-            h, _, i = nt.partition('⁑')
-            notes.append({'hy': h.strip(' ։.'), 'it': i.strip()})
-        if ln.strip():
-            L.append(ln.rstrip())
+
+    def note(m):   # '⁂ Armenian ⁑ Italian (editorial translation) [⁂]': grammatical note of the author
+        h, _, i = m.group(1).partition('⁑')
+        notes.append({'hy': h.strip(' ։.'), 'it': i.strip()})
+        return ' \ue0f1%d\ue0f2 ' % (len(notes) - 1)
+    for ln in b['lines']:
+        ln = re.sub(r'⁂([^⁂]*)(?:⁂|$)', note, ln).rstrip()
+        if re.fullmatch(r'[—\s]*(\ue0f1\d+\ue0f2\s*)+', ln) and L:   # a line holding only a note
+            L[-1] += ' ' + ln.strip(' —')
+        elif ln.strip():
+            L.append(ln)
     runs = split_line(L[0])
     head = hw
     if runs and runs[0][0] == 'hy' and not L[0].startswith('…'):
@@ -312,7 +316,31 @@ def parse(b):
             if not senses:
                 senses.append({'def': '', 'it': '', 'ex': [], 'coll': [], 'gram': [], 'phrases': []})
             senses[-1]['phrases'].append({'phrase': ph, 'gram': g, 'parts': cs})
-    return {'hw': hw, 'head': hd, 'gram': gram, 'senses': senses, 'notes': notes}
+    tok = re.compile(r'\s*\ue0f1(\d+)\ue0f2\s*')
+
+    def strip(o, acc):
+        if isinstance(o, str):
+            acc += [int(k) for k in tok.findall(o)]
+            return tok.sub(' ', o).strip() if tok.search(o) else o
+        if isinstance(o, list):
+            return [strip(x, acc) for x in o]
+        if isinstance(o, dict):
+            return {k: strip(v, acc) for k, v in o.items()}
+        return o
+    used = []
+    for i, x in enumerate(senses):
+        acc = []
+        senses[i] = strip(x, acc)
+        senses[i]['notes'] = acc
+        used += acc
+    for i in range(len(senses) - 1, 0, -1):   # a chunk holding only a note belongs to the sense before it
+        x = senses[i]
+        if not (x['def'] or x['it'] or x['ex'] or x['phrases'] or x.get('more')):
+            senses[i - 1]['notes'] += x['notes']
+            del senses[i]
+    hd = strip(hd, [])
+    return {'hw': hw, 'head': hd, 'gram': gram, 'senses': senses, 'notes': notes,
+            'enotes': [k for k in range(len(notes)) if k not in used]}
 
 
 def chip(g):
@@ -367,6 +395,7 @@ def render(P, mode):
     """mode: it (default, black) | hy (Armenian only, green) | bo (Italian, then Armenian in green)"""
     g = green if mode in ('hy', 'bo') else (lambda x: x)
 
+    note_lines = lambda n: _note_lines(n, mode, g)
     st = P['hw'].lstrip('-').lower()
     st = st[:max(3, len(st) - 2)]
 
@@ -465,7 +494,16 @@ def render(P, mode):
                 if line:
                     out.append('\u2063\u00a0\u00a0' + line)
                 out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(p, True)]
-    for n in P.get('notes', []):
+        for k in s.get('notes', []):
+            out += note_lines(P['notes'][k])
+    for k in P.get('enotes', []):
+        out += note_lines(P['notes'][k])
+    return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
+
+
+def _note_lines(n, mode, g):
+    if True:
+        out = []
         hy, it = labels(n['hy']), n['it']
         if mode == 'hy' or not it:
             out.append('\u2064' + g(hy))
@@ -473,7 +511,7 @@ def render(P, mode):
             out.append('\u2064\ue07c' + it + '\ue07d / ' + g(hy))
         else:
             out.append('\u2064\ue07c' + it + '\ue07d')
-    return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
+        return out
 
 
 def app_entries(bs):
