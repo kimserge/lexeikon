@@ -315,21 +315,28 @@ KMRE = re.compile('((?:' + '|'.join(re.escape(ph(k)) for k in ('կմ̃', 'կամ
 
 
 def _usages(coll):
-    """split '— a, կմ̃ b. c' into single usages (outside brackets)"""
+    """split '— a, կմ̃ b. c' into single usages (outside brackets);
+    a plain enumeration of single words ('ջուր, կերակուր, տեղի') stays on one line"""
     out = []
-    for c in coll:
-        d, cur = 0, ''
+    for k, c in enumerate(coll):
+        d, cur, sep, parts = 0, '', (',' if k else None), []
         for i, ch in enumerate(c):
-            d += ch in '(' ; d -= ch in ')'
+            d += ch in '('; d -= ch in ')'
             if d == 0 and ch in ',.;' and c[i + 1:i + 2] == ' ':
                 if cur.strip():
-                    out.append(cur.strip())
-                cur = ''
+                    parts.append((cur.strip(), sep))
+                cur, sep = '', ch
                 continue
             cur += ch
         if cur.strip():
-            out.append(cur.strip())
-    return out
+            parts.append((cur.strip(), sep))
+        word = lambda t: ' ' not in t and not KMRE.match(t).group(1)
+        for t, sp in parts:
+            if out and sp == ',' and word(t) and all(word(x) for x in out[-1][1]):
+                out[-1][1].append(t)
+            else:
+                out.append((sp, [t]))
+    return [', '.join(x) for _, x in out]
 
 
 def render(P, mode):
