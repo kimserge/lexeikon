@@ -380,10 +380,16 @@ def render(P, mode):
             m = re.search(r'\s*։\s*—\s*', hy)
             if m:   # '… ։ — a, b' inside the example: usages on their own lines
                 hy, us = hy[:m.start()], _usages([hy[m.end():]])
+            ex, ds = hy, ''
+            m = re.search(r'\s*։\s*', hy)
+            if m and x['it']:   # 'phrase ։ Armenian explanation' + Italian translation of it
+                ex, ds = hy[:m.start()], hy[m.end():]
             if mode == 'hy':
-                out.append('\u2063' + g(labels(hy)))
+                out.append('\u2063' + labels(ex) + (' ‘' + g(labels(ds)) + '’' if ds else ''))
+            elif mode == 'bo' and ds:
+                out.append('\u2063' + labels(ex) + ' ‘' + x['it'] + ' / ' + g(labels(ds)) + '’')
             else:
-                out.append('\u2063' + labels(hy) + (' ‘' + x['it'] + '’' if x['it'] else ''))
+                out.append('\u2063' + labels(ex) + (' ‘' + x['it'] + '’' if x['it'] else ''))
             for u in us:
                 k = KMRE.match(u)
                 out.append('\u2063\u00a0\u00a0' + (k.group(1) or '') + '~ ' + g(labels(k.group(2))))
