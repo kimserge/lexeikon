@@ -233,14 +233,34 @@ def chunks(runs, hw):
 
 
 def split_def(d):
-    """'definition ։ — collocations' -> (definition, [collocations])"""
+    """'definition ։ — collocations [։ more definition ։ — more collocations]' -> (definition, [collocations])"""
     x, dash, c = d.partition('—')
-    return x.strip(' ։.'), [y.strip(' ։.') for y in c.split(',') if y.strip(' ։.')] if dash else []
+    if not dash:
+        return x.strip(' ։.'), []
+    x, co = [x.strip(' ։.')], []
+    for k, seg in enumerate(re.split(r'\s*։\s*', c)):
+        seg = seg.strip(' .')
+        if not seg:
+            continue
+        if k == 0 or seg.startswith('—'):
+            co += [y.strip(' ։.—') for y in seg.lstrip('— ').split(',') if y.strip(' ։.—')]
+        else:   # text after the usages that is not a usage: it belongs to the definition
+            x.append(seg)
+    return ' ։ '.join(y for y in x if y), co
+
+
+TESW = r"[\u0531-\u0556][\u0561-\u0587\u0531-\u0556]*(?:\s+(?:բային|ամիս|անուն))?"
+
+
+def _tes(m):
+    words = re.sub(r"(?<![↗\w])(" + TESW + ")", r"↗ \1", m.group(2))
+    return m.group(1) + words
 
 
 def labels(t):
-    """Տ. (Տես, vedi) X -> Տ. ↗ X : clickable cross-reference"""
-    return re.sub(PHR + r'\s*(?!↗)', lambda m: (m.group(0).rstrip() + ' ↗ ') if pr(m.group(0)[0]) == 'Տ.' else m.group(0), t).replace('  ', ' ')
+    """Տ. (Տես, vedi) X -> Տ. ↗ X; printed 'տես [եւ|'ի|ստորեւ|ըստ բային] X, Y կամ Z' -> links too"""
+    t = re.sub(PHR + r'\s*(?!↗)', lambda m: (m.group(0).rstrip() + ' ↗ ') if pr(m.group(0)[0]) == 'Տ.' else m.group(0), t).replace('  ', ' ')
+    return re.sub(r"(\b[Տտ]ես(?:\s+(?:եւ|'ի|ստորեւ|'ի\s+բառն|" + '|'.join(re.escape(ph(k)) for k in ('ը̃',) if k in ABBR) + r"(?:\s+\S+)?))?\s+)((?:" + TESW + r")(?:\s*(?:,|եւ|կամ|" + '|'.join(re.escape(ph(k)) for k in ('կմ̃',) if k in ABBR) + r")\s*(?:" + TESW + r"))*)", _tes, t)
 
 
 def green(t):
@@ -433,8 +453,13 @@ PLACE = r"(?:առ\s+)?(?:'ի\s+)?(?:" + '|'.join(re.escape(ph(k)) + r'\s*' for k
 def phbase(p):
     """the locution itself without its alternatives and argument placeholders ('Ակն ածել յումեքէ, կմ̃ իմիք' -> 'Ակն ածել')"""
     p = re.split(r'\s*[,.։¦]\s*', p.replace('\u00a0', ' '))[0]
+    p = re.sub(r'^—\s*', '~ ', p)
     p = re.sub(r'(?:\s+' + PLACE + r')+\s*$', '', p)
     return re.sub(r'^' + PLACE + r'\s+', '', p).strip()
+
+
+KM = '|'.join(re.escape(ph(k)) for k in ('կմ̃', 'կամ') if k in ABBR)
+XRE = re.compile(r"^\*?\s*(?:[Տտ]ես\b|" + re.escape(ph('Տ.')) + ')')
 
 
 def render(P, mode):
@@ -467,12 +492,19 @@ def render(P, mode):
             return it + ' / ' + g(hy)
         return it or g(hy)
 
+    def uline(items, ind=''):   # usages without translation: one compact line, the head (~ or the locution) once
+        if not items:
+            return []
+        parts = []
+        for i, u in enumerate(items):
+            m = KMRE.match(u)
+            parts.append((m.group(1) or '') + (til(m.group(2)) if i == 0 else '') + g(labels(m.group(2))))
+        return ['\u2063' + ind + '\u2061' + ' · '.join(parts)]
+
     def exs(s, coll=False):
         out = []
         if coll and s['coll']:   # '— …' usages after the definition: examples without translation
-            for it_ in _usages(s['coll']):
-                m = KMRE.match(it_)
-                out.append('\u2063' + (m.group(1) or '') + til(m.group(2)) + g(labels(m.group(2))))
+            out += uline(_usages(s['coll']))
         for x in s['ex']:
             hy, us = x['hy'], []
             m = re.search(r'\s*։\s*—\s*', hy)
@@ -498,9 +530,7 @@ def render(P, mode):
             else:
                 out.append('\u2063' + labels(ex) + (' ‘' + gl + '’' if gl else ''))
             b0, base[0] = base[0], '\ue07e' + phbase(ex) + '\ue07f'
-            for u in us:
-                k = KMRE.match(u)
-                out.append('\u2063\u00a0\u00a0' + (k.group(1) or '') + til(k.group(2)) + g(labels(k.group(2))))
+            out += uline(us, '\u00a0\u00a0')
             base[0] = b0
             for k in x.get('notes', []):
                 out += note_lines(P['notes'][k])
@@ -509,7 +539,8 @@ def render(P, mode):
     out = [P['hw'] + (', ' + P['head'][len(P['hw']):].lstrip(' ,') if P['head'].startswith(P['hw']) and P['head'] != P['hw'] else '')]
     if P['gram']:
         out.append(chip(P['gram']))
-    S = [s for s in P['senses'] if s['def'] or s['it'] or s['ex'] or s.get('more')]
+    XR = lambda s: not s['it'] and not s['ex'] and not s.get('more') and XRE.match(s['def'])
+    S = [s for s in P['senses'] if (s['def'] or s['it'] or s['ex'] or s.get('more')) and not XR(s)]
     many = len(S) > 1
     loc = []
     n = 0
@@ -522,6 +553,8 @@ def render(P, mode):
                 t = chip(s['gram']) + ' ' + t
             if t or many:
                 out.append(('%d) ' % n if many else '') + t)
+        if XR(s):   # a bare cross-reference: unnumbered line
+            out.append(g(labels(s['def'])) if mode == 'hy' else labels(s['def']))
         for k in s.get('notes', []):
             out += note_lines(P['notes'][k])
         if s in S:
@@ -541,9 +574,7 @@ def render(P, mode):
                 out.append('\u2063' + t)
             else:
                 out.append('\u2063' + pre + (' ‘' + t + '’' if t else ''))
-            for u in us:
-                m = KMRE.match(u)
-                out.append('\u2063\u00a0\u00a0' + (m.group(1) or '') + til(m.group(2)) + g(labels(m.group(2))))
+            out += uline(us, '\u00a0\u00a0')
             out += ['\u2063\u00a0\u00a0' + x[1:] if x[0] == '\u2063' else x for x in exs(ph['parts'][0], True)]
             for p in ph['parts'][1:]:   # further usages of the same phrase: own lines, Armenian + translation
                 hy = labels(p['def'])
@@ -565,6 +596,15 @@ def render(P, mode):
         out += loc
     for k in P.get('enotes', []):
         out += note_lines(P['notes'][k])
+    def undash(l):   # a leftover printed dash standing for the headword
+        m = re.match(r'([\u2061-\u2066\u00a0]*)—\s*(.*)', l, re.S)
+        if m:
+            l = m.group(1) + ('' if st in t_app(m.group(2)).lower() else '~ ') + m.group(2)
+        if '~' in l:
+            l = re.sub(r'(?<=\S) — (' + KM + r') ', r' \1 ~ ', l)
+            l = re.sub(r'(?<=\S) — (?=\S)', ' ~ ', l)
+        return l
+    out = [undash(l) for l in out]
     return t_app(oacc('\n'.join(out)).replace('(?)', '⟨?⟩'))
 
 
