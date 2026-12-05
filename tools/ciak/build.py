@@ -495,7 +495,8 @@ def render(P, mode):
             t = '; '.join(x for x in (one(dict(p, it=lc(p['it']), **{'def': lc(p['def'])}), True) for p in parts) if x)
             if s['gram']:
                 t = chip(s['gram']) + ' ' + t
-            out.append(('%d) ' % n if many else '') + t)
+            if t or many:
+                out.append(('%d) ' % n if many else '') + t)
         for k in s.get('notes', []):
             out += note_lines(P['notes'][k])
         if s in S:
