@@ -464,6 +464,18 @@ KM = '|'.join(re.escape(ph(k)) for k in ('կմ̃', 'կամ') if k in ABBR)
 XRE = re.compile(r"^\*?\s*(?:[Տտ]ես\b|" + re.escape(ph('Տ.')) + ')')
 
 
+GRAM_IT = {'ա.': 'agg.', 'ած.': 'agg.', 'գ.': 's.', 'գոյ.': 's.', 'մ.': 'avv.', 'մկ.': 'avv.', 'ն.': 'att.', 'չ.': 'neutr.',
+           'ձ.': 'n. pass.', 'յ': 'n. pass.', 'կ.': 'pass.', 'կր.': 'pass.', 'մջ.': 'interiez.', "մջ''": 'interiez.',
+           'նխ.': 'prep.', 'յք.': 'pl.', 'յ.': 'gr.', 'յն.': 'gr.', 'ե.': 'ebr.', 'եբ.': 'ebr.', 'լտ.': 'lat.',
+           'տ.': 'turc.', 'տճ.': 'turc.', 'ռ.': 'volg.', 'ռմկ.': 'volg.', 'գառ.': 'prov.', 'տաղաչ.': 'poet.',
+           'փլս.': 'filos.', 'քեր.': 'gramm.', 'այլազգ.': 'forest.', 'հ.': 'com.', 'նշ.': 'signif.'}
+
+
+def it_gram(t):
+    """grammatical labels shown as Italian abbreviations (printed Armenian label kept for the tooltip)"""
+    return re.sub('\ue07a([^\ue07b]*)\ue07b', lambda m: '\ue07a' + m.group(1) + '\ue070' + GRAM_IT[m.group(1)] + '\ue07b' if m.group(1) in GRAM_IT else m.group(0), t)
+
+
 def render(P, mode):
     """mode: it (default, black) | hy (Armenian only, green) | bo (Italian, then Armenian in green)"""
     g = green if mode in ('hy', 'bo') else (lambda x: x)
@@ -612,7 +624,8 @@ def render(P, mode):
             l = re.sub(r'(?<=\S) — (?=\S)', ' ~ ', l)
         return l
     out = [undash(l) for l in out]
-    return t_app(oacc('\n'.join(out)).replace('(?)', '⟨?⟩'))
+    r = t_app(oacc('\n'.join(out)).replace('(?)', '⟨?⟩'))
+    return r if mode == 'hy' else it_gram(r)
 
 
 def _note_lines(n, mode, g):
