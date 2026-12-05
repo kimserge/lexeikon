@@ -220,6 +220,8 @@ def chunks(runs, hw):
         m0 = re.match(re.escape(hw) + r'\s*։\s*', hy)
         if out and m0:   # 'Headword ։ …' inside the article: a new sense of the same word
             out.append({'def': hy[m0.end():], 'it': it, 'ex': []})
+        elif out and hy.startswith('—') and it:   # '— usage ։ translation' after a sense: an example (— = the headword)
+            out[-1]['ex'].append({'hy': hy, 'it': it})
         elif out and hy.startswith('»'):   # explicit example mark in the source
             out[-1]['ex'].append({'hy': hy[1:].strip(), 'it': it})
         elif out and hy and is_example(hy, hw):
