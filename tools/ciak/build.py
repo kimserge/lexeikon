@@ -427,6 +427,16 @@ def _usages(coll):
     return [', '.join(x) for _, x in out]
 
 
+PLACE = r"(?:առ\s+)?(?:'ի\s+)?(?:" + '|'.join(re.escape(ph(k)) + r'\s*' for k in ('վր̃',) if k in ABBR) + r")?(?:զ?ոք|ումեք|յումեքէ|ուրուք|իմիք|յիմիքէ|յիմիք|յինչ|յինն|զինչ|ինչ|ինն|իրիք)"
+
+
+def phbase(p):
+    """the locution itself without its alternatives and argument placeholders ('Ակն ածել յումեքէ, կմ̃ իմիք' -> 'Ակն ածել')"""
+    p = re.split(r'\s*[,.։¦]\s*', p.replace('\u00a0', ' '))[0]
+    p = re.sub(r'(?:\s+' + PLACE + r')+\s*$', '', p)
+    return re.sub(r'^' + PLACE + r'\s+', '', p).strip()
+
+
 def render(P, mode):
     """mode: it (default, black) | hy (Armenian only, green) | bo (Italian, then Armenian in green)"""
     g = green if mode in ('hy', 'bo') else (lambda x: x)
@@ -435,8 +445,12 @@ def render(P, mode):
     st = P['hw'].lstrip('-').lower()
     st = st[:max(3, len(st) - 2)]
 
-    def til(u):   # '— …' stands for the headword unless the usage already contains it
-        return '' if st in t_app(u).lower() else '~ '
+    base = ['']
+
+    def til(u):   # '— …' stands for the headword (or, under a locution, for the locution itself)
+        if st in t_app(u).lower():
+            return ''
+        return base[0] + ' ' if base[0] else '~ '
 
     def one(s, alone):
         hy = labels(s['def'])
@@ -483,9 +497,11 @@ def render(P, mode):
                     out.append('\u2063\u2062‘' + gl + '’')
             else:
                 out.append('\u2063' + labels(ex) + (' ‘' + gl + '’' if gl else ''))
+            b0, base[0] = base[0], '\ue07e' + phbase(ex) + '\ue07f'
             for u in us:
                 k = KMRE.match(u)
                 out.append('\u2063\u00a0\u00a0' + (k.group(1) or '') + til(k.group(2)) + g(labels(k.group(2))))
+            base[0] = b0
             for k in x.get('notes', []):
                 out += note_lines(P['notes'][k])
         return out
@@ -515,6 +531,7 @@ def render(P, mode):
         for ph in s['phrases']:
             t = one(ph['parts'][0], False)
             pre, us = ph['phrase'], []
+            base[0] = '\ue07e' + phbase(pre) + '\ue07f'
             m = re.search(r'\s*։\s*—\s*', pre)
             if m:   # '… ։ — a, b' inside the phrase: usages on their own lines
                 pre, us = pre[:m.start()], _usages([pre[m.end():]])
@@ -540,6 +557,7 @@ def render(P, mode):
                 out += ['\u2063\u00a0\u00a0' + x[1:] if x[0] == '\u2063' else x for x in exs(p, True)]
             for k in ph.get('notes', []):   # after the whole locution with its usages
                 out += note_lines(P['notes'][k])
+            base[0] = ''
         loc += out[o0:]
         del out[o0:]
     if loc:   # locutions: a block of their own after the senses
