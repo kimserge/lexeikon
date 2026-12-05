@@ -314,6 +314,17 @@ def _chip_old(g):
 KMRE = re.compile('((?:' + '|'.join(re.escape(ph(k)) for k in ('կմ̃', 'կամ') if k in ABBR) + r')\s+)?(.*)', re.S)
 
 
+LOW = set()
+
+
+def lc(t):
+    """sense text starts in lower case, unless its first word is a proper name"""
+    m = re.match(r"[^\W\d_]+", t)
+    if m and m.group(0)[0].isupper() and m.group(0).lower() in LOW:
+        return t[0].lower() + t[1:]
+    return t
+
+
 def _usages(coll):
     """split '— a, կմ̃ b. c' into single usages (outside brackets);
     a plain enumeration of single words ('ջուր, կերակուր, տեղի') stays on one line"""
@@ -381,7 +392,7 @@ def render(P, mode):
         if s in S:
             n += 1
             parts = [s] + s.get('more', [])
-            t = '; '.join(x for x in (one(p, True) for p in parts) if x)
+            t = '; '.join(x for x in (one(dict(p, it=lc(p['it']), **{'def': lc(p['def'])}), True) for p in parts) if x)
             if s['gram']:
                 t = chip(s['gram']) + ' ' + t
             out.append(('%d) ' % n if many else '') + t)
@@ -507,6 +518,8 @@ def rdf(structs):
 
 def main():
     bs = list(blocks())
+    for b in bs:   # vocabulary of words printed in lower case (to tell common words from proper names)
+        LOW.update(w for w in re.findall(r"[^\W\d_]+", ' '.join(b['lines'])) if w == w.lower())
     E = app_entries(bs)
     json.dump({'id': 'b-ciak', 'name': 'Ciakciak, Dizionario armeno-italiano (1837)', 'lang': 'hy', 'entries': E,
                'abbr': {x: ABBR[x] for x in PH if x in ABBR}},
