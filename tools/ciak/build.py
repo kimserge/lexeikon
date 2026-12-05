@@ -570,7 +570,7 @@ def render(P, mode):
             t = one(ph['parts'][0], False)
             pre, us = ph['phrase'], []
             pb = phbase(pre)
-            base[0] = '' if re.fullmatch(r'(?:Եւ\s+)?\S{1,5}\.?', t_app(pb)) else '\ue07e' + pb + '\ue07f'
+            base[0] = '' if re.fullmatch(r'(?:Եւ\s+)?\S{1,5}\.?', re.sub(r'[\ue07a\ue07b]', '', t_app(pb))) else '\ue07e' + pb + '\ue07f'
             m = re.search(r'\s*։\s*—\s*', pre)
             if m:   # '… ։ — a, b' inside the phrase: usages on their own lines
                 pre, us = pre[:m.start()], _usages([pre[m.end():]])
