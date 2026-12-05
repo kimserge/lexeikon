@@ -385,8 +385,17 @@ KMRE = re.compile('((?:' + '|'.join(re.escape(ph(k)) for k in ('կմ̃', 'կամ
 LOW = set()
 
 
+ACC = {'A': 'Á', 'E': 'É', 'I': 'Í', 'O': 'Ó', 'U': 'Ú'}
+
+
+def oacc(t):
+    """1837 typography prints an accented capital as O' (O'cchio): show it as Ó"""
+    return re.sub(r"\b([AEIOU])'(?=[a-zàèéìíòóùú])", lambda m: ACC[m.group(1)], t)
+
+
 def lc(t):
     """sense text starts in lower case, unless its first word is a proper name"""
+    t = oacc(t)
     m = re.match(r"[^\W\d_]+", t)
     if m and m.group(0)[0].isupper() and m.group(0).lower() in LOW:
         return t[0].lower() + t[1:]
@@ -538,7 +547,7 @@ def render(P, mode):
         out += loc
     for k in P.get('enotes', []):
         out += note_lines(P['notes'][k])
-    return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
+    return t_app(oacc('\n'.join(out)).replace('(?)', '⟨?⟩'))
 
 
 def _note_lines(n, mode, g):
