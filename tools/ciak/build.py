@@ -517,8 +517,6 @@ def render(P, mode):
             for u in us:
                 m = KMRE.match(u)
                 out.append('\u2063\u00a0\u00a0' + (m.group(1) or '') + til(m.group(2)) + g(labels(m.group(2))))
-            for k in ph.get('notes', []):
-                out += note_lines(P['notes'][k])
             out += ['\u2063\u00a0\u00a0' + x[1:] if x[0] == '\u2063' else x for x in exs(ph['parts'][0], True)]
             for p in ph['parts'][1:]:   # further usages of the same phrase: own lines, Armenian + translation
                 hy = labels(p['def'])
@@ -530,6 +528,8 @@ def render(P, mode):
                 if line:
                     out.append('\u2063\u00a0\u00a0' + line)
                 out += ['\u2063\u00a0\u00a0' + x[1:] if x[0] == '\u2063' else x for x in exs(p, True)]
+            for k in ph.get('notes', []):   # after the whole locution with its usages
+                out += note_lines(P['notes'][k])
         loc += out[o0:]
         del out[o0:]
     if loc:   # locutions: a block of their own after the senses

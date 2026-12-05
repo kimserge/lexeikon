@@ -10395,6 +10395,7 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p1_2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p1_3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p1_4> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p2> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p3> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p4> ;
@@ -10425,6 +10426,7 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p25> ;
   skos:note "Եզականն ոչ գտանի Ակնին, բայց ուղղականն գրաւոր. նոյնպէս եւ յոքնականն՝ Ակունք, ականց"@xcl, "Al singolare la forma Ակնին non si trova, ma solo il nominativo scritto; così anche al plurale: Ակունք, ականց."@it ;
   skos:note "եւ յոքնակի՝ ասի Ակներ"@xcl, "Al plurale si dice Ակներ."@it ;
+  skos:note "յԱկանէ. յանուանէ ծանուցանել, դիտել կամ ճանաչել ։ Տես 'ի ↗ Անուն"@xcl, "Su յականէ nel senso di յանուանէ ‘per nome’ (con ծանուցանել, դիտել o ճանաչել) vedi ↗ Անուն."@it ;
   skos:note "Ըստ այսմ գրի եւ Ակնածեմ, եցի, եաց, եացեն, ծեցուք"@xcl, "In questo senso si scrive anche ↗ Ակնածեմ, եցի, եաց, եացեն, ծեցուք."@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s1> a ontolex:LexicalSense ;
@@ -10447,17 +10449,21 @@
   ciak:phrase "Յականէ, կամ 'ի յԱկանէ"@xcl ;
   skos:definition "յատուկ տեսութեամբ, որոշաբար, յայտնի դիտութեամբ կամ ակնարկութեամբ"@xcl ;
   ciak:printedText "յատուկ տեսուբ̃, որոշաբար, յայտնի դիտուբ̃ կմ̃ ակնարկութբ̃" ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Կոչել զոք յականէ"@xcl ; ciak:translation "Chiamare nominatamente, a nome, per nome, espressamente, segnatamente"@it ] .
+  skos:definition "con riguardo particolare, distintamente, manifestamente, con lo sguardo (tr. Lê)"@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p1_2> a ontolex:LexicalSense ;
+  ciak:phrase "Յականէ, կամ 'ի յԱկանէ"@xcl ;
+  skos:definition "զոր օրինակ Կոչել զոք յականէ"@xcl ;
+  ciak:printedText "զր̃ Կոչել զոք յականէ" ;
+  skos:definition "Chiamare nominatamente, a nome, per nome, espressamente, segnatamente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p1_3> a ontolex:LexicalSense ;
   ciak:phrase "Յականէ, կամ 'ի յԱկանէ"@xcl ;
   skos:definition "Ճանաչել զոք 'ի յԱկանէ"@xcl ;
   skos:definition "conóscer alcuno di vista"@it .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p1_3> a ontolex:LexicalSense ;
-  ciak:phrase "Յականէ, կամ 'ի յԱկանէ"@xcl ;
-  skos:definition "յԱկանէ. յանուանէ ծանուցանել, դիտել կամ ճանաչել ։ Տես 'ի Անուն"@xcl ;
-  ciak:printedText "յԱկանէ. յանուանէ ծանուցանել, դիտել կմ̃ ճանաչել ։ Տես 'ի Անուն" .
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p1_4> a ontolex:LexicalSense ;
+  ciak:phrase "Յականէ, կամ 'ի յԱկանէ"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱԿՆ_1/s3/p2> a ontolex:LexicalSense ;
   ciak:phrase "Առ ականէ"@xcl ;
