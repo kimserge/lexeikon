@@ -515,7 +515,7 @@ def render(P, mode):
         parts = []
         for i, u in enumerate(items):
             m = KMRE.match(u)
-            parts.append((m.group(1) or '') + (til(m.group(2)) if i == 0 else '') + g(labels(m.group(2))))
+            parts.append((m.group(1) or '') + til(m.group(2)) + g(labels(m.group(2))))
         return ['\u2063' + ind + '\u2061' + ' · '.join(parts)]
 
     def exs(s, coll=False):
@@ -624,6 +624,15 @@ def render(P, mode):
             l = re.sub(r'(?<=\S) — (?=\S)', ' ~ ', l)
         return l
     out = [undash(l) for l in out]
+    # '~' spelled out: the headword itself (verbs in the infinitive), muted
+    hwf = P['hw'].lstrip('-')
+    hwf = hwf[0] + hwf[1:].lower()
+    hwf = hwf[0].lower() + hwf[1:]
+    gtxt = [t_printed(x) if isinstance(x, str) else '' for x in P.get('gram', [])]
+    isverb = any(x.strip() in ('ն.', 'չ.', 'ձ.', 'կր.', 'յ') for x in gtxt) or re.search(r'(եմ|իմ|ամ|ում)$', hwf) and not P['hw'].isupper()
+    if isverb:
+        hwf = re.sub(r'եմ$', 'ել', re.sub(r'իմ$', 'իլ', re.sub(r'ամ$', 'ալ', re.sub(r'ում$', 'ուլ', hwf))))
+    out = [re.sub(r'(?<![^\s\u2061-\u2066\u00a0])~(?= )', '\ue07e' + hwf + '\ue07f', l) for l in out]
     r = t_app(oacc('\n'.join(out)).replace('(?)', '⟨?⟩'))
     return r if mode == 'hy' else it_gram(r)
 
