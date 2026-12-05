@@ -328,11 +328,28 @@ def parse(b):
             return {k: strip(v, acc) for k, v in o.items()}
         return o
     used = []
-    for i, x in enumerate(senses):
+
+    def own(d, keys):   # strip note tokens from d's own fields; the note is shown right after d's line
         acc = []
-        senses[i] = strip(x, acc)
-        senses[i]['notes'] = acc
-        used += acc
+        for k in keys:
+            if k in d:
+                d[k] = strip(d[k], acc)
+        d['notes'] = d.get('notes', []) + acc
+        used.extend(acc)
+    for x in senses:
+        own(x, ('def', 'it', 'coll'))
+        for m in x.get('more', []):
+            own(m, ('def', 'it', 'coll'))
+            x['notes'] += m.pop('notes')
+        for e in x['ex'] + [e for m in x.get('more', []) for e in m['ex']]:
+            own(e, ('hy', 'it'))
+        for ph in x['phrases']:
+            own(ph, ('phrase',))
+            for q in ph['parts']:
+                own(q, ('def', 'it', 'coll'))
+                ph['notes'] += q.pop('notes')
+                for e in q['ex']:
+                    own(e, ('hy', 'it'))
     for i in range(len(senses) - 1, 0, -1):   # a chunk holding only a note belongs to the sense before it
         x = senses[i]
         if not (x['def'] or x['it'] or x['ex'] or x['phrases'] or x.get('more')):
@@ -450,6 +467,8 @@ def render(P, mode):
             for u in us:
                 k = KMRE.match(u)
                 out.append('\u2063\u00a0\u00a0' + (k.group(1) or '') + til(k.group(2)) + g(labels(k.group(2))))
+            for k in x.get('notes', []):
+                out += note_lines(P['notes'][k])
         return out
 
     out = [P['hw'] + (', ' + P['head'][len(P['hw']):].lstrip(' ,') if P['head'].startswith(P['hw']) and P['head'] != P['hw'] else '')]
@@ -466,6 +485,9 @@ def render(P, mode):
             if s['gram']:
                 t = chip(s['gram']) + ' ' + t
             out.append(('%d) ' % n if many else '') + t)
+        for k in s.get('notes', []):
+            out += note_lines(P['notes'][k])
+        if s in S:
             for p in parts:
                 out += exs(p, True)
         for ph in s['phrases']:
@@ -483,7 +505,9 @@ def render(P, mode):
             for u in us:
                 m = KMRE.match(u)
                 out.append('\u2063\u00a0\u00a0' + (m.group(1) or '') + til(m.group(2)) + g(labels(m.group(2))))
-            out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(ph['parts'][0], True)]
+            for k in ph.get('notes', []):
+                out += note_lines(P['notes'][k])
+            out += ['\u2063\u00a0\u00a0' + x[1:] if x[0] == '\u2063' else x for x in exs(ph['parts'][0], True)]
             for p in ph['parts'][1:]:   # further usages of the same phrase: own lines, Armenian + translation
                 hy = labels(p['def'])
                 it = p['it']
@@ -493,9 +517,7 @@ def render(P, mode):
                     line = (hy + (' ‘' + it + '’' if it else '')) if hy else it
                 if line:
                     out.append('\u2063\u00a0\u00a0' + line)
-                out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(p, True)]
-        for k in s.get('notes', []):
-            out += note_lines(P['notes'][k])
+                out += ['\u2063\u00a0\u00a0' + x[1:] if x[0] == '\u2063' else x for x in exs(p, True)]
     for k in P.get('enotes', []):
         out += note_lines(P['notes'][k])
     return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
