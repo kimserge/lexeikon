@@ -311,6 +311,27 @@ def _chip_old(g):
     return ' '.join('\x02%s\x03' % x for x in g)
 
 
+KMRE = re.compile('((?:' + '|'.join(re.escape(ph(k)) for k in ('կմ̃', 'կամ') if k in ABBR) + r')\s+)?(.*)', re.S)
+
+
+def _usages(coll):
+    """split '— a, կմ̃ b. c' into single usages (outside brackets)"""
+    out = []
+    for c in coll:
+        d, cur = 0, ''
+        for i, ch in enumerate(c):
+            d += ch in '(' ; d -= ch in ')'
+            if d == 0 and ch in ',.;' and c[i + 1:i + 2] == ' ':
+                if cur.strip():
+                    out.append(cur.strip())
+                cur = ''
+                continue
+            cur += ch
+        if cur.strip():
+            out.append(cur.strip())
+    return out
+
+
 def render(P, mode):
     """mode: it (default, black) | hy (Armenian only, green) | bo (Italian, then Armenian in green)"""
     g = green if mode in ('hy', 'bo') else (lambda x: x)
@@ -333,7 +354,9 @@ def render(P, mode):
     def exs(s, coll=False):
         out = []
         if coll and s['coll']:   # '— …' usages after the definition: examples without translation
-            out.append('\u2063~ ' + g(labels(', '.join(s['coll']))))
+            for it_ in _usages(s['coll']):
+                m = KMRE.match(it_)
+                out.append('\u2063' + (m.group(1) or '') + '~ ' + g(labels(m.group(2))))
         for x in s['ex']:
             if mode == 'hy':
                 out.append('\u2063' + g(labels(x['hy'])))
