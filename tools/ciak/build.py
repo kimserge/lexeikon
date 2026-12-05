@@ -65,7 +65,7 @@ def _exp(t, m):
         abl = w.startswith('յ') or re.search(r"'ի\s+\S*$", pre)
         return 'թենէ' if abl else 'թեան'
     e = ABBR[x]['hy']
-    return e[0].lower() + e[1:] if x[0].islower() else e
+    return e[0].lower() + e[1:] if x[0].islower() and x not in ('ա̃յ', 'ա̃ծ') else e
 
 
 def t_hy(t):
@@ -215,7 +215,10 @@ def chunks(runs, hw):
         else:
             hy, i = v, i + (2 if it else 1)
         hy, it = hy.strip(' ։.'), it.rstrip('.').strip()
-        if out and hy and is_example(hy, hw):
+        m0 = re.match(re.escape(hw) + r'\s*։\s*', hy)
+        if out and m0:   # 'Headword ։ …' inside the article: a new sense of the same word
+            out.append({'def': hy[m0.end():], 'it': it, 'ex': []})
+        elif out and hy and is_example(hy, hw):
             out[-1]['ex'].append({'hy': hy, 'it': it})
         elif out and not hy:
             out[-1]['it'] = (out[-1]['it'] + '; ' + it) if out[-1]['it'] else it
@@ -355,6 +358,12 @@ def render(P, mode):
     """mode: it (default, black) | hy (Armenian only, green) | bo (Italian, then Armenian in green)"""
     g = green if mode in ('hy', 'bo') else (lambda x: x)
 
+    st = P['hw'].lstrip('-').lower()
+    st = st[:max(3, len(st) - 2)]
+
+    def til(u):   # '— …' stands for the headword unless the usage already contains it
+        return '' if st in t_app(u).lower() else '~ '
+
     def one(s, alone):
         hy = labels(s['def'])
         it = s['it']
@@ -375,7 +384,7 @@ def render(P, mode):
         if coll and s['coll']:   # '— …' usages after the definition: examples without translation
             for it_ in _usages(s['coll']):
                 m = KMRE.match(it_)
-                out.append('\u2063' + (m.group(1) or '') + '~ ' + g(labels(m.group(2))))
+                out.append('\u2063' + (m.group(1) or '') + til(m.group(2)) + g(labels(m.group(2))))
         for x in s['ex']:
             hy, us = x['hy'], []
             m = re.search(r'\s*։\s*—\s*', hy)
@@ -402,7 +411,7 @@ def render(P, mode):
                 out.append('\u2063' + labels(ex) + (' ‘' + gl + '’' if gl else ''))
             for u in us:
                 k = KMRE.match(u)
-                out.append('\u2063\u00a0\u00a0' + (k.group(1) or '') + '~ ' + g(labels(k.group(2))))
+                out.append('\u2063\u00a0\u00a0' + (k.group(1) or '') + til(k.group(2)) + g(labels(k.group(2))))
         return out
 
     out = [P['hw'] + (', ' + P['head'][len(P['hw']):].lstrip(' ,') if P['head'].startswith(P['hw']) and P['head'] != P['hw'] else '')]
@@ -435,7 +444,7 @@ def render(P, mode):
                 out.append('\u2063' + pre + (' ‘' + t + '’' if t else ''))
             for u in us:
                 m = KMRE.match(u)
-                out.append('\u2063\u00a0\u00a0' + (m.group(1) or '') + '~ ' + g(labels(m.group(2))))
+                out.append('\u2063\u00a0\u00a0' + (m.group(1) or '') + til(m.group(2)) + g(labels(m.group(2))))
             out += ['\u2063\u00a0\u00a0' + x[1:] for x in exs(ph['parts'][0], True)]
             for p in ph['parts'][1:]:   # further usages of the same phrase: own lines, Armenian + translation
                 hy = labels(p['def'])
