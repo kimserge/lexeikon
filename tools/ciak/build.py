@@ -469,10 +469,10 @@ def render(P, mode):
         hy, it = labels(n['hy']), n['it']
         if mode == 'hy' or not it:
             out.append('\u2064' + g(hy))
-        elif mode == 'bo':
-            out.append('\u2064' + it + ' / ' + g(hy))
+        elif mode == 'bo':   # editorial (LexEikôn) translations: \ue07c…\ue07d, shown in header blue
+            out.append('\u2064\ue07c' + it + '\ue07d / ' + g(hy))
         else:
-            out.append('\u2064' + it)
+            out.append('\u2064\ue07c' + it + '\ue07d')
     return t_app('\n'.join(out).replace('(?)', '⟨?⟩'))
 
 
