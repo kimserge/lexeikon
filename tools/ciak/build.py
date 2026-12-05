@@ -464,11 +464,11 @@ KM = '|'.join(re.escape(ph(k)) for k in ('կմ̃', 'կամ') if k in ABBR)
 XRE = re.compile(r"^\*?\s*(?:[Տտ]ես\b|" + re.escape(ph('Տ.')) + ')')
 
 
-GRAM_IT = {'ա.': 'agg.', 'ած.': 'agg.', 'գ.': 's.', 'գոյ.': 's.', 'մ.': 'avv.', 'մկ.': 'avv.', 'ն.': 'att.', 'չ.': 'neutr.',
-           'ձ.': 'n. pass.', 'յ': 'n. pass.', 'կ.': 'pass.', 'կր.': 'pass.', 'մջ.': 'interiez.', "մջ''": 'interiez.',
-           'նխ.': 'prep.', 'յք.': 'pl.', 'յ.': 'gr.', 'յն.': 'gr.', 'ե.': 'ebr.', 'եբ.': 'ebr.', 'լտ.': 'lat.',
-           'տ.': 'turc.', 'տճ.': 'turc.', 'ռ.': 'volg.', 'ռմկ.': 'volg.', 'գառ.': 'prov.', 'տաղաչ.': 'poet.',
-           'փլս.': 'filos.', 'քեր.': 'gramm.', 'այլազգ.': 'forest.', 'հ.': 'com.', 'նշ.': 'signif.'}
+GRAM_IT = {'ա.': 'adj', 'ած.': 'adj', 'գ.': 's', 'գոյ.': 's', 'մ.': 'adv', 'մկ.': 'adv', 'ն.': 'tr', 'չ.': 'intr',
+           'ձ.': 'medp', 'յ': 'medp', 'կ.': 'pass', 'կր.': 'pass', 'մջ.': 'interj', "մջ''": 'interj',
+           'նխ.': 'prep', 'յք.': 'pl', 'յ.': 'gr', 'յն.': 'gr', 'ե.': 'ebr', 'եբ.': 'ebr', 'լտ.': 'lat',
+           'տ.': 'turc', 'տճ.': 'turc', 'ռ.': 'volg', 'ռմկ.': 'volg', 'գառ.': 'prov', 'տաղաչ.': 'poet',
+           'փլս.': 'filos', 'քեր.': 'gramm', 'այլազգ.': 'forest', 'հ.': 'com', 'նշ.': 'signif'}   # label -> key of GABR in index.html
 
 
 def it_gram(t):
