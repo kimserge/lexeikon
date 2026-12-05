@@ -537,9 +537,9 @@ def _note_lines(n, mode, g):
         if mode == 'hy' or not it:
             out.append('\u2064' + g(hy))
         elif mode == 'bo':   # editorial (LexEikôn) translations: \ue07c…\ue07d, shown in header blue
-            out.append('\u2064\ue07c' + it + '\ue07d / ' + g(hy))
+            out.append('\u2064\ue07c' + it + ' (tr. Lê)\ue07d / ' + g(hy))
         else:
-            out.append('\u2064\ue07c' + it + '\ue07d')
+            out.append('\u2064\ue07c' + it + ' (tr. Lê)\ue07d')
         return out
 
 
