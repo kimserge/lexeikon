@@ -10,7 +10,7 @@ Notation (as typed by Künzle, Hübschmann–Meillet with aw/ow):
   ^1 ^{ov}  superscript        ~TR~  nomen sacrum (overline)
   _  at line end: word continues on next line   {ov} ligature (underlined in E)
   ·  raised point   .  low point   :  :.  end marks   ?  question sign over the preceding letter
-  á é ḗ í ó ú  accent over the vowel      ï ë(=ē̈) ö  trema
+  á é ḗ í ó ú  accent over the vowel   è grave      ï ë(=ē̈) ö  trema
   <9Rb>  folio      |…|  non-Armenian text kept literally (apparatus labels: om., sec. m., …)
 """
 import re, sys, os, json
@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'kun'))
 from build import tr as _tr
 
 TREMA = {'ï': 'i', 'ë': 'ē', 'ö': 'o', 'Ï': 'I', 'Ë': 'Ē', 'Ö': 'O'}
+GRAVE = {'è': 'e', 'à': 'a', 'ò': 'o', 'ì': 'i'}
 
 
 def tr(s):
@@ -26,6 +27,8 @@ def tr(s):
     for ch in s:
         if ch in TREMA:
             out.append(_tr(TREMA[ch]) + '̈')
+        elif ch in GRAVE:
+            out.append(_tr(GRAVE[ch]) + '̀')
         else:
             out.append(ch)
     s = ''.join(out).replace('·', '\x07')
