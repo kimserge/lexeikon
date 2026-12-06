@@ -1,0 +1,1330 @@
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix gis: <https://kimserge.github.io/lexeikon/lod/gis/vocab#> .
+
+<https://kimserge.github.io/lexeikon/lod/gis> a lime:Lexicon ;
+  lime:language "syc" ;
+  dct:language <http://lexvo.org/id/iso639-3/syc> , <http://lexvo.org/id/iso639-3/lat> ;
+  dct:title "Linguae syriacae grammatica et chrestomathia cum glossario: Glossarium"@la ;
+  dct:creator "Henricus Gismondi S. J." ;
+  dct:publisher "Beryti, 1900 (editio altera)" ;
+  dct:source "OCR LexEikôn" ;
+  dct:rights "public domain" ;
+  lime:lexicalEntries 112 ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܐܪ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܗܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܒܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܕܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܕܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܡܠܟ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܘܩܪܒ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܠ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܪܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܪܗܡ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܓ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܓ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܓܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-3> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܝܪܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܘܡܝܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܡ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܫ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܗܪܘܢ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ-1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܝܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܬܐܘܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܕܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܝܬ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܗ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܓܠܝܘܢ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܩܝܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܘܡܝܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܦܪܣܝܘܣ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܓܢܘܢ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܗܝ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܝܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܫܠܡ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܙܠ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܣܪܥܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܝܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܝܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪܝ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܬܚܪ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪܢܝܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܙܓܕܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܙܓܕܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܡܐ_ܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܡܢ_ܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-3> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܢ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܢܐ_ܕ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܐ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܝܢ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܣܚܩ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܣܝܕܘܪܘܣ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܪܝܚܘ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܠܝܬ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܐܝܬ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܘܬ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܚܕܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܠ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܠ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܠܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܘܠܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܘܠܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܠ_ܩܪܨܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܠܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܠܘܣ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܡܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܡܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܐ-1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܐ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܪܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܐ-1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܐ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܠܝܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܝܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܘ> .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܐܪ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܳܐܰܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܳܐܰܪ"@syc ] ;
+  gis:header "ܐܳܐܰܪ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܐܪ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=60,352,452,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܐܪ/s0> a ontolex:LexicalSense ;
+  skos:definition "aër"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒ"@syc ] ;
+  gis:header "ܐܰܒ, ܐܰܒܳܐ; pl. ܐܰܒܳܗ̈ܰܝܢ, ܐܰܒܳܗ̈ܶܐ vel ܐܰܒܳܗ̈ܰܝ, ܐܰܒܳܗ̈ܳܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܳܐ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܳܗ̈ܰܝܢ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܳܗ̈ܶܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܳܗ̈ܰܝ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܳܗ̈ܳܬܳܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=62,390,451,84> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒ/s0> a ontolex:LexicalSense ;
+  skos:definition "pater"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܗܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒܳܗܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܳܗܽܘܬܳܐ"@syc ] ;
+  gis:header "ܐܰܒܳܗܽܘܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܗܘܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=64,467,450,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܗܘܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "paternitas"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܒܰܕ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܒܰܕ"@syc ] ;
+  gis:header "ܐܒܰܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=64,505,450,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "periit, amissus est"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܒܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܘܒܶܕ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܒܶܕ"@syc ] ;
+  gis:header "ܐܰܘܒܶܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܒܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=66,545,449,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܒܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "perdidit"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܕܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒܕܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܕܳܢܳܐ"@syc ] ;
+  gis:header "ܐܰܒܕܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܕܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=65,583,451,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܕܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "perditio, exitium"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒܺܝܕ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܺܝܕ"@syc ] ;
+  gis:header "ܐܰܒܺܝܕ, ܐܰܒܺܝܕܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܺܝܕܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=66,622,450,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "perditus, amissus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܕܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒܺܝܕܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܺܝܕܽܘܬܳܐ"@syc ] ;
+  gis:header "ܐܰܒܺܝܕܽܘܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܕܘܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=66,660,451,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܕܘܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "pernicies, amissio"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܡܠܟ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒܺܝܡܶܠܶܟ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܺܝܡܶܠܶܟ"@syc ] ;
+  gis:header "ܐܰܒܺܝܡܶܠܶܟ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܡܠܟ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=66,698,451,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܝܡܠܟ/s0> a ontolex:LexicalSense ;
+  skos:definition "Abimelech"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܘܩܪܒ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒܽܘܩܰܪܒ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܽܘܩܰܪܒ"@syc ] ;
+  gis:header "ܐܰܒܽܘܩܰܪܒ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܘܩܪܒ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=66,738,451,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܘܩܪܒ/s0> a ontolex:LexicalSense ;
+  skos:definition "Abuqarb"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܠ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܒܶܠ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܒܶܠ"@syc ] ;
+  gis:header "ܐܒܶܠ, ܐܶܒܠܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܒܠܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܠ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=65,775,322,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܠ/s0> a ontolex:LexicalSense ;
+  skos:definition "luctus, tristitia"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܪܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒܳܪܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܳܪܳܐ"@syc ] ;
+  gis:header "ܐܰܒܳܪܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܪܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=66,814,175,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܪܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "plumbum"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܪܗܡ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܒܪܳܗܳܡ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܒܪܳܗܳܡ"@syc ] ;
+  gis:header "ܐܰܒܪܳܗܳܡ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܪܗܡ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=67,853,194,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܒܪܗܡ/s0> a ontolex:LexicalSense ;
+  skos:definition "Abraam"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܓ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܓܰܓ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܓܰܓ"@syc ] ;
+  gis:header "ܐܰܓܰܓ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܓ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=68,901,334,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܓ/s0> a ontolex:LexicalSense ;
+  skos:definition "Agag"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܓ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܓܽܘܓ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܓܽܘܓ"@syc ] ;
+  gis:header "ܐܰܓܽܘܓ ܘܡܰܓܽܘܓ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܘܡܰܓܽܘܓ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܓ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=70,932,400,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܓ/s0> a ontolex:LexicalSense ;
+  skos:definition "Agog et Magog"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܓܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܓܽܘܓܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܓܽܘܓܳܐ"@syc ] ;
+  gis:header "ܐܰܓܽܘܓܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܓܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=68,970,268,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܓܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "canalis, rivus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܓܽܘܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܓܽܘܢܳܐ"@syc ] ;
+  gis:header "ܐܰܓܽܘܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=70,1008,197,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܘܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "certamen"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܓܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܓܳܢܳܐ"@syc ] ;
+  gis:header "ܐܰܓܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=70,1045,298,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "vas, pelvis, hydria"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-1> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܓܰܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܓܰܪ"@syc ] ;
+  gis:header "ܐܓܰܪ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  gis:homonymNumber 1 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-1/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=71,1084,253,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-1/s0> a ontolex:LexicalSense ;
+  skos:definition "conduxit pretio"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-2> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܓܰܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܓܰܪ"@syc ] ;
+  gis:header "ܐܰܓܰܪ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  gis:homonymNumber 2 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-2/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=71,1123,185,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-2/s0> a ontolex:LexicalSense ;
+  skos:definition "sicut Pe"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-3> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܓܰܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܓܰܪ"@syc ] ;
+  gis:header "ܐܓܰܪ, ܐܰܓܪܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  gis:homonymNumber 3 ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܓܪܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-3/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=72,1162,362,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪ-3/s0> a ontolex:LexicalSense ;
+  skos:definition "merces, præmium"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܝܪܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܓܺܝܪܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܓܺܝܪܳܐ"@syc ] ;
+  gis:header "ܐܰܓܺܝܪܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܝܪܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=71,1200,233,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܝܪܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "mercenarius"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܓܳܪܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܓܳܪܳܐ"@syc ] ;
+  gis:header "ܐܶܓܳܪܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=72,1238,160,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "tectum"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܓܰܪܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܓܰܪܬܳܐ"@syc ] ;
+  gis:header "ܐܶܓܰܪܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=73,1278,178,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܓܪܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "epistola"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܘܡܝܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܕܽܘܡܳܝܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܕܽܘܡܳܝܳܐ"@syc ] ;
+  gis:header "ܐܶܕܽܘܡܳܝܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܘܡܝܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=73,1316,197,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܘܡܝܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "idumæus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܡ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܳܕܳܡ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܳܕܳܡ"@syc ] ;
+  gis:header "ܐܳܕܳܡ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܡ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=74,1355,160,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܡ/s0> a ontolex:LexicalSense ;
+  skos:definition "Adamus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܕܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܕܢܳܐ"@syc ] ;
+  gis:header "ܐܶܕܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=74,1394,121,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "auris"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܫ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܕܫ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܕܫ"@syc ] ;
+  gis:header "ܐܶܕܫ, ܐܶܕܫܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܕܫܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܫ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=76,1432,384,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܕܫ/s0> a ontolex:LexicalSense ;
+  skos:definition "forma, modus, genus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܗܪܘܢ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܗܪܽܘܢ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܗܪܽܘܢ"@syc ] ;
+  gis:header "ܐܰܗܪܽܘܢ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܗܪܘܢ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=76,1472,161,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܗܪܘܢ/s0> a ontolex:LexicalSense ;
+  skos:definition "Aaron"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ-1> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܘ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘ"@syc ] ;
+  gis:header "ܐܰܘ, ܐܳܘ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  gis:homonymNumber 1 ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܳܘ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ-1/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=76,1510,245,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ-1/s0> a ontolex:LexicalSense ;
+  skos:definition "aut, sive; vel"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ-2> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܳܘ̄"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܳܘ̄"@syc ] ;
+  gis:header "ܐܳܘ̄" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  gis:homonymNumber 2 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ-2/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=77,1548,72,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ-2/s0> a ontolex:LexicalSense ;
+  skos:definition "O!"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܘܘܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܘܳܢܳܐ"@syc ] ;
+  gis:header "ܐܘܢ — ܐܰܘܘܳܢܳܐ, ܐܰܘܳܘܳܢܳܐ et ܐܰܘܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  gis:root "ܐܘܢ"@syc ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܳܘܳܢܳܐ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܳܢܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=518,193,438,86> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢ/s0> a ontolex:LexicalSense ;
+  skos:definition "mansio, habitaculum"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܝܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܘܝܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܝܽܘܬܳܐ"@syc ] ;
+  gis:header "ܐܰܘܝܽܘܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܝܘܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=520,270,437,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܝܘܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "convenientia, confœderatio, consensus, unanimitas"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܳܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܳܬܳܐ"@syc ] ;
+  gis:header "ܐܳܬܳܐ, pl. ܐܳܬ̈ܘܳܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܳܬ̈ܘܳܬܳܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=520,348,438,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "signum; prodigium; typus; indicium"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܬܐܘܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܬܰܐܘܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܰܐܘܳܢܳܐ"@syc ] ;
+  gis:header "ܬܰܐܘܳܢܳܐ et ܬܰܘܘܳܢܳܐ, it. ܬܰܘܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܬܰܘܘܳܢܳܐ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܬܰܘܳܢܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܬܐܘܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=517,425,442,85> ;
+  gis:doubtfulReading true .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܬܐܘܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "mansio, habitaculum, conclave"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܕܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܕܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܕܳܐ"@syc ] ;
+  gis:header "ܐܽܘܕܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܕܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=521,503,196,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܕܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "titio, stipes"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܝܬ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܘܟܺܝܬ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܟܺܝܬ"@syc ] ;
+  gis:header "ܐܰܘܟܺܝܬ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܝܬ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=517,541,326,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܝܬ/s0> a ontolex:LexicalSense ;
+  skos:definition "seu, etiam, videlicet"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܗ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܗ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܗ"@syc ] ;
+  gis:header "ܐܽܘܗ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܗ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=517,580,142,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܗ/s0> a ontolex:LexicalSense ;
+  skos:definition "oh, ohe!"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܓܠܝܘܢ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܘܰܢܓܶܠܺܝܘܢ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܘܰܢܓܶܠܺܝܘܢ"@syc ] ;
+  gis:header "ܐܶܘܰܢܓܶܠܺܝܘܢ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܓܠܝܘܢ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=517,618,262,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܓܠܝܘܢ/s0> a ontolex:LexicalSense ;
+  skos:definition "Evangelium"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܩܝܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܢܩܝܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܢܩܝܳܐ"@syc ] ;
+  gis:header "ܐܽܘܢܩܝܳܐ vel ܐܽܘܢܩܺܝܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܢܩܺܝܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܩܝܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=517,656,278,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܩܝܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "uncia"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܘܡܝܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܢܳܘܡܝܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܢܳܘܡܝܳܢܳܐ"@syc ] ;
+  gis:header "ܐܽܘܢܳܘܡܝܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܘܡܝܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=517,695,241,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܢܘܡܝܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "eunomianus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܦܪܣܝܘܣ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܦܪܰܣܝܽܘܣ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܦܪܰܣܝܽܘܣ"@syc ] ;
+  gis:header "ܐܽܘܦܪܰܣܝܽܘܣ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܦܪܣܝܘܣ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=517,734,250,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܦܪܣܝܘܣ/s0> a ontolex:LexicalSense ;
+  skos:definition "Euphrasius"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܓܢܘܢ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܪܓܰܢܽܘܢ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܪܓܰܢܽܘܢ"@syc ] ;
+  gis:header "ܐܽܘܪܓܰܢܽܘܢ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܓܢܘܢ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=517,772,412,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܓܢܘܢ/s0> a ontolex:LexicalSense ;
+  skos:definition "organum, instrumentum"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܗܝ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܪܗܳܝ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܪܗܳܝ"@syc ] ;
+  gis:header "ܐܽܘܪܗܳܝ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܗܝ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=520,811,178,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܗܝ/s0> a ontolex:LexicalSense ;
+  skos:definition "Edessa"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܝܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܪܰܝܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܪܰܝܬܳܐ"@syc ] ;
+  gis:header "ܐܽܘܪܰܝܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܝܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=520,848,444,86> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܝܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "lex mosaica i. e. Pentateuchus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܫܠܡ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܪܶܫܠܶܡ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܪܶܫܠܶܡ"@syc ] ;
+  gis:header "ܐܽܘܪܶܫܠܶܡ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܫܠܡ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=521,926,230,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܪܫܠܡ/s0> a ontolex:LexicalSense ;
+  skos:definition "Jerusalem"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܙܠ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܙܰܠ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܙܰܠ"@syc ] ;
+  gis:header "ܐܶܙܰܠ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܙܠ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=521,964,443,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܙܠ/s0> a ontolex:LexicalSense ;
+  skos:definition "ivit, abiit, processit; part. p. ܐܳܙܶܠ abiens, profectus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܣܪܥܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܣܪܳܥܶܢܶܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܣܪܳܥܶܢܶܐ"@syc ] ;
+  gis:header "ܐܽܘܣܪܳܥܶܢܶܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܣܪܥܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=524,1042,175,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܣܪܥܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "Osroëne"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܚܰܕ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܚܰܕ"@syc ] ;
+  gis:header "ܐܚܰܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܕ/s0> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܕ/s1> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=526,1080,440,124> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "cepit, prehendit; clausit, ܐܚܰܕ ܐܽܘܚܕܬܳܐ proposuit ænigma"@la .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܕ/s1> a ontolex:LexicalSense ;
+  gis:stem "Ethpe." ;
+  gis:stemForm "ܐܶܬܬܚܶܕ pro ܐܶܬܐܚܶܕ passiv."@syc .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܘܚܶܕ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܚܶܕ"@syc ] ;
+  gis:header "ܐܰܘܚܶܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=524,1196,443,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "inclusit"@la ;
+  lexicog:usageExample [ rdf:value "ܐܰܘܚܶܕ ܢܽܘܪܳܐ"@syc ; gis:translation "accendit ignem"@la ] .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܚܕܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܚܕܳܢܳܐ"@syc ] ;
+  gis:header "ܐܽܘܚܕܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=526,1273,443,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "vis, potestas; provincia, ditio, ambitus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܚܕܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܚܕܬܳܐ"@syc ] ;
+  gis:header "ܐܽܘܚܕܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=527,1351,186,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܚܕܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "ænigma"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܝܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܚܺܝܕ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܚܺܝܕ"@syc ] ;
+  gis:header "ܐܰܚܺܝܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܝܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=527,1388,443,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܝܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "contentus, clausus; tenens, claudens; princeps"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܚ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܚ"@syc ] ;
+  gis:header "ܐܰܚ, ܐܰܚܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܚܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=527,1466,286,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚ/s0> a ontolex:LexicalSense ;
+  skos:definition "frater, sodalis"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܳܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܳܬܳܐ"@syc ] ;
+  gis:header "ܚܳܬܳܐ pro ܐ̱ܚܳܬܳܐ, pl. ܐܰܚ̈ܘܳܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܳܬܳܐ"@syc ; gis:standsFor true ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܚ̈ܘܳܬܳܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=527,1505,364,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "soror"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܝܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐ̱ܚܳܝܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܳܝܽܘܬܳܐ"@syc ] ;
+  gis:header "ܐ̱ܚܳܝܽܘܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 3" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܝܘܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0003.webp#xywh=528,1544,313,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܝܘܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "cognatio, affinitas"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܘܚܰܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܚܰܪ"@syc ] ;
+  gis:header "ܐܚܪ — Aph. ܐܰܘܚܰܪ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:root "ܐܚܪ"@syc ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=163,199,449,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪ/s0> a ontolex:LexicalSense ;
+  skos:definition "distulit, moratus est"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪܝ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐ̱ܚܪܳܝ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܪܳܝ"@syc ] ;
+  gis:header "ܐ̱ܚܪܳܝ, ܐ̱ܚܪܳܝܳܐ, f. ܐ̱ܚܪܳܝܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  lexinfo:gender lexinfo:feminine ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܪܳܝܳܐ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܪܳܝܬܳܐ"@syc ; gis:label "f." ; lexinfo:gender lexinfo:feminine ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪܝ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=161,238,451,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪܝ/s0> a ontolex:LexicalSense ;
+  skos:definition "posterior, ultimus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܬܚܪ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܬܬܚܰܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܬܬܚܰܪ"@syc ] ;
+  gis:header "ܐܶܬܬܚܰܪ, ܐܶܬܬܰܚܰܪ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܬܬܰܚܰܪ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܬܚܪ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,314,450,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܬܚܪ/s0> a ontolex:LexicalSense ;
+  skos:definition "relictus est, superfuit"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪܢܝܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐ̱ܚܪܺܢܳܝܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܪܺܢܳܝܳܐ"@syc ] ;
+  gis:header "ܐ̱ܚܪܺܢܳܝܳܐ vel ܐ̱ܚܪܺܢܳܐ, f. ܐ̱ܚܪܺܬܳܐ; pl. ܐ̱ܚܪ̈ܺܢܶܐ, f. ܐ̱ܚܪ̈ܢܳܝܳܬܳܐ, etc." ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  lexinfo:gender lexinfo:feminine ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܪܺܢܳܐ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܪܺܬܳܐ"@syc ; gis:label "f." ; lexinfo:gender lexinfo:feminine ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܪ̈ܺܢܶܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐ̱ܚܪ̈ܢܳܝܳܬܳܐ"@syc ; gis:label "f." ; lexinfo:gender lexinfo:feminine ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪܢܝܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=160,354,452,124> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܚܪܢܝܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "alius, alter, diversus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܰܪܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܰܪܬܳܐ"@syc ] ;
+  gis:header "ܚܰܪܬܳܐ, st. c. ܚܰܪܬ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܚܰܪܬ"@syc ; gis:label "st. c." ; lexinfo:case lexinfo:constructState ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,469,450,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "finis; reliquum; mors, vita futura"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-1> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟܳܐ"@syc ] ;
+  gis:header "ܐܰܝܟܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:homonymNumber 1 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-1/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,547,451,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-1/s0> a ontolex:LexicalSense ;
+  skos:definition "undecumque"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-2> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟܳܐ"@syc ] ;
+  gis:header "ܐܰܝܟܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:homonymNumber 2 ;
+  gis:xref "ܡܶܢ"@syc ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,587,451,47> .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܘ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܘ"@syc ] ;
+  gis:header "ܐܶܘ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,624,451,46> ;
+  gis:doubtfulReading true .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘ/s0> a ontolex:LexicalSense ;
+  skos:definition "εὖ, eu, euge"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܙܓܕܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܙܓܰܕܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܙܓܰܕܳܐ"@syc ] ;
+  gis:header "ܐܺܝܙܓܰܕܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܙܓܕܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=163,662,450,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܙܓܕܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "legatus, nuntius"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܙܓܕܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܙܓܰܕܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܙܓܰܕܽܘܬܳܐ"@syc ] ;
+  gis:header "ܐܺܝܙܓܰܕܽܘܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܙܓܕܘܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=163,702,450,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܙܓܕܘܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "legatio"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟ"@syc ] ;
+  gis:header "ܐܰܝܟ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=163,738,450,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ/s0> a ontolex:LexicalSense ;
+  skos:definition "sicut, secundum, circiter"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟ"@syc ] ;
+  gis:header "ܐܰܝܟ ܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܕ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,778,450,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "prout; causat. ut"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܡܐ_ܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟ"@syc ] ;
+  gis:header "ܐܰܝܟ ܡܳܐ ܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܡܳܐ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܕ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܡܐ_ܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,816,450,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܡܐ_ܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "quemadmodum, sicut"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܡܢ_ܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟ"@syc ] ;
+  gis:header "ܐܰܝܟ ܡܰܢ ܕ vel ܐܰܝܟܰܢ ܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܡܰܢ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܕ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟܰܢ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܕ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܡܢ_ܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,854,450,84> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ_ܡܢ_ܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "quasi, sicut is qui, quippe qui, juxta ac si"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-3> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟܳܐ"@syc ] ;
+  gis:header "ܐܰܝܟܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:homonymNumber 3 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-3/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=161,931,451,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܐ-3/s0> a ontolex:LexicalSense ;
+  skos:definition "ubi. ܐܰܝܟܰܘ ex ܐܰܝܟܳܐ et ܗ̱ܘ, ubi est?"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܢ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟܰܢ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟܰܢ"@syc ] ;
+  gis:header "ܐܰܝܟܰܢ, ܐܰܝܟܰܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟܰܢܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܢ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=160,970,452,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܢ/s0> a ontolex:LexicalSense ;
+  skos:definition "quomodo; seq. ܕ sicut; ita ut; utut"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܢܐ_ܕ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟܰܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟܰܢܳܐ"@syc ] ;
+  gis:header "ܐܰܝܟܰܢܳܐ ܕ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܕ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܢܐ_ܕ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=160,1048,454,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟܢܐ_ܕ/s0> a ontolex:LexicalSense ;
+  skos:definition "quemadmodum, sicut; perinde"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܠܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܠܳܐ"@syc ] ;
+  gis:header "ܐܰܝܠܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,1124,452,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "cervus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܐ-2> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܝܳܠܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܝܳܠܳܐ"@syc ] ;
+  gis:header "ܐܝܳܠܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:homonymNumber 2 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܐ-2/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,1163,452,46> ;
+  gis:doubtfulReading true .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܐ-2/s0> a ontolex:LexicalSense ;
+  skos:definition "auxilium, auxiliator"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܝܢ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܠܶܝܢ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܠܶܝܢ"@syc ] ;
+  gis:header "ܐܰܝܠܶܝܢ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  lexinfo:partOfSpeech lexinfo:pronoun ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܝܢ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,1201,452,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܝܢ/s0> a ontolex:LexicalSense ;
+  skos:definition "pron., illi; vide ܐܰܝܢܳܐ"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܠܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܠܳܢܳܐ"@syc ] ;
+  gis:header "ܐܺܝܠܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  lexinfo:gender lexinfo:masculine ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,1240,451,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܠܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "m. arbor"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܢܳܐ"@syc ] ;
+  gis:header "ܐܰܝܢܳܐ, f. ܐܰܝܕܳܐ pl. ܐܰܝܠܶܝܢ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  lexinfo:gender lexinfo:feminine ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܕܳܐ"@syc ; gis:label "f." ; lexinfo:gender lexinfo:feminine ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܠܶܝܢ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,1279,442,84> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "quisnam, qualis, ܐܰܝܢܳܐ ܕ ille qui"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܣܚܩ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܣܚܳܩ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܣܚܳܩ"@syc ] ;
+  gis:header "ܐܺܝܣܚܳܩ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܣܚܩ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=161,1356,452,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܣܚܩ/s0> a ontolex:LexicalSense ;
+  skos:definition "Isaac"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܣܝܕܘܪܘܣ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܣܺܝܕܳܘܪܳܘܣ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܣܺܝܕܳܘܪܳܘܣ"@syc ] ;
+  gis:header "ܐܺܝܣܺܝܕܳܘܪܳܘܣ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܣܝܕܘܪܘܣ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=163,1394,450,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܣܝܕܘܪܘܣ/s0> a ontolex:LexicalSense ;
+  skos:definition "Isidorus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܪܝܚܘ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܪܺܝܚܳܘ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܪܺܝܚܳܘ"@syc ] ;
+  gis:header "ܐܺܝܪܺܝܚܳܘ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܪܝܚܘ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=162,1433,451,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܪܝܚܘ/s0> a ontolex:LexicalSense ;
+  skos:definition "Iericho"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܬ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܬ"@syc ] ;
+  gis:header "ܐܺܝܬ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=161,1471,452,124> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬ/s0> a ontolex:LexicalSense ;
+  skos:definition "verb. subst. est; ܐܺܝܬܰܝ ego sum, ܐܺܝܬܰܝܟ tu es, etc. ܐܺܝܬ ܗ̱ܘܳܐ fuit, erat"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܠܝܬ> a ontolex:LexicalEntry ;
+  rdfs:label "ܠܰܝܬ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܠܰܝܬ"@syc ] ;
+  gis:header "ܠܰܝܬ ex ܠܳܐ et ܐܺܝܬ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܠܳܐ"@syc ; gis:label "ex" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܬ"@syc ; gis:label "ex" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܠܝܬ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,197,432,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܠܝܬ/s0> a ontolex:LexicalSense ;
+  skos:definition "non est, ܠܰܝܬܰܝ non sum, ܠܰܝܬܰܘܗܝ non est, etc"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܬܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܬܽܘܬܳܐ"@syc ] ;
+  gis:header "ܐܺܝܬܽܘܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܘܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,274,422,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܘܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "essentia, existentia, esse, substantia"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܬܝܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܬܝܳܐ"@syc ] ;
+  gis:header "ܐܺܝܬܝܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,352,434,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "existens, ens, principium, substantia"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܐܝܬ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܬܝܳܐܺܝܬ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܬܝܳܐܺܝܬ"@syc ] ;
+  gis:header "ܐܺܝܬܝܳܐܺܝܬ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܐܝܬ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,428,272,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܐܝܬ/s0> a ontolex:LexicalSense ;
+  skos:definition "substantialiter"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܺܝܬܝܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܺܝܬܝܳܢܳܐ"@syc ] ;
+  gis:header "ܐܺܝܬܝܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,467,230,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܬܝܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "substantialis"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܘܬ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܟܘܳܬ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܘܳܬ"@syc ] ;
+  gis:header "ܐܰܟܘܳܬ, c. suff." ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܘܬ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,506,230,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܘܬ/s0> a ontolex:LexicalSense ;
+  skos:definition "sicut"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܟܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܢܳܐ"@syc ] ;
+  gis:header "ܐܰܟܢܳܐ ex ܐܰܝܟ et ܗܳܢܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟ"@syc ; gis:label "ex" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܗܳܢܳܐ"@syc ; gis:label "ex" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,545,406,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܢܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "quemadmodum"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܚܕܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܝܟ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܝܟ"@syc ] ;
+  gis:header "ܐܰܝܟ ܚܕܳܐ, ܐܰܟܚܕܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܚܕܳܐ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܚܕܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܚܕܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=622,583,256,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܚܕܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "simul"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܠ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܟܰܠ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܟܰܠ"@syc ] ;
+  gis:header "ܐܶܟܰܠ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܠ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,623,212,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܠ/s0> a ontolex:LexicalSense ;
+  skos:definition "edit, voravit"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܠ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܘܟܶܠ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܘܟܶܠ"@syc ] ;
+  gis:header "ܐܰܘܟܶܠ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܠ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,660,155,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܠ/s0> a ontolex:LexicalSense ;
+  skos:definition "cibavit"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܠܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܟܠܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܟܠܳܐ"@syc ] ;
+  gis:header "ܐܽܘܟܠܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܠܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,700,126,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܠܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "cibus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܘܠܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܳܟܽܘܠܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܳܟܽܘܠܳܐ"@syc ] ;
+  gis:header "ܐܳܟܽܘܠܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܘܠܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,738,323,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܘܠܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "edax, vorax; vescens"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܘܠܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܡܶܐܟܽܘܠܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܡܶܐܟܽܘܠܬܳܐ"@syc ] ;
+  gis:header "ܡܶܐܟܽܘܠܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܘܠܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,776,299,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܘܠܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "cibus, esca; esus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܠ_ܩܪܨܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܡܶܐܟܰܠ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܡܶܐܟܰܠ"@syc ] ;
+  gis:header "ܡܶܐܟܰܠ ܩܰܪܨܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܩܰܪܨܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܠ_ܩܪܨܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,815,244,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܠ_ܩܪܨܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "obtrectatio"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܠܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܡܶܐܟܰܠܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܡܶܐܟܰܠܬܳܐ"@syc ] ;
+  gis:header "ܡܶܐܟܰܠܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܠܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,854,151,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܡܐܟܠܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "cibus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܠܘܣ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܟܠܳܘܣ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܟܠܳܘܣ"@syc ] ;
+  gis:header "ܐܽܘܟܠܳܘܣ vel ܐܽܘܟܠܽܘܣ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܟܠܽܘܣ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܠܘܣ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,892,395,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܠܘܣ/s0> a ontolex:LexicalSense ;
+  skos:definition "populus, turba"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܡܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܟܳܡܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܟܳܡܳܐ"@syc ] ;
+  gis:header "ܐܽܘܟܳܡܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܡܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,931,264,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܟܡܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "niger, obscurus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܡܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܟܡܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܡܳܐ"@syc ] ;
+  gis:header "ܐܰܟܡܳܐ et ܐܰܟܡܰܢ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܡܰܢ"@syc ] ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܝܟ> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,970,270,47> .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܐ-1> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܟܣܰܢܝ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܣܰܢܝ"@syc ] ;
+  gis:header "ܐܰܟܣܰܢܝ, ܐܰܟܣܰܢܝܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:homonymNumber 1 ;
+  lexinfo:gender lexinfo:feminine ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܣܰܢܝܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܐ-1/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,1008,436,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܐ-1/s0> a ontolex:LexicalSense ;
+  skos:definition "f. peregrinatio; vita solitaria; exilium"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܐ-2> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܟܣܢܳܝܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܣܢܳܝܳܐ"@syc ] ;
+  gis:header "ܐܰܟܣܢܳܝܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:homonymNumber 2 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܐ-2/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,1085,434,85> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܐ-2/s0> a ontolex:LexicalSense ;
+  skos:definition "extraneus; exul, peregrinus; it. Xenaias"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܟܣܢܳܝܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܣܢܳܝܽܘܬܳܐ"@syc ] ;
+  gis:header "ܐܰܟܣܢܳܝܽܘܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܘܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=623,1163,326,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܣܢܝܘܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "peregrini conditio"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܪܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܟܳܪܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܳܪܳܐ"@syc ] ;
+  gis:header "ܐܰܟܳܪܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܪܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=623,1201,388,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܪܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "arator, seminator; agricola"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܟܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܟܬܳܐ"@syc ] ;
+  gis:header "ܐܰܟܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=622,1241,173,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܟܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "iracundia"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܐ-1> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܠܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܠܳܐ"@syc ] ;
+  gis:header "ܐܶܠܳܐ ex ܐܶܢ et ܠܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:homonymNumber 1 ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܢ"@syc ; gis:label "ex" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܠܳܐ"@syc ; gis:label "ex" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܐ-1/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,1279,434,84> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܐ-1/s0> a ontolex:LexicalSense ;
+  skos:definition "si non, nisi, sed, imo, quamvis; quin"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܐ-2> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܠܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܠܳܐ"@syc ] ;
+  gis:header "ܐܶܠܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  gis:homonymNumber 2 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܐ-2/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,1355,352,47> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܐ-2/s0> a ontolex:LexicalSense ;
+  skos:definition "ejulavit, luxit, deploravit"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܠܝܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܽܘܠܳܝܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܠܳܝܬܳܐ"@syc ] ;
+  gis:header "ܐܽܘܠܳܝܬܳܐ, pl. ܐܽܘܠܳܝ̈ܳܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܽܘܠܳܝ̈ܳܬܳܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܠܝܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=622,1394,370,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܠܝܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "lamentatio"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܠܳܗܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܠܳܗܳܐ"@syc ] ;
+  gis:header "ܐܰܠܳܗܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=622,1434,125,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "Deus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܠܳܗܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܠܳܗܽܘܬܳܐ"@syc ] ;
+  gis:header "ܐܰܠܳܗܽܘܬܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܘܬܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=622,1472,358,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܘܬܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "divinitas; collect. dii"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܝܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܰܠܳܗܳܝܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܰܠܳܗܳܝܳܐ"@syc ] ;
+  gis:header "ܐܰܠܳܗܳܝܳܐ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܝܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,1511,167,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܗܝܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "divinus"@la .
+
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܘ> a ontolex:LexicalEntry ;
+  rdfs:label "ܐܶܠܽܘ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܠܽܘ"@syc ] ;
+  gis:header "ܐܶܠܽܘ, ex ܐܶܢ et ܠܘ" ;
+  dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 4" ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܐܶܢ"@syc ; gis:label "ex" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܠܘ"@syc ; gis:label "ex" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܘ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0004.webp#xywh=620,1549,434,46> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܐܠܘ/s0> a ontolex:LexicalSense ;
+  skos:definition "si, quod si, num"@la .
