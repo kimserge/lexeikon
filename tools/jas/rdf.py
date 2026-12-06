@@ -14,10 +14,12 @@ Model
     ontolex:otherForm                        other headwords of the head line
     jas:root                                 √ of the head line
     lexinfo:partOfSpeech / gender            from m., f., adj., pr. n. …
-  ontolex:LexicalSense <…/s{n}>              skos:definition @en (the paragraph as printed);
-                                             jas:senseNumber; verbal stems (Pi., Hif., Pa., Af., Ithpa. …):
-                                             jas:stem and jas:stemForm
-    jas:attestation                          <https://www.sefaria.org/…> passages cited in the sense
+  ontolex:LexicalSense <…/s{n}>              one gloss of the book: skos:definition @en (the translation only);
+                                             jas:senseNumber; jas:formNote (pl. …, phrase); rdfs:comment (the rest);
+                                             verbal stems (Pi., Hif., Pa., Af., Ithpa. …): jas:stem, jas:stemForm
+    lexicog:usageExample                     quotation: rdf:value @arc/@he, jas:translation @en, jas:place, dct:source
+    jas:attestation                          <https://www.sefaria.org/…> passages cited without quotation
+    jas:textualNote                          [ rdf:value (variant readings, Ar., Ms., ed. …) ; dct:source <…> ]
   rdfs:seeAlso / jas:xref                    cross references of the book (↗)
   dct:source                                 <https://www.sefaria.org/Jastrow,_…> (the digitization used)
 """
@@ -29,6 +31,7 @@ BASE = SITE + '/lod/jas'
 PFX = """@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
 @prefix lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#> .
 @prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -118,29 +121,54 @@ def main(argv):
             t.append(f'  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep {lit(a, lg)} ] ;')
         if e['root']:
             t.append(f'  jas:root {lit(e["root"], lg)} ;')
-        for i, s in enumerate(e['senses']):
+        SS = []
+        for sec in e['sections']:
+            for sn in sec['senses']:
+                for b, B in enumerate(sn['blocks']):
+                    SS.append((sec, sn, b, B))
+                if not sn['blocks'] and sn['tc']:
+                    SS.append((sec, sn, 0, {'prefix': '', 'gloss': '', 'note': '', 'ex': [], 'places': [], 'see': [], 'xrefs': []}))
+        for i in range(len(SS)):
             t.append(f'  ontolex:sense <{BASE}/e/{k}/s{i + 1}> ;')
         for x in dict.fromkeys(e['xrefs']):
             xr(t, x)
         t.append(f'  dct:source {sefaria(e["sefaria"])} ;')
         t[-1] = t[-1].rstrip(' ;') + ' .'
         w.write('\n'.join(t) + '\n')
-        for i, s in enumerate(e['senses']):
+        for i, (sec, sn, b, B) in enumerate(SS):
             S_ = f'<{BASE}/e/{k}/s{i + 1}>'
-            u = [f'{S_} a ontolex:LexicalSense ;', f'  jas:senseNumber {lit(s["n"])} ;']
-            if s['def']:
-                u.append(f'  skos:definition {lit(s["def"], "en")} ;')
-            if s.get('stem'):
-                u.append(f'  jas:stem {lit(s["stem"])} ;')
-            if s.get('stemForm'):
-                u.append(f'  jas:stemForm {lit(s["stemForm"], lg)} ;')
-            for r in dict.fromkeys(s['src']):
-                if r.startswith('Jastrow'):
-                    continue
-                u.append(f'  jas:attestation {sefaria(r)} ;'); nsrc += 1
-            for x in dict.fromkeys(s['xrefs']):
+            u = [f'{S_} a ontolex:LexicalSense ;']
+            if sn['n'] and b == 0:
+                u.append(f'  jas:senseNumber {lit(sn["n"])} ;')
+            if B['gloss']:
+                u.append(f'  skos:definition {lit(B["gloss"], "en")} ;')
+            if B['prefix']:
+                u.append(f'  jas:formNote {lit(B["prefix"])} ;')
+            if B['note']:
+                u.append(f'  rdfs:comment {lit(B["note"])} ;')
+            if sec['stem']:
+                u.append(f'  jas:stem {lit(sec["stem"])} ;')
+            if sec['form']:
+                u.append(f'  jas:stemForm {lit(sec["form"], lg)} ;')
+            for x in B['ex']:
+                pr = [f'rdf:value {lit(x["q"], lg)}']
+                if x['tr']:
+                    pr.append(f'jas:translation {lit(x["tr"], "en")}')
+                if x['place']:
+                    pr.append(f'jas:place {lit(x["place"])}')
+                if x['ref']:
+                    pr.append(f'dct:source {sefaria(x["ref"])}')
+                u.append('  lexicog:usageExample [ ' + ' ; '.join(pr) + ' ] ;'); nsrc += 1
+            for p in B['places']:
+                if p['ref']:
+                    u.append(f'  jas:attestation {sefaria(p["ref"])} ;'); nsrc += 1
+            for x in dict.fromkeys(B['xrefs']):
                 if x not in e['xrefs']:
                     xr(u, x)
+            if b == 0:
+                for tn in sn['tc']:
+                    pr = [f'rdf:value {lit(tn["text"])}'] + [f'dct:source {sefaria(r)}' for r in dict.fromkeys(tn['refs']) if r and not r.startswith('Jastrow')]
+                    u.append('  jas:textualNote [ ' + ' ; '.join(pr) + ' ] ;')
             u[-1] = u[-1].rstrip(' ;') + ' .'
             w.write('\n'.join(u) + '\n')
     for w in W:

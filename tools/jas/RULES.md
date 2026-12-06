@@ -12,10 +12,20 @@ London: Luzac / New York: Putnam 1903. Public domain. Text: Sefaria digitization
   as for Tchoubinof / Künzle / Gismondi.
 - Language: Jastrow's «ch.» (Chaldaic) = Aramaic → `tg:'arc'`; «h. a. ch.», «ch. = h.» → `tg:'mix'`;
   otherwise (Mishnaic) Hebrew. The Heb./Aram. sub-filter of the app uses it.
-- Card: head line = other headwords, grammar labels (\x02m.\x03, \x02ch.\x03 …), root √, etymology;
-  senses `1)`, `2)` and verbal stems (\x02Pi.\x03, \x02Ithpa.\x03 …) on their own lines;
-  passages cited \x0b…\x0c (their Sefaria refs → `jas:attestation`); cross-references `X ↗`
-  (homograph number as superscript: `אָב² ↗`).
+- Card (tools/jas/parse.py → `jasCard()` in index.html): glosses first, the rest folded.
+  Sefaria markup: `<i>` = translation, `<span dir=rtl>` = quotation, `<a data-ref=…>` = passage, `<b>1)</b>` = sense,
+  `<br/><strong>Ithpa.</strong>` / `<i>—Pi.</i>` = stem, `[…]` = editorial note.
+  Lines: head (other headwords, labels, √, etymology); `\uE0C3` stem + form; `\uE0C0` sense / `\uE0C1` further gloss
+  (number ‖ form ‖ gloss ‖ note); `\uE0C2` example (quotation ‖ translation ‖ place ‖ Sefaria ref) and `\uE0C4` places
+  → folded «примеры N · места M»; `\uE0C5` see also; `\uE0C6` textual notes (brackets, parentheses with ed., Ar., Ms.,
+  Var., read …) → folded «критика текста N». «Ib.» is resolved to the real place.
+  A block = one gloss (or form / phrase) with its examples; a '—' in Jastrow's text starts a new block.
+- Struct (`data/jas-struct.json`): entry → sections (stem, form) → senses (n, blocks, tc) → blocks (prefix, gloss, note,
+  ex[q, tr, place, ref], places, see, xrefs).
+- RDF: a block = `ontolex:LexicalSense` (skos:definition = translation only); examples `lexicog:usageExample`
+  (rdf:value @arc/@he, jas:translation @en, jas:place, dct:source Sefaria); `jas:attestation`; `jas:textualNote`.
+- Known limits: the end of an example's English rendering is not marked (≈7 % still hold an unlinked place);
+  ≈10 % of examples have no translation in the book.
 - Homographs numbered in the order of the book: `1.אַבָּא`, `2.אַבָּא`.
 - Search: an Aramaic word typed in Syriac script also finds Jastrow (ܐܒܐ → אבא, final letters restored).
 - Loaded lazily with the Hebrew/Aramaic group (`LAZY.jas='he'`).

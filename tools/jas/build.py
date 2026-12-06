@@ -95,30 +95,23 @@ def lang_tag(t):
     return None
 
 
-XR = re.compile(r'([\u05D0-\u05EA][\u05D0-\u05EA\u0591-\u05C7\u05F3¹²³⁴⁵⁶⁷⁸⁹]*)\s↗')
-LAB = re.compile(r'\x02([^\x03]*)\x03')
+XR = re.compile(r'([א-ת][א-ת֑-ׇ׳¹²³⁴⁵⁶⁷⁸⁹]*)\s↗')
 POS = {'m.': ('noun', 'masculine'), 'f.': ('noun', 'feminine'), 'adj.': ('adjective', None), 'adv.': ('adverb', None),
        'prep.': ('preposition', None), 'conj.': ('conjunction', None), 'interj.': ('interjection', None),
        'pr. n.': ('properNoun', None), 'pr. n. m.': ('properNoun', 'masculine'), 'pr. n. f.': ('properNoun', 'feminine'),
        'pr. n. pl.': ('properNoun', None)}
+LABRX = re.compile(r'(?<![\w\x02])((?:pr\. n\.(?: [mfp]l?\.)?|b\. h\.|ch\.|h\.|m\.|f\.|pl\.|adj\.|adv\.|part\.|prep\.|conj\.|interj\.|denom\.)(?:\s*(?:a\.|=)?\s*(?:ch\.|h\.|m\.|f\.|pl\.))*)(?![\w])')
 
 
-def clean(s):
-    return re.sub(r'\s+', ' ', re.sub(r'[\x02\x03\x0b\x0c]', '', s)).strip()
+def head_line(P):
+    return LABRX.sub(lambda m: '\x02' + m.group(1) + '\x03', P['head'].lstrip(', '))
 
 
-def struct(hw, lemma, alts, card, srcs, tg, ref):
-    """Chubinov/Künzle-style structure of a card: header (forms, labels, root/etymology) and senses
-    (number or verbal stem, definition, sources with Sefaria refs, cross-references)"""
-    lines = card.split('\n')
-    head, body = lines[0], lines[1:]
-    k = 0
-    def take(line):
-        nonlocal k
-        n = line.count('\x0b')
-        r = srcs[k:k + n]; k += n
-        return r
-    labels = [l.strip() for l in LAB.findall(head)]
+def struct(hw, lemma, alts, P, tg, ref):
+    """Chubinov/Künzle-style structure: header (forms, labels, root), sections (verbal stems) with senses;
+    a sense = blocks (gloss with its examples and places) + text-critical notes"""
+    head = P['head']
+    labels = [l.strip() for l in LABRX.findall(head)]
     pos, gen = [], []
     for l in labels:
         if l in POS:
@@ -127,31 +120,25 @@ def struct(hw, lemma, alts, card, srcs, tg, ref):
             if g: gen.append(g)
     root = re.findall(r'√\s*([א-ת֑-ׇ]+)', head)
     E = {'hw': hw, 'lemma': lemma, 'alt': alts, 'lang': {'arc': ['arc'], 'mix': ['arc', 'he']}.get(tg, ['he']),
-         'labels': labels, 'pos': pos, 'gender': gen, 'root': root[0] if root else '',
-         'header': clean(head), 'headSrc': take(head), 'xrefs': XR.findall(clean(head)),
-         'senses': [], 'sefaria': ref}
-    # the head line already holds a gloss when there are no numbered senses / stems
-    if not body:
-        E['senses'].append({'n': '0', 'stem': '', 'def': E['header'], 'src': E['headSrc'], 'xrefs': E['xrefs']})
-    stem = ''; fm = None
-    for i, l in enumerate(body):
-        m = re.match(r'^(\d{1,2})\)\s*(.*)$', l)
-        st = re.match(r'^\x02([^\x03]*)\x03\s*(.*)$', l)
-        if st and not m:
-            stem = st.group(1).strip(); txt = st.group(2); num = stem
-            fm = re.match(r'^([\u05D0-\u05EA][\u05D0-\u05EA\u0591-\u05C7\u05F3]*)', clean(txt))
-        elif m:
-            num = (stem + ' ' if stem else '') + m.group(1); txt = m.group(2)
-        else:
-            num = str(i + 1); txt = l
-        sf = fm.group(1) if (st and not m and fm) else ''
-        E['senses'].append({'n': num, 'stem': stem, 'stemForm': sf, 'def': clean(txt), 'src': take(l), 'xrefs': XR.findall(clean(txt))})
-        fm = None
+         'labels': labels, 'pos': pos, 'gender': gen, 'root': root[0] if root else '', 'header': head,
+         'xrefs': XR.findall(head), 'sections': [], 'sefaria': ref}
+    for sec in P['sections']:
+        out = {'stem': sec['stem'], 'form': sec['form'], 'senses': []}
+        for num, S in sec['senses']:
+            out['senses'].append({'n': num, 'blocks': [
+                {'prefix': B['prefix'], 'gloss': B['gloss'], 'note': B['note'],
+                 'ex': [{'q': q, 'tr': tr, 'place': lab, 'ref': r} for q, tr, lab, r in B['ex']],
+                 'places': [{'place': l, 'ref': r} for l, r in B['places']], 'see': B['see'],
+                 'xrefs': XR.findall(' '.join([B['prefix'], B['gloss'], B['note']] + B['see']))} for B in S['blocks']],
+                'tc': [{'text': t, 'refs': r} for t, r in S['tc']]})
+        E['sections'].append(out)
     return E
 
 
 def main():
-    seen, rows, ST = set(), [], []
+    sys.path.insert(0, __import__('os').path.dirname(__file__))
+    import parse, collections
+    recs, seen = [], set()
     for f in sorted(glob.glob(RAW + '/*.jsonl')):
         for line in open(f, encoding='utf-8'):
             r = json.loads(line)
@@ -161,25 +148,31 @@ def main():
             t = r['text'][0] if isinstance(r['text'], list) else r['text']
             if isinstance(t, list):
                 t = ' '.join(x for x in t if isinstance(x, str))
-            h, n, sup = hw_key(r['ref'])
-            lead = re.match(r'^\s*\*?\s*(?:<strong[^>]*>[^<]*</strong>[\s,]*)+', t)
-            alts = [a for a in re.findall(r'<strong[^>]*>(.*?)</strong>', lead.group(0))[1:] if a.strip()] if lead else []
-            srcs = []
-            card = conv(t, srcs)
-            num = n if n else (sup if sup else None)
-            hw = (f'{num}.' if num else '') + h
-            if sup and n:
-                hw = f'{n}.{h}'
-            meta = {}
-            tg = lang_tag(t)
-            if tg:
-                meta['tg'] = tg
-            if alts:
-                meta['alt'] = alts
-            rows.append([hw, card, None, meta or None])
-            ST.append(struct(hw, h, alts, card, srcs, tg, r['ref']))
+            if isinstance(t, str) and t.strip():
+                recs.append((r['ref'], t))
+    cnt = collections.Counter()
+    for _, t in recs:
+        parse.collect_abbr(t, cnt)
+    for (b, a), n in cnt.most_common():
+        parse.ABBR.setdefault(b, a)
+    rows, ST = [], []
+    for ref, t in recs:
+        h, n, sup = hw_key(ref)
+        lead = re.match(r'^\s*\*?\s*(?:<strong[^>]*>[^<]*</strong>[\s,]*)+', t)
+        alts = [a for a in re.findall(r'<strong[^>]*>(.*?)</strong>', lead.group(0))[1:] if a.strip()] if lead else []
+        P = parse.parse(t)
+        card = parse.card(P, head_line(P))
+        num = n if n else (sup if sup else None)
+        hw = (f'{num}.' if num else '') + h
+        meta = {}
+        tg = lang_tag(t)
+        if tg:
+            meta['tg'] = tg
+        if alts:
+            meta['alt'] = alts
+        rows.append([hw, card, None, meta or None])
+        ST.append(struct(hw, h, alts, P, tg, ref))
     # homographs: number all entries of one headword in the order of the book
-    import collections
     base = [re.sub(r'^\d+\.', '', r[0]) for r in rows]
     cnt = collections.Counter(base); seq = collections.Counter()
     for r, b, st in zip(rows, base, ST):
@@ -192,7 +185,7 @@ def main():
     out = {'id': 'b-jas', 'name': 'Jastrow, A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature',
            'lang': 'he', 'entries': rows}
     json.dump(out, open('data/jas.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(len(rows), 'entries -> data/jas.json')
+    print(len(rows), 'entries -> data/jas.json, data/jas-struct.json')
 
 
 if __name__ == '__main__':
