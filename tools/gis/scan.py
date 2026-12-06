@@ -107,8 +107,8 @@ def page_lines(path):
     rx = [x for x in range(rule + 200, w) if frac[x] > .3]
     xl = (max(lx) + 6) if lx else 0
     xr = (min(rx) - 6) if rx else w
-    L = lines_of(ink, max(xl, rule - 660), rule - 8, y0, y1)
-    R = lines_of(ink, rule + 7, min(xr, rule + 660), y0, y1)
+    L = lines_of(ink, max(xl, rule - int(.5 * w)), rule - 8, y0, y1)
+    R = lines_of(ink, rule + 7, min(xr, rule + int(.5 * w)), y0, y1)
     # drop the running head (page number and letter) above the first full line
     def body(ls):
         return [l for l in ls if l[3] - l[2] > 120 or l is not ls[0]]
@@ -149,9 +149,11 @@ def residuals(ls):
     return r
 
 
-def frag(w, n, ls):
+def frag(w, n, ls, xb=None):
+    """fragment of lines ls; xb = (left, right) of the column: every fragment spans the whole column, so the
+    app shows all of them at one scale (a short line is not blown up to the card width)"""
     a, b = ls[0][0] - 6, ls[-1][1] + 6
-    x0, x1 = min(l[2] for l in ls) - 8, max(l[3] for l in ls) + 8
+    x0, x1 = (xb[0] - 8, xb[1] + 8) if xb else (min(l[2] for l in ls) - 8, max(l[3] for l in ls) + 8)
     k = 1000 / w
     return f'g{n:04d}:{round(x0 * k)},{round(a * k)},{round(x1 * k)},{round(b * k)}'
 
@@ -204,6 +206,7 @@ def main(argv):
         f = os.path.join(img, f'gi{file_of(p):04d}.jpg')
         im, w, h, L, R = page_lines(f)
         seq = [(0, l) for l in L] + [(1, l) for l in R]
+        XB = [(min(l[2] for l in ls), max(l[3] for l in ls)) if ls else None for ls in (L, R)]
         rL = residuals(L); rR = residuals(R)
         res = list(rL) + list(rR)
         big = sorted(r for r in res if r > 6)
@@ -219,7 +222,7 @@ def main(argv):
         out = {}
         for b, (k, i) in zip(blocks, cuts):
             run = body[k:i]
-            frs = [frag(w, p, [l for c2, l in run if c2 == c]) for c in (0, 1) if any(c2 == c for c2, _ in run)]
+            frs = [frag(w, p, [l for c2, l in run if c2 == c], XB[c]) for c in (0, 1) if any(c2 == c for c2, _ in run)]
             out[f"{b['hw']}|{p}"] = frs
         if lead:
             pj = os.path.join(HERE, 'scan', f'g{p - 1:04d}.json')
@@ -227,7 +230,7 @@ def main(argv):
                 Pj = json.load(open(pj, encoding='utf-8'))
                 if Pj:
                     last = list(Pj)[-1]
-                    Pj[last] = [y for y in Pj[last] if not y.startswith(f'g{p:04d}:')] + [frag(w, p, [l for _, l in seq[:lead]])]
+                    Pj[last] = [y for y in Pj[last] if not y.startswith(f'g{p:04d}:')] + [frag(w, p, [l for _, l in seq[:lead]], XB[seq[0][0]])]
                     json.dump(Pj, open(pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         bad = [b['hw'] for b, (k, i) in zip(blocks, cuts) if rb[k] > T]
         if bad:
