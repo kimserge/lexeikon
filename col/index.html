@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ColLexEikôn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
+<link rel="stylesheet" href="../ekb.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ===== вход ===== -->
+<section id="login" class="screen" hidden>
+  <div class="box">
+    <h1>ColLexEikôn <small class="ver"></small></h1>
+    <p class="sub">Сверка чтений рукописи по фотографиям</p>
+    <label>Репозиторий <input id="lgRepo" value="kimserge/collexeikon" spellcheck="false"></label>
+    <label>Ключ доступа GitHub (personal access token)
+      <input id="lgTok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <button id="lgGo" class="pri">Войти</button>
+    <p id="lgMsg" class="msg"></p>
+    <hr>
+    <button id="lgLocal" class="lnk">Открыть папку проекта с диска (сохранение — скачиванием файлов)</button>
+    <input id="lgDir" type="file" webkitdirectory multiple hidden>
+  </div>
+</section>
+
+<!-- ===== проекты ===== -->
+<section id="plist" class="screen" hidden>
+  <div class="box wide">
+    <h1>ColLexEikôn <small class="ver"></small></h1>
+    <p class="sub">Проекты в <code id="plRepo"></code> · <span id="plUser"></span> · <button class="lnk" data-act="logout">выйти</button></p>
+    <ul id="plItems" class="plist"></ul>
+    <p id="plMsg" class="msg"></p>
+  </div>
+</section>
+
+<!-- ===== работа ===== -->
+<section id="work" hidden>
+  <header id="bar">
+    <b class="logo">ColLexEikôn</b>
+    <span id="pTitle"></span>
+    <span class="grow"></span>
+    <span id="saveSt" class="mut"></span>
+    <button id="bSave" class="pri" title="Ctrl+S">Сохранить</button>
+    <button data-act="projects" class="lnk">проекты</button>
+  </header>
+
+  <div id="main">
+    <div id="left">
+      <!-- окно 1: фото -->
+      <div id="imgBox">
+        <canvas id="cv"></canvas>
+        <div id="imgMsg" hidden></div>
+        <div class="tools">
+          <button id="bPh" title="Другая фотография этой страницы (Alt+→)" hidden>📷</button>
+          <button id="bCal" title="Разметить колонку на этой странице">⬚ разметка</button>
+          <button data-ly="-1" title="Строка на фото выше (Alt+↑)">▲</button>
+          <button data-ly="1" title="Строка на фото ниже (Alt+↓)">▼</button>
+          <label title="Сдвигать вместе со всеми следующими строками колонки"><input type="checkbox" id="lyAll" checked> и далее</label>
+          <span class="sep"></span>
+          <button data-zm="-1" title="Уменьшить">−</button>
+          <button data-zm="1" title="Увеличить">+</button>
+          <span id="pgLbl" class="mut"></span>
+        </div>
+      </div>
+
+      <!-- окно 2: текст -->
+      <div id="txtBox">
+        <div class="row prev" id="rPrev"></div>
+        <div class="row cur">
+          <span class="ln" id="lnCur"></span>
+          <div class="curwrap">
+            <div id="hl" aria-hidden="true"></div>
+            <input id="cur" spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+        <div class="row next" id="rNext"></div>
+        <div class="lctl">
+          <button data-nav="-1" title="Предыдущая строка (↑)">↑</button>
+          <button data-nav="1" title="Следующая строка (↓ или Enter)">↓</button>
+          <button data-st="ok" title="Сверено (Ctrl+Enter — отметить и дальше)">✓ сверено</button>
+          <button data-st="q" title="Сомнительно">? сомнит.</button>
+          <button data-st="" title="Снять отметку">∅</button>
+          <input id="note" lang="tr" placeholder="примечание к строке" spellcheck="false">
+          <button id="bSplit" title="Разбить строку у курсора: остаток — новой строкой (Shift+Enter)">⤶ разбить</button>
+          <button id="bJoin" title="Присоединить следующую строку (Ctrl+J)">⤒ слить</button>
+          <button id="bPush" title="Остаток строки — в начало следующей страницы/колонки (Alt+Enter)">⇥ на след. стр.</button>
+          <button id="bDel" title="Удалить строку">✕ строка</button>
+          <button id="bRevert" title="Вернуть исходное чтение строки">↺ исходное</button>
+          <button id="bKb" title="Показать клавиатуру">⌨</button>
+        </div>
+        <div id="orig" class="mut"></div>
+      </div>
+
+      <!-- клавиатура LexEikôn -->
+      <div id="kbwrap"><div class="kb" id="kbp" hidden><div class="kh" id="kbh"></div><div id="kb"></div></div></div>
+    </div>
+
+    <!-- правая панель -->
+    <aside id="right">
+      <div class="word"><span class="lbl">форма</span> <i id="wForm">—</i></div>
+      <label class="lbl" for="ana">Предполагаемый грамматический анализ</label>
+      <textarea id="ana" lang="tr" rows="3" spellcheck="false" placeholder="напр. n. sg. st. cs. / pf. 3 m. sg."></textarea>
+      <div id="sugg"></div>
+      <div class="rootline">
+        <span class="lbl">корень / лемма</span>
+        <input id="root" spellcheck="false" autocomplete="off">
+      </div>
+      <div id="cands"></div>
+      <div id="dchk"></div>
+      <div id="dres"></div>
+      <div id="xl" class="mut"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== разметка колонки ===== -->
+<div id="cal" hidden>
+  <div class="calbar">
+    <b>Разметка</b> <span id="calInfo"></span>
+    <span class="grow"></span>
+    <button id="calOk" class="pri" disabled>Готово</button>
+    <button id="calNo">Отмена</button>
+  </div>
+  <div id="calScroll"><canvas id="calCv"></canvas></div>
+</div>
+
+<script>window.EKB_CFG={sel:'#cur,#ana,#note,#root',fields:'#cur',scroller:null,kbb:false};</script>
+<script src="app.js"></script>
+<script src="../ekb.js"></script>
+<script>appStart()</script>
+</body>
+</html>

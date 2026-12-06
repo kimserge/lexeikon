@@ -1,0 +1,339 @@
+/* ColLexEikôn — сверка чтений рукописи по фотографиям.
+   Глобальные $, esc, ls, I, lname нужны клавиатуре LexEikôn (ekb.js); всё остальное — внутри замыкания. */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const I={kbd:'Клавиатура',kbClose:'скрыть',space:'пробел',bksp:'⌫'};
+const LNAME={tr:'транслитерация',syr:'сирийский',gez:'геэз',ka:'грузинский',grc:'греческий',la:'латынь',hy:'армянский',ar:'арабский',he:'иврит',cop:'коптский',cu:'церковнославянский'};
+const lname=l=>LNAME[l]||l;
+
+const appStart=(()=>{
+const VER='1.1';
+const LEX='https://kimserge.github.io/lexeikon/data/';
+const RTL=new Set(['syr','ar','he']);
+
+/* ---------- словари LexEikôn по языкам: [файл, сокращение, название, включён по умолчанию] ---------- */
+const DREG={
+ syr:[['syr','LS','Lexidion Syriacum',1],['psm','PSm','Payne Smith, Compendious Syriac Dictionary',1],['brk','Brk','Brockelmann, Lexicon Syriacum',1],['gis','Gis','Gismondi, Glossarium',1],['cos','Cos','Costaz',0],['jas','Jas','Jastrow (17 МБ)',0]],
+ gez:[['dil','Dil','Dillmann, Lexicon Linguae Aethiopicae',1],['gez','Chr','Dillmann, Chrestomathia: glossarium',1],['rai','Rai','Raineri, Dizionario geʿez–italiano',1]],
+ ka:[['ka','Ser','Серебряков, Древнегрузинско-русский словарь',1],['agwb','AGWB','Gippert, AGWB',1],['kac','Chub','Чубинашвили 1887',0],['tch','Tch','Чубинов 1840 (16 МБ)',0]],
+ grc:[['ml','LSi','Liddell–Scott, Intermediate',1],['grc','Dvor','Дворецкий (19 МБ)',0],['bailly','Bailly','Bailly, Abrégé',0]],
+ hy:[['hy','Bed','Bedrossian',1],['mis','Misk','Miskgian',1],['kun','Kün','Künzle',1],['hyf','Calfa','Calfa',0],['ciak','Ciak','Ciakciak',0]],
+ cop:[['crum','Crum','Crum, Coptic Dictionary',1],['ccl','CCL','Comprehensive Coptic Lexicon',1]],
+ ar:[['bar','Bar','Баранов',1],['che','Che','Cheikho',1],['lane','Lane','Lane (34 МБ)',0],['graf','Graf','Graf',0]],
+ he:[['heb','TBESH','STEPBible TBESH',1],['jas','Jas','Jastrow (17 МБ)',0]],
+ la:[['la','Tan','Тананушко',1],['laen','Whit','Whitaker',1],['lafr','LQ','Lebaigue–Quicherat',0],['lade','FD','FreeDict La-De',0]],
+ cu:[['dyach','Dyach','Дьяченко',1],['torot','Torot','Торот',1],['srz','Srz','Срезневский',0]]};
+const XLINK={gez:[['Beta maṣāḥǝft','https://betamasaheft.eu/']],ka:[['NPLG','http://www.nplg.gov.ge/gwdict/index.php'],['TITUS','https://titus.uni-frankfurt.de/']]};
+
+/* ---------- состояние ---------- */
+let SRC=null;            // источник: GitHub или папка с диска
+let PID='', META={}, LN=[], LAY={}, pos=0, dirty=false, layDirty=false, COLTS=0;
+let lang='syr', zoom=1, curWord='', curA=0, curB=0, rootLock=false;
+const IMG={}, DICT={}, MC={};
+
+/* ---------- мелочи ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const deb=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+function b64(s){const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i+=0x8000)r+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(r)}
+const encP=p=>p.split('/').map(encodeURIComponent).join('/');
+const show=id=>{for(const s of ['#login','#plist','#work'])$(s).hidden=s!==id};
+document.querySelectorAll('.ver').forEach(x=>x.textContent='v'+VER);
+const mget=(u,txt)=>MC[u]||(MC[u]=fetch(u).then(r=>r.ok?(txt?r.text():r.json()):null).catch(()=>null));
+
+/* ---------- источник: GitHub ---------- */
+function ghSource(repo,tok){
+  const api=(p,o={})=>fetch('https://api.github.com'+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+tok,Accept:o.accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.headers||{})}});
+  const C=p=>`/repos/${repo}/contents/${encP(p)}`;
+  return {kind:'gh',repo,
+    api,
+    async text(p){const r=await api(C(p),{accept:'application/vnd.github.raw'});if(r.status===404)return null;if(!r.ok)throw new Error(p+': '+r.status);return r.text()},
+    async blob(p){const r=await api(C(p),{accept:'application/vnd.github.raw'});if(!r.ok)throw new Error(p+': '+r.status);return r.blob()},
+    async list(p){const r=await api(C(p));if(r.status===404)return [];if(!r.ok)throw new Error(p+': '+r.status);return r.json()},
+    async put(p,content,msg){let sha;const g=await api(C(p));if(g.ok)sha=(await g.json()).sha;
+      const r=await api(C(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,content:b64(content),sha})});
+      if(!r.ok)throw new Error(p+': '+r.status+' '+((await r.json().catch(()=>({}))).message||''))}};
+}
+/* ---------- источник: папка с диска ---------- */
+function localSource(files){const M={};for(const f of files){const p=f.webkitRelativePath||f.name;M[p.split('/').slice(1).join('/')||p]=f}
+  return {kind:'local',M,
+    async text(p){const f=M[p];return f?f.text():null},
+    async blob(p){const f=M[p];if(!f)throw new Error('нет файла '+p);return f},
+    async put(p,content){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+      a.download=p.replace(/\//g,'_');document.body.appendChild(a);a.click();a.remove();await sleep(400)}};
+}
+
+/* ---------- вход ---------- */
+async function login(){const repo=$('#lgRepo').value.trim(),tok=$('#lgTok').value.trim(),m=$('#lgMsg');
+  if(!repo||!tok){m.className='msg err';m.textContent='Нужны репозиторий и ключ.';return}
+  m.className='msg';m.textContent='Проверяю доступ…';
+  try{const s=ghSource(repo,tok);const r=await s.api('/repos/'+repo);
+    if(!r.ok){m.className='msg err';m.textContent=r.status===401?'Ключ недействителен.':'Нет доступа к репозиторию '+repo+' (только для зарегистрированных пользователей).';return}
+    const u=await (await s.api('/user')).json().catch(()=>({}));s.user=u.login||'?';
+    ls.set('cl_repo',repo);ls.set('cl_tok',tok);SRC=s;projects()}
+  catch(e){m.className='msg err';m.textContent='Ошибка сети: '+e.message}}
+function logout(){ls.del('cl_tok');SRC=null;$('#lgTok').value='';show('#login')}
+
+async function projects(){show('#plist');$('#plRepo').textContent=SRC.repo;$('#plUser').textContent=SRC.user;const ul=$('#plItems'),m=$('#plMsg');ul.innerHTML='';m.textContent='Загрузка…';
+  try{const [P,R]=await Promise.all([SRC.list('projects'),SRC.list('results')]);const rs=new Set(R.filter(x=>x.type==='dir').map(x=>x.name));
+    const D=P.filter(x=>x.type==='dir');m.textContent=D.length?'':'Проектов пока нет: создайте папку projects/<имя>/ с text.txt и фотографиями.';
+    ul.innerHTML=D.map(x=>`<li data-p="${esc(x.name)}"><b>${esc(x.name)}</b><span class="mut">${rs.has(x.name)?'есть сохранённая сверка':'новый'}</span></li>`).join('')}
+  catch(e){m.className='msg err';m.textContent=e.message}}
+
+/* ---------- разбор text.txt ----------
+   # комментарий · @title … · @lang syr|gez|… · @page путь/к/фото.jpg · @col a · остальные непустые строки — строки рукописи */
+function parseText(src){const meta={title:'',lang:'syr'},L=[];let pg='',col='';
+  for(const raw of String(src).replace(/^﻿/,'').split(/\r?\n/)){const s=raw.trim();if(!s||s.startsWith('#'))continue;
+    const m=s.match(/^@(\w+)\s*(.*)$/);if(m){const k=m[1].toLowerCase(),v=m[2].trim();if(k==='page'){pg=v;col=''}else if(k==='col')col=v;else meta[k]=v;continue}
+    L.push({pg,col,o:s,t:s,st:'',note:'',w:{}})}
+  renum(L);return {meta,L}}
+function renum(L=LN){const cnt={};for(const l of L){l.k=l.pg+'|'+l.col;l.j=cnt[l.k]=(cnt[l.k]??-1)+1}for(const l of L)l.n=cnt[l.k]+1}
+/* несколько фото одной страницы: @page a.jpg | b.jpg | c.jpg */
+const pgs=l=>l.pg.split(/\s*\|\s*/).filter(Boolean);
+let PH={};const ph=l=>{const P=pgs(l);return P[Math.min(PH[l.pg]||0,P.length-1)]||''};
+const lk=l=>ph(l)+'|'+l.col;
+function getLay(l){const a=LAY[lk(l)];if(a&&a.top!=null&&a.bot!=null&&a.ys&&a.ys.length!==l.n){const lh=(a.bot-a.top)/l.n;a.ys=Array.from({length:l.n},(_,i)=>Math.round(a.top+lh*(i+.5)))}return a}
+function exportText(){const o=[];if(META.title)o.push('@title '+META.title);o.push('@lang '+lang);let pg=null,col=null;
+  for(const l of LN){if(l.pg!==pg){o.push('','@page '+l.pg);pg=l.pg;col=''}if(l.col!==col){o.push('@col '+l.col);col=l.col}o.push(l.t)}return o.join('\n')+'\n'}
+const where=l=>(pgs(l)[0]||'').replace(/^.*\//,'').replace(/\.[a-z0-9]+$/i,'').replace(/=.*$/,'')+(l.col?' '+l.col:'')+', '+(l.j+1);
+
+/* ---------- открыть проект ---------- */
+async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id}/`;SRC.base=B;
+  show('#work');$('#pTitle').textContent='загрузка…';
+  const txt=await SRC.text(B+'text.txt');if(txt==null){alert('Нет файла '+B+'text.txt');return projects()}
+  const P=parseText(txt);META=P.meta;LN=P.L;lang=(META.lang||'syr').toLowerCase();
+  LAY=JSON.parse(await SRC.text(B+'layout.json')||'{}');
+  const resP=SRC.kind==='gh'?`results/${id}/collation.json`:'collation.json';
+  let col=null;try{col=JSON.parse(await SRC.text(resP)||'null')}catch(e){}
+  if(!col&&SRC.kind==='local'){try{col=JSON.parse(await SRC.text(`results/${id}/collation.json`)||'null')}catch(e){}}
+  COLTS=0;PH={};if(col&&Array.isArray(col.lines)&&col.lines.length&&col.lines.every(x=>x.pg!=null)){LN=fromFull(col.lines);pos=col.pos||0;COLTS=col.ts||0;PH=col.ph||{}}
+  else if(col&&Array.isArray(col.lines)){applyLines(col.lines);pos=col.pos||0;COLTS=col.ts||0;PH=col.ph||{};
+    if(col.lines.length!==LN.length)alert('Внимание: в сохранённой сверке '+col.lines.length+' строк, а в text.txt — '+LN.length+'. Строки сопоставлены по исходному тексту там, где это возможно.')}
+  const dr=ls.get(dkey());if(dr&&dr.ts>COLTS&&confirm('Есть несохранённая локальная версия работы ('+new Date(dr.ts).toLocaleString()+'). Восстановить её?')){if(dr.full)LN=fromFull(dr.full);else applyLines(dr.lines);pos=dr.pos||0;PH=dr.ph||PH;if(dr.lay){LAY=dr.lay;layDirty=true}dirty=true}
+  $('#pTitle').textContent=(META.title||id)+' · '+lname(lang)+' · '+LN.length+' стр.';
+  const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#rPrev','#rNext','#root'])$(s).dir=dir;$('#cur').lang=lang;$('#root').lang=lang;
+  zoom=ls.get('cl_zoom_'+id,1);buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
+  if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen($('#cur'));$('#cur').focus()}
+function applyLines(A){const used=new Set();
+  A.forEach((a,i)=>{const x=Array.isArray(a)?{t:a[0],st:a[1],note:a[2],w:a[3],o:a[4]}:a;let l=LN[i];
+    if(x.o!=null&&(!l||l.o!==x.o)){const k=LN.findIndex((y,j)=>!used.has(j)&&y.o===x.o);l=k>=0?LN[k]:null;if(k>=0)used.add(k)}else used.add(i);
+    if(!l)return;if(x.t!=null)l.t=x.t;l.st=x.st||'';l.note=x.note||'';l.w=x.w||{}})}
+function fromFull(A){const L=A.map(x=>({pg:x.pg,col:x.col||'',o:x.o??x.t,t:x.t??x.o,st:x.st||'',note:x.note||'',w:x.w||{}}));renum(L);return L}
+const dkey=()=>'cl_draft_'+(SRC.repo||'local')+'_'+PID;
+
+/* ---------- навигация и отрисовка строк ---------- */
+function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));const same=i===pos&&!force;pos=i;
+  const l=LN[pos],c=$('#cur');c.value=l.t;c.classList.toggle('ch',l.t!==l.o);
+  rowHtml($('#rPrev'),LN[pos-1]);rowHtml($('#rNext'),LN[pos+1]);$('#lnCur').textContent=where(l);
+  $('#note').value=l.note||'';stBtns();origLine();
+  if(!same){c.focus({preventScroll:true});c.setSelectionRange(0,0);curWord=null}
+  drawImg(!force);caretWord();autosave()}
+function rowHtml(el,l){if(!l){el.innerHTML='<span class="ln"></span><span class="tx"> </span>';el.onclick=null;return}
+  el.innerHTML=`<span class="ln">${esc(where(l))}</span><span class="tx">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}</span>`;
+  el.onclick=()=>go(LN.indexOf(l))}
+function stBtns(){const s=LN[pos].st;document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',!!s&&b.dataset.st===s))}
+function origLine(){const l=LN[pos];$('#orig').innerHTML=l.t!==l.o?'исходное: <del>'+esc(l.o)+'</del>':''}
+function setSt(s){LN[pos].st=s;stBtns();touch()}
+
+/* ---------- слово под курсором ---------- */
+const WCH=/[\p{L}\p{M}\p{N}ʾʿ]/u;
+function caretWord(){const c=$('#cur'),s=c.value,p=c.selectionStart??0;let a=p,b=p;
+  while(a>0&&WCH.test(s[a-1]))a--;while(b<s.length&&WCH.test(s[b]))b++;
+  if(a===b){while(b<s.length&&!WCH.test(s[b]))b++;a=b;while(b<s.length&&WCH.test(s[b]))b++}
+  curA=a;curB=b;const w=s.slice(a,b);
+  $('#hl').innerHTML=esc(s.slice(0,a))+(w?'<mark>'+esc(w)+'</mark>':'')+esc(s.slice(b))+' ';$('#hl').scrollLeft=c.scrollLeft;
+  if(w!==curWord){curWord=w;wordPanel(w)}}
+
+/* ---------- правая панель: анализ формы и словари ---------- */
+let wTok=0;
+async function wordPanel(w){const t=++wTok,l=LN[pos];$('#wForm').textContent=w||'—';$('#ana').value=(w&&l.w&&l.w[w])||'';$('#ana').disabled=!w;
+  $('#sugg').innerHTML='';$('#cands').innerHTML='';if(!w){$('#dres').innerHTML='';return}
+  const {cands,sugg}=await analyse(w);if(t!==wTok)return;
+  $('#sugg').innerHTML=sugg.map(s=>`<button type="button" data-sg="${esc(s)}" title="вставить в анализ">${esc(s)}</button>`).join('');
+  rootLock=false;await showCands(cands,t)}
+async function showCands(cands,t){await loadChecked();if(t!==wTok)return;
+  const hits=cands.map(c=>({c,n:lookup(c).length}));const best=hits.find(h=>h.n)||hits[0];
+  $('#cands').innerHTML=hits.map(h=>`<button type="button" data-cd="${esc(h.c)}" class="${h.n?'hit':''}${h===best?' on':''}" title="${h.n?h.n+' статей':'нет в словарях'}">${esc(h.c)}</button>`).join('');
+  if(!rootLock){$('#root').value=best?best.c:'';showDict(best?best.c:'')}}
+
+/* --- нормализация ключей --- */
+const GEZ8=c=>c.replace(/[ሀ-ፗ]/g,x=>String.fromCharCode(x.charCodeAt(0)&~7));
+function kn(s,L=lang){s=String(s??'').replace(/^\d+\./,'').normalize('NFC');
+  switch(L){case 'syr':return s.replace(/[^ܐ-ܯݍ-ݏ]/g,'');
+    case 'gez':return s.replace(/[^ሀ-፿]/g,'').replace(/[፡-፿]/g,'');
+    case 'he':return s.replace(/[֑-ׇ]/g,'').replace(/[^א-ת]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]);
+    case 'ar':return s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^ء-ي]/g,'');
+    default:return s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}]/gu,'')}}
+async function getDict(id){if(DICT[id])return DICT[id];const d=await mget(LEX+id+'.json');if(!d||!d.entries)return DICT[id]={id,E:[],ix:new Map(),bad:true};
+  const ix=new Map(),ix8=new Map(),L=d.lang||lang;d.entries.forEach((e,i)=>{for(const h of String(e[0]).split(/\s*[,/]\s*/)){const k=kn(h,L);if(!k)continue;(ix.get(k)||ix.set(k,[]).get(k)).push(i);if(L==='gez'){const k8=GEZ8(k);(ix8.get(k8)||ix8.set(k8,[]).get(k8)).push(i)}}});
+  return DICT[id]={id,L,E:d.entries,ix,ix8}}
+const dOn=()=>{const def=(DREG[lang]||[]).filter(d=>d[3]).map(d=>d[0]);return new Set(ls.get('cl_dicts_'+lang,def))};
+async function loadChecked(){const on=dOn();const ids=(DREG[lang]||[]).filter(d=>on.has(d[0])).map(d=>d[0]);
+  const lab=id=>document.querySelector(`#dchk label[data-d="${id}"]`);ids.forEach(id=>{if(!DICT[id])lab(id)?.classList.add('ld')});
+  await Promise.all(ids.map(id=>getDict(id).then(()=>lab(id)?.classList.remove('ld'))));return ids}
+function lookup(root){const on=dOn(),k=kn(root),R=[];if(!k)return R;
+  for(const [id,ab] of DREG[lang]||[]){const d=DICT[id];if(!on.has(id)||!d)continue;let hit=d.ix.get(k)||[];if(!hit.length&&lang==='gez')hit=d.ix8.get(GEZ8(k))||[];
+    for(const i of hit.slice(0,8))R.push({id,ab,e:d.E[i]})}return R}
+function buildDchk(){const on=dOn();$('#dchk').innerHTML=(DREG[lang]||[]).map(([id,ab,nm])=>`<label data-d="${id}" title="${esc(nm)}"><input type="checkbox" value="${id}"${on.has(id)?' checked':''}> ${esc(ab)}</label>`).join('')||'<span class="mut">для этого языка словарей нет</span>';
+  $('#xl').innerHTML=(XLINK[lang]||[]).concat([['LexEikôn','https://kimserge.github.io/lexeikon/']]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}
+function fmt(raw){return esc(raw).replace(/\x12[^\x13]*\x13|\x14[^\x15]*\x15/g,'').replace(/\x02([^\x03]*)\x03/g,'<i>$1</i>').replace(/\x06([^\x07]*)\x07/g,'<b>$1</b>')
+  .replace(/\x04([^\x05]*)\x05/g,'<span class="ex">$1</span>').replace(/\x0b([^\x0c]*)\x0c/g,'<span class="rf">$1</span>').replace(/[\x00-\x08\x0b-\x1f]/g,'')}
+async function showDict(root){const el=$('#dres');if(!root){el.innerHTML='';return}await loadChecked();
+  let R=lookup(root),ft=false;
+  if(!R.length){/* нет заголовка — ищем в тексте статей (производные внутри гнезда) */const on=dOn(),k=kn(root);ft=true;
+    if(k.length>=2)for(const [id,ab] of DREG[lang]||[]){const d=DICT[id];if(!on.has(id)||!d)continue;let n=0;
+      for(const e of d.E){const T=String(e[1]).replace(/[\x00-\x1f]/g,' ').split(/[\s\u1360-\u1368,;.:()\[\]{}·]+/);if(T.some(x=>x&&kn(x)===k)){R.push({id,ab,e});if(++n>=4)break}}}}
+  el.innerHTML=R.length?(ft?'<div class="none">точного заголовка нет; найдено в тексте статей:</div>':'')+R.map(r=>`<div class="de"><div class="dh"><small>${esc(r.ab)}</small><b>${esc(String(r.e[0]).replace(/^\d+\./,''))}</b></div><div class="dt cut">${fmt(r.e[1])}</div></div>`).join('')
+    :'<div class="none">В отмеченных словарях не найдено.</div>'}
+
+/* --- анализ формы: кандидаты в леммы/корни и подсказки --- */
+async function analyse(w){const f=kn(w),C=[],S=[];const add=x=>{x=kn(x);if(x&&!C.includes(x))C.push(x)};
+  if(lang==='gez'){const G=await mget(LEX+'lem/gez.json');const fm=w.replace(/[፡\s]/g,'');
+    const PM=await projMorph();for(const x of (PM&&PM[fm])||[]){S.push(x);const m=x.match(/\(([^()]+)\)\s*$/);if(m)add(m[1])}
+    for(const lem of (G&&G.F[fm])||[]){add(lem);for(const e of G.L[lem]||[])if(e[0]===fm)S.push(`${e[1]} — ${e[2]} (${lem})`)}add(fm)}
+  else if(lang==='syr'){add(f);for(const c of syrCands(f))add(c)}
+  else if(lang==='ka'){const K=await mget(LEX+'lem/ka.json');for(const x of (K&&K.F[w.replace(/[^ა-ჿ]/g,'')])||[])add(x);add(f)}
+  else if(lang==='cop'){const K=await mget(LEX+'lem/cop.json');for(const x of (K&&K.F[f])||[])add(x);add(f)}
+  else if(lang==='cu'){const K=await mget(LEX+'lem/cu.json');if(K)for(const x in K.F)if(kn(x)===f)K.F[x].forEach(add);add(f)}
+  else if(lang==='grc'){add(f);const k=f;if(k.length>2){const t=await mget(LEX+'lem/grc/'+k.slice(0,3)+'.txt',1);const line=t&&t.split('\n').find(l=>l.slice(0,l.indexOf('\t'))===k.slice(3));
+      if(line){const LL=((await mget(LEX+'lem/grc/_lemmata.txt',1))||'').split('\n');line.split('\t')[1].split(',').forEach(i=>LL[+i]&&add(LL[+i]))}}}
+  else if(lang==='ar'){add(f);for(const p of ['وال','فال','بال','كال','لل','ال','و','ف','ب','ك','ل'])if(f.startsWith(p)&&f.length-p.length>=2){const r=f.slice(p.length);add(r);for(const s of ['ات','ون','ين','ان','ها','هم','ه','ة'])if(r.endsWith(s)&&r.length-s.length>=2)add(r.slice(0,-s.length))}}
+  else add(f);
+  return {cands:C,sugg:S}}
+let PMP=null;function projMorph(){if(!PMP)PMP=SRC.text(SRC.base+'morph.json').then(t=>t?JSON.parse(t):null).catch(()=>null);return PMP}
+function syrCands(s){const P='ܘܕܒܠ',SUF=['ܝܗܘܢ','ܗܘܢ','ܟܘܢ','ܝܗܝܢ','ܗܝܢ','ܘܗܝ','ܝܗ','ܬܐ','ܘܬܐ','ܝܬܐ','ܘܬܐ','ܝܢ','ܢ','ܐ','ܗ','ܝ','ܟ','ܢܝ','ܬ','ܘ','ܬܘܢ'],R=[];
+  const bases=[s];if(P.includes(s[0])&&s.length>2){bases.push(s.slice(1));if(P.includes(s[1])&&s.length>3)bases.push(s.slice(2))}
+  for(const b of bases){R.push(b);for(const x of SUF)if(b.endsWith(x)&&b.length-x.length>=2){const r=b.slice(0,-x.length);R.push(r,r+'ܐ')}
+    if(!b.endsWith('ܐ'))R.push(b+'ܐ')}
+  return R}
+
+/* ---------- окно фото ---------- */
+async function img(pg){if(!IMG[pg])IMG[pg]=SRC.blob(SRC.base+pg).then(b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('не читается '+pg));i.src=URL.createObjectURL(b)}));return IMG[pg]}
+let yNow=null,kNow=null,anim=0;
+const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
+async function drawImg(animate){const l=LN[pos],msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);$('#pgLbl').textContent=ph(l)+(l.col?' · кол. '+l.col:'');const bp=$('#bPh');bp.hidden=P.length<2;bp.textContent='📷 '+(pi+1)+'/'+P.length;
+  let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
+  if(LN[pos]!==l)return;const a=getLay(l),K=lk(l);
+  if(!a||!a.ys||a.ys.length<l.n){kNow=null;const W=$('#imgBox').clientWidth,s=Math.min(W/I0.width,innerHeight*.42/I0.height);paint(I0,0,0,I0.width,I0.height,W,I0.height*s,s,null);
+    msg.hidden=false;msg.textContent=a?'Число строк в разметке не совпадает с текстом ('+(a.ys||[]).length+' / '+l.n+') — разметьте колонку заново.':'Колонка не размечена: нажмите «⬚ разметка» и обведите текст колонки от верха первой строки до низа последней ('+l.n+' стр.).';return}
+  const target=a.ys[l.j];if(animate&&kNow===K&&yNow!=null&&Math.abs(target-yNow)<lhOf(a)*4){const y0=yNow,t0=performance.now(),id=++anim;
+    const step=t=>{if(id!==anim)return;const k=Math.min(1,(t-t0)/180),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;yNow=y0+(target-y0)*e;frame(I0,a);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+  else{anim++;yNow=target;kNow=K;frame(I0,a)}}
+function frame(I0,a){const W=$('#imgBox').clientWidth,lh=lhOf(a),cx=(a.x0+a.x1)/2,sw=(a.x1-a.x0)*1.08/zoom,sh=3*lh;
+  const s=Math.min(W/sw,innerHeight*.45/sh);paint(I0,cx-sw/2,yNow-sh/2,sw,sh,sw*s,sh*s,s,true)}
+function paint(I0,sx,sy,sw,sh,dw,dh,s,band){const cv=$('#cv'),dpr=devicePixelRatio||1;cv.style.width=dw+'px';cv.style.height=dh+'px';cv.width=Math.round(dw*dpr);cv.height=Math.round(dh*dpr);
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#222';g.fillRect(0,0,dw,dh);g.imageSmoothingQuality='high';
+  g.drawImage(I0,sx,sy,sw,sh,0,0,dw,dh);if(!band)return;const t=dh/3;g.fillStyle='rgba(20,20,20,.38)';g.fillRect(0,0,dw,t);g.fillRect(0,2*t,dw,t);
+  g.strokeStyle='#5b9bd5';g.lineWidth=2;g.beginPath();g.moveTo(0,t);g.lineTo(dw,t);g.moveTo(0,2*t);g.lineTo(dw,2*t);g.stroke()}
+function shiftLine(d){const l=LN[pos],a=getLay(l);if(!a||!a.ys)return;const st=lhOf(a)/10*d;
+  if($('#lyAll').checked)for(let j=l.j;j<a.ys.length;j++)a.ys[j]+=st;else a.ys[l.j]+=st;layDirty=true;yNow=a.ys[l.j];kNow=lk(l);img(ph(l)).then(I0=>frame(I0,a));touch()}
+
+/* ---------- разбивка текста на строки рукописи ---------- */
+/* разрез у курсора: знаки препинания (፡ ። …) остаются в конце первой части */
+function cut(t,p){const m=t.slice(p).match(/^[\s\u1360-\u1368.,;:·܀-܍]*/)[0];return [(t.slice(0,p)+m).replace(/\s+$/,''),t.slice(p+m.length).replace(/^\s+/,'')]}
+function splitLine(){const c=$('#cur'),l=LN[pos],p=c.selectionStart??l.t.length;let a,b;[a,b]=cut(l.t,p);if(!b||!a)return;
+  const same=l.t===l.o;l.t=a;if(same)l.o=a;LN.splice(pos+1,0,{pg:l.pg,col:l.col,o:same?b:'',t:b,st:'',note:'',w:{}});renum();touch();go(pos+1,true)}
+function joinNext(){const l=LN[pos],n=LN[pos+1];if(!n)return;const same=l.t===l.o&&n.t===n.o,p=l.t.length;
+  l.t=(l.t+' '+n.t).trim();l.o=same?l.t:(l.o+' '+n.o).trim();if(n.note)l.note=(l.note?l.note+'; ':'')+n.note;Object.assign(l.w,n.w);
+  if(n.k!==l.k&&n.n===1){n.t=n.o='';n.note='';n.w={}}else LN.splice(pos+1,1);renum();touch();go(pos,true);$('#cur').setSelectionRange(p,p)}
+/* остаток строки — в начало следующей страницы/колонки */
+function pushNextPage(){const c=$('#cur'),l=LN[pos],p=c.selectionStart??l.t.length;let i=pos+1;while(i<LN.length&&LN[i].k===l.k)i++;
+  const n=LN[i];if(!n){alert('Дальше страниц нет.');return}const [a,b]=cut(l.t,p);if(!b)return;
+  const same=l.t===l.o,ns=n.t===n.o;l.t=a;if(same)l.o=a;n.t=(b+' '+n.t).trim();if(ns&&same)n.o=n.t;
+  /* строки, ставшие лишними, убрать: если после курсора текущей страницы осталось пустое */
+  renum();touch();go(pos,true)}
+function delLine(){const l=LN[pos];if(l.t.trim()){if(!confirm('Удалить строку вместе с текстом?'))return}if(l.n===1){l.t=l.o='';go(pos,true);touch();return}LN.splice(pos,1);renum();touch();go(Math.min(pos,LN.length-1),true)}
+function nextPhoto(d=1){const l=LN[pos],P=pgs(l);if(P.length<2)return;PH[l.pg]=((PH[l.pg]||0)+d+P.length)%P.length;kNow=null;touch();drawImg(false)}
+
+/* ---------- разметка колонки ---------- */
+let CAL=null;
+async function calOpen(){const l=LN[pos];let I0;try{I0=await img(ph(l))}catch(e){alert(e.message);return}
+  const s=Math.min(1,(innerWidth-30)/I0.width);CAL={l,I0,s,r:null,drag:null};const cv=$('#calCv');cv.width=I0.width*s;cv.height=I0.height*s;
+  $('#calInfo').textContent=`${ph(l)}${l.col?' · колонка '+l.col:''}: обведите текст от верха первой строки до низа последней (${l.n} стр.). Колёсико — прокрутка.`;
+  const a=LAY[lk(l)];if(a)CAL.r={x0:a.x0,x1:a.x1,top:a.top??a.ys[0]-lhOf(a)/2,bot:a.bot??a.ys[a.ys.length-1]+lhOf(a)/2};
+  $('#cal').hidden=false;$('#calOk').disabled=!CAL.r;calPaint()}
+function calPaint(){const {I0,s,l,r}=CAL,g=$('#calCv').getContext('2d');g.drawImage(I0,0,0,I0.width*s,I0.height*s);
+  for(const k in LAY){if(k===lk(l)||!k.startsWith(ph(l)+'|'))continue;const a=LAY[k];g.setLineDash([6,4]);g.strokeStyle='#999';g.strokeRect(a.x0*s,(a.top??a.ys[0])*s,(a.x1-a.x0)*s,((a.bot??a.ys[a.ys.length-1])-(a.top??a.ys[0]))*s)}
+  g.setLineDash([]);if(!r)return;const x0=Math.min(r.x0,r.x1),x1=Math.max(r.x0,r.x1),t=Math.min(r.top,r.bot),b=Math.max(r.top,r.bot);
+  g.strokeStyle='#e0442b';g.lineWidth=2;g.strokeRect(x0*s,t*s,(x1-x0)*s,(b-t)*s);const lh=(b-t)/l.n;g.strokeStyle='rgba(47,93,138,.8)';g.lineWidth=1;
+  for(let i=0;i<l.n;i++){const y=(t+lh*(i+.5))*s;g.beginPath();g.moveTo(x0*s,y);g.lineTo(x1*s,y);g.stroke()}}
+function calXY(e){const r=$('#calCv').getBoundingClientRect();return [(e.clientX-r.left)/CAL.s,(e.clientY-r.top)/CAL.s]}
+function calDone(ok){if(ok&&CAL.r){const r=CAL.r,{l}=CAL,x0=Math.min(r.x0,r.x1),x1=Math.max(r.x0,r.x1),t=Math.min(r.top,r.bot),b=Math.max(r.top,r.bot),lh=(b-t)/l.n;
+    LAY[lk(l)]={x0:Math.round(x0),x1:Math.round(x1),top:Math.round(t),bot:Math.round(b),ys:Array.from({length:l.n},(_,i)=>Math.round(t+lh*(i+.5)))};layDirty=true;touch();kNow=null}
+  $('#cal').hidden=true;CAL=null;drawImg(false);$('#cur').focus()}
+
+/* ---------- сохранение ---------- */
+function touch(){dirty=true;setSave();autosave()}
+const autosave=deb(()=>{if(!PID)return;ls.set(dkey(),{ts:Date.now(),pos,ph:PH,full:LN.map(l=>({pg:l.pg,col:l.col,o:l.o,t:l.t,st:l.st,note:l.note,w:l.w})),lay:layDirty?LAY:null})},700);
+function setSave(t){$('#saveSt').textContent=t||(dirty?'есть несохранённые изменения':COLTS?'сохранено '+new Date(COLTS).toLocaleString('ru-RU'):'')}
+function collation(){return {app:'ColLexEikôn',ver:VER,project:PID,title:META.title||PID,lang,user:SRC.user||'',ts:Date.now(),pos,
+  ph:PH,lines:LN.map(l=>{const o={pg:l.pg,col:l.col,o:l.o,t:l.t};if(l.st)o.st=l.st;if(l.note)o.note=l.note;if(l.w&&Object.keys(l.w).length)o.w=l.w;return o})}}
+function report(c){const N=LN.length,ok=LN.filter(l=>l.st==='ok').length,q=LN.filter(l=>l.st==='q').length,ch=LN.filter(l=>l.t!==l.o);
+  const cell=s=>String(s||'').replace(/\|/g,'\\|');
+  let r=`# Сверка: ${META.title||PID}\n\nColLexEikôn v${VER} · ${new Date(c.ts).toLocaleString('ru-RU')} · ${c.user}\n\nСтрок: ${N} · сверено ✓ ${ok} · сомнительно ? ${q} · исправлено ${ch.length}\n`;
+  r+='\n## Исправленные чтения\n\n| место | было | стало | примечание |\n|---|---|---|---|\n'+(ch.map(l=>`| ${where(l)} | ${cell(l.o)} | ${cell(l.t)} | ${cell(l.note)} |`).join('\n')||'| — | | | |')+'\n';
+  const dq=LN.filter(l=>l.st==='q'||(l.note&&l.t===l.o));
+  r+='\n## Сомнительные места и примечания\n\n'+(dq.map(l=>`- **${where(l)}** ${l.st==='q'?'(?)':''} ${l.t}${l.note?' — '+l.note:''}`).join('\n')||'—')+'\n';
+  const wa=LN.filter(l=>l.w&&Object.keys(l.w).length);
+  r+='\n## Грамматический анализ форм\n\n'+(wa.map(l=>Object.entries(l.w).map(([w,a])=>`- ${where(l)}: *${w}* — ${a}`).join('\n')).join('\n')||'—')+'\n';return r}
+async function save(){if(!LN.length)return;const b=$('#bSave');b.disabled=true;setSave('сохраняю…');
+  try{const c=collation(),msg=`ColLexEikôn: ${PID} — ${c.user} ${new Date(c.ts).toISOString().slice(0,16)}`;
+    const R=SRC.kind==='gh'?`results/${PID}/`:'';
+    await SRC.put(R+'collation.json',JSON.stringify(c,null,1),msg);await SRC.put(R+'text.txt',exportText(),msg);await SRC.put(R+'report.md',report(c),msg);
+    if(layDirty){await SRC.put(SRC.kind==='gh'?SRC.base+'layout.json':'layout.json',JSON.stringify(LAY,null,1),msg+' (разметка)');layDirty=false}
+    dirty=false;COLTS=c.ts;ls.del(dkey());setSave(SRC.kind==='gh'?'сохранено в '+R:'файлы скачаны')}
+  catch(e){setSave('ошибка: '+e.message);alert('Не сохранилось: '+e.message+'\nРабота сохранена локально в браузере; попробуйте ещё раз.')}
+  b.disabled=false}
+
+/* ---------- события ---------- */
+function bind(){
+  $('#lgGo').onclick=login;$('#lgTok').onkeydown=e=>{if(e.key==='Enter')login()};
+  $('#lgLocal').onclick=()=>$('#lgDir').click();
+  $('#lgDir').onchange=e=>{const F=[...e.target.files];if(!F.length)return;SRC=localSource(F);SRC.user='local';
+    const T=Object.keys(SRC.M).filter(p=>/(^|\/)text\.txt$/.test(p)&&!/^results\//.test(p));
+    if(!T.length){alert('В папке нет text.txt');return}
+    const pick=T.length===1?T[0]:prompt('Какой проект открыть?\n'+T.join('\n'),T[0]);if(!pick)return;
+    const base=pick.replace(/text\.txt$/,''),id=(base.match(/projects\/([^/]+)\/$/)||[])[1]||(F[0].webkitRelativePath||'').split('/')[0]||'local';openProject(id,base)};
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-zm],[data-sg],[data-cd]');if(!t)return;const d=t.dataset;
+    if(d.act==='logout')logout();else if(d.act==='projects'){if(dirty&&!confirm('Есть несохранённые изменения (они останутся в браузере). Выйти к списку проектов?'))return;SRC.kind==='gh'?projects():location.reload()}
+    else if(d.p)openProject(d.p);else if(d.nav)go(pos+ +d.nav);else if(d.st!=null&&t.closest('.lctl')){setSt(d.st);$('#cur').focus()}
+    else if(d.ly)shiftLine(+d.ly);else if(d.zm){zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
+    else if(d.sg){const a=$('#ana');a.value=(a.value?a.value+'; ':'')+d.sg;a.dispatchEvent(new Event('input'))}
+    else if(d.cd){rootLock=true;$('#root').value=d.cd;document.querySelectorAll('#cands button').forEach(b=>b.classList.toggle('on',b===t));showDict(d.cd)}});
+  const c=$('#cur');
+  c.addEventListener('input',()=>{const l=LN[pos];l.t=c.value;c.classList.toggle('ch',l.t!==l.o);origLine();caretWord();touch()});
+  for(const ev of ['keyup','click','focus','select'])c.addEventListener(ev,caretWord);
+  document.addEventListener('selectionchange',()=>{if(document.activeElement===c)caretWord()});
+  c.addEventListener('scroll',()=>{$('#hl').scrollLeft=c.scrollLeft});
+  c.addEventListener('keydown',e=>{if(e.isComposing)return;
+    if(e.key==='Enter'&&e.shiftKey){e.preventDefault();splitLine()}
+    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='j'){e.preventDefault();joinNext()}
+    else if(e.altKey&&e.key==='Enter'){e.preventDefault();pushNextPage()}
+    else if(e.altKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();nextPhoto(e.key==='ArrowRight'?1:-1)}
+    else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();setSt('ok');go(pos+1)}
+    else if(e.key==='Enter'&&!e.shiftKey&&!e.altKey){e.preventDefault();go(pos+1)}
+    else if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();shiftLine(e.key==='ArrowUp'?-1:1)}
+    else if(!e.ctrlKey&&!e.metaKey&&e.key==='ArrowDown'){e.preventDefault();go(pos+1)}
+    else if(!e.ctrlKey&&!e.metaKey&&e.key==='ArrowUp'){e.preventDefault();go(pos-1)}
+    else if(e.key==='PageDown'){e.preventDefault();go(pos+10)}else if(e.key==='PageUp'){e.preventDefault();go(pos-10)}});
+  $('#note').addEventListener('input',e=>{LN[pos].note=e.target.value;touch()});
+  $('#ana').addEventListener('input',e=>{const l=LN[pos],w=curWord;if(!w)return;l.w=l.w||{};const v=e.target.value.trim();if(v)l.w[w]=e.target.value;else delete l.w[w];touch()});
+  $('#root').addEventListener('input',deb(e=>{rootLock=true;document.querySelectorAll('#cands button').forEach(b=>b.classList.toggle('on',b.dataset.cd===kn($('#root').value)));showDict($('#root').value)},350));
+  $('#dchk').addEventListener('change',()=>{ls.set('cl_dicts_'+lang,[...document.querySelectorAll('#dchk input:checked')].map(x=>x.value));const w=curWord;curWord=null;if(w!=null){const r=rootLock?$('#root').value:null;wordPanel(w).then(()=>{if(r){rootLock=true;$('#root').value=r;showDict(r)}})}});
+  $('#bRevert').onclick=()=>{const l=LN[pos];if(l.t===l.o)return;l.t=l.o;go(pos,true);touch()};
+  $('#bKb').onclick=()=>{if(typeof kbOpen==='function')kbOpen($('#cur'));$('#cur').focus()};
+  $('#bSave').onclick=save;$('#bCal').onclick=calOpen;$('#bPh').onclick=()=>nextPhoto(1);$('#bSplit').onclick=()=>{splitLine();$('#cur').focus()};$('#bJoin').onclick=()=>{joinNext();$('#cur').focus()};$('#bPush').onclick=()=>{pushNextPage();$('#cur').focus()};$('#bDel').onclick=()=>{delLine();$('#cur').focus()};
+  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!$('#work').hidden){e.preventDefault();save()}if(e.key==='Escape'&&CAL)calDone(false)});
+  addEventListener('resize',deb(()=>{if(!$('#work').hidden&&LN.length)drawImg(false)},150));
+  addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+  const cv=$('#calCv');
+  cv.addEventListener('mousedown',e=>{const [x,y]=calXY(e);CAL.drag=[x,y];CAL.r={x0:x,x1:x,top:y,bot:y};calPaint()});
+  addEventListener('mousemove',e=>{if(!CAL||!CAL.drag)return;const [x,y]=calXY(e);Object.assign(CAL.r,{x1:x,bot:y});calPaint()});
+  addEventListener('mouseup',()=>{if(!CAL||!CAL.drag)return;CAL.drag=null;const r=CAL.r;$('#calOk').disabled=!(Math.abs(r.x1-r.x0)>10&&Math.abs(r.bot-r.top)>10)});
+  $('#calOk').onclick=()=>calDone(true);$('#calNo').onclick=()=>calDone(false);
+}
+
+return function start(){bind();const repo=ls.get('cl_repo'),tok=ls.get('cl_tok');if(repo)$('#lgRepo').value=repo;
+  show('#login');if(repo&&tok){$('#lgTok').value=tok;login()}};
+})();
