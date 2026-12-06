@@ -61,8 +61,10 @@ def arm(s, app=False):
         pos = m.end()
     out.append(tr(s[pos:]))
     r = ''.join(out)
-    r = r.replace(':.', '։.').replace(':', '։') if not app else re.sub(r'(?<![\d\s]):(?!\d)', '։', r)
-    return r
+    def colon(t):
+        return t.replace(':.', '։.').replace(':', '։') if not app else re.sub(r'(?<![\d\s]):(?!\d)', '։', t)
+    # literal (non-Armenian) segments keep their Latin colons
+    return ''.join(seg if seg.startswith('\x01') else colon(seg) for seg in re.split(r'(\x01[^\x02]*\x02)', r))
 
 
 def parse(path):
