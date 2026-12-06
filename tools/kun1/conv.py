@@ -94,8 +94,9 @@ def parse(path):
 def line_arm(l):
     if l.startswith('@'):
         return '@', l[1:].strip()
-    m = re.match(r'(\d+)\s+(.*)', l)
+    m = re.match(r'((?:\[\d+(?:\^\d+)?\]\s+)?\d+)\s+(.*)', l)
     v, rest = (m.group(1), m.group(2)) if m else ('', l)
+    v = re.sub(r'\^(\d)', lambda x: '⁰¹²³⁴⁵⁶⁷⁸⁹'[int(x.group(1))], v)
     t = arm(rest)
     t = re.sub(r'_$', '֊', t)
     return v, t
@@ -104,7 +105,7 @@ def line_arm(l):
 def page_arm(P):
     return {'page': P['page'], 'head': P['head'], 'h': P['h'],
             'cols': {k: [line_arm(l) for l in v] for k, v in P['cols'].items()},
-            'app': arm(P['app'], True).replace('_', '֊')}
+            'app': arm(P['app'], True).replace('_', '')}  # Künzle's own line-wrap in the apparatus: join
 
 
 if __name__ == '__main__':
