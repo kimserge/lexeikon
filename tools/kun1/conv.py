@@ -34,7 +34,7 @@ def tr(s):
     return s.replace('\x07', '·')
 
 
-PROT = re.compile(r"\|([^|]*)\||<[^<>]*>|~([^~]+)~|\[[a-z]{0,3}zu\]|\^(\d+|\{[^}]*\})|\{([^}]*)\}|(?<!\S)\d+(?=\s)|\d+,\d+:|\d+:")
+PROT = re.compile(r"\|([^|]*)\||<[^<>]*>|~([^~]+)~(´?)|\[[a-z]{0,3}zu\]|\^(\d+|\{[^}]*\})|\{([^}]*)\}|(?<!\S)\d+(?=\s)|\d+,\d+:|\d+:")
 SUP = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
 
 
@@ -50,12 +50,12 @@ def arm(s, app=False):
         if m.group(1) is not None:
             out.append('\x01' + m.group(1) + '\x02')          # literal (italic in layout)
         elif m.group(2) is not None:
-            out.append(ns(m.group(2)))
-        elif m.group(3) is not None:
-            v = m.group(3)
-            out.append(v.translate(SUP) if v.isdigit() else '\x03' + tr(v[1:-1]) + '\x04')   # \x03..\x04 superscript
+            out.append(ns(m.group(2)) + ('՛' if m.group(3) else ''))
         elif m.group(4) is not None:
-            out.append('\x05' + tr(m.group(4)) + '\x06')    # ligature
+            v = m.group(4)
+            out.append(v.translate(SUP) if v.isdigit() else '\x03' + tr(v[1:-1]) + '\x04')   # \x03..\x04 superscript
+        elif m.group(5) is not None:
+            out.append('\x05' + tr(m.group(5)) + '\x06')    # ligature
         else:
             out.append(g)
         pos = m.end()
