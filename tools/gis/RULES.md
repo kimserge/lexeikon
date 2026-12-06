@@ -5,7 +5,7 @@ accommodata*, editio altera, Beryti 1900, часть *Glossarium* (67 с., дв�
 Сканы: Dropbox `IRSB/LexEikôn/syriaque/gismondi/jpg` (`gi0001.jpg` — обложка, `gi0002` — шмуцтитул).
 Файл ↔ страница: `gi0003`…`gi0014` = с. 3–14; `gi0015` — второй снимок с. 14; с `gi0016` файл = страница + 1
 (`gi0068` = с. 67).
-Сделано (OCR LexEikôn): с. 3–29 (до ܟܢ).
+Сделано (OCR LexEikôn): с. 3–30 (до ܐܟܪܙ).
 
 Карточки оформляются по принципам Чубинова (`tools/tch/RULES.md`) и Payne Smith (`tools/psm/RULES.md`):
 словарь с одним языком толкования (латынь).
