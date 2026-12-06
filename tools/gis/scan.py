@@ -5,8 +5,8 @@
       -> data/gis-scan/gNNNN.webp (the page, 1200 px wide) and tools/gis/scan/gNNNN.json
          {"<hw>|<page>": ["gNNNN:x0,y0,x1,y1", …]}  (thousandths of the page width)
 
-Scan file ↔ page: gi0003 … gi0014 = p. 3–14; gi0015 is a second photograph of p. 14;
-from gi0016 on, file = page + 1 (gi0068 = p. 67).
+Scan file ↔ page: gi0003 … gi0013 = p. 3–13; gi0014 and gi0015 are two photographs of p. 14
+(gi0015, sharper, is used); from p. 14 on, file = page + 1 (gi0068 = p. 67).
 
 Entries are found by the hanging indent: an entry starts at the left edge of its column, its
 continuation lines are indented. Lines are found by the horizontal ink profile of each column;
@@ -26,7 +26,7 @@ import build
 
 
 def file_of(page):
-    return page if page <= 14 else page + 1
+    return page if page <= 13 else page + 1      # p. 14: the second, sharper photograph (gi0015)
 
 
 def lines_of(ink, x0, x1, y0, y1):
@@ -152,7 +152,7 @@ def expect(b):
     return max(1.0, (syr * 1.15 + lat) / 41)
 
 
-def assign(lines, res, blocks):
+def assign(lines, res, blocks, T=7):
     """DP: split the line sequence into len(blocks) consecutive runs; a run should start at a line
     flush left (small residual) and have about the expected number of lines"""
     n, m = len(lines), len(blocks)
@@ -167,7 +167,7 @@ def assign(lines, res, blocks):
             for k in range(max(j - 1, i - 12), i):    # entry j covers lines k..i-1
                 if D[j - 1][k] >= INF:
                     continue
-                c = D[j - 1][k] + (i - k - E[j - 1]) ** 2 * 0.6 + (8 if res[k] > 14 else 0)
+                c = D[j - 1][k] + (i - k - E[j - 1]) ** 2 * 0.6 + (40 if res[k] > T else 0)
                 if c < best:
                     best, arg = c, k
             D[j][i], P[j][i] = best, arg
@@ -193,14 +193,16 @@ def main(argv):
         seq = [(0, l) for l in L] + [(1, l) for l in R]
         rL = residuals(L); rR = residuals(R)
         res = list(rL) + list(rR)
+        big = sorted(r for r in res if r > 6)
+        T = max(6.5, .5 * big[len(big) // 2]) if big else 7
         # leading lines before the first flush-left line = end of the previous page's entry
         lead = 0
-        while lead < len(seq) and res[lead] > 14:
+        while lead < len(seq) and res[lead] > T:
             lead += 1
         body = seq[lead:]; rb = res[lead:]
         if len(body) < len(blocks):
             print(f'p. {p}: {len(body)} lines for {len(blocks)} entries — not cut'); continue
-        cuts = assign(body, rb, blocks)
+        cuts = assign(body, rb, blocks, T)
         out = {}
         for b, (k, i) in zip(blocks, cuts):
             run = body[k:i]
@@ -214,7 +216,7 @@ def main(argv):
                     last = list(Pj)[-1]
                     Pj[last] = [y for y in Pj[last] if not y.startswith(f'g{p:04d}:')] + [frag(w, p, [l for _, l in seq[:lead]])]
                     json.dump(Pj, open(pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-        bad = [b['hw'] for b, (k, i) in zip(blocks, cuts) if rb[k] > 14]
+        bad = [b['hw'] for b, (k, i) in zip(blocks, cuts) if rb[k] > T]
         if bad:
             print(f'p. {p}: entries starting on an indented line (check): ' + ', '.join(bad))
         json.dump(out, open(os.path.join(HERE, 'scan', f'g{p:04d}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
