@@ -9,7 +9,7 @@ const LNAME={tr:'транслитерация',syr:'сирийский',gez:'г�
 const lname=l=>LNAME[l]||l;
 
 const appStart=(()=>{
-const VER='1.2';
+const VER='1.3';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -85,18 +85,40 @@ async function login(){const nick=$('#lgNick').value.trim(),pass=$('#lgPass').va
     if(!r.ok){m.className='msg err';m.textContent='Сервер недоступен ('+r.status+').';return}
     const j=await r.json();ls.set('cl_sess',j.token);$('#lgPass').value='';await session(j.token)}
   catch(e){m.className='msg err';m.textContent='Ошибка сети: '+e.message}}
+function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#fIn').hidden=t!=='in';$('#fReg').hidden=t!=='reg';$('#fReq').hidden=t!=='req';$('.tabs').hidden=t==='req';$('#lgMsg').textContent=''}
 async function session(tok){const m=$('#lgMsg'),s=wsSource(tok);
   const r=await s.call('/col/me').catch(()=>null);
-  if(!r||r.status===401){ls.del('cl_sess');show('#login');return}
-  if(r.status===403){show('#login');m.className='msg err';m.textContent='Ваша учётная запись LexEikôn не допущена к ColLexEikôn — обратитесь к администратору.';return}
-  if(!r.ok){show('#login');m.className='msg err';m.textContent='Сервер ColLexEikôn недоступен ('+r.status+').';return}
-  const j=await r.json();s.user=j.nick;SRC=s;projects()}
-function logout(){const t=ls.get('cl_sess');if(t)fetch(API+'/logout',{method:'POST',headers:{Authorization:'Bearer '+t}}).catch(()=>{});ls.del('cl_sess');SRC=null;show('#login')}
+  if(!r||r.status===401){ls.del('cl_sess');show('#login');tab('in');return}
+  if(r.status===403){const j=await r.json().catch(()=>({}));show('#login');tab('req');SRC=s;
+    $('#rqTxt').textContent=j.status==='pending'?'Ваша заявка ждёт одобрения администратора. Как только доступ откроют, придёт письмо.':j.status==='rejected'||j.status==='revoked'?'Доступ к ColLexEikôn закрыт администратором. Можно подать заявку ещё раз.':'Ваша учётная запись LexEikôn ещё не допущена к ColLexEikôn. Подайте заявку — администратор её рассмотрит.';
+    $('#rqGo').hidden=j.status==='pending';$('#rqNote').parentNode.hidden=j.status==='pending';return}
+  if(!r.ok){show('#login');tab('in');m.className='msg err';m.textContent='Сервер ColLexEikôn недоступен ('+r.status+').';return}
+  const j=await r.json();s.user=j.nick;s.admin=!!j.admin;SRC=s;projects()}
+async function register(){const m=$('#lgMsg'),nick=$('#rgNick').value.trim().toLowerCase(),email=$('#rgMail').value.trim(),password=$('#rgPass').value,note=$('#rgNote').value.trim();
+  m.className='msg';m.textContent='Регистрация…';
+  try{const r=await fetch(API+'/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick,email,password,lang:'ru'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){m.className='msg err';m.textContent={nick:'Ник: латиница, цифры, - и _, от 3 до 24 знаков.',email:'Проверьте e-mail.',password:'Пароль — не короче 8 знаков.',taken:'Такой ник уже занят (если это вы — войдите).'}[j.error]||('Ошибка ('+r.status+').');return}
+    ls.set('cl_sess',j.token);await wsSource(j.token).call('/col/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note})});
+    $('#rgPass').value='';await session(j.token)}
+  catch(e){m.className='msg err';m.textContent='Ошибка сети: '+e.message}}
+async function requestAccess(){const r=await SRC.call('/col/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:$('#rqNote').value.trim()})}).catch(()=>null);
+  if(r&&r.ok)session(ls.get('cl_sess'));else{$('#lgMsg').className='msg err';$('#lgMsg').textContent='Не удалось отправить заявку.'}}
+/* администратор: заявки и доступ */
+async function admPanel(){const box=$('#adm');box.hidden=!(SRC&&SRC.admin);if(box.hidden)return;const ul=$('#admList');
+  const r=await SRC.call('/col/admin/users').catch(()=>null);if(!r||!r.ok){ul.innerHTML='<li class="mut">не удалось загрузить список</li>';return}
+  const L=await r.json(),SN={pending:'ждёт',approved:'допущен',rejected:'отклонён',revoked:'доступ закрыт'};
+  ul.innerHTML=L.length?L.map(u=>`<li><b>${esc(u.nick)}</b><span class="mut">${esc(u.email)}</span><span class="st ${u.status}">${SN[u.status]||u.status}</span><span class="grow"></span>
+    ${u.status!=='approved'?`<button data-adm="approve" data-n="${esc(u.nick)}" class="pri">одобрить</button>`:''}${u.status==='pending'?`<button data-adm="reject" data-n="${esc(u.nick)}">отклонить</button>`:''}${u.status==='approved'?`<button data-adm="revoke" data-n="${esc(u.nick)}">закрыть доступ</button>`:''}
+    ${u.note?`<span class="note">${esc(u.note)}</span>`:''}</li>`).join(''):'<li class="mut">заявок пока нет</li>'}
+async function admAct(a,nick){if(a!=='approve'&&!confirm((a==='reject'?'Отклонить заявку ':'Закрыть доступ для ')+nick+'?'))return;
+  const r=await SRC.call('/col/admin/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick})}).catch(()=>null);if(!r||!r.ok)alert('Не получилось.');admPanel()}
+function logout(){const t=ls.get('cl_sess');if(t)fetch(API+'/logout',{method:'POST',headers:{Authorization:'Bearer '+t}}).catch(()=>{});ls.del('cl_sess');SRC=null;show('#login');tab('in')}
 
 async function projects(){show('#plist');$('#plRepo').textContent=SRC.repo;$('#plUser').textContent=SRC.user;const ul=$('#plItems'),m=$('#plMsg');ul.innerHTML='';m.textContent='Загрузка…';
   try{const [P,R]=await Promise.all([SRC.list('projects'),SRC.list('results')]);const rs=new Set(R.filter(x=>x.type==='dir').map(x=>x.name));
     const D=P.filter(x=>x.type==='dir');m.textContent=D.length?'':'Проектов пока нет: создайте папку projects/<имя>/ с text.txt и фотографиями.';
-    ul.innerHTML=D.map(x=>`<li data-p="${esc(x.name)}"><b>${esc(x.name)}</b><span class="mut">${rs.has(x.name)?'есть сохранённая сверка':'новый'}</span></li>`).join('')}
+    admPanel();ul.innerHTML=D.map(x=>`<li data-p="${esc(x.name)}"><b>${esc(x.name)}</b><span class="mut">${rs.has(x.name)?'есть сохранённая сверка':'новый'}</span></li>`).join('')}
   catch(e){m.className='msg err';m.textContent=e.message}}
 
 /* ---------- разбор text.txt ----------
@@ -306,14 +328,15 @@ async function save(){if(!LN.length)return;const b=$('#bSave');b.disabled=true;s
 
 /* ---------- события ---------- */
 function bind(){
-  $('#lgGo').onclick=login;$('#lgPass').onkeydown=e=>{if(e.key==='Enter')login()};
+  $('#lgGo').onclick=login;$('#rgGo').onclick=register;$('#rqGo').onclick=requestAccess;$('#rgNote').onkeydown=e=>{if(e.key==='Enter')register()};$('#lgPass').onkeydown=e=>{if(e.key==='Enter')login()};
   $('#lgLocal').onclick=()=>$('#lgDir').click();
   $('#lgDir').onchange=e=>{const F=[...e.target.files];if(!F.length)return;SRC=localSource(F);SRC.user='local';
     const T=Object.keys(SRC.M).filter(p=>/(^|\/)text\.txt$/.test(p)&&!/^results\//.test(p));
     if(!T.length){alert('В папке нет text.txt');return}
     const pick=T.length===1?T[0]:prompt('Какой проект открыть?\n'+T.join('\n'),T[0]);if(!pick)return;
     const base=pick.replace(/text\.txt$/,''),id=(base.match(/projects\/([^/]+)\/$/)||[])[1]||(F[0].webkitRelativePath||'').split('/')[0]||'local';openProject(id,base)};
-  document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-zm],[data-sg],[data-cd]');if(!t)return;const d=t.dataset;
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-adm],[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-zm],[data-sg],[data-cd]');if(!t)return;const d=t.dataset;
+    if(d.tab){tab(d.tab);return}if(d.adm){admAct(d.adm,d.n);return}
     if(d.act==='logout')logout();else if(d.act==='projects'){if(dirty&&!confirm('Есть несохранённые изменения (они останутся в браузере). Выйти к списку проектов?'))return;SRC.kind==='gh'?projects():location.reload()}
     else if(d.p)openProject(d.p);else if(d.nav)go(pos+ +d.nav);else if(d.st!=null&&t.closest('.lctl')){setSt(d.st);$('#cur').focus()}
     else if(d.ly)shiftLine(+d.ly);else if(d.zm){zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}

@@ -3,7 +3,7 @@
 // Secrets (Settings → Variables and Secrets): GITHUB_TOKEN (fine-grained, Contents: read & write on kimserge/lexeikon),
 //   e-mail: MAIL_SCRIPT_URL + MAIL_SECRET (Google Apps Script, see server/mail-apps-script.gs) or RESEND_API_KEY + MAIL_FROM,
 //   ADMIN_EMAIL: administrator e-mail(s) and/or nickname(s), comma-separated (e.g. "kimserge" or "kimserge, me@unil.ch").
-// ColLexEikôn (/col/*): COL_USERS — nicknames allowed besides administrators, comma-separated;
+// ColLexEikôn (/col/*): access = administrators, nicknames in COL_USERS (optional, comma-separated), or users approved by an administrator (table col_access);
 //   COL_GITHUB_TOKEN (optional) — token with Contents: read & write on kimserge/collexeikon; otherwise GITHUB_TOKEN must also cover kimserge/collexeikon.
 const ORIGINS = new Set(['https://kimserge.github.io']);
 const REPO = 'kimserge/lexeikon', BRANCH = 'contrib', COLREPO = 'kimserge/collexeikon';
@@ -383,13 +383,37 @@ export default {
       }
       // ---- ColLexEikôn: private repository kimserge/collexeikon, only for admins and users listed in COL_USERS ----
       if (P[0] === 'col') {
-        const allowed = admin || String(env.COL_USERS || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean).includes(user.nick);
-        if (!allowed) return reply({ error: 'col-denied' }, 403);
+        await db.prepare('CREATE TABLE IF NOT EXISTS col_access (user_id INTEGER PRIMARY KEY, status TEXT NOT NULL, note TEXT, requested TEXT, decided TEXT)').run();
+        const acc = await db.prepare('SELECT * FROM col_access WHERE user_id=?1').bind(user.id).first();
+        const listed = String(env.COL_USERS || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean).includes(user.nick);
+        const allowed = admin || listed || (acc && acc.status === 'approved');
+        // request access (any registered LexEikôn user)
+        if (request.method === 'POST' && P[1] === 'request') {
+          if (allowed) return reply({ status: 'approved' });
+          const b = await body(), note = clean(b.note, 500);
+          await db.prepare('INSERT INTO col_access (user_id,status,note,requested) VALUES (?1,\'pending\',?2,?3) ON CONFLICT(user_id) DO UPDATE SET status=\'pending\', note=?2, requested=?3, decided=NULL').bind(user.id, note, now()).run();
+          await mail(env, await adminMail(env), 'ColLexEikôn: заявка на доступ — ' + user.nick, user.nick + ' <' + user.email + '> просит доступ к ColLexEikôn.' + (note ? '\n\n' + note : '') + '\n\nОдобрить: https://kimserge.github.io/lexeikon/col/');
+          return reply({ status: 'pending' });
+        }
+        if (!allowed) return reply({ error: 'col-denied', status: acc ? acc.status : 'none' }, 403);
+        // administrator: requests and access list
+        if (P[1] === 'admin') {
+          if (!admin) return reply({ error: 'admin' }, 403);
+          if (request.method === 'GET' && P[2] === 'users') return reply((await db.prepare('SELECT u.nick, u.email, a.status, a.note, a.requested, a.decided FROM col_access a JOIN users u ON u.id=a.user_id ORDER BY (a.status=\'pending\') DESC, a.requested DESC').all()).results);
+          if (request.method === 'POST' && ['approve', 'reject', 'revoke'].includes(P[2])) {
+            const b = await body(), t = await db.prepare('SELECT * FROM users WHERE nick=?1').bind(clean(b.nick, 24).toLowerCase()).first();
+            if (!t) return reply({ error: 'not found' }, 404);
+            const st = P[2] === 'approve' ? 'approved' : P[2] === 'reject' ? 'rejected' : 'revoked';
+            await db.prepare('INSERT INTO col_access (user_id,status,requested,decided) VALUES (?1,?2,?3,?3) ON CONFLICT(user_id) DO UPDATE SET status=?2, decided=?3').bind(t.id, st, now()).run();
+            if (st === 'approved') await mail(env, t.email, 'ColLexEikôn: доступ открыт', 'Здравствуйте, ' + t.nick + '!\n\nВаш доступ к ColLexEikôn одобрен: https://kimserge.github.io/lexeikon/col/ (вход — ником и паролем LexEikôn).');
+            return reply({ ok: true, status: st });
+          }
+        }
         const cpath = String(url.searchParams.get('path') || '').replace(/^\/+/, '');
         if (!/^(projects|results)(\/|$)/.test(cpath) || cpath.split('/').includes('..')) return reply({ error: 'path' }, 400);
         const gh = (opt = {}) => fetch('https://api.github.com/repos/' + COLREPO + '/contents/' + cpath.split('/').map(encodeURIComponent).join('/'), { ...opt,
           headers: { Authorization: 'Bearer ' + (env.COL_GITHUB_TOKEN || env.GITHUB_TOKEN), 'User-Agent': 'collexeikon', 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
-        if (request.method === 'GET' && P[1] === 'me') return reply({ nick: user.nick, admin });
+        if (request.method === 'GET' && P[1] === 'me') return reply({ nick: user.nick, admin, status: 'approved' });
         if (request.method === 'GET' && P[1] === 'list') { const r = await gh(); if (r.status === 404) return reply([]);
           if (!r.ok) return reply({ error: 'github', status: r.status }, 502); const j = await r.json();
           return reply((Array.isArray(j) ? j : []).map((x) => ({ name: x.name, type: x.type, size: x.size }))); }
