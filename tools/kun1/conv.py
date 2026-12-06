@@ -99,7 +99,7 @@ def line_arm(l):
         return '@@', arm(l[2:].strip())
     if l.startswith('@'):
         return '@', l[1:].strip()
-    m = re.match(r'((?:\[\d+(?:\^\d+)?\]\s+)?\d+)\s+(.*)', l)
+    m = re.match(r'(\[\d+(?:\^\d+)?\](?:\s+\d+)?|\d+)\s+(.*)', l)
     v, rest = (m.group(1), m.group(2)) if m else ('', l)
     v = re.sub(r'\^(\d)', lambda x: '⁰¹²³⁴⁵⁶⁷⁸⁹'[int(x.group(1))], v)
     t = arm(rest)
