@@ -9,8 +9,9 @@ const LNAME={tr:'транслитерация',syr:'сирийский',gez:'г�
 const lname=l=>LNAME[l]||l;
 
 const appStart=(()=>{
-const VER='1.1';
+const VER='1.2';
 const LEX='https://kimserge.github.io/lexeikon/data/';
+const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
 
 /* ---------- словари LexEikôn по языкам: [файл, сокращение, название, включён по умолчанию] ---------- */
@@ -55,6 +56,17 @@ function ghSource(repo,tok){
       const r=await api(C(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,content:b64(content),sha})});
       if(!r.ok)throw new Error(p+': '+r.status+' '+((await r.json().catch(()=>({}))).message||''))}};
 }
+/* ---------- источник: сервер LexEikôn (вход по нику и паролю LexEikôn) ---------- */
+function wsSource(tok){
+  const call=(p,o={})=>fetch(API+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+tok,...(o.headers||{})}});
+  const q=p=>'?path='+encodeURIComponent(p);
+  return {kind:'gh',repo:'kimserge/collexeikon',call,
+    async text(p){const r=await call('/col/raw'+q(p));if(r.status===404)return null;if(!r.ok)throw new Error(p+': '+r.status);return r.text()},
+    async blob(p){const r=await call('/col/raw'+q(p));if(!r.ok)throw new Error(p+': '+r.status);return r.blob()},
+    async list(p){const r=await call('/col/list'+q(p));if(!r.ok)throw new Error(p+': '+r.status);return r.json()},
+    async put(p,content,msg){const r=await call('/col/file'+q(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content,message:msg})});
+      if(!r.ok)throw new Error(p+': '+r.status+' '+((await r.json().catch(()=>({}))).detail||''))}};
+}
 /* ---------- источник: папка с диска ---------- */
 function localSource(files){const M={};for(const f of files){const p=f.webkitRelativePath||f.name;M[p.split('/').slice(1).join('/')||p]=f}
   return {kind:'local',M,
@@ -65,15 +77,21 @@ function localSource(files){const M={};for(const f of files){const p=f.webkitRel
 }
 
 /* ---------- вход ---------- */
-async function login(){const repo=$('#lgRepo').value.trim(),tok=$('#lgTok').value.trim(),m=$('#lgMsg');
-  if(!repo||!tok){m.className='msg err';m.textContent='Нужны репозиторий и ключ.';return}
-  m.className='msg';m.textContent='Проверяю доступ…';
-  try{const s=ghSource(repo,tok);const r=await s.api('/repos/'+repo);
-    if(!r.ok){m.className='msg err';m.textContent=r.status===401?'Ключ недействителен.':'Нет доступа к репозиторию '+repo+' (только для зарегистрированных пользователей).';return}
-    const u=await (await s.api('/user')).json().catch(()=>({}));s.user=u.login||'?';
-    ls.set('cl_repo',repo);ls.set('cl_tok',tok);SRC=s;projects()}
+async function login(){const nick=$('#lgNick').value.trim(),pass=$('#lgPass').value,m=$('#lgMsg');
+  if(!nick||!pass){m.className='msg err';m.textContent='Введите ник (или e-mail) и пароль LexEikôn.';return}
+  m.className='msg';m.textContent='Вход…';
+  try{const r=await fetch(API+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick,password:pass})});
+    if(r.status===401){m.className='msg err';m.textContent='Неверный ник или пароль.';return}
+    if(!r.ok){m.className='msg err';m.textContent='Сервер недоступен ('+r.status+').';return}
+    const j=await r.json();ls.set('cl_sess',j.token);$('#lgPass').value='';await session(j.token)}
   catch(e){m.className='msg err';m.textContent='Ошибка сети: '+e.message}}
-function logout(){ls.del('cl_tok');SRC=null;$('#lgTok').value='';show('#login')}
+async function session(tok){const m=$('#lgMsg'),s=wsSource(tok);
+  const r=await s.call('/col/me').catch(()=>null);
+  if(!r||r.status===401){ls.del('cl_sess');show('#login');return}
+  if(r.status===403){show('#login');m.className='msg err';m.textContent='Ваша учётная запись LexEikôn не допущена к ColLexEikôn — обратитесь к администратору.';return}
+  if(!r.ok){show('#login');m.className='msg err';m.textContent='Сервер ColLexEikôn недоступен ('+r.status+').';return}
+  const j=await r.json();s.user=j.nick;SRC=s;projects()}
+function logout(){const t=ls.get('cl_sess');if(t)fetch(API+'/logout',{method:'POST',headers:{Authorization:'Bearer '+t}}).catch(()=>{});ls.del('cl_sess');SRC=null;show('#login')}
 
 async function projects(){show('#plist');$('#plRepo').textContent=SRC.repo;$('#plUser').textContent=SRC.user;const ul=$('#plItems'),m=$('#plMsg');ul.innerHTML='';m.textContent='Загрузка…';
   try{const [P,R]=await Promise.all([SRC.list('projects'),SRC.list('results')]);const rs=new Set(R.filter(x=>x.type==='dir').map(x=>x.name));
@@ -288,7 +306,7 @@ async function save(){if(!LN.length)return;const b=$('#bSave');b.disabled=true;s
 
 /* ---------- события ---------- */
 function bind(){
-  $('#lgGo').onclick=login;$('#lgTok').onkeydown=e=>{if(e.key==='Enter')login()};
+  $('#lgGo').onclick=login;$('#lgPass').onkeydown=e=>{if(e.key==='Enter')login()};
   $('#lgLocal').onclick=()=>$('#lgDir').click();
   $('#lgDir').onchange=e=>{const F=[...e.target.files];if(!F.length)return;SRC=localSource(F);SRC.user='local';
     const T=Object.keys(SRC.M).filter(p=>/(^|\/)text\.txt$/.test(p)&&!/^results\//.test(p));
@@ -334,6 +352,5 @@ function bind(){
   $('#calOk').onclick=()=>calDone(true);$('#calNo').onclick=()=>calDone(false);
 }
 
-return function start(){bind();const repo=ls.get('cl_repo'),tok=ls.get('cl_tok');if(repo)$('#lgRepo').value=repo;
-  show('#login');if(repo&&tok){$('#lgTok').value=tok;login()}};
+return function start(){bind();const t=ls.get('cl_sess');show('#login');if(t)session(t)};
 })();

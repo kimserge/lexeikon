@@ -3,8 +3,10 @@
 // Secrets (Settings → Variables and Secrets): GITHUB_TOKEN (fine-grained, Contents: read & write on kimserge/lexeikon),
 //   e-mail: MAIL_SCRIPT_URL + MAIL_SECRET (Google Apps Script, see server/mail-apps-script.gs) or RESEND_API_KEY + MAIL_FROM,
 //   ADMIN_EMAIL: administrator e-mail(s) and/or nickname(s), comma-separated (e.g. "kimserge" or "kimserge, me@unil.ch").
+// ColLexEikôn (/col/*): COL_USERS — nicknames allowed besides administrators, comma-separated;
+//   COL_GITHUB_TOKEN (optional) — token with Contents: read & write on kimserge/collexeikon; otherwise GITHUB_TOKEN must also cover kimserge/collexeikon.
 const ORIGINS = new Set(['https://kimserge.github.io']);
-const REPO = 'kimserge/lexeikon', BRANCH = 'contrib';
+const REPO = 'kimserge/lexeikon', BRANCH = 'contrib', COLREPO = 'kimserge/collexeikon';
 let ready = false;
 
 async function init(db) {
@@ -377,6 +379,31 @@ export default {
             (user.sig || user.nick) + ' (' + user.nick + ') proposes a correction to ' + e.dict + ' «' + e.head + '».' + (e.note ? '\n\n' + e.note : '') + '\n\nhttps://kimserge.github.io/lexeikon/admin.html#edits');
           return reply({ ok: true, status: 'pending', sent: t });
         }
+        return reply({ error: 'not found' }, 404);
+      }
+      // ---- ColLexEikôn: private repository kimserge/collexeikon, only for admins and users listed in COL_USERS ----
+      if (P[0] === 'col') {
+        const allowed = admin || String(env.COL_USERS || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean).includes(user.nick);
+        if (!allowed) return reply({ error: 'col-denied' }, 403);
+        const cpath = String(url.searchParams.get('path') || '').replace(/^\/+/, '');
+        if (!/^(projects|results)(\/|$)/.test(cpath) || cpath.split('/').includes('..')) return reply({ error: 'path' }, 400);
+        const gh = (opt = {}) => fetch('https://api.github.com/repos/' + COLREPO + '/contents/' + cpath.split('/').map(encodeURIComponent).join('/'), { ...opt,
+          headers: { Authorization: 'Bearer ' + (env.COL_GITHUB_TOKEN || env.GITHUB_TOKEN), 'User-Agent': 'collexeikon', 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
+        if (request.method === 'GET' && P[1] === 'me') return reply({ nick: user.nick, admin });
+        if (request.method === 'GET' && P[1] === 'list') { const r = await gh(); if (r.status === 404) return reply([]);
+          if (!r.ok) return reply({ error: 'github', status: r.status }, 502); const j = await r.json();
+          return reply((Array.isArray(j) ? j : []).map((x) => ({ name: x.name, type: x.type, size: x.size }))); }
+        if (request.method === 'GET' && P[1] === 'raw') { const r = await gh({ headers: { Accept: 'application/vnd.github.raw' } });
+          if (r.status === 404) return reply({ error: 'not found' }, 404); if (!r.ok) return reply({ error: 'github', status: r.status }, 502);
+          const ext = (cpath.match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
+          const ct = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', tif: 'image/tiff', tiff: 'image/tiff', json: 'application/json; charset=utf-8', md: 'text/markdown; charset=utf-8' }[ext] || 'text/plain; charset=utf-8';
+          return new Response(r.body, { status: 200, headers: { ...headers, 'Content-Type': ct, 'Cache-Control': 'private, max-age=60' } }); }
+        if (request.method === 'PUT' && P[1] === 'file') { const b = await body(); if (typeof b.content !== 'string') return reply({ error: 'content' }, 400);
+          let sha; const g = await gh(); if (g.ok) sha = (await g.json()).sha;
+          const bytes = new TextEncoder().encode(b.content); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+          const r = await gh({ method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: clean(b.message || 'ColLexEikôn', 200) + ' [' + user.nick + ']', content: btoa(bin), sha }) });
+          if (!r.ok) return reply({ error: 'github', status: r.status, detail: ((await r.json().catch(() => ({}))).message || '').slice(0, 200) }, 502);
+          return reply({ ok: true }); }
         return reply({ error: 'not found' }, 404);
       }
       // all own dictionaries (for the main app)

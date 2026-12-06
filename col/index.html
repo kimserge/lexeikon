@@ -17,11 +17,11 @@
   <div class="box">
     <h1>ColLexEikôn <small class="ver"></small></h1>
     <p class="sub">Сверка чтений рукописи по фотографиям</p>
-    <label>Репозиторий <input id="lgRepo" value="kimserge/collexeikon" spellcheck="false"></label>
-    <label>Ключ доступа GitHub (personal access token)
-      <input id="lgTok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <label>Ник или e-mail LexEikôn <input id="lgNick" autocomplete="username" spellcheck="false"></label>
+    <label>Пароль <input id="lgPass" type="password" autocomplete="current-password"></label>
     <button id="lgGo" class="pri">Войти</button>
     <p id="lgMsg" class="msg"></p>
+    <p class="mut" style="font-size:13px">Учётная запись — та же, что в LexEikôn (<a href="https://kimserge.github.io/lexeikon/proj.html" target="_blank" rel="noopener">регистрация</a>); доступ к ColLexEikôn открывает администратор.</p>
     <hr>
     <button id="lgLocal" class="lnk">Открыть папку проекта с диска (сохранение — скачиванием файлов)</button>
     <input id="lgDir" type="file" webkitdirectory multiple hidden>
