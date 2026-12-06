@@ -85,8 +85,21 @@ def page_lines(path):
     ys = ys[(ys > h * .03) & (ys < h * .97)]
     y0, y1 = ys[0], min(h, ys[-1] + 60)
     cnt = ink[y0:y1].sum(0).astype(float)
-    rule = max(range(int(w * .35), int(w * .65)),
-               key=lambda x: cnt[x] - .5 * (cnt[x - 15:x - 4].mean() + cnt[x + 4:x + 15].mean()))
+    def run(x):   # longest vertical stroke (allowing small gaps) in columns x-1..x+1
+        col = ink[y0:y1, x - 1:x + 2].any(1).astype(int)
+        best = cur = gap = 0
+        for v in col:
+            if v:
+                cur += 1 + gap; gap = 0
+            else:
+                gap += 1
+                if gap > 6:
+                    cur = gap = 0
+            best = max(best, cur)
+        return best
+    cand = sorted(range(int(w * .3), int(w * .7)),
+                  key=lambda x: cnt[x] - .5 * (cnt[x - 15:x - 4].mean() + cnt[x + 4:x + 15].mean()))[-12:]
+    rule = max(cand, key=run)
     cc = ink[y0:y1].sum(0)
     xs = np.where((cc > (y1 - y0) * .01) & (cc < (y1 - y0) * .6))[0]
     frac = ink[y0:y1].mean(0)
@@ -125,15 +138,14 @@ def starts(ls, tol=7):
 
 
 def residuals(ls):
+    """indent of each line over the local left edge (25th percentile of the starts of nearby lines)"""
     if not ls:
         return []
-    y = np.array([(l[0] + l[1]) / 2 for l in ls]); x = np.array([float(l[2]) for l in ls])
-    keep = np.ones(len(x), bool)
-    for _ in range(6):
-        A = np.vstack([y[keep], np.ones(keep.sum())]).T
-        k, c = np.linalg.lstsq(A, x[keep], rcond=None)[0]
-        r = x - (k * y + c)
-        keep = r <= max(2.5, np.percentile(r[keep], 40))
+    x = np.array([float(l[2]) for l in ls])
+    r = np.zeros(len(x))
+    for i in range(len(x)):
+        win = x[max(0, i - 7):i + 8]
+        r[i] = x[i] - np.percentile(win, 25)
     return r
 
 
