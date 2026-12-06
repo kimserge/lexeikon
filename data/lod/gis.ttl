@@ -768,7 +768,7 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܘܠܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܘܥܕܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܕܬܐ-1> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ-1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܒܠܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܒܢ-1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܒܢ-2> ;
@@ -812,7 +812,7 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܘܥܬܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܘܦܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܘܦ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ-2> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܢܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܘܪܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܚܠܐ> ;
@@ -10608,13 +10608,13 @@
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܕܬܐ-1/s0> a ontolex:LexicalSense ;
   skos:definition "a verbo. ܘܥܰܕ, ܘ radic. excidente et in vocalem longam commutato, congregatio; Ecclesia, templum"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐ> a ontolex:LexicalEntry ;
-  rdfs:label "ܙܳܐ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܙܳܐ"@syc ] ;
-  gis:header "ܙܳܐ, ܙܳܐܬܳܐ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ-1> a ontolex:LexicalEntry ;
+  rdfs:label "ܙܺܐܦܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܙܺܐܦܳܐ"@syc ] ;
+  gis:header "ܙܺܐܦܳܐ, ܙܺܐܦܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 17" ;
-  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܙܳܐܬܳܐ"@syc ; gis:doubtfulReading true ] ;
-  gis:xref "ܙܘܐ"@syc ;
+  gis:homonymNumber 1 ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܘܦ> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0017.webp#xywh=533,359,457,42> ;
   gis:doubtfulReading true .
 
@@ -11081,14 +11081,15 @@
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܘܦ/s0> a ontolex:LexicalSense ;
   skos:definition "adulteravit; mendacii arguit"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ-2> a ontolex:LexicalEntry ;
   rdfs:label "ܙܺܐܦܳܐ"@syc ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܙܺܐܦܳܐ"@syc ] ;
   gis:header "ܙܺܐܦܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 18" ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ/s0> ;
+  gis:homonymNumber 2 ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ-2/s0> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0018.webp#xywh=154,1315,445,48> .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܐ-2/s0> a ontolex:LexicalSense ;
   skos:definition "adulteratio, falsitas, fraus"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܙܐܦܢܐ> a ontolex:LexicalEntry ;
