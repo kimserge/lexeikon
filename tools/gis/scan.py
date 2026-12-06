@@ -100,7 +100,13 @@ def page_lines(path):
     def body(ls):
         return [l for l in ls if l[3] - l[2] > 120 or l is not ls[0]]
     def nohead(ls):
-        return [l for l in ls if l[3] - l[2] > 70]
+        ls = [l for l in ls if l[3] - l[2] > 34]
+        if len(ls) > 3:
+            ink_of = [int(ink[l[0]:l[1], l[2]:l[3]].sum()) for l in ls]
+            med = sorted(ink_of)[len(ink_of) // 2]
+            while ls and ink_of[0] < .35 * med and ls[0][0] < ys[0] + 120:
+                ls, ink_of = ls[1:], ink_of[1:]
+        return ls
     return im, w, h, nohead(L), nohead(R)
 
 
@@ -161,7 +167,7 @@ def assign(lines, res, blocks):
             for k in range(max(j - 1, i - 12), i):    # entry j covers lines k..i-1
                 if D[j - 1][k] >= INF:
                     continue
-                c = D[j - 1][k] + (i - k - E[j - 1]) ** 2 * 0.6 + max(0, res[k] - 4) * 0.8
+                c = D[j - 1][k] + (i - k - E[j - 1]) ** 2 * 0.6 + (8 if res[k] > 14 else 0)
                 if c < best:
                     best, arg = c, k
             D[j][i], P[j][i] = best, arg
@@ -189,7 +195,7 @@ def main(argv):
         res = list(rL) + list(rR)
         # leading lines before the first flush-left line = end of the previous page's entry
         lead = 0
-        while lead < len(seq) and res[lead] > 9:
+        while lead < len(seq) and res[lead] > 14:
             lead += 1
         body = seq[lead:]; rb = res[lead:]
         if len(body) < len(blocks):
@@ -208,7 +214,7 @@ def main(argv):
                     last = list(Pj)[-1]
                     Pj[last] = [y for y in Pj[last] if not y.startswith(f'g{p:04d}:')] + [frag(w, p, [l for _, l in seq[:lead]])]
                     json.dump(Pj, open(pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-        bad = [b['hw'] for b, (k, i) in zip(blocks, cuts) if rb[k] > 9]
+        bad = [b['hw'] for b, (k, i) in zip(blocks, cuts) if rb[k] > 14]
         if bad:
             print(f'p. {p}: entries starting on an indented line (check): ' + ', '.join(bad))
         json.dump(out, open(os.path.join(HERE, 'scan', f'g{p:04d}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
