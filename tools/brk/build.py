@@ -104,8 +104,14 @@ def is_place(t):
     return bool(re.match(r'^\d+[a-d*]?(?:[₀-₉]+(?:\.[₀-₉]+)*|u|pu|apu|[A-F])[,;.)]*$', t))
 
 
+GLOSSW = {'Januarius', 'Februarius', 'Martius', 'Aprilis', 'Maius', 'Junius', 'Julius', 'Augustus', 'September',
+          'October', 'November', 'December', 'Sabellianorum', 'Persas', 'Veneris', 'Noae', 'Moslemici'}
+
+
 def sig_like(t):
     t = t.rstrip(',;')
+    if t in GLOSSW:             # a capitalised Latin word of the gloss (mensis Augustus), not a siglum
+        return False
     return (t in LOW or bool(NUM.match(t)) or bool(re.match(r'^[A-ZÄÖÜŠψ][A-Za-zÄÖÜäöüŠšŞŞ²³.ʿʾ]*$', t))
             or bool(re.match(r'^\d+[A-Za-z]+$', t)))          # 2Mcc, 1Sm
 
