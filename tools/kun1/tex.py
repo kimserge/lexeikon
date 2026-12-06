@@ -83,7 +83,7 @@ def page_tex(A):
             if v == '@':
                 L.append('\\kchap{%s}' % esc(t))
             elif v == '@@':
-                L.append('\\ksubscr{%s}' % arm_tex(t))
+                L.append('\\ksubscr{%s}' % arm_tex(t).replace('¦', '\\\\'))   # ¦ = line break
             else:
                 vv = esc(v)
                 vv = re.sub(r'\[(\d+)\\textasciicircum\{\}(\d)\]', r'[\1\\ksup{\2}]', vv)
@@ -130,7 +130,7 @@ PREAMBLE = r"""% Künzle, Das altarmenische Evangelium I — Armenian transcript
 \newcommand{\kcolb}{}
 \newcommand{\kl}[2]{\par\noindent\hbox to\vnw{\LAT\footnotesize #1\hss}#2}
 \newcommand{\kchap}[1]{\par\vspace{6.6pt}\noindent{\LAT\bfseries #1}\par\vspace{6.6pt}}
-\newcommand{\ksubscr}[1]{\par\vspace{8pt}\noindent\rule{\colw}{0.3pt}\par\vspace{4pt}\centerline{#1}\par\vspace{2pt}\noindent\rule{\colw}{0.3pt}\par}
+\newcommand{\ksubscr}[1]{\par\vspace{8pt}\noindent\rule{\colw}{0.3pt}\par\vspace{4pt}\noindent\parbox{\colw}{\centering #1}\par\vspace{2pt}\noindent\rule{\colw}{0.3pt}\par}
 \newcommand{\ktitle}[1]{\centerline{\LAT\scshape\large #1}\par\vspace{10pt}}
 \newcommand{\kpage}[2]{\clearpage\setcounter{page}{#1}\gdef\kunref{#2}\noindent}
 \newcommand{\kapp}[1]{\par\vfill\noindent\rule{\textwidth}{0.3pt}\par\vspace{3pt}{\ARM\fontsize{8.5}{10.5}\selectfont\raggedright #1\par}}
