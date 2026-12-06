@@ -119,7 +119,7 @@ def struct(hw, lemma, alts, P, tg, ref):
             pos.append(p)
             if g: gen.append(g)
     root = re.findall(r'√\s*([א-ת֑-ׇ]+)', head)
-    E = {'hw': hw, 'lemma': lemma, 'alt': alts, 'lang': {'arc': ['arc'], 'mix': ['arc', 'he']}.get(tg, ['he']),
+    E = {'hw': hw, 'lemma': lemma, 'alt': alts, 'lang': ['arc'], 'jastrowLang': {'arc': 'ch.', 'mix': 'h. a. ch.'}.get(tg, ''),
          'labels': labels, 'pos': pos, 'gender': gen, 'root': root[0] if root else '', 'header': head,
          'xrefs': XR.findall(head), 'sections': [], 'sefaria': ref}
     for sec in P['sections']:
@@ -164,10 +164,8 @@ def main():
         card = parse.card(P, head_line(P))
         num = n if n else (sup if sup else None)
         hw = (f'{num}.' if num else '') + h
-        meta = {}
-        tg = lang_tag(t)
-        if tg:
-            meta['tg'] = tg
+        tg = lang_tag(t)          # Jastrow's own label (ch. / h. a. ch.) — kept in the structure
+        meta = {'tg': 'arc'}      # the dictionary is treated as Aramaic throughout (tag «арам.», Aramaic filter)
         if alts:
             meta['alt'] = alts
         rows.append([hw, card, None, meta or None])

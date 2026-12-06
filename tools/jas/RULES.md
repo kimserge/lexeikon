@@ -10,8 +10,9 @@ London: Luzac / New York: Putnam 1903. Public domain. Text: Sefaria digitization
 - `python3 tools/jas/build.py RAW_DIR` → `data/jas.json` (cards) + `data/jas-struct.json` (structure);
   `python3 tools/jas/rdf.py` → `data/lod/jas-1.ttl` (lexicon, א–ל) + `data/lod/jas-2.ttl` (מ–ת), OntoLex-Lemon
   as for Tchoubinof / Künzle / Gismondi.
-- Language: Jastrow's «ch.» (Chaldaic) = Aramaic → `tg:'arc'`; «h. a. ch.», «ch. = h.» → `tg:'mix'`;
-  otherwise (Mishnaic) Hebrew. The Heb./Aram. sub-filter of the app uses it.
+- Language: the dictionary is treated as Aramaic throughout — every entry `tg:'arc'` (tag «арам.», shown under the
+  Aramaic sub-filter of «Heb/Aram»), RDF `@arc` / `lime:language "arc"`. Jastrow's own «ch.» / «h. a. ch.» is kept in
+  the structure (`jastrowLang`) and in RDF (`jas:jastrowLanguageLabel`).
 - Card (tools/jas/parse.py → `jasCard()` in index.html): glosses first, the rest folded.
   Sefaria markup: `<i>` = translation, `<span dir=rtl>` = quotation, `<a data-ref=…>` = passage, `<b>1)</b>` = sense,
   `<br/><strong>Ithpa.</strong>` / `<i>—Pi.</i>` = stem, `[…]` = editorial note.

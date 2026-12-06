@@ -6,9 +6,9 @@ usage: python3 tools/jas/rdf.py   -> data/lod/jas-1.ttl (lexicon, א–ל), data
 (two files, each under GitHub's 50 MB limit; together one graph)
 
 Model
-  lime:Lexicon <…/jas>                       lime:language "arc", "he"; definitions in English
-  ontolex:LexicalEntry <…/jas/e/{key}>       rdfs:label = headword (vowels of the book); dct:language arc / he
-                                             (Jastrow's «ch.» = Aramaic; «h. a. ch.» = both);
+  lime:Lexicon <…/jas>                       lime:language "arc" (the dictionary is treated as Aramaic); definitions in English
+  ontolex:LexicalEntry <…/jas/e/{key}>       rdfs:label = headword (vowels of the book) @arc; dct:language "arc";
+                                             Jastrow's own label «ch.» / «h. a. ch.» kept as jas:jastrowLanguageLabel;
                                              jas:header (head line as printed), jas:homonymNumber
     ontolex:canonicalForm                    the headword
     ontolex:otherForm                        other headwords of the head line
@@ -88,12 +88,12 @@ def main(argv):
         if c in known and n < len(known[c]):
             t.append(f'  rdfs:seeAlso <{BASE}/e/{known[c][n]}> ;')
         else:
-            t.append(f'  jas:xref {lit(x, "he")} ;')
+            t.append(f'  jas:xref {lit(x, "arc")} ;')
 
     W = [open(o, 'w', encoding='utf-8') for o in outs]
     for w in W:
         w.write(PFX)
-    W[0].write(f'<{BASE}> a lime:Lexicon ;\n  lime:language "arc", "he" ;\n'
+    W[0].write(f'<{BASE}> a lime:Lexicon ;\n  lime:language "arc" ;\n'
             '  dct:title "Jastrow, A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature"@en ;\n'
             '  dct:creator "Marcus Jastrow" ;\n  dct:publisher "London: Luzac / New York: Putnam, 1903" ;\n'
             '  dct:source <https://www.sefaria.org/Jastrow> ;\n'
@@ -102,13 +102,15 @@ def main(argv):
     nsrc = 0
     for e, k in zip(S, K):
         E = f'<{BASE}/e/{k}>'
-        lg = e['lang'][0]
+        lg = 'arc'
         w = W[0] if strip(e['lemma']).lstrip('*')[:1] <= 'ל' else W[1]
         t = [f'{E} a ontolex:LexicalEntry ;',
              f'  lime:entry <{BASE}> ;' if False else f'  rdfs:isDefinedBy <{BASE}> ;',
              f'  rdfs:label {lit(e["lemma"], lg)} ;',
-             '  dct:language ' + ', '.join(f'"{x}"' for x in e['lang']) + ' ;',
+             '  dct:language "arc" ;',
              f'  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep {lit(e["lemma"], lg)} ] ;']
+        if e.get('jastrowLang'):
+            t.append(f'  jas:jastrowLanguageLabel {lit(e["jastrowLang"])} ;')
         if e['header']:
             t.append(f'  jas:header {lit(e["header"])} ;')
         if e.get('n'):
