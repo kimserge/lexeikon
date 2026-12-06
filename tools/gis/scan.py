@@ -145,7 +145,7 @@ def residuals(ls):
     r = np.zeros(len(x))
     for i in range(len(x)):
         win = x[max(0, i - 7):i + 8]
-        r[i] = x[i] - np.percentile(win, 25)
+        r[i] = x[i] - np.percentile(win, 10)
     return r
 
 
@@ -179,7 +179,8 @@ def assign(lines, res, blocks, T=7):
             for k in range(max(j - 1, i - 12), i):    # entry j covers lines k..i-1
                 if D[j - 1][k] >= INF:
                     continue
-                c = D[j - 1][k] + (i - k - E[j - 1]) ** 2 * 0.6 + (40 if res[k] > T else 0)
+                inner = sum(1 for q in range(k + 1, i) if res[q] <= T and lines[q][0] == lines[k][0])
+                c = D[j - 1][k] + (i - k - E[j - 1]) ** 2 * 0.6 + (150 if res[k] > T else 0) + 60 * inner
                 if c < best:
                     best, arg = c, k
             D[j][i], P[j][i] = best, arg
@@ -206,7 +207,7 @@ def main(argv):
         rL = residuals(L); rR = residuals(R)
         res = list(rL) + list(rR)
         big = sorted(r for r in res if r > 6)
-        T = max(6.5, .5 * big[len(big) // 2]) if big else 7
+        T = .0138 * w                  # flush ≤ 22 px of a 1600 px page; the hanging indent is ≈ 27–42 px
         # leading lines before the first flush-left line = end of the previous page's entry
         lead = 0
         while lead < len(seq) and res[lead] > T:
