@@ -68,7 +68,7 @@ def arm(s, app=False):
 
 
 def parse(path):
-    P = {'cols': {}, 'h': [], 'app': ''}
+    P = {'cols': {}, 'h': [], 'app': '', 'apps': []}
     sec = None
     for ln in open(path, encoding='utf-8'):
         ln = ln.rstrip('\n')
@@ -90,10 +90,13 @@ def parse(path):
             P['cols'][sec].append(ln.strip())
         elif sec == 'app':
             P['app'] += (' ' if P['app'] else '') + ln.strip()
+            P['apps'].append(ln.strip())          # each source line = one apparatus paragraph (new chapter etc.)
     return P
 
 
 def line_arm(l):
+    if l.startswith('@@'):                    # subscription / colophon line set off by rules
+        return '@@', arm(l[2:].strip())
     if l.startswith('@'):
         return '@', l[1:].strip()
     m = re.match(r'((?:\[\d+(?:\^\d+)?\]\s+)?\d+)\s+(.*)', l)
@@ -107,7 +110,8 @@ def line_arm(l):
 def page_arm(P):
     return {'page': P['page'], 'head': P['head'], 'h': P['h'],
             'cols': {k: [line_arm(l) for l in v] for k, v in P['cols'].items()},
-            'app': arm(P['app'], True).replace('_', '')}  # Künzle's own line-wrap in the apparatus: join
+            'app': arm(P['app'], True).replace('_', ''),
+            'apps': [arm(a, True).replace('_', '') for a in P['apps']]}  # Künzle's own line-wrap in the apparatus: join
 
 
 if __name__ == '__main__':
