@@ -6,6 +6,7 @@ Source src/pNNNN.txt (NNNN = book page; PDF page = NNNN + 137):
   [h]  heading lines (kept literally)
   [a] / [b]  left / right column, one manuscript line per source line, as printed
   [app] apparatus (variants), free text
+  [p]  prose paragraphs (colophons), one per line; '> ' indents (quoted manuscript text)
 Notation (as typed by Künzle, Hübschmann–Meillet with aw/ow):
   ^1 ^{ov}  superscript        ~TR~  nomen sacrum (overline)
   _  at line end: word continues on next line   {ov} ligature (underlined in E)
@@ -71,7 +72,7 @@ def arm(s, app=False):
 
 
 def parse(path):
-    P = {'cols': {}, 'h': [], 'app': '', 'apps': []}
+    P = {'cols': {}, 'h': [], 'p': [], 'app': '', 'apps': []}
     sec = None
     for ln in open(path, encoding='utf-8'):
         ln = ln.rstrip('\n')
@@ -81,7 +82,7 @@ def parse(path):
             p, _, head = ln[2:].partition('|')
             P['page'], P['head'] = p.strip(), head.strip()
             continue
-        m = re.match(r'\[(h|a|b|app)\]\s*$', ln)
+        m = re.match(r'\[(h|p|a|b|app)\]\s*$', ln)
         if m:
             sec = m.group(1)
             if sec in 'ab':
@@ -89,6 +90,8 @@ def parse(path):
             continue
         if sec == 'h':
             P['h'].append(ln.strip())
+        elif sec == 'p':
+            P['p'].append(ln.strip())             # prose paragraph (colophons); '> ' = indented quotation
         elif sec in ('a', 'b'):
             P['cols'][sec].append(ln.strip())
         elif sec == 'app':
@@ -112,6 +115,7 @@ def line_arm(l):
 
 def page_arm(P):
     return {'page': P['page'], 'head': P['head'], 'h': P['h'],
+            'p': [(l.startswith('> '), arm(l[2:] if l.startswith('> ') else l, True)) for l in P['p']],
             'cols': {k: [line_arm(l) for l in v] for k, v in P['cols'].items()},
             'app': arm(P['app'], True).replace('_', ''),
             'apps': [arm(a, True).replace('_', '') for a in P['apps']]}  # Künzle's own line-wrap in the apparatus: join

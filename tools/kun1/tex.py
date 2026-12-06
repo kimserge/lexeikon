@@ -75,6 +75,8 @@ def page_tex(A):
     L.append('\\kpage{%s}{%s}%%' % (A['page'], head_tex(A['head'])))
     for h in A['h']:
         L.append('\\ktitle{%s}' % esc(h))
+    for q, t in A.get('p', []):
+        L.append('\\kprose%s{%s}' % ('q' if q else '', arm_tex(t)))
     for k in ('a', 'b'):
         if k not in A['cols']:
             continue
@@ -90,9 +92,10 @@ def page_tex(A):
                 vv = re.sub(r'[¹²³⁴⁵⁶⁷⁸⁹]', lambda m: '\\ksup{%s}' % SUPD[m.group(0)], vv)
                 L.append('\\kl{%s}{%s}' % (vv, arm_tex(t)))
         L.append('\\end{kcol}' + ('\\hfill' if k == 'a' else ''))
-    L.append('\\kapp{%')
-    L.append('\\par\n'.join(app_tex(a) for a in A['apps']))
-    L.append('}')
+    if A['apps']:
+        L.append('\\kapp{%')
+        L.append('\\par\n'.join(app_tex(a) for a in A['apps']))
+        L.append('}')
     L.append('\\kendpage')
     return '\n'.join(L)
 
@@ -135,6 +138,8 @@ PREAMBLE = r"""% Künzle, Das altarmenische Evangelium I — Armenian transcript
 \newcommand{\kpage}[2]{\clearpage\setcounter{page}{#1}\gdef\kunref{#2}\noindent}
 \newcommand{\kapp}[1]{\par\vfill\noindent\rule{\textwidth}{0.3pt}\par\vspace{3pt}{\ARM\fontsize{8.5}{10.5}\selectfont\raggedright #1\par}}
 \newcommand{\kendpage}{}
+\newcommand{\kprose}[1]{\par\vspace{6pt}{\ARM\fontsize{10}{14}\selectfont\raggedright #1\par}}
+\newcommand{\kproseq}[1]{\par\vspace{4pt}{\ARM\fontsize{10.5}{15}\selectfont\raggedright\leftskip=2.2em #1\par}}
 \begin{document}
 """
 
