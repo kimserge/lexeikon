@@ -1289,8 +1289,8 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܬܝܠܕ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܘܠܕ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܐ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܘܕܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ-1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ-2> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܘܕܐ-1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܘܕܐ-2> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܡܘܠܕܐ> ;
@@ -16888,26 +16888,28 @@
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܐ/s0> a ontolex:LexicalSense ;
   skos:definition "partus, generatio; nativitas; proles, filius"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ-1> a ontolex:LexicalEntry ;
   rdfs:label "ܝܳܠܶܕܬܳܐ"@syc ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܝܳܠܶܕܬܳܐ"@syc ] ;
   gis:header "ܝܳܠܶܕܬܳܐ st. c. ܝܳܠܕܰܬ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 27" ;
+  gis:homonymNumber 1 ;
   ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܝܳܠܕܰܬ"@syc ; gis:label "st. c." ; lexinfo:case lexinfo:constructState ] ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ/s0> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ-1/s0> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0027.webp#xywh=66,1238,444,80> .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ-1/s0> a ontolex:LexicalSense ;
   skos:definition "parturiens; genitrix"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܘܕܬܐ> a ontolex:LexicalEntry ;
-  rdfs:label "ܝܳܠܽܘܕܬܳܐ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܝܳܠܽܘܕܬܳܐ"@syc ] ;
-  gis:header "ܝܳܠܽܘܕܬܳܐ, pl. ܝܳܠ̈ܘܕܳܬܳܐ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ-2> a ontolex:LexicalEntry ;
+  rdfs:label "ܝܰܠܕܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܝܰܠܕܬܳܐ"@syc ] ;
+  gis:header "ܝܰܠܕܬܳܐ, pl. ܝܰܠܕ̈ܳܬܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 27" ;
-  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܝܳܠ̈ܘܕܳܬܳܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܘܕܬܐ/s0> ;
+  gis:homonymNumber 2 ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܝܰܠܕ̈ܳܬܳܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ-2/s0> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0027.webp#xywh=66,1315,444,80> .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܘܕܬܐ/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܕܬܐ-2/s0> a ontolex:LexicalSense ;
   skos:definition "mulier fœcunda; genitrix"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܝܠܘܕܐ-1> a ontolex:LexicalEntry ;
@@ -17148,13 +17150,14 @@
   skos:definition "pass"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܬܘܣܦܬܐ> a ontolex:LexicalEntry ;
-  rdfs:label "ܬܰܘܣܶܦܬܳܐ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܰܘܣܶܦܬܳܐ"@syc ] ;
-  gis:header "ܬܰܘܣܶܦܬܳܐ et ܬܰܘܣܦܬܳܐ" ;
+  rdfs:label "ܬܰܘܣܦܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܰܘܣܦܳܐ"@syc ] ;
+  gis:header "ܬܰܘܣܦܳܐ et ܬܰܘܣܶܦܬܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 27" ;
-  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܬܰܘܣܦܬܳܐ"@syc ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܬܰܘܣܶܦܬܳܐ"@syc ] ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܬܘܣܦܬܐ/s0> ;
-  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0027.webp#xywh=516,1154,444,80> .
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0027.webp#xywh=516,1154,444,80> ;
+  gis:doubtfulReading true .
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܬܘܣܦܬܐ/s0> a ontolex:LexicalSense ;
   skos:definition "additio; incrementum"@la .
 
