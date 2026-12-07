@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.30';
+const VER='1.31';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -235,7 +235,7 @@ function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));
   const l=LN[pos],c=$('#cur');c.dir=$('#hl').dir=dirOf(l.t);lrmOn(c,c.dir==='ltr'&&RTL.has(lang));c.value=l.t;c.classList.toggle('ch',l.t!==l.o);
   rowHtml($('#rPrev'),LN[pos-1]);rowHtml($('#rNext'),LN[pos+1]);$('#lnCur').innerHTML=whereH(l);
   $('#note').value=l.note||'';stBtns();origLine();
-  if(!same){c.focus({preventScroll:true});c.setSelectionRange(0,0);curWord=null}
+  if(!same){c.focus({preventScroll:true});c.setSelectionRange(0,0);/* начало строки — у её начала на экране (в смешанной строке слева) */if(typeof visEdge==='function'&&/[\u0590-\u08FF]/.test(c.value))visEdge(c,'S');curWord=null}
   if(MODE==='blk'){loadBlock();autosave();return}
   drawImg(!force);caretWord();autosave()}
 const whereH=l=>{const w=esc(where(l));return /\) /.test(w)?w.replace(/\) /,')<br>'):/\), \d+$/.test(w)?w.replace(/\), (\d+)$/,')<br>$1'):w.replace(/, (\d+)$/,'<br>$1')};
@@ -397,7 +397,7 @@ function blockText(a,b){const G=[];let c=null;for(let i=a;i<=b;i++){if(LN[i].col
 function loadBlock(){const [a,b]=pageRange(pos),B=$('#blk');BPG=LN[pos].pg;{const t=blockText(a,b);B.dir=dirOf(t);lrmOn(B,B.dir==='ltr'&&RTL.has(lang));B.value=t}BPEND=false;B.classList.remove('pend');$('#bBlkSave').disabled=true;
   /* курсор — на строку pos */
   const tx=B.value.split('\n');let ln=0,c=null,cnt=0;for(let i=a;i<=b;i++){if(i>a&&LN[i].col!==LN[i-1].col)ln++;if(i===pos)break;ln++}
-  let off=0;for(let k=0;k<ln&&k<tx.length;k++)off+=tx[k].length+1;B.setSelectionRange(off,off);blkCaret();blkBtns()}
+  let off=0;for(let k=0;k<ln&&k<tx.length;k++)off+=tx[k].length+1;B.setSelectionRange(off,off);if(B.dir==='ltr'&&typeof visEdge==='function'&&/[\u0590-\u08FF]/.test(tx[ln]||''))visEdge(B,'S');blkCaret();blkBtns()}
 function blkPos(){const B=$('#blk'),pre=B.value.slice(0,B.selectionStart).split('\n'),L=B.value.split('\n');let col=0,j=0,seen=false;
   for(let k=0;k<pre.length-1;k++){if(!L[k].trim()){if(seen){col++;j=0;seen=false}}else{j++;seen=true}}
   /* число строк в этой колонке */

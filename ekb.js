@@ -203,6 +203,15 @@ function visCaret(q,d){if(!q)return;const G=visGeo(q);
     let c=d==='R'?e:s;if(A&&Z&&Math.abs(A.y-Z.y)<4)c=(d==='R')===(A.x>Z.x)?s:e;const P=c===s?A:Z;vcSet(q,c,c,'none',P?{i:c,x:P.x,y:P.y}:null);return}
   const to=visTo(q,q.selectionStart,d,G);if(to)vcSet(q,to.i,to.i,'none',to)}
 function caret(d){visCaret(KQ(),d)}
+/* край строки на экране: side 'L' / 'R' — левый или правый край текущей строки; 'S' / 'E' — начало / конец по направлению абзаца */
+function visEdge(q,side,ext){if(!q)return;const G=visGeo(q);if(!G.C.length){q.setSelectionRange(0,0);return}if(side==='S')side=G.pr?'R':'L';if(side==='E')side=G.pr?'L':'R';
+  const back=q.selectionDirection==='backward',anc=back?q.selectionEnd:q.selectionStart,foc=back?q.selectionStart:q.selectionEnd,cur=vcPos(q,G,vcRaw(q,foc),foc)||{y:G.C[0].y};
+  const L=G.C.filter(c=>Math.abs(c.y-cur.y)<4);if(!L.length)return;const c=side==='L'?L.reduce((a,c)=>c.xL<a.xL?c:a):L.reduce((a,c)=>c.xR>a.xR?c:a);
+  const to={i:vcCln(q,G,side==='L'?vcL(c):vcR(c)),x:side==='L'?c.xL:c.xR,y:c.y};if(!ext)vcSet(q,to.i,to.i,'none',to);else if(to.i<anc)vcSet(q,to.i,anc,'backward',to);else vcSet(q,anc,to.i,'forward',to)}
+/* Home / End и Cmd+← / Cmd+→ в полях с письмом справа налево */
+document.addEventListener('keydown',e=>{const q=e.target;if(!q||!(q.tagName==='TEXTAREA'||(q.tagName==='INPUT'&&/^(text|search|)$/i.test(q.getAttribute('type')||''))))return;if(e.altKey||e.ctrlKey||!VC_R.test(q.value))return;
+  let s=null;if(!e.metaKey&&(e.key==='Home'||e.key==='End'))s=e.key==='Home'?'S':'E';else if(e.metaKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))s=e.key==='ArrowLeft'?'L':'R';if(!s)return;
+  e.preventDefault();e.stopImmediatePropagation();visEdge(q,s,e.shiftKey)},true);
 /* физические стрелки ← → (и Shift — выделение) в полях с письмом справа налево */
 document.addEventListener('keydown',e=>{if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const q=e.target;
   if(!q||!(q.tagName==='TEXTAREA'||(q.tagName==='INPUT'&&/^(text|search|)$/i.test(q.getAttribute('type')||''))))return;if(!VC_R.test(q.value))return;
@@ -270,7 +279,7 @@ $('#mkb').addEventListener('click',e=>{if(Date.now()-mkbT<800)return;mkbAct(e.ta
 const ARW=d=>`<button type="button" class="mvb" data-a="mv" data-d="${d}" aria-label="${d==='L'?'←':'→'}">${d==='L'?'◀':'▶'}</button>`;
 function mkbTop(){return `<div class="mtop"><button type="button" class="mvb ue" data-a="undo" aria-label="↶"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="mvb ue brt${mkbBr?' on':''}" data-a="brt" aria-label="{ }">{ }</button><span class="sep"></span><span class="mvs">${ARW('L')}${ARW('R')}</span><span class="sep"></span><button type="button" class="mvb ue" data-a="enter" aria-label="↵"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 5v7a3 3 0 0 1-3 3H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m9 11-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lnk" data-a="hide">${esc(I.kbClose)}</button></div>`}
 const kbFld=x=>!!(x&&x.matches&&x.matches(EKB.sel)&&KBL[x.lang]);
-const EKBV='1.30';
+const EKBV='1.31';
 const kbTop=()=>`<span>${esc(I.kbd)} · ${esc(lname(kBase(kbLang)==='tr'?'tr':kBase(kbLang)))} <small style="opacity:.45">kb ${EKBV}${EKB.syrRow||EKB.gezRow?'':' · no-top'}</small></span><button type="button" class="lnk" data-kx="1">${esc(I.kbClose)}</button>`;
 function kbOpen(x){KT=x;const l=x.lang;if(kBase(kbLang)!==l){kbLang=l;gezBase=null}$('#kbp').hidden=false;$('#kbh').innerHTML=kbTop();renderKb();markKb();kbScroll()}
 function kbOff(){$('#kbp').hidden=true;markKb()}
