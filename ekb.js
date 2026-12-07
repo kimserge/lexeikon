@@ -161,15 +161,25 @@ function visStops(q){const v=q.value,n=v.length,cs=getComputedStyle(q),m=documen
   m.remove();const S=[];
   for(let i=0;i<=n;i++){const a=(i>0&&v[i-1]!=='\n')?i-1:i,b=B[a];if(!b)continue;const r=RT[a];const x=a===i-1?(r?b.left:b.right):(r?b.right:b.left);S.push({i,x,y:Math.round(b.top+b.height/2),t:r?-i:i})}
   return S}
-function visCaret(q,d){if(!q)return;const S=visStops(q);if(!S.length)return;const cur=d==='R'?q.selectionEnd:q.selectionStart;
-  if(q.selectionStart!==q.selectionEnd){q.focus({preventScroll:true});q.setSelectionRange(cur,cur);return}
-  const me=S.find(s=>s.i===cur);if(!me)return;
+function visCaret(q,d){if(!q)return;const S=visStops(q);if(!S.length)return;
+  if(q.selectionStart!==q.selectionEnd){/* выделение — свернуть к его видимому левому/правому краю */const A=S.find(s=>s.i===q.selectionStart),Z=S.find(s=>s.i===q.selectionEnd);let c=d==='R'?q.selectionEnd:q.selectionStart;
+    if(A&&Z&&Math.abs(A.y-Z.y)<4)c=(d==='R')===(A.x>Z.x)?q.selectionStart:q.selectionEnd;q.focus({preventScroll:true});q.setSelectionRange(c,c);return}
+  const to=visTo(q,q.selectionStart,d,S);if(document.activeElement!==q)q.focus({preventScroll:true});if(to!=null)q.setSelectionRange(to,to)}
+/* куда ведёт стрелка ← / → от позиции cur — по экрану, а не по логическому порядку (сирийский, иврит, смешанный текст) */
+function visTo(q,cur,d,S){S=S||visStops(q);const me=S.find(s=>s.i===cur);if(!me)return null;
   const lines=[...new Set(S.map(s=>s.y))].sort((a,b)=>a-b),ln=y=>S.filter(s=>Math.abs(s.y-y)<4).sort((a,b)=>Math.abs(a.x-b.x)>0.5?a.x-b.x:a.t-b.t);
   const L=ln(me.y),k=L.findIndex(s=>s.i===cur);let to=null;
   if(d==='R'){if(k<L.length-1)to=L[k+1];else{const nx=lines.find(y=>y>me.y+3);if(nx!=null)to=ln(nx)[0]}}
   else{if(k>0)to=L[k-1];else{const pv=[...lines].reverse().find(y=>y<me.y-3);if(pv!=null){const P=ln(pv);to=P[P.length-1]}}}
-  if(document.activeElement!==q)q.focus({preventScroll:true});if(to)q.setSelectionRange(to.i,to.i)}
+  return to?to.i:null}
 function caret(d){visCaret(KQ(),d)}
+/* физические стрелки ← → в полях с письмом справа налево: всегда в ту сторону, куда нарисована стрелка (Shift — выделение) */
+const RTLCH=/[\p{Script=Syriac}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thaana}]/u;
+document.addEventListener('keydown',e=>{if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const q=e.target;
+  if(!q||!(q.tagName==='TEXTAREA'||(q.tagName==='INPUT'&&/^(text|search|)$/i.test(q.getAttribute('type')||''))))return;if(!RTLCH.test(q.value))return;
+  e.preventDefault();const d=e.key==='ArrowRight'?'R':'L';if(!e.shiftKey){visCaret(q,d);return}
+  const back=q.selectionDirection==='backward',anc=back?q.selectionEnd:q.selectionStart,foc=back?q.selectionStart:q.selectionEnd,to=visTo(q,foc,d);if(to==null)return;
+  if(to<anc)q.setSelectionRange(to,anc,'backward');else q.setSelectionRange(anc,to,'forward')},true);
 $('#kb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k){kbLang=b.dataset.k;gezBase=null;renderKb();return}

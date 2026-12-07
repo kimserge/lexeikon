@@ -531,6 +531,10 @@ function visCaret(q,d){if(!q)return;const S=visStops(q);if(!S.length)return;cons
   if(d==='R'){if(k<L.length-1)to=L[k+1];else{const nx=lines.find(y=>y>me.y+3);if(nx!=null)to=ln(nx)[0]}}
   else{if(k>0)to=L[k-1];else{const pv=[...lines].reverse().find(y=>y<me.y-3);if(pv!=null){const P=ln(pv);to=P[P.length-1]}}}
   if(document.activeElement!==q)q.focus({preventScroll:true});if(to)q.setSelectionRange(to.i,to.i)}
+/* физические стрелки ← → в полях с письмом справа налево: всегда в ту сторону, куда нарисована стрелка */
+document.addEventListener('keydown',e=>{if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const q=e.target;
+  if(!q||!(q.tagName==='TEXTAREA'||(q.tagName==='INPUT'&&/^(text|search|)$/i.test(q.getAttribute('type')||''))))return;if(!/[\p{Script=Syriac}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thaana}]/u.test(q.value))return;
+  e.preventDefault();e.stopImmediatePropagation();visCaret(q,e.key==='ArrowRight'?'R':'L')},true);
 function caret(d){visCaret(KQ(),d)}
 $('#kb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
