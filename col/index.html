@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ColLexEikôn</title>
 <script>/* если страница из кэша старее опубликованной версии — один раз перезагрузить без кэша */
-(function(){var PV='1.14';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+(function(){var PV='1.15';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(j&&j.ver&&j.ver!==PV&&sessionStorage.getItem('cl_rl')!==j.ver){sessionStorage.setItem('cl_rl',j.ver);location.replace(location.pathname+'?u='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
-<link rel="stylesheet" href="../ekb.css?v=1.9">
-<link rel="stylesheet" href="app.css?v=1.14">
+<link rel="stylesheet" href="../ekb.css?v=1.15">
+<link rel="stylesheet" href="app.css?v=1.15">
 </head>
 <body>
 <div id="upd" hidden><span data-i18n="upd_bar"></span> <b id="updV"></b> <button data-act="upd" class="pri" data-i18n="upd_btn"></button> <button class="lnk" onclick="this.parentNode.hidden=true" data-i18n="later"></button></div>
@@ -107,13 +107,14 @@
 
       <!-- окно 2: текст -->
       <div id="txtBox">
+        <div class="ttabs"><button class="ttab" data-mode="blk" data-i18n="tab_blk" data-i18n-t="m_t"></button><button class="ttab" data-mode="lin" data-i18n="tab_lin" data-i18n-t="m_t"></button></div>
         <div id="blkBox" hidden>
           <div class="bhead"><span class="ln" id="lnBlk"></span><span class="mut small" data-i18n="blk_help"></span></div>
           <textarea id="blk" lang="gez" spellcheck="false" autocomplete="off"></textarea>
           <div class="bctl">
             <button id="bBlkSave" class="pri" disabled data-i18n="b_blk_save" data-i18n-t="b_blk_save_t"></button>
             <button id="bBlkPush" data-i18n="b_push" data-i18n-t="b_blk_push_t"></button>
-            <button class="bMode" data-i18n-t="m_t"></button>
+            <button id="bBlkKb" data-i18n-t="b_kb_t">⌨</button>
           </div>
         </div>
         <div class="row prev" id="rPrev"></div>
@@ -142,7 +143,6 @@
           <button id="bDel" data-i18n-t="b_del_t" data-i18n="b_del"></button>
           <button id="bRevert" data-i18n-t="b_rev_t" data-i18n="b_rev"></button>
           <button id="bKb" data-i18n-t="b_kb_t">⌨</button>
-          <button class="bMode" data-i18n-t="m_t"></button>
         </div>
         <div id="orig" class="mut"></div>
       </div>
@@ -180,10 +180,10 @@
   <div id="calScroll"><canvas id="calCv"></canvas></div>
 </div>
 
-<script>window.EKB_CFG={sel:'#cur,#ana,#note,#root,#anc,#blk',fields:'#cur',scroller:null,kbb:false,gezRow:true};</script>
-<script src="i18n.js?v=1.14"></script>
-<script src="app.js?v=1.14"></script>
-<script src="../ekb.js?v=1.9"></script>
+<script>window.EKB_CFG={sel:'#cur,#ana,#note,#root,#anc,#blk',fields:'#cur',scroller:null,kbb:false,gezRow:true,syrRow:true};</script>
+<script src="i18n.js?v=1.15"></script>
+<script src="app.js?v=1.15"></script>
+<script src="../ekb.js?v=1.15"></script>
 <script>appStart()</script>
 </body>
 </html>

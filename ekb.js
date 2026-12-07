@@ -99,9 +99,23 @@ function gezTop(){const q=KQ();let ks;
   if(!ks)ks=GEZTOP.split(' ').map(c=>`<span class="kk kn"><button type="button" data-c="${c}">${c}</button></span>`);
   ks=ks.concat(GEZPN.split(' ').map(c=>`<span class="kk kp"><button type="button" data-c="${c}">${c}</button></span>`));
   return `<div class="kbr ktop"><div class="kin">${ks.join('')}</div></div>`}
-function gezAfter(){if(!EKB.gezRow||kBase(kbLang)!=='gez'||$('#kbp').hidden)return;const q=KQ();if(!q)return;
+/* EKB_CFG.syrRow: верхняя строка сирийской клавиатуры — после буквы огласовки (надстрочные и подстрочные), иначе пунктуация */
+const SYRV=['\u0730','\u0733','\u0736','\u073A','\u073D','\u0731','\u0734','\u0737','\u073B','\u073E'],SYRPN='܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉',SYRX=['\u0741','\u0742','\u0308'];let syrSel=false;
+const syrLast=()=>{const q=KQ();if(!q)return '';const a=q.selectionStart??q.value.length;return q.value.slice(0,a).slice(-1)};
+function syrTop(){let ks;const L=syrLast();
+  if(syrSel&&/[\u0710-\u072F\u074D-\u074F]/.test(L))ks=SYRV.concat(SYRX).map((v,i)=>`<span class="kk kf"><button type="button" data-c="${v}" data-sv="1">${i<10?`<span class="pk">${(i+1)%10}</span>`:''}${L}${v}</button></span>`);
+  else ks=SYRPN.split(' ').map(c=>`<span class="kk kp"><button type="button" data-c="${c}">${c}</button></span>`);
+  return `<div class="kbr ktop" dir="ltr"><div class="kin">${ks.join('')}</div></div>`}
+function syrAfter(){if(!EKB.syrRow||kBase(kbLang)!=='syr'||$('#kbp').hidden)return;const prev=syrSel;syrSel=/[\u0710-\u072F\u074D-\u074F]/.test(syrLast());if(prev!==syrSel)renderKb()}
+/* цифры 1–8 (геэз) / 1–0 (сирийский) на физической клавиатуре — выбор порядка/огласовки из верхней строки */
+function topDigit(e){if(!/^[0-9]$/.test(e.key))return false;const q=KQ();if(!q)return false;const d=e.key==='0'?10:+e.key;
+  if(EKB.gezRow&&kBase(kbLang)==='gez'&&gezSel!=null&&d<=8){const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0);
+    if((x&~7)!==gezSel)return false;const ch=String.fromCharCode(gezSel+d-1);if(!/\p{L}/u.test(ch))return true;q.value=q.value.slice(0,a-1)+ch+q.value.slice(a);q.setSelectionRange(a,a);kDeb();gezSel=null;renderKb();return true}
+  if(EKB.syrRow&&kBase(kbLang)==='syr'&&syrSel){insert(SYRV[d-1]);syrSel=false;renderKb();return true}
+  return false}
+function gezAfter(){syrAfter();if(!EKB.gezRow||kBase(kbLang)!=='gez'||$('#kbp').hidden)return;const q=KQ();if(!q)return;
   const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0),prev=gezSel;
-  gezSel=(x>=0x1200&&x<=0x135A&&(x&7)===0&&/\p{L}/u.test(String.fromCharCode(x)))?x:null;if(prev!==gezSel)renderKb()}
+  gezSel=(x>=0x1200&&x<=0x135A&&/\p{L}/u.test(String.fromCharCode(x)))?(x&~7):null;if(prev!==gezSel)renderKb()}
 function kbNext(){const cur=kBase(kbLang),A1=KBL[cur][4],A2=KBL[cur][6];return kbLang===cur?A1:kbLang===A1&&A2?A2:cur}
 function renderKb(){
   if($('#kbp').hidden)return;const k=$('#kb');
@@ -121,6 +135,7 @@ function renderKb(){
   const shR=A1?`<button type="button" class="fn sh" data-alt="${nx}" title="Shift ⇧"><span class="shl">${esc(nl)}</span><span class="shk">Shift ⇧</span></button>`:'<span class="sh0"></span>';
   let h=R.map((r,i)=>`<div class="kbr"><div class="kin"${pr?'':d}${i===0||i===2?` style="flex:${r.length} 1 0"`:''}>${r.join('')}</div>${i===0?`<button type="button" class="fn bs" style="flex:2 1 0;max-width:none" data-bs="1" title="${esc(I.bksp.replace('⌫','').trim())}">${BSI}</button>`:''}</div>`).join('');
   if(EKB.gezRow&&kbLang==='gez')h=gezTop()+h;
+  if(EKB.syrRow&&kbLang==='syr')h=syrTop()+h;
   h=h.replace(/(<div class="kbr">)(?![\s\S]*<div class="kbr">)/,'$1'+shL).replace(/<\/div><\/div>$/,'</div>'+shR+'</div>');
   h+=`<div class="kbr k4"><button type="button" class="fn gl" data-a="gl" title="🌐"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>${esc(cur==='tr'?'Translit':cur==='cu'?'Slav.':lname(cur))}</span></button><button type="button" class="fn sp" data-c=" " title="${esc(I.space)}"><bdi>${esc(nm)}</bdi></button><button type="button" class="fn ar" data-mv="-1" title="←">←</button><button type="button" class="fn ar" data-mv="1" title="→">→</button></div>`;
   k.innerHTML=h;k.dir='ltr';k.classList.toggle('up',kbUp);kbFit();
@@ -217,7 +232,7 @@ function kbScroll(){requestAnimationFrame(()=>{if(!KT)return;const r=KT.getBound
 document.addEventListener('focusin',e=>{const x=e.target;if(!x.closest||x.closest('#kbp,#mkb'))return;
   if(kbFld(x)){KT=x;if(COARSE){if(!mkbNo.has(x))mkbOn(x);return}if(!$('#kbp').hidden)kbOpen(x);return}
   if(x.matches('input,textarea,select,[contenteditable]')){if(COARSE)mkbOff();else kbOff()}});
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!KT||e.target!==KT)return;if(physType(e)){e.preventDefault();gezAfter()}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!KT||e.target!==KT)return;if(topDigit(e)){e.preventDefault();return}if(physType(e)){e.preventDefault();gezAfter()}});
 $('#kbh').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('#kbh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mv){caret(b.dataset.mv==='-1'?'L':'R');return}if(b.dataset.kx){kbOff();if(KT)KT.focus({preventScroll:true})}});
 addEventListener('resize',()=>{if(!$('#mkb').hidden){mkbDraw();document.documentElement.style.setProperty('--mkbh',$('#mkb').offsetHeight+'px')}});

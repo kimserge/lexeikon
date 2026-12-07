@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.14';
+const VER='1.15';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -158,8 +158,9 @@ function exportText(){const o=[];if(META.title)o.push('@title '+META.title);o.pu
 const where=l=>FOL[l.pg]?FOL[l.pg]+(l.col?' '+l.col:'')+', '+(l.j+1):(pgs(l)[0]||'').replace(/^.*\//,'').replace(/\.[a-z0-9]+$/i,'').replace(/=.*$/,'')+(l.col?' '+l.col:'')+', '+(l.j+1);
 /* перелистывание: по страницам (листам) и переход к листу по новой или старой фолиации */
 function pageStarts(){const r=[];let p=null;LN.forEach((l,i)=>{if(l.pg!==p){r.push(i);p=l.pg}});return r}
+const actF=()=>{const f=MODE==='blk'?$('#blk'):$('#cur');if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches&&ls.get('cl_kb',1))kbOpen(f);f.focus()};
 function goPage(d){if(MODE==='blk'&&BPEND)askBlock();const S=pageStarts();let k=0;for(let i=0;i<S.length;i++)if(S[i]<=pos)k=i;
-  const t=d<0&&pos>S[k]?k:k+d;go(S[Math.max(0,Math.min(S.length-1,t))],true);$('#cur').focus()}
+  const t=d<0&&pos>S[k]?k:k+d;go(S[Math.max(0,Math.min(S.length-1,t))],true);actF()}
 function goFolio(q){if(MODE==='blk'&&BPEND)askBlock();q=String(q||'').trim().toLowerCase().replace(/\s+/g,' ');if(!q)return;const S=pageStarts();
   const old=/^ag\b/.test(q),m=q.replace(/^ag\s*(i{1,3}|iv)?\s*,?\s*/,'').match(/^(\d+)\s*([rv]?)/);
   let hit=-1;
@@ -170,7 +171,7 @@ function goFolio(q){if(MODE==='blk'&&BPEND)askBlock();q=String(q||'').trim().toL
       if(N===n&&(!sd||!SD||SD===sd)){hit=i;break}}}
   if(hit<0)for(const i of S)if(((FOL[LN[i].pg]||'')+' '+LN[i].pg).toLowerCase().includes(q)){hit=i;break}
   if(hit<0){$('#goF').classList.add('bad');setTimeout(()=>$('#goF').classList.remove('bad'),900);return}
-  go(hit,true);$('#goF').value='';$('#cur').focus()}
+  go(hit,true);$('#goF').value='';actF()}
 
 /* ---------- открыть проект ---------- */
 async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id}/`;SRC.base=B;
@@ -192,9 +193,9 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
     else if(E&&confirm(_t('c_draft_old',{d:new Date(dr.ts).toLocaleString(UIL),n:E}))){const keep=LN.length;applyLines(A.filter(x=>x&&(x.t!==x.o||x.st||x.note||(x.w&&Object.keys(x.w).length))));if(LN.length===keep)dirty=true;if(dr.lay){LAY=Object.assign(LAY,dr.lay);layDirty=true}}
     else ls.del(dkey())}
   $('#pTitle').textContent=(META.title||id)+' · '+lname(lang)+' · '+_t('lines_n',{n:LN.length});
-  const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#rPrev','#rNext','#root'])$(s).dir=dir;$('#cur').lang=lang;$('#root').lang=lang;
+  const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#rPrev','#rNext','#root','#blk'])$(s).dir=dir;$('#cur').lang=lang;$('#blk').lang=lang;$('#root').lang=lang;
   zoom=ls.get('cl_zoom_'+id,1);buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
-  if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen($('#cur'));$('#cur').focus()}
+  if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen(MODE==='blk'?$('#blk'):$('#cur'));(MODE==='blk'?$('#blk'):$('#cur')).focus()}
 function applyLines(A){const used=new Set();
   A.forEach((a,i)=>{const x=Array.isArray(a)?{t:a[0],st:a[1],note:a[2],w:a[3],o:a[4]}:a;let l=LN[i];
     if(x.o!=null&&(!l||l.o!==x.o)){const k=LN.findIndex((y,j)=>!used.has(j)&&y.o===x.o);l=k>=0?LN[k]:null;if(k>=0)used.add(k)}else used.add(i);
@@ -384,9 +385,9 @@ function askBlock(){if(!BPEND)return;if(confirm(_t('c_block')))commitBlock(true)
 /* остаток блока после курсора — в начало следующей страницы */
 function blkPush(){const B=$('#blk'),p=B.selectionStart,rest=B.value.slice(p).replace(/^\s+/,'');if(!rest.trim())return;B.value=B.value.slice(0,p).replace(/\s+$/,'');BPEND=true;commitBlock(true);
   const [a,b]=pageRange(pos);if(b+1>=LN.length){alert(_t('no_more'));return}const n=LN[b+1],same=n.t===n.o;n.t=(rest.replace(/\s*\n\s*/g,' ')+' '+n.t).trim();if(same)n.o=n.t;touch();srvSave();go(b+1,true)}
-function setMode(m){if(MODE==='blk')commitBlock(true);else commitLine(true);MODE=m;ls.set('cl_mode',m);VL=null;applyMode();go(pos,true)}
+function setMode(m){if(MODE==='blk')commitBlock(true);else commitLine(true);MODE=m;ls.set('cl_mode',m);VL=null;applyMode();go(pos,true);const f=m==='blk'?$('#blk'):$('#cur');if(typeof kbOpen==='function'&&!$('#kbp').hidden)kbOpen(f);f.focus()}
 function applyMode(){const blk=MODE==='blk';$('#blkBox').hidden=!blk;document.querySelectorAll('#txtBox .row,#txtBox .lctl,#orig').forEach(e=>e.hidden=blk);
-  document.querySelectorAll('.bMode').forEach(b=>b.textContent=blk?_t('m_lines'):_t('m_block'))}
+  document.querySelectorAll('.ttab').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE))}
 
 /* ---------- разбивка текста на строки рукописи ---------- */
 /* разрез у курсора: знаки препинания (፡ ። …) остаются в конце первой части */
@@ -480,13 +481,13 @@ function setUIL(v){if(!L10N[v])return;UIL=v;try{localStorage.setItem('lex_ui',JS
 function viewBtns(){$('#bView').textContent=VIEW==='col'?_t('v_col'):_t('v_page');$('#bFull').textContent=FULL?_t('v_3'):_t('v_full');$('#bView').disabled=FULL}
 /* ---------- события ---------- */
 function bind(){
-  $('#lgGo').onclick=login;$('#bWd').onclick=()=>{wordDown();$('#cur').focus()};$('#bWu').onclick=()=>{wordUp();$('#cur').focus()};$('#anc').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();anchorAt(e.target.value);e.target.value=''}};$('#bAnc').onclick=()=>{anchorAt($('#anc').value);$('#anc').value=''};document.querySelectorAll('.bMode').forEach(b=>b.onclick=()=>setMode(MODE==='blk'?'lin':'blk'));applyMode();
+  $('#lgGo').onclick=login;$('#bWd').onclick=()=>{wordDown();$('#cur').focus()};$('#bWu').onclick=()=>{wordUp();$('#cur').focus()};$('#anc').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();anchorAt(e.target.value);e.target.value=''}};$('#bAnc').onclick=()=>{anchorAt($('#anc').value);$('#anc').value=''};document.querySelectorAll('.ttab').forEach(b=>b.onclick=()=>{if(b.dataset.mode!==MODE)setMode(b.dataset.mode)});applyMode();
   {const B=$('#blk');B.addEventListener('input',()=>{BPEND=true;B.classList.add('pend');$('#bBlkSave').disabled=false;blkCaret()});
    for(const ev of ['keyup','click'])B.addEventListener(ev,e=>{if(ev==='keyup'&&!/Arrow|Home|End|Page|Enter|Backspace|Delete/.test(e.key))return;blkCaret()});
    B.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopPropagation();commitBlock();save()}
      else if(e.altKey&&e.key==='Enter'){e.preventDefault();blkPush()}else if(e.key==='PageDown'){e.preventDefault();goPage(1)}else if(e.key==='PageUp'){e.preventDefault();goPage(-1)}
      else if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();shiftLine(e.key==='ArrowUp'?-1:1)}});
-   $('#bBlkSave').onclick=()=>{commitBlock();B.focus()};$('#bBlkPush').onclick=()=>{blkPush();B.focus()}}
+   $('#bBlkKb').onclick=()=>{if($('#kbp').hidden&&typeof kbOpen==='function')kbOpen(B);else if(typeof kbClose==='function')kbClose();B.focus()};$('#bBlkSave').onclick=()=>{commitBlock();B.focus()};$('#bBlkPush').onclick=()=>{blkPush();B.focus()}}
   $('#bLine').onclick=()=>{commitLine();$('#cur').focus()};
   $('#bView').onclick=()=>{VIEW=VIEW==='col'?'page':'col';ls.set('cl_view',VIEW);viewBtns();kNow=null;drawImg(false);$('#cur').focus()};
   document.querySelectorAll('select.uil').forEach(x=>x.onchange=e=>setUIL(e.target.value));
