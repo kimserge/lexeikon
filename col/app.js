@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.32';
+const VER='1.33';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -20,13 +20,13 @@ const MIXRE=/[A-Za-z\u00C0-\u024F\u0400-\u04FF]/;
 const LRM='\u200E',PV=Object.getOwnPropertyDescriptor,HI=HTMLInputElement.prototype,HT=HTMLTextAreaElement.prototype;
 const lrmAdd=t=>String(t).replace(/\u200E/g,'').replace(/ /g,LRM+' ');
 function lrmOn(el,on){if(!!el.__raw===on)return;const P=el.tagName==='TEXTAREA'?HT:HI,V=PV(P,'value'),SS=PV(P,'selectionStart'),SE=PV(P,'selectionEnd'),SR=P.setSelectionRange;
-  if(!on){const c=[el.value,el.selectionStart,el.selectionEnd];for(const k of ['value','selectionStart','selectionEnd','setSelectionRange','__raw'])delete el[k];V.set.call(el,c[0]);SR.call(el,c[1],c[2]);return}
+  if(!on){const c=[el.value,el.selectionStart,el.selectionEnd];for(const k of ['value','selectionStart','selectionEnd','setSelectionRange','__raw','__setRaw'])delete el[k];V.set.call(el,c[0]);SR.call(el,c[1],c[2]);return}
   const raw=()=>V.get.call(el),c2r=(r,k)=>{let i=0,n=0;while(i<r.length&&(n<k||r[i]===LRM)){if(r[i]!==LRM)n++;i++}return i},r2c=(r,k)=>k-(r.slice(0,k).match(/\u200E/g)||[]).length;
   const cv=[V.get.call(el),SS.get.call(el),SE.get.call(el)];el.__raw=raw;
   Object.defineProperty(el,'value',{configurable:true,get:()=>raw().replace(/\u200E/g,''),set:v=>V.set.call(el,lrmAdd(v))});
   Object.defineProperty(el,'selectionStart',{configurable:true,get:()=>r2c(raw(),SS.get.call(el)),set:v=>SS.set.call(el,c2r(raw(),v))});
   Object.defineProperty(el,'selectionEnd',{configurable:true,get:()=>r2c(raw(),SE.get.call(el)),set:v=>SE.set.call(el,c2r(raw(),v))});
-  el.setSelectionRange=(a,b,d)=>{const r=raw();SR.call(el,c2r(r,a),c2r(r,b),d)};
+  el.setSelectionRange=(a,b,d)=>{const r=raw();SR.call(el,c2r(r,a),c2r(r,b),d)};el.__setRaw=(a,b,d)=>SR.call(el,a,b,d);
   const c=cv[0].replace(/\u200E/g,''),a=r2c(cv[0],cv[1]),b=r2c(cv[0],cv[2]);el.value=c;el.setSelectionRange(a,b)}
 /* после ручного ввода — расставить метки заново, курсор на месте */
 document.addEventListener('input',e=>{const q=e.target;if(!q||!q.__raw)return;const r=q.__raw();if(r===lrmAdd(r))return;const a=q.selectionStart,b=q.selectionEnd,dir=q.selectionDirection;q.value=q.value;q.setSelectionRange(a,b,dir)},true);

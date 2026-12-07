@@ -196,13 +196,36 @@ function visTo(q,cl,d,G){G=G||visGeo(q);if(!G.C.length)return null;const p=vcRaw
     if(b)r={i:vcL(b),x:b.xL,y:b.y};else{const ny=G.pr?ys.find(y=>y>cur.y+3):[...ys].reverse().find(y=>y<cur.y-3);if(ny!=null){const L=G.C.filter(c=>Math.abs(c.y-ny)<4);const m=L.reduce((a,c)=>!a||c.xR>a.xR?c:a,null);r={i:vcR(m),x:m.xR,y:m.y}}}}
   else{let b=null;for(const c of line){if(c.e)continue;if(mid(c)>cur.x+0.5&&(!b||mid(c)<mid(b)))b=c}
     if(b)r={i:vcR(b),x:b.xR,y:b.y};else{const ny=G.pr?[...ys].reverse().find(y=>y<cur.y-3):ys.find(y=>y>cur.y+3);if(ny!=null){const L=G.C.filter(c=>Math.abs(c.y-ny)<4);const m=L.reduce((a,c)=>!a||c.xL<a.xL?c:a,null);r={i:vcL(m),x:m.xL,y:m.y}}}}
-  if(r)r.i=vcCln(q,G,r.i);return r}
-function vcSet(q,a,b,dir,to){if(document.activeElement!==q)q.focus({preventScroll:true});q.setSelectionRange(a,b,dir);if(to){q.__vp=to.i;q.__vx=to.x;q.__vy=to.y;q.__vv=q.__raw?q.__raw():q.value}}
+  if(r){r.raw=r.i;r.i=vcCln(q,G,r.i)}return r}
+function vcSet(q,a,b,dir,to){if(document.activeElement!==q)q.focus({preventScroll:true});
+  /* в смешанной строке ставим курсор точно у той буквы, куда пришли (до или после скрытой метки LRM), — без «невидимых» шагов */
+  if(to&&to.raw!=null&&q.__setRaw&&a===b)q.__setRaw(to.raw,to.raw,dir);else q.setSelectionRange(a,b,dir);if(to){q.__vp=to.i;q.__vx=to.x;q.__vy=to.y;q.__vv=q.__raw?q.__raw():q.value}}
 function visCaret(q,d){if(!q)return;const G=visGeo(q);
   if(q.selectionStart!==q.selectionEnd){/* выделение — свернуть к его левому или правому краю на экране */const s=q.selectionStart,e=q.selectionEnd,A=vcPos(q,G,vcRaw(q,s),-1),Z=vcPos(q,G,vcRaw(q,e),-1);
     let c=d==='R'?e:s;if(A&&Z&&Math.abs(A.y-Z.y)<4)c=(d==='R')===(A.x>Z.x)?s:e;const P=c===s?A:Z;vcSet(q,c,c,'none',P?{i:c,x:P.x,y:P.y}:null);return}
   const to=visTo(q,q.selectionStart,d,G);if(to)vcSet(q,to.i,to.i,'none',to)}
 function caret(d){visCaret(KQ(),d)}
+/* ===== смешанная строка (латиница + сирийский): выделение как в обычном тексте слева направо — сплошной полосой по экрану =====
+   выделенное — буквы, чьи середины лежат между началом и концом полосы; удаление, замена набором, копирование и вырезание работают с ними */
+function vsOn(q){return !!q.__raw}
+function vsClear(q){if(q&&q.__vs){q.__vs=null;q.classList.remove('vsel');const b=document.getElementById('vsBand');if(b)b.hidden=true}}
+function vsSel(q,G){const v=q.__vs;if(!v)return [];const a=Math.min(v.ax,v.fx),b=Math.max(v.ax,v.fx);return G.C.filter(c=>!c.e&&Math.abs(c.y-v.y)<4&&(c.xL+c.xR)/2>a&&(c.xL+c.xR)/2<b).sort((x,y)=>x.k0-y.k0)}
+function vsDraw(q){let b=document.getElementById('vsBand');if(!b){b=document.createElement('div');b.id='vsBand';b.style.cssText='position:fixed;pointer-events:none;background:rgba(56,132,255,.32);border-radius:2px;z-index:5';document.body.appendChild(b)}
+  const v=q.__vs;if(!v||v.ax===v.fx){b.hidden=true;return}const r=q.getBoundingClientRect(),cs=getComputedStyle(q),G=visGeo(q),C=G.C.find(c=>Math.abs(c.y-v.y)<4);const lh=C?C.y:0;
+  const h=parseFloat(cs.fontSize)*1.35,x1=Math.min(v.ax,v.fx)+r.left-q.scrollLeft,x2=Math.max(v.ax,v.fx)+r.left-q.scrollLeft,yc=r.top+(C?C.y:r.height/2);
+  Object.assign(b.style,{left:x1+'px',width:(x2-x1)+'px',top:(yc-h/2)+'px',height:h+'px'});b.hidden=false}
+function vsText(q){const G=visGeo(q),S=vsSel(q,G);return S.map(c=>G.v.slice(c.k0,c.k1)).join('').replace(/‎/g,'')}
+function vsDelete(q){const G=visGeo(q),S=vsSel(q,G);if(!S.length){vsClear(q);return null}const v=G.v;let out='',k=0;for(const c of S){out+=v.slice(k,c.k0);k=c.k1}out+=v.slice(k);
+  const at=vcCln(q,G,S[0].k0);vsClear(q);q.value=out.replace(/‎/g,'');q.setSelectionRange(at,at);q.__vp=null;return at}
+function vsShift(q,d){const G=visGeo(q);const foc=q.selectionStart;if(!q.__vs){const P=vcPos(q,G,vcRaw(q,foc),foc);if(!P)return;q.__vs={ax:P.x,fx:P.x,y:P.y}}
+  const to=visTo(q,foc,d,G);if(!to)return;q.__vs.fx=to.x;q.__vs.y=to.y;q.__setRaw(to.raw,to.raw,'none');q.__vp=to.i;q.__vx=to.x;q.__vy=to.y;q.__vv=q.__raw();q.classList.add('vsel');vsDraw(q)}
+document.addEventListener('keydown',e=>{const q=e.target;if(!q||!q.__vs)return;
+  if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();e.stopImmediatePropagation();vsDelete(q);q.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){vsDelete(q);return}/* сам набор вставит браузер на месте удалённого */
+  if((e.metaKey||e.ctrlKey)&&(e.key==='c'||e.key==='x')){const t=vsText(q);try{navigator.clipboard.writeText(t)}catch(_){}e.preventDefault();e.stopImmediatePropagation();if(e.key==='x'){vsDelete(q);q.dispatchEvent(new Event('input',{bubbles:true}))}return}
+  if(e.key==='Shift'||((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.shiftKey&&!e.metaKey))return;vsClear(q)},true);
+for(const ev of ['mousedown','blur'])document.addEventListener(ev,e=>{if(e.target&&e.target.__vs)vsClear(e.target)},true);
+addEventListener('scroll',()=>{const q=document.activeElement;if(q&&q.__vs)vsDraw(q)},true);addEventListener('resize',()=>{const q=document.activeElement;if(q&&q.__vs)vsDraw(q)});
 /* край строки на экране: side 'L' / 'R' — левый или правый край текущей строки; 'S' / 'E' — начало / конец по направлению абзаца */
 function visEdge(q,side,ext){if(!q)return;const G=visGeo(q);if(!G.C.length){q.setSelectionRange(0,0);return}if(side==='S')side=G.pr?'R':'L';if(side==='E')side=G.pr?'L':'R';
   const back=q.selectionDirection==='backward',anc=back?q.selectionEnd:q.selectionStart,foc=back?q.selectionStart:q.selectionEnd,cur=vcPos(q,G,vcRaw(q,foc),foc)||{y:G.C[0].y};
@@ -215,7 +238,8 @@ document.addEventListener('keydown',e=>{const q=e.target;if(!q||!(q.tagName==='T
 /* физические стрелки ← → (и Shift — выделение) в полях с письмом справа налево */
 document.addEventListener('keydown',e=>{if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const q=e.target;
   if(!q||!(q.tagName==='TEXTAREA'||(q.tagName==='INPUT'&&/^(text|search|)$/i.test(q.getAttribute('type')||''))))return;if(!VC_R.test(q.value))return;
-  e.preventDefault();e.stopImmediatePropagation();const d=e.key==='ArrowRight'?'R':'L';if(!e.shiftKey){visCaret(q,d);return}
+  e.preventDefault();e.stopImmediatePropagation();const d=e.key==='ArrowRight'?'R':'L';if(!e.shiftKey){if(q.__vs){const v=q.__vs,G=visGeo(q),xx=d==='L'?Math.min(v.ax,v.fx):Math.max(v.ax,v.fx);vsClear(q);/* свернуть выделение к его краю */const C=G.C.filter(c=>!c.e&&Math.abs(c.y-v.y)<4);const c=C.reduce((a,c)=>{const ex=d==='L'?c.xL:c.xR;return !a||Math.abs(ex-xx)<Math.abs(a.ex-xx)?{c,ex}:a},null);if(c){const raw=d==='L'?vcL(c.c):vcR(c.c);vcSet(q,vcCln(q,G,raw),vcCln(q,G,raw),'none',{i:vcCln(q,G,raw),raw,x:c.ex,y:c.c.y})}return}visCaret(q,d);return}
+  if(vsOn(q)){vsShift(q,d);return}
   const back=q.selectionDirection==='backward',anc=back?q.selectionEnd:q.selectionStart,foc=back?q.selectionStart:q.selectionEnd,to=visTo(q,foc,d);if(!to)return;
   const sv=[q.__vp,q.__vx,q.__vy];if(to.i<anc)vcSet(q,to.i,anc,'backward',to);else vcSet(q,anc,to.i,'forward',to)},true);
 /* щелчок мышью или правка текста — забыть запомненное место курсора */
@@ -279,7 +303,7 @@ $('#mkb').addEventListener('click',e=>{if(Date.now()-mkbT<800)return;mkbAct(e.ta
 const ARW=d=>`<button type="button" class="mvb" data-a="mv" data-d="${d}" aria-label="${d==='L'?'←':'→'}">${d==='L'?'◀':'▶'}</button>`;
 function mkbTop(){return `<div class="mtop"><button type="button" class="mvb ue" data-a="undo" aria-label="↶"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="mvb ue brt${mkbBr?' on':''}" data-a="brt" aria-label="{ }">{ }</button><span class="sep"></span><span class="mvs">${ARW('L')}${ARW('R')}</span><span class="sep"></span><button type="button" class="mvb ue" data-a="enter" aria-label="↵"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 5v7a3 3 0 0 1-3 3H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m9 11-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lnk" data-a="hide">${esc(I.kbClose)}</button></div>`}
 const kbFld=x=>!!(x&&x.matches&&x.matches(EKB.sel)&&KBL[x.lang]);
-const EKBV='1.31';
+const EKBV='1.33';
 const kbTop=()=>`<span>${esc(I.kbd)} · ${esc(lname(kBase(kbLang)==='tr'?'tr':kBase(kbLang)))} <small style="opacity:.45">kb ${EKBV}${EKB.syrRow||EKB.gezRow?'':' · no-top'}</small></span><button type="button" class="lnk" data-kx="1">${esc(I.kbClose)}</button>`;
 function kbOpen(x){KT=x;const l=x.lang;if(kBase(kbLang)!==l){kbLang=l;gezBase=null}$('#kbp').hidden=false;$('#kbh').innerHTML=kbTop();renderKb();markKb();kbScroll()}
 function kbOff(){$('#kbp').hidden=true;markKb()}
