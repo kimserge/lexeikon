@@ -8,6 +8,8 @@ python3 tools/brk/colcheck.py COLLEXEIKON_DIR [ID]      (ID по умолчан�
 refs.json хранит адрес строки источника (стр.:номер строки:метка) и исходный текст — для colapply.py.
 """
 import re, glob, json, os, shutil, sys
+import numpy as np, pytesseract
+from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(HERE, '..', '..'))
 COL = sys.argv[1]; PID = sys.argv[2] if len(sys.argv) > 2 else 'dict-check-brk'
 P = os.path.join(COL, 'projects', PID); os.makedirs(P + '/img', exist_ok=True)
@@ -19,6 +21,52 @@ out = ['# ColLexEikôn — проверка словарей: Brockelmann, Lexic
        '# Правка: вписать прочитанное вместо ⟨?⟩ (или убрать ⟨?⟩ после верного слова), ✓ · ? — сомнение остаётся (с примечанием)',
        '@title Проверка словарей — Brockelmann', '@lang syr', '@dir ltr', '@blk off']
 lay, refs, pages, seen = {}, [], set(), set()
+
+IM, OCR = {}, {}
+PITCH = 28
+def img(pg):
+    if pg not in IM: IM[pg] = np.array(Image.open(f'{R}/data/brk-scan/{pg}.webp').convert('L'))
+    return IM[pg]
+def plines(a, x0, y0, x1, y1):
+    """напечатанные строки внутри фрагмента: [(yc, h)] по проекции чернил"""
+    seg = a[y0:y1, x0:x1] < 150; pr = seg.sum(1); on = pr > max(2, .01 * (x1 - x0)); runs = []; s = None
+    for y, v in enumerate(list(on) + [False]):
+        if v and s is None: s = y
+        if not v and s is not None: runs.append([s, y]); s = None
+    M = [r for r in runs if r[1] - r[0] >= 10] or runs; out = []
+    for r in M:
+        if out and r[0] - out[-1][1] < 4: out[-1][1] = r[1]
+        else: out.append(r)
+    for r in runs:
+        if r[1] - r[0] < 10 and out:
+            b = min(out, key=lambda q: abs((q[0] + q[1]) / 2 - (r[0] + r[1]) / 2)); b[0] = min(b[0], r[0]); b[1] = max(b[1], r[1])
+    med = PITCH; res = []   # шаг строки скана Брокельмана (1200 px) постоянный
+    for q in out:
+        h = q[1] - q[0]; n = round(h / med) if med and h > 1.6 * med else 1
+        for j in range(n): res.append(((q[0] + h * (j + .5) / n) + y0, h / n))
+    return res
+def ocr(pg, x0, y0, x1, y1):
+    k = (pg, x0, y0, x1, y1)
+    if k not in OCR:
+        cr = Image.fromarray(img(pg)[max(0, y0 - 2):y1 + 2, x0:x1]).resize(((x1 - x0) * 2, (y1 - y0 + 4) * 2))
+        OCR[k] = pytesseract.image_to_string(cr, lang='eng', config='--psm 7').strip()
+    return OCR[k]
+lat = lambda s: re.sub(r'[^a-z0-9]+', '', s.lower())
+tri = lambda s: {s[i:i + 3] for i in range(max(0, len(s) - 2))}
+def locate(pg, box, pre, txt, est):
+    """на какой напечатанной строке фрагмента стоит строка источника: латиница по OCR, иначе оценка"""
+    x0, y0, x1, y1 = box; PL = plines(img(pg), x0, y0, x1, y1)
+    if not PL: return est, 40
+    want = lat(re.sub(r'[\u0700-\u074F\u0300-\u036F\u0590-\u05FF]+|⟨\?⟩', ' ', txt))
+    if pre in ('H', 'W') or len(want) < 3: i = 0 if pre in ('H', 'W') else min(range(len(PL)), key=lambda k: abs(PL[k][0] - est))
+    else:
+        # строка источника начинается на своей напечатанной строке: сравнивается её начало (первые ~25 знаков латиницы)
+        T = [lat(ocr(pg, x0, int(yc - h / 2), x1, int(yc + h / 2))) for yc, h in PL]; W = tri(want[:25]); best, i = -1, 0
+        for k in range(len(PL)):
+            a1 = len(W & tri(T[k])) / max(1, len(W)); a2 = .9 * len(W & tri(T[k] + ''.join(T[k + 1:k + 2]))) / max(1, len(W))
+            sc = max(a1, a2)
+            if sc > best + 1e-9: best, i = sc, k
+    return round(PL[i][0]), max(30, round(PL[i][1] + 6))
 def pnum(f): return int(re.search(r'p(\d+)\.txt$', f).group(1))
 for f in sorted(glob.glob(f'{R}/tools/brk/src/p*.txt'), key=pnum):
     p = pnum(f); L = open(f, encoding='utf-8').read().split('\n'); i = 0
@@ -52,8 +100,8 @@ for f in sorted(glob.glob(f'{R}/tools/brk/src/p*.txt'), key=pnum):
             out += ['', f'@page img/{pg}.webp', f'@folio Brk. p. {int(pg[1:])}', f'@col {col}']
             for q, (ln, pre, txt) in keep:
                 out.append(txt); refs.append({'ref': f'{p}:{ln}:{pre}', 'o': txt})
-            lay[f'img/{pg}.webp|{col}'] = {'x0': round(x0 * S) - 6, 'x1': round(x1 * S) + 6,
-                                           'ys': [round((y0 + lh * (q + .5)) * S) for q, _ in keep], 'lh': max(24, round(lh * S))}
+            box = (round(x0 * S), round(y0 * S), round(x1 * S), round(y1 * S)); Y = [locate(pg, box, b[1], b[2], (y0 + lh * (q + .5)) * S) for q, b in keep]
+            lay[f'img/{pg}.webp|{col}'] = {'x0': round(x0 * S) - 6, 'x1': round(x1 * S) + 6, 'ys': [y for y, _ in Y], 'lh': sorted(h for _, h in Y)[len(Y) // 2]}
 open(P + '/text.txt', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 json.dump(lay, open(P + '/layout.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(refs, open(P + '/refs.json', 'w'), ensure_ascii=False, indent=0)
