@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
 <link rel="stylesheet" href="../ekb.css">
-<link rel="stylesheet" href="app.css?v=1.6">
+<link rel="stylesheet" href="app.css?v=1.7">
 </head>
 <body>
+<div id="upd" hidden>Вышла новая версия ColLexEikôn: <b id="updV"></b> <button data-act="upd" class="pri">Обновить</button> <button class="lnk" onclick="this.parentNode.hidden=true">позже</button></div>
 
 <!-- ===== вход ===== -->
 <section id="login" class="screen" hidden>
@@ -72,6 +73,7 @@
     <span id="saveSt" class="mut"></span>
     <button id="bSave" class="pri" title="Ctrl+S">Сохранить</button>
     <button data-act="projects" class="lnk">проекты</button>
+    <button data-act="upd" class="lnk" title="Обновить программу до последней версии (перезагрузка без кэша; несохранённая работа остаётся в браузере)"><span class="ver"></span> ⟳</button>
   </header>
 
   <div id="main">
@@ -87,6 +89,8 @@
           <button data-ly="1" title="Строка на фото ниже (Alt+↓)">▼</button>
           <label title="Сдвигать вместе со всеми следующими строками колонки"><input type="checkbox" id="lyAll" checked> и далее</label>
           <span class="sep"></span>
+          <button id="bView" title="Ширина полосы: по колонке или по всей странице"></button>
+          <button id="bFull" title="Показать страницу целиком (только эту страницу, без разворота) / вернуться к трём строкам"></button>
           <button data-zm="-1" title="Уменьшить">−</button>
           <button data-zm="1" title="Увеличить">+</button>
           <span class="sep"></span>
@@ -115,6 +119,7 @@
           <button data-st="q" title="Сомнительно">? сомнит.</button>
           <button data-st="" title="Снять отметку">∅</button>
           <input id="note" lang="tr" placeholder="примечание к строке" spellcheck="false">
+          <button id="bLine" class="pri" disabled title="Сохранить правку строки (Ctrl+Shift+S). При переходе на другую строку несохранённая правка вызывает вопрос">💾 строка</button>
           <button id="bSplit" title="Разбить строку у курсора: остаток — новой строкой (Shift+Enter)">⤶ разбить</button>
           <button id="bJoin" title="Присоединить следующую строку (Ctrl+J)">⤒ слить</button>
           <button id="bPush" title="Остаток строки — в начало следующей страницы/колонки (Alt+Enter)">⇥ на след. стр.</button>
@@ -159,7 +164,7 @@
 </div>
 
 <script>window.EKB_CFG={sel:'#cur,#ana,#note,#root',fields:'#cur',scroller:null,kbb:false};</script>
-<script src="app.js?v=1.6"></script>
+<script src="app.js?v=1.7"></script>
 <script src="../ekb.js"></script>
 <script>appStart()</script>
 </body>
