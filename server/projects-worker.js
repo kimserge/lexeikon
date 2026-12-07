@@ -430,11 +430,11 @@ export default {
             return reply({ ok: true, status: st });
           }
         }
+        if (request.method === 'GET' && P[1] === 'me') return reply({ nick: user.nick, admin, status: 'approved' });
         const cpath = String(url.searchParams.get('path') || '').replace(/^\/+/, '');
         if (!/^(projects|results)(\/|$)/.test(cpath) || cpath.split('/').includes('..')) return reply({ error: 'path' }, 400);
         const gh = (opt = {}) => fetch('https://api.github.com/repos/' + COLREPO + '/contents/' + cpath.split('/').map(encodeURIComponent).join('/'), { ...opt,
           headers: { Authorization: 'Bearer ' + (env.COL_GITHUB_TOKEN || env.GITHUB_TOKEN), 'User-Agent': 'collexeikon', 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
-        if (request.method === 'GET' && P[1] === 'me') return reply({ nick: user.nick, admin, status: 'approved' });
         if (request.method === 'GET' && P[1] === 'list') { const r = await gh(); if (r.status === 404) return reply([]);
           if (!r.ok) return reply({ error: 'github', status: r.status }, 502); const j = await r.json();
           return reply((Array.isArray(j) ? j : []).map((x) => ({ name: x.name, type: x.type, size: x.size }))); }
