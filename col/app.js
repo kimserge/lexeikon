@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.40';
+const VER='1.41';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -643,7 +643,7 @@ function spNav(d){const {L,R}=SP.cur,P=SP.P;const i=d>0?(R??L)+1:(L??R)-1;if(i<0
 function spFlash(d){const c=SP.cur,f=i=>i==null?'':(folOf(SP.P[i]).nf||'?'),t=$('#spFl');
   t.className='spFl '+(d>0?'fwd':'back');t.innerHTML=d>0?`<b>${esc(_t('sp_fwd'))} ▶</b><span>${esc([f(c.L),f(c.R)].filter(Boolean).join(' | '))}</span>`:`<b>◀ ${esc(_t('sp_back'))}</b><span>${esc([f(c.L),f(c.R)].filter(Boolean).join(' | '))}</span>`;
   t.hidden=false;void t.offsetWidth;t.classList.add('show');clearTimeout(spFlash.t);spFlash.t=setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.hidden=true,250)},900);
-  const b=$(d>0?'#spNext':'#spPrev');b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),400)}
+  for(const b of [$(d>0?'#spNext':'#spPrev'),$(d>0?'#spRa':'#spLa')]){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),400)}}
 function spGoto(q){q=String(q||'').trim().toLowerCase();if(!q)return;const old=/^ag/.test(q),m=q.replace(/^ag\s*(i{1,3}|iv)?\s*,?\s*/,'').match(/^(\d+)\s*([rv]?)/);if(!m)return;
   const k=SP.P.findIndex(pg=>{const f=folOf(pg);if(old){const o=f.old.toLowerCase().match(/(\d+)\s*([rv]?)/);return o&&+o[1]===+m[1]&&(!m[2]||o[2]===m[2])}return f.n===+m[1]&&(!m[2]||f.sd===m[2])});
   if(k<0){$('#spGo').classList.add('bad');setTimeout(()=>$('#spGo').classList.remove('bad'),900);return}SP.cur=spAt(k);SP.z=1;SP.x=SP.y=0;$('#spGo').value='';spDraw()}
@@ -659,8 +659,12 @@ async function spDraw(){const {L,R}=SP.cur,P=SP.P;const sides=[['L',L],['R',R]];
   const fl=i=>i==null?null:folOf(P[i]);const a=fl(L),b=fl(R);
   $('#spTtl').textContent=_t('sp_title')+': '+[a&&(a.nf||'?'),b&&(b.nf||'?')].filter(Boolean).join(' | ');
   $('#spPrev').disabled=(L??R)<=0;$('#spNext').disabled=(R??L)>=P.length-1;
+  /* постоянные стрелки по бокам: куда перелистнётся */
+  const nf=i=>i==null?'':(folOf(P[i]).nf||'?'),pi=(L??R)-1,ni=(R??L)+1,pv=pi>=0?spAt(pi):null,nx=ni<P.length?spAt(ni):null;
+  $('#spLa').innerHTML=pv?`<span class="spAr">◀</span><span>${esc([nf(pv.L),nf(pv.R)].filter(Boolean).join(' | '))}</span><small>${esc(_t('sp_back'))}</small>`:'';$('#spLa').disabled=!pv;
+  $('#spRa').innerHTML=nx?`<span class="spAr">▶</span><span>${esc([nf(nx.L),nf(nx.R)].filter(Boolean).join(' | '))}</span><small>${esc(_t('sp_fwd'))}</small>`:'';$('#spRa').disabled=!nx;
   for(const [s,i] of sides){const pane=$('#sp'+s),cap=$('#sp'+s+'c');pane.innerHTML='';
-    const side=$('#sp'+s+'s');
+    const side=$('#sp'+s+'f');
     if(i==null){pane.innerHTML=`<div class="spNone">${esc(_t('sp_none'))}</div>`;cap.innerHTML='';side.innerHTML='';continue}
     const f=folOf(P[i]),p=spPick(P[i]),so=srcOf(p),fell=SP.src&&so.k!==SP.src;
     side.innerHTML=`<div class="spBig" title="${esc(_t('sp_leaf'))}">A ${esc(f.nf||'—')}</div>`+(f.old?`<hr><div class="spBig spOld" title="${esc(_t('sp_old'))}">${esc(f.old)}</div>`:'');
@@ -690,7 +694,7 @@ function spCropClick(e){const w=e.target.closest('.spImg');if(!w)return;const r=
   if(SPC.pts.length===4){LAY[SPC.p+'|@crop']={q:qOrder(SPC.pts)};layDirty=true;touch();SP.dim=true;ls.set('cl_spdim',true);$('#spDim').classList.add('on');spCropMode(false);spDraw();return}
   $('#spMsg').textContent=_t('sp_crop_msg')+' — '+SPC.pts.length+'/4';spMask(w)}
 function spInit(){const v=$('#spView');let drag=null;
-  $('#spClose').onclick=spClose;$('#spPrev').onclick=()=>spNav(-1);$('#spNext').onclick=()=>spNav(1);$('#spIn').onclick=()=>spZoom(1.4);$('#spOut').onclick=()=>spZoom(1/1.4);$('#spFit').onclick=()=>{SP.z=1;SP.x=SP.y=0;spTf()};
+  $('#spClose').onclick=spClose;$('#spPrev').onclick=$('#spLa').onclick=()=>spNav(-1);$('#spNext').onclick=$('#spRa').onclick=()=>spNav(1);$('#spIn').onclick=()=>spZoom(1.4);$('#spOut').onclick=()=>spZoom(1/1.4);$('#spFit').onclick=()=>{SP.z=1;SP.x=SP.y=0;spTf()};
   $('#spGo').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();spGoto(e.target.value)}e.stopPropagation()};
   $('#spOpenPg').onclick=()=>{const i=SP.cur.R??SP.cur.L,pg=SP.P[i],k=LN.findIndex(l=>l.pg===pg);spClose();if(k>=0)go(k,true)};
   v.addEventListener('wheel',e=>{if(!SP)return;e.preventDefault();const r=v.getBoundingClientRect();spZoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
