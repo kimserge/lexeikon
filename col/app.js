@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.15';
+const VER='1.16';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -275,8 +275,9 @@ async function showDict(root){const el=$('#dres');if(!root){el.innerHTML='';retu
   if(!R.length){/* нет заголовка — ищем в тексте статей (производные внутри гнезда) */const on=dOn(),k=kn(root);ft=true;
     if(k.length>=2)for(const [id,ab] of DREG[lang]||[]){const d=DICT[id];if(!on.has(id)||!d)continue;let n=0;
       for(const e of d.E){const T=String(e[1]).replace(/[\x00-\x1f]/g,' ').split(/[\s\u1360-\u1368,;.:()\[\]{}·]+/);if(T.some(x=>x&&kn(x)===k)){R.push({id,ab,e});if(++n>=4)break}}}}
-  el.innerHTML=R.length?(ft?'<div class="none">'+_t('ft_hdr')+'</div>':'')+R.map(r=>`<div class="de"><div class="dh"><small>${esc(r.ab)}</small><b>${esc(String(r.e[0]).replace(/^\d+\./,''))}</b></div><div class="dt cut">${fmt(r.e[1])}</div></div>`).join('')
-    :'<div class="none">'+_t('not_found')+'</div>'}
+  const lx=`<a class="lxbtn" href="https://kimserge.github.io/lexeikon/?q=${encodeURIComponent(root)}" target="_blank" rel="noopener">${esc(_t('lx_open'))} ↗</a>`;
+  el.innerHTML=lx+(R.length?(ft?'<div class="none">'+_t('ft_hdr')+'</div>':'')+R.map(r=>`<div class="de"><div class="dh"><small>${esc(r.ab)}</small><b>${esc(String(r.e[0]).replace(/^\d+\./,''))}</b></div><div class="dt cut">${fmt(r.e[1])}</div></div>`).join('')
+    :'<div class="none">'+_t('not_found')+'</div>')}
 
 /* --- анализ формы: кандидаты в леммы/корни и подсказки --- */
 /* геэз: упрощённый анализ — каждая часть слитной формы отдельно: «praep. (ለ) + n. pr. m. sg. (ኢየሱስ)» */
@@ -366,7 +367,7 @@ function blockText(a,b){const G=[];let c=null;for(let i=a;i<=b;i++){if(LN[i].col
 function loadBlock(){const [a,b]=pageRange(pos),B=$('#blk');BPG=LN[pos].pg;B.value=blockText(a,b);BPEND=false;B.classList.remove('pend');$('#bBlkSave').disabled=true;
   /* курсор — на строку pos */
   const tx=B.value.split('\n');let ln=0,c=null,cnt=0;for(let i=a;i<=b;i++){if(i>a&&LN[i].col!==LN[i-1].col)ln++;if(i===pos)break;ln++}
-  let off=0;for(let k=0;k<ln&&k<tx.length;k++)off+=tx[k].length+1;B.setSelectionRange(off,off);blkCaret()}
+  let off=0;for(let k=0;k<ln&&k<tx.length;k++)off+=tx[k].length+1;B.setSelectionRange(off,off);blkCaret();blkBtns()}
 function blkPos(){const B=$('#blk'),pre=B.value.slice(0,B.selectionStart).split('\n'),L=B.value.split('\n');let col=0,j=0,seen=false;
   for(let k=0;k<pre.length-1;k++){if(!L[k].trim()){if(seen){col++;j=0;seen=false}}else{j++;seen=true}}
   /* число строк в этой колонке */
@@ -383,6 +384,18 @@ function commitBlock(quiet){if(MODE!=='blk'||!BPEND||BPG==null)return;const i0=L
   LN.splice(a,b-a+1,...N);renum();BPEND=false;$('#blk').classList.remove('pend');$('#bBlkSave').disabled=true;touch();srvSave();if(!quiet)setSave(_t('page_saved'))}
 function askBlock(){if(!BPEND)return;if(confirm(_t('c_block')))commitBlock(true);else{BPEND=false}}
 /* остаток блока после курсора — в начало следующей страницы */
+/* «Отослать на предыдущую/следующую страницу»: выделенное начало блока — в конец предыдущей страницы, выделенный конец — в начало следующей (можно часть слова) */
+function blkSel(){const B=$('#blk'),a=B.selectionStart,b=B.selectionEnd,v=B.value;return {a,b,v,head:a===0&&b>a,tail:b>a&&!v.slice(b).trim()}}
+function blkBtns(){const s=blkSel(),[a0,b0]=LN.length?pageRange(pos):[0,0];$('#bBlkPrev').disabled=!(s.head&&a0>0);$('#bBlkNext').disabled=!(b0<LN.length-1&&(s.tail||(s.a===s.b&&s.v.slice(s.a).trim())))}
+function blkPrev(){const s=blkSel();if(!s.head)return;const [a0]=pageRange(pos);if(a0<=0)return;const S=s.v.slice(0,s.b),B=$('#blk');
+  B.value=s.v.slice(s.b);BPEND=true;commitBlock(true);const [p0,p1]=pageRange(a0-1),L=S.split('\n'),last=LN[p1],sm=last.t===last.o;
+  last.t=last.t+L[0];if(sm)last.o=last.t;const add=L.slice(1).filter((x,k,A)=>x.length||k<A.length-1).map(t=>({pg:last.pg,col:last.col,o:t,t,st:'',note:'',w:{}}));
+  if(add.length)LN.splice(p1+1,0,...add);renum();touch();srvSave();go(LN.findIndex(l=>l.pg===LN[p0].pg),true);setSave(_t('sent_prev'))}
+function blkNext(){const s=blkSel(),B=$('#blk');if(s.a===s.b){B.setSelectionRange(s.a,s.v.length)}const t=blkSel();if(!t.tail)return;const T=t.v.slice(t.a);
+  B.value=t.v.slice(0,t.a);BPEND=true;commitBlock(true);const [,b0]=pageRange(pos);if(b0+1>=LN.length){alert(_t('no_more'));return}
+  const L=T.split('\n'),n=LN[b0+1],sm=n.t===n.o;n.t=L[L.length-1]+n.t;if(sm)n.o=n.t;
+  const add=L.slice(0,-1).filter((x,k)=>x.length||k>0).map(t=>({pg:n.pg,col:n.col,o:t,t,st:'',note:'',w:{}}));if(add.length)LN.splice(b0+1,0,...add);
+  renum();touch();srvSave();go(b0+1,true);setSave(_t('sent_next'))}
 function blkPush(){const B=$('#blk'),p=B.selectionStart,rest=B.value.slice(p).replace(/^\s+/,'');if(!rest.trim())return;B.value=B.value.slice(0,p).replace(/\s+$/,'');BPEND=true;commitBlock(true);
   const [a,b]=pageRange(pos);if(b+1>=LN.length){alert(_t('no_more'));return}const n=LN[b+1],same=n.t===n.o;n.t=(rest.replace(/\s*\n\s*/g,' ')+' '+n.t).trim();if(same)n.o=n.t;touch();srvSave();go(b+1,true)}
 function setMode(m){if(MODE==='blk')commitBlock(true);else commitLine(true);MODE=m;ls.set('cl_mode',m);VL=null;applyMode();go(pos,true);const f=m==='blk'?$('#blk'):$('#cur');if(typeof kbOpen==='function'&&!$('#kbp').hidden)kbOpen(f);f.focus()}
@@ -487,7 +500,9 @@ function bind(){
    B.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopPropagation();commitBlock();save()}
      else if(e.altKey&&e.key==='Enter'){e.preventDefault();blkPush()}else if(e.key==='PageDown'){e.preventDefault();goPage(1)}else if(e.key==='PageUp'){e.preventDefault();goPage(-1)}
      else if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();shiftLine(e.key==='ArrowUp'?-1:1)}});
-   $('#bBlkKb').onclick=()=>{if($('#kbp').hidden&&typeof kbOpen==='function')kbOpen(B);else if(typeof kbClose==='function')kbClose();B.focus()};$('#bBlkSave').onclick=()=>{commitBlock();B.focus()};$('#bBlkPush').onclick=()=>{blkPush();B.focus()}}
+   $('#bBlkPrev').onclick=()=>{blkPrev();$('#blk').focus()};$('#bBlkNext').onclick=()=>{blkNext();$('#blk').focus()};
+   for(const ev of ['select','keyup','mouseup','input'])B.addEventListener(ev,blkBtns);document.addEventListener('selectionchange',()=>{if(document.activeElement===B)blkBtns()});
+   $('#bBlkKb').onclick=()=>{if($('#kbp').hidden&&typeof kbOpen==='function')kbOpen(B);else if(typeof kbClose==='function')kbClose();B.focus()};$('#bBlkSave').onclick=()=>{commitBlock();B.focus()}}
   $('#bLine').onclick=()=>{commitLine();$('#cur').focus()};
   $('#bView').onclick=()=>{VIEW=VIEW==='col'?'page':'col';ls.set('cl_view',VIEW);viewBtns();kNow=null;drawImg(false);$('#cur').focus()};
   document.querySelectorAll('select.uil').forEach(x=>x.onchange=e=>setUIL(e.target.value));

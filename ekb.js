@@ -100,7 +100,7 @@ function gezTop(){const q=KQ();let ks;
   ks=ks.concat(GEZPN.split(' ').map(c=>`<span class="kk kp"><button type="button" data-c="${c}">${c}</button></span>`));
   return `<div class="kbr ktop"><div class="kin">${ks.join('')}</div></div>`}
 /* EKB_CFG.syrRow: верхняя строка сирийской клавиатуры — после буквы огласовки (надстрочные и подстрочные), иначе пунктуация */
-const SYRV=['\u0730','\u0733','\u0736','\u073A','\u073D','\u0731','\u0734','\u0737','\u073B','\u073E'],SYRPN='܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉',SYRX=['\u0741','\u0742','\u0308'];let syrSel=false;
+const SYRV=['\u0730','\u0733','\u0736','\u073A','\u073D','\u0731','\u0734','\u0737','\u073B','\u073E'],SYRPN='܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉',SYRX=['\u0741','\u0742','\u0308','\u0748'];let syrSel=false;
 const syrLast=()=>{const q=KQ();if(!q)return '';const a=q.selectionStart??q.value.length;return q.value.slice(0,a).slice(-1)};
 function syrTop(){let ks;const L=syrLast();
   if(syrSel&&/[\u0710-\u072F\u074D-\u074F]/.test(L))ks=SYRV.concat(SYRX).map((v,i)=>`<span class="kk kf"><button type="button" data-c="${v}" data-sv="1">${i<10?`<span class="pk">${(i+1)%10}</span>`:''}${L}${v}</button></span>`);
