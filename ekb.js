@@ -152,7 +152,7 @@ function insert(c){const q=KQ();if(!q)return;const a=q.selectionStart??q.value.l
 function backspace(){const q=KQ();if(!q)return;const a=q.selectionStart??q.value.length,b=q.selectionEnd??a;if(a!==b){q.value=q.value.slice(0,a)+q.value.slice(b);q.setSelectionRange(a,a)}else if(a>0){const s=[...q.value.slice(0,a)];s.pop();const p=s.join('');q.value=p+q.value.slice(a);q.setSelectionRange(p.length,p.length)}kDeb()}
 /* caret by one character, vowel signs included (so a single vowel sign can be replaced); ◀ ▶ follow the screen, also in RTL */
 /* visual caret: ◀ ▶ move the caret one position left/right on screen, also inside RTL words in LTR text; vowel signs are separate stops */
-function visStops(q){const v=q.value,n=v.length,cs=getComputedStyle(q),m=document.createElement('div');
+function visStops(q){const v=q.__raw?q.__raw():q.value,n=v.length,cs=getComputedStyle(q),m=document.createElement('div');
   for(const p of ['fontFamily','fontSize','fontWeight','fontStyle','fontVariant','fontFeatureSettings','letterSpacing','wordSpacing','lineHeight','textTransform','textIndent','tabSize','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','boxSizing','direction','textAlign','unicodeBidi'])m.style[p]=cs[p];
   Object.assign(m.style,{position:'fixed',left:'0',top:'0',visibility:'hidden',borderStyle:'solid',width:q.getBoundingClientRect().width+'px',whiteSpace:q.tagName==='TEXTAREA'?'pre-wrap':'pre',overflowWrap:'break-word',wordBreak:cs.wordBreak});
   const t=document.createTextNode(v+'​');m.appendChild(t);document.body.appendChild(m);const R=document.createRange(),B=[],RT=[];
@@ -160,6 +160,7 @@ function visStops(q){const v=q.value,n=v.length,cs=getComputedStyle(q),m=documen
   for(let j=0;j<=n;j++){if(j<n&&/[\udc00-\udfff]/.test(v[j])&&j>0){B[j]=B[j-1];RT[j]=RT[j-1];continue}const e=j<n&&v.codePointAt(j)>0xffff?j+2:j+1;R.setStart(t,j);R.setEnd(t,Math.min(e,n+1));const rs=R.getClientRects();B[j]=rs[0]||R.getBoundingClientRect();const c=j<n?v[j]:'';RT[j]=c&&isM(c)&&j>0?RT[j-1]:isR(c)}
   m.remove();const S=[];
   for(let i=0;i<=n;i++){const a=(i>0&&v[i-1]!=='\n')?i-1:i,b=B[a];if(!b)continue;const r=RT[a];const x=a===i-1?(r?b.left:b.right):(r?b.right:b.left);S.push({i,x,y:Math.round(b.top+b.height/2),t:r?-i:i})}
+  if(q.__raw){/* скрытые метки направления (LRM) — не остановки; индексы — в чистом тексте */const ci=k=>k-(v.slice(0,k).match(/\u200E/g)||[]).length;return S.filter(s=>v[s.i-1]!=='\u200E').map(s=>({...s,i:ci(s.i),t:s.t<0?-ci(s.i):ci(s.i)}))}
   return S}
 function visCaret(q,d){if(!q)return;const S=visStops(q);if(!S.length)return;
   if(q.selectionStart!==q.selectionEnd){/* выделение — свернуть к его видимому левому/правому краю */const A=S.find(s=>s.i===q.selectionStart),Z=S.find(s=>s.i===q.selectionEnd);let c=d==='R'?q.selectionEnd:q.selectionStart;

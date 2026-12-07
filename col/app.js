@@ -8,10 +8,29 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.25';
+const VER='1.26';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
+/* направление строки: @dir в text.txt (ltr/rtl) или само — смешанная строка с латиницей/кириллицей (словари, печатные издания) идёт слева направо,
+   как в печатном образце; пометки в [квадратных скобках] не считаются */
+const MIXRE=/[A-Za-z\u00C0-\u024F\u0400-\u04FF]/;
+/* в смешанной строке (направление слева направо, сирийские слова внутри) пробелы и запятые должны вести себя как латинские:
+   перед каждым пробелом ставится невидимая метка LRM; программа её не видит (value, selectionStart… — без меток), в текст она не попадает */
+const LRM='\u200E',PV=Object.getOwnPropertyDescriptor,HI=HTMLInputElement.prototype,HT=HTMLTextAreaElement.prototype;
+const lrmAdd=t=>String(t).replace(/\u200E/g,'').replace(/ /g,LRM+' ');
+function lrmOn(el,on){if(!!el.__raw===on)return;const P=el.tagName==='TEXTAREA'?HT:HI,V=PV(P,'value'),SS=PV(P,'selectionStart'),SE=PV(P,'selectionEnd'),SR=P.setSelectionRange;
+  if(!on){const c=[el.value,el.selectionStart,el.selectionEnd];for(const k of ['value','selectionStart','selectionEnd','setSelectionRange','__raw'])delete el[k];V.set.call(el,c[0]);SR.call(el,c[1],c[2]);return}
+  const raw=()=>V.get.call(el),c2r=(r,k)=>{let i=0,n=0;while(i<r.length&&(n<k||r[i]===LRM)){if(r[i]!==LRM)n++;i++}return i},r2c=(r,k)=>k-(r.slice(0,k).match(/\u200E/g)||[]).length;
+  const cv=[V.get.call(el),SS.get.call(el),SE.get.call(el)];el.__raw=raw;
+  Object.defineProperty(el,'value',{configurable:true,get:()=>raw().replace(/\u200E/g,''),set:v=>V.set.call(el,lrmAdd(v))});
+  Object.defineProperty(el,'selectionStart',{configurable:true,get:()=>r2c(raw(),SS.get.call(el)),set:v=>SS.set.call(el,c2r(raw(),v))});
+  Object.defineProperty(el,'selectionEnd',{configurable:true,get:()=>r2c(raw(),SE.get.call(el)),set:v=>SE.set.call(el,c2r(raw(),v))});
+  el.setSelectionRange=(a,b,d)=>{const r=raw();SR.call(el,c2r(r,a),c2r(r,b),d)};
+  const c=cv[0].replace(/\u200E/g,''),a=r2c(cv[0],cv[1]),b=r2c(cv[0],cv[2]);el.value=c;el.setSelectionRange(a,b)}
+/* после ручного ввода — расставить метки заново, курсор на месте */
+document.addEventListener('input',e=>{const q=e.target;if(!q||!q.__raw)return;const r=q.__raw();if(r===lrmAdd(r))return;const a=q.selectionStart,b=q.selectionEnd,dir=q.selectionDirection;q.value=q.value;q.setSelectionRange(a,b,dir)},true);
+function dirOf(t){const d=(META&&META.dir||'').toLowerCase();if(d==='ltr'||d==='rtl')return d;if(!RTL.has(lang))return 'ltr';return MIXRE.test(String(t||'').replace(/\[[^\]]*\]/g,'').replace(/^#.*$/gm,''))?'ltr':'rtl'}
 
 /* ---------- словари LexEikôn по языкам: [файл, сокращение, название, включён по умолчанию] ---------- */
 const DREG={
@@ -213,7 +232,7 @@ function askLine(){if(!PEND)return true;const c=$('#cur'),l=LN[pos];
   PEND=false;c.classList.remove('pend');return true}
 const srvSave=deb(()=>{if(dirty&&SRC.kind==='gh'&&!PEND)save(true)},20000);
 function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));if(MODE==='blk'&&BPEND&&LN[i].pg!==BPG)askBlock();if(i!==pos)askLine();VL=null;PEND=false;$('#cur').classList.remove('pend');$('#bLine')&&($('#bLine').disabled=true);const same=i===pos&&!force;pos=i;
-  const l=LN[pos],c=$('#cur');c.value=l.t;c.classList.toggle('ch',l.t!==l.o);
+  const l=LN[pos],c=$('#cur');c.dir=$('#hl').dir=dirOf(l.t);lrmOn(c,c.dir==='ltr'&&RTL.has(lang));c.value=l.t;c.classList.toggle('ch',l.t!==l.o);
   rowHtml($('#rPrev'),LN[pos-1]);rowHtml($('#rNext'),LN[pos+1]);$('#lnCur').innerHTML=whereH(l);
   $('#note').value=l.note||'';stBtns();origLine();
   if(!same){c.focus({preventScroll:true});c.setSelectionRange(0,0);curWord=null}
@@ -221,7 +240,7 @@ function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));
   drawImg(!force);caretWord();autosave()}
 const whereH=l=>{const w=esc(where(l));return /\) /.test(w)?w.replace(/\) /,')<br>'):/\), \d+$/.test(w)?w.replace(/\), (\d+)$/,')<br>$1'):w.replace(/, (\d+)$/,'<br>$1')};
 function rowHtml(el,l){if(!l){el.innerHTML='<span class="ln"></span><span class="tx"> </span>';el.onclick=null;return}
-  el.innerHTML=`<span class="ln">${whereH(l)}</span><span class="tx">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}${l.an?'⚓':''}</span>`;
+  el.innerHTML=`<span class="ln">${whereH(l)}</span><span class="tx" dir="${dirOf(l.t)}">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}${l.an?'⚓':''}</span>`;
   el.onclick=()=>go(LN.indexOf(l))}
 function stBtns(){const s=LN[pos].st;document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',!!s&&b.dataset.st===s))}
 function origLine(){const l=LN[pos];$('#orig').innerHTML=l.t!==l.o?esc(_t('orig'))+' <del>'+esc(l.o)+'</del>':''}
@@ -233,7 +252,7 @@ function caretWord(){const B=MODE==='blk',c=B?$('#blk'):$('#cur'),s=c.value,p=c.
   while(a>0&&WCH.test(s[a-1]))a--;while(b<s.length&&WCH.test(s[b]))b++;
   if(a===b){while(b<s.length&&!WCH.test(s[b]))b++;a=b;while(b<s.length&&WCH.test(s[b]))b++}
   curA=a;curB=b;const w=s.slice(a,b);
-  if(!B)$('#hl').innerHTML=esc(s.slice(0,a))+(w?'<mark>'+esc(w)+'</mark>':'')+esc(s.slice(b))+' ';$('#hl').scrollLeft=c.scrollLeft;
+  if(!B){const L=c.__raw?lrmAdd:x=>x;$('#hl').innerHTML=esc(L(s.slice(0,a)))+(w?'<mark>'+esc(L(w))+'</mark>':'')+esc(L(s.slice(b)))+' '}$('#hl').scrollLeft=c.scrollLeft;
   if(w!==curWord){curWord=w;wordPanel(w)}}
 
 /* ---------- правая панель: анализ формы и словари ---------- */
@@ -375,7 +394,7 @@ const CL=()=>VL||LN[pos];
 function pageRange(i){const pg=LN[i].pg;let a=i,b=i;while(a>0&&LN[a-1].pg===pg)a--;while(b<LN.length-1&&LN[b+1].pg===pg)b++;return [a,b]}
 function pageCols(a,b){const K=[];for(let i=a;i<=b;i++)if(!K.includes(LN[i].col))K.push(LN[i].col);return K}
 function blockText(a,b){const G=[];let c=null;for(let i=a;i<=b;i++){if(LN[i].col!==c){G.push([]);c=LN[i].col}G[G.length-1].push(LN[i].t)}return G.map(g=>g.join('\n')).join('\n\n')}
-function loadBlock(){const [a,b]=pageRange(pos),B=$('#blk');BPG=LN[pos].pg;B.value=blockText(a,b);BPEND=false;B.classList.remove('pend');$('#bBlkSave').disabled=true;
+function loadBlock(){const [a,b]=pageRange(pos),B=$('#blk');BPG=LN[pos].pg;{const t=blockText(a,b);B.dir=dirOf(t);lrmOn(B,B.dir==='ltr'&&RTL.has(lang));B.value=t}BPEND=false;B.classList.remove('pend');$('#bBlkSave').disabled=true;
   /* курсор — на строку pos */
   const tx=B.value.split('\n');let ln=0,c=null,cnt=0;for(let i=a;i<=b;i++){if(i>a&&LN[i].col!==LN[i-1].col)ln++;if(i===pos)break;ln++}
   let off=0;for(let k=0;k<ln&&k<tx.length;k++)off+=tx[k].length+1;B.setSelectionRange(off,off);blkCaret();blkBtns()}
@@ -576,6 +595,9 @@ function bind(){
   addEventListener('mouseup',()=>{if(!CAL||!CAL.drag)return;const [x,y]=CAL.drag,was=CAL.dragging;CAL.drag=null;CAL.dragging=false;
     if(!was){if(CAL.pts.length>=4)CAL.pts=[];CAL.pts.push([x,y]);CAL.r=null;$('#calOk').disabled=CAL.pts.length!==4;calPaint();return}
     const r=CAL.r;$('#calOk').disabled=!(Math.abs(r.x1-r.x0)>10&&Math.abs(r.bot-r.top)>10)});
+  /* запятые, точки с запятой, вопросы и пробелы — латинские (системная сирийская/арабская раскладка даёт ، ؛ ؟ и неразрывные пробелы) */
+  document.addEventListener('input',e=>{const q=e.target;if(!q||!(q.tagName==='TEXTAREA'||q.tagName==='INPUT')||!q.closest('#work'))return;const v=q.value;if(!/[\u060C\u061B\u061F\u00A0\u2000-\u200A\u202F]/.test(v))return;
+    const a=q.selectionStart,b=q.selectionEnd;q.value=v.replace(/\u060C/g,',').replace(/\u061B/g,';').replace(/\u061F/g,'?').replace(/[\u00A0\u2000-\u200A\u202F]/g,' ');try{q.setSelectionRange(a,b)}catch(_){}},true);
   $('#calOk').onclick=()=>calDone(true);$('#calNo').onclick=()=>calDone(false);
 }
 
