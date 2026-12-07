@@ -2240,7 +2240,7 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܣܪ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܘܦܝܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܐ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܘܦܦܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܦܘܬܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܩ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܪܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܪܢܐ> ;
@@ -26362,11 +26362,12 @@
   gis:header "ܥܰܝܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 45" ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܝܐ/s0> ;
-  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0045.webp#xywh=78,546,442,80> .
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0045.webp#xywh=78,546,442,80> ;
+  gis:doubtfulReading true .
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܝܐ/s0> a ontolex:LexicalSense ;
   skos:definition "vae!"@la ;
   lexicog:usageExample [ rdf:value "ܥܰܝܳܐ ܐܰܝܬܺܝ"@syc ; gis:translation "contempsit"@la ] ;
-  lexicog:usageExample [ rdf:value "ܢܦܰܠ ܥܰܝܳܐ et ܥܰܝܳܐ ܗ̱ܘܳܐ"@syc ; gis:translation "despectui fuit"@la ] .
+  lexicog:usageExample [ rdf:value "ܢܦܰܒ ܥܰܝܳܐ et ܢܦܰܠ ܥܰܝܳܐ"@syc ; gis:translation "despectui fuit"@la ] .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܝܢܐ> a ontolex:LexicalEntry ;
   rdfs:label "ܥܰܝܢ"@syc ;
@@ -27091,15 +27092,15 @@
   skos:definition "complicavit, duplicavit"@la ;
   lexicog:usageExample [ rdf:value "ܥܦܺܝܦܳܐ"@syc ; gis:translation "duplex"@la ] .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܥܘܦܦܘܬܐ> a ontolex:LexicalEntry ;
-  rdfs:label "ܥܽܘܦܳܦܽܘܬܳܐ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܥܽܘܦܳܦܽܘܬܳܐ"@syc ] ;
-  gis:header "ܥܽܘܦܳܦܽܘܬܳܐ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܦܘܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܥܰܦܳܦܽܘܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܥܰܦܳܦܽܘܬܳܐ"@syc ] ;
+  gis:header "ܥܰܦܳܦܽܘܬܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 46" ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܘܦܦܘܬܐ/s0> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܦܘܬܐ/s0> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0046.webp#xywh=635,314,449,42> ;
   gis:doubtfulReading true .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܥܘܦܦܘܬܐ/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܦܘܬܐ/s0> a ontolex:LexicalSense ;
   skos:definition "duplicatio, repetitio"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܥܦܩ> a ontolex:LexicalEntry ;
