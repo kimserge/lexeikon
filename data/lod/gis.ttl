@@ -1093,8 +1093,8 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܟ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܐ-1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܐ-2> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܡܐ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܡܐܝܬ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܢܐܝܬ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܦܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܦܐܝܬ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܩ-1> ;
@@ -14799,26 +14799,24 @@
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܐ-2/s0> a ontolex:LexicalSense ;
   skos:definition "exsecrandus; sævus, ferox"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܡܐ> a ontolex:LexicalEntry ;
-  rdfs:label "ܚܰܪܺܝܡܳܐ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܰܪܺܝܡܳܐ"@syc ] ;
-  gis:header "ܚܰܪܺܝܡܳܐ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܰܪܡܳܢܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܰܪܡܳܢܳܐ"@syc ] ;
+  gis:header "ܚܰܪܡܳܢܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 23" ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܡܐ/s0> ;
-  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0023.webp#xywh=545,190,445,42> ;
-  gis:doubtfulReading true .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܡܐ/s0> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܢܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0023.webp#xywh=545,190,445,42> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܢܐ/s0> a ontolex:LexicalSense ;
   skos:definition "crudelis"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܡܐܝܬ> a ontolex:LexicalEntry ;
-  rdfs:label "ܚܰܪܺܝܡܳܐܺܝܬ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܰܪܺܝܡܳܐܺܝܬ"@syc ] ;
-  gis:header "ܚܰܪܺܝܡܳܐܺܝܬ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܢܐܝܬ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܰܪܡܳܢܳܐܺܝܬ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܰܪܡܳܢܳܐܺܝܬ"@syc ] ;
+  gis:header "ܚܰܪܡܳܢܳܐܺܝܬ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 23" ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܡܐܝܬ/s0> ;
-  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0023.webp#xywh=545,228,445,42> ;
-  gis:doubtfulReading true .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܡܐܝܬ/s0> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܢܐܝܬ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0023.webp#xywh=545,228,445,42> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܡܢܐܝܬ/s0> a ontolex:LexicalSense ;
   skos:definition "dure, crudeliter"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܚܪܝܦܐ> a ontolex:LexicalEntry ;
