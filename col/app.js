@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.22';
+const VER='1.23';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -194,7 +194,7 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
     else ls.del(dkey())}
   $('#pTitle').textContent=(META.title||id)+' · '+lname(lang)+' · '+_t('lines_n',{n:LN.length});
   const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#rPrev','#rNext','#root','#blk'])$(s).dir=dir;$('#cur').lang=lang;$('#blk').lang=lang;$('#root').lang=lang;
-  zoom=ls.get('cl_zoom_'+id,1);buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
+  zoom=ls.get('cl_zoom_'+id,1);FITW=ls.get('cl_fitw_'+id,false);fitBtn();buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
   if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen(MODE==='blk'?$('#blk'):$('#cur'));(MODE==='blk'?$('#blk'):$('#cur')).focus()}
 function applyLines(A){const used=new Set();
   A.forEach((a,i)=>{const x=Array.isArray(a)?{t:a[0],st:a[1],note:a[2],w:a[3],o:a[4]}:a;let l=LN[i];
@@ -347,14 +347,14 @@ function pageBox(l,I0){const P=ph(l),A=AUTO[P];let x0=Infinity,x1=-Infinity,y0=I
 /* окно фото фиксированного размера: ширина окна × постоянная высота (3 строки) или ×0.62 экрана (вся страница) */
 const boxH=()=>FULL?Math.round(Math.max(200,Math.min(innerHeight*.62,(($('#lscroll')||{}).clientHeight||innerHeight)-(MODE==='blk'?230:($('#txtBox')||{}).offsetHeight||260)-60))):Math.round(Math.max(150,Math.min(270,innerHeight*.27)));
 function fullPage(I0,a){const l=CL(),W=$('#imgBox').clientWidth,H=boxH(),[x0,y0,x1,y1]=pageBox(l,I0),pw=(x1-x0)*1.08,phh=(y1-y0)*1.06;
-  const s=Math.min(W/pw,H/phh),sw=W/s,sh=H/s,px=(x0+x1)/2-sw/2,py=(y0+y1)/2-sh/2;paint(I0,px,py,sw,sh,W,H,0);if(!a||!a.ys)return;
+  const s=FITW?W/((x1-x0)*1.03):Math.min(W/pw,H/phh),sw=W/s,sh=H/s,px=(x0+x1)/2-sw/2,yc=FITW&&a&&a.ys?Math.max(y0+sh/2-phh*.02,Math.min(y1-sh/2+phh*.02,yNow??a.ys[l.j])):(y0+y1)/2,py=yc-sh/2;paint(I0,px,py,sw,sh,W,H,0);if(!a||!a.ys)return;
   const g=$('#cv').getContext('2d'),lh=lhOf(a),dy=(yNow??a.ys[l.j])-a.ys[l.j],[L,R]=lineLR(a,l.j),an=lineAng(a,l.j),ox=-Math.sin(an)*lh/2,oy=Math.cos(an)*lh/2;
   const P=[[L[0]-ox,L[1]-oy],[R[0]-ox,R[1]-oy],[R[0]+ox,R[1]+oy],[L[0]+ox,L[1]+oy]].map(([x,y])=>[(x-px)*s,(y+dy-py)*s]);
   g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle='rgba(91,155,213,.18)';g.fill();g.strokeStyle='#2f6fb0';g.lineWidth=2;g.stroke();
   if(a.q){g.setLineDash([5,4]);g.strokeStyle='rgba(224,68,43,.7)';g.lineWidth=1;g.beginPath();a.q.forEach(([x,y],i)=>{x=(x-px)*s;y=(y-py)*s;i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.stroke();g.setLineDash([])}}
 function frame(I0,a){if(FULL)return fullPage(I0,a);let X0=a.x0,X1=a.x1;const lj=CL().j;if(VIEW==='page'){const b=pageBox(CL(),I0);X0=Math.min(X0,b[0]);X1=Math.max(X1,b[2])}
   const W=$('#imgBox').clientWidth,H=boxH(),lh=lhOf(a),cx=(X0+X1)/2;
-  const s=Math.min(H/(3*lh),W/((X1-X0)*(VIEW==='page'?1.12:1.35)))*zoom,sw=W/s,sh=H/s;
+  const s=FITW?W/((X1-X0)*(VIEW==='page'?1.04:1.06)):Math.min(H/(3*lh),W/((X1-X0)*(VIEW==='page'?1.12:1.35)))*zoom,sw=W/s,sh=H/s;
   let rot=null,cxx=cx;if(a.q&&a.ys[lj]!=null){const [L,R]=lineLR(a,lj),m=[(L[0]+R[0])/2,(L[1]+R[1])/2+(yNow-a.ys[lj])];rot={a:lineAng(a,lj),cx:m[0],cy:m[1]};cxx=VIEW==='page'?cx:m[0]}
   paint(I0,cxx-sw/2,(rot?rot.cy:yNow)-sh/2,sw,sh,W,H,lh*s,rot)}
 /* поворот снимка (выпрямление строк): угол из авторазметки, все координаты разметки — в выпрямленном снимке */
@@ -462,6 +462,7 @@ function nextPhoto(d=1){const l=CL(),P=pgs(l);if(P.length<2)return;PH[l.pg]=((PH
 
 /* ---------- разметка колонки ---------- */
 let CAL=null;
+let FITW=false;function fitBtn(){const b=$('#bFitW');if(b)b.classList.toggle('on',!!FITW)}
 async function calOpen(){const l=CL();let I0;try{I0=await img(ph(l))}catch(e){alert(e.message);return}
   const s=Math.min(1,(innerWidth-30)/I0.width);CAL={l,I0,s,r:null,drag:null,pts:[]};const cv=$('#calCv');cv.width=I0.width*s;cv.height=I0.height*s;
   $('#calInfo').textContent=_t('cal_info',{p:ph(l),c:l.col?' · '+_t('column')+' '+l.col:'',n:l.n});
@@ -537,7 +538,7 @@ function bind(){
     if(d.tab){tab(d.tab);return}if(d.adm){admAct(d.adm,d.n);return}
     if(d.act==='logout')logout();else if(d.act==='projects'){if(dirty&&!confirm(_t('c_leave')))return;SRC.kind==='gh'?projects():location.reload()}
     else if(d.pg)goPage(+d.pg);else if(d.p)openProject(d.p);else if(d.nav)go(pos+ +d.nav);else if(d.st!=null&&tg.closest('.lctl')){setSt(d.st);$('#cur').focus()}
-    else if(d.ly)shiftLine(+d.ly);else if(d.lx)shiftCol(+d.lx);else if(d.zm){zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
+    else if(d.ly)shiftLine(+d.ly);else if(d.lx)shiftCol(+d.lx);else if(d.zm==='w'){FITW=!FITW;ls.set('cl_fitw_'+PID,FITW);fitBtn();kNow=null;drawImg(false)}else if(d.zm){FITW=false;ls.set('cl_fitw_'+PID,false);fitBtn();zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
     else if(d.sg){const a=$('#ana');a.value=(a.value?a.value+'; ':'')+d.sg;a.dispatchEvent(new Event('input'))}
     else if(d.cd){rootLock=true;$('#root').value=d.cd;document.querySelectorAll('#cands button').forEach(b=>b.classList.toggle('on',b===tg));showDict(d.cd)}});
   const c=$('#cur');
