@@ -2920,7 +2920,7 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܬܫܒܘܚܬܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܛܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܝܠܐ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܠܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܠܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܥܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܥܝܢ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܩ> ;
@@ -34116,10 +34116,9 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܫܶܐܶܠܬܳܐ"@syc ] ;
   gis:header "ܫܶܐܶܠܬܳܐ pl. ܫܶܐܠ̈ܳܬܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 60" ;
-  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܫܶܐܠ̈ܳܬܳܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ; gis:doubtfulReading true ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܫܶܐܠ̈ܳܬܳܐ"@syc ; gis:label "pl." ; lexinfo:number lexinfo:plural ] ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܐܠܬܐ/s0> ;
-  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0060.webp#xywh=170,230,443,82> ;
-  gis:doubtfulReading true .
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0060.webp#xywh=170,230,443,82> .
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܐܠܬܐ/s0> a ontolex:LexicalSense ;
   skos:definition "petitio; interrogatio; preces"@la .
 
@@ -34289,16 +34288,15 @@
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܝܠܐ/s0> a ontolex:LexicalSense ;
   skos:definition "via, semita"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܠܬܐ> a ontolex:LexicalEntry ;
-  rdfs:label "ܫܶܒܠܳܐ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܫܶܒܠܳܐ"@syc ] ;
-  gis:header "ܫܶܒܠܳܐ, ܫܶܒܠܬܳܐ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܠܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܫܶܒܶܠ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܫܶܒܶܠ"@syc ] ;
+  gis:header "ܫܶܒܶܠ, ܫܶܒܠܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 60" ;
-  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܫܶܒܠܬܳܐ"@syc ; gis:doubtfulReading true ] ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܠܬܐ/s0> ;
-  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0060.webp#xywh=170,1154,443,42> ;
-  gis:doubtfulReading true .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܠܬܐ/s0> a ontolex:LexicalSense ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܫܶܒܠܳܐ"@syc ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܠܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0060.webp#xywh=170,1154,443,42> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܠܐ/s0> a ontolex:LexicalSense ;
   skos:definition "spica"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܫܒܥܐ> a ontolex:LexicalEntry ;
