@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.34';
+const VER='1.35';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -213,7 +213,7 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
     else ls.del(dkey())}
   $('#pTitle').textContent=(META.title||id)+' · '+lname(lang)+' · '+_t('lines_n',{n:LN.length});
   const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#root','#blk'])$(s).dir=dir;/* подписи строк (Gismondi p. 5 …) всегда слева: ряды — слева направо, текст в них — по своему направлению */$('#rPrev').dir=$('#rNext').dir='ltr';$('#cur').lang=lang;$('#blk').lang=lang;$('#root').lang=lang;
-  MODE=(META.blk||'').toLowerCase()==='off'?'lin':ls.get('cl_mode','blk');applyMode();zoom=ls.get('cl_zoom_'+id,1);FITW=ls.get('cl_fitw_'+id,false);fitBtn();buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
+  MODE=(META.blk||'').toLowerCase()==='off'?'lin':ls.get('cl_mode','blk');FILT=ls.get('cl_filt_'+id,false);applyMode();zoom=ls.get('cl_zoom_'+id,1);FITW=ls.get('cl_fitw_'+id,false);fitBtn();buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
   if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen(MODE==='blk'?$('#blk'):$('#cur'));(MODE==='blk'?$('#blk'):$('#cur')).focus()}
 function applyLines(A){const used=new Set();
   A.forEach((a,i)=>{const x=Array.isArray(a)?{t:a[0],st:a[1],note:a[2],w:a[3],o:a[4]}:a;let l=LN[i];
@@ -233,18 +233,24 @@ function askLine(){if(!PEND)return true;const c=$('#cur'),l=LN[pos];
 const srvSave=deb(()=>{if(dirty&&SRC.kind==='gh'&&!PEND)save(true)},20000);
 function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));if(MODE==='blk'&&BPEND&&LN[i].pg!==BPG)askBlock();if(i!==pos)askLine();VL=null;PEND=false;$('#cur').classList.remove('pend');$('#bLine')&&($('#bLine').disabled=true);const same=i===pos&&!force;pos=i;
   const l=LN[pos],c=$('#cur');c.dir=$('#hl').dir=dirOf(l.t);lrmOn(c,c.dir==='ltr'&&RTL.has(lang));c.value=l.t;c.classList.toggle('ch',l.t!==l.o);
-  rowHtml($('#rPrev'),LN[pos-1]);rowHtml($('#rNext'),LN[pos+1]);$('#lnCur').innerHTML=whereH(l);
+  rowHtml($('#rPrev'),LN[nbr(pos,-1)]);rowHtml($('#rNext'),LN[nbr(pos,1)]);cntUpd();$('#lnCur').innerHTML=whereH(l);
   $('#note').value=l.note||'';stBtns();origLine();
   if(!same){c.focus({preventScroll:true});c.setSelectionRange(0,0);/* начало строки — у её начала на экране (в смешанной строке слева) */if(typeof visEdge==='function'&&/[\u0590-\u08FF]/.test(c.value))visEdge(c,'S');curWord=null}
   if(MODE==='blk'){loadBlock();autosave();return}
   drawImg(!force);caretWord();autosave()}
-const whereH=l=>{const w=esc(where(l));return /\) /.test(w)?w.replace(/\) /,')<br>'):/\), \d+$/.test(w)?w.replace(/\), (\d+)$/,')<br>$1'):w.replace(/, (\d+)$/,'<br>$1')};
+/* список (проверка словарей, @blk off): нумерация, счётчик «проверено N из M», фильтр непроверенных */
+const LIST=()=>(META.blk||'').toLowerCase()==='off',isDone=l=>l.st==='ok'||l.st==='q';let FILT=false;
+function nbr(i,d){i+=d;if(LIST()&&FILT)while(i>=0&&i<LN.length&&isDone(LN[i]))i+=d;return i}
+function step(d){const i=nbr(pos,d);if(i>=0&&i<LN.length)go(i);else if(LIST()&&FILT)setSave(_t('f_none'))}
+function cntUpd(){const c=$('#lcnt'),b=$('#bFilt'),on=LIST();if(!c)return;c.hidden=b.hidden=!on;if(!on)return;const n=LN.length,a=LN.filter(isDone).length;
+  c.textContent=_t('cnt',{a,n});b.textContent=FILT?_t('f_all'):_t('f_un');b.classList.toggle('on',FILT)}
+const whereH=l=>{if(LIST())return `<b>№ ${LN.indexOf(l)+1}</b> · `+esc(where(l)).replace(/, \d+$/,'').replace(/ (\S+)$/,'<br>$1');const w=esc(where(l));return /\) /.test(w)?w.replace(/\) /,')<br>'):/\), \d+$/.test(w)?w.replace(/\), (\d+)$/,')<br>$1'):w.replace(/, (\d+)$/,'<br>$1')};
 function rowHtml(el,l){if(!l){el.innerHTML='<span class="ln"></span><span class="tx"> </span>';el.onclick=null;return}
   el.innerHTML=`<span class="ln">${whereH(l)}</span><span class="tx" dir="${dirOf(l.t)}">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}${l.an?'⚓':''}</span>`;
   el.onclick=()=>go(LN.indexOf(l))}
 function stBtns(){const s=LN[pos].st;document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',!!s&&b.dataset.st===s))}
 function origLine(){const l=LN[pos];$('#orig').innerHTML=l.t!==l.o?esc(_t('orig'))+' <del>'+esc(l.o)+'</del>':''}
-function setSt(s){commitLine(true);if(s==='')LN[pos].an=0;LN[pos].st=s;stBtns();touch()}
+function setSt(s){commitLine(true);if(s==='')LN[pos].an=0;LN[pos].st=s;stBtns();touch();cntUpd()}
 
 /* ---------- слово под курсором ---------- */
 const WCH=/[\p{L}\p{M}\p{N}ʾʿ]/u;
@@ -560,7 +566,7 @@ function bind(){
   document.addEventListener('click',e=>{const tg=e.target.closest('[data-tab],[data-adm],[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-lx],[data-zm],[data-sg],[data-cd],[data-pg]');if(!tg)return;const d=tg.dataset;
     if(d.tab){tab(d.tab);return}if(d.adm){admAct(d.adm,d.n);return}
     if(d.act==='logout')logout();else if(d.act==='projects'){if(dirty&&!confirm(_t('c_leave')))return;SRC.kind==='gh'?projects():location.reload()}
-    else if(d.pg)goPage(+d.pg);else if(d.p)openProject(d.p);else if(d.nav)go(pos+ +d.nav);else if(d.st!=null&&tg.closest('.lctl')){setSt(d.st);$('#cur').focus()}
+    else if(d.pg)goPage(+d.pg);else if(d.p)openProject(d.p);else if(d.nav)step(+d.nav);else if(d.st!=null&&tg.closest('.lctl')){setSt(d.st);$('#cur').focus()}
     else if(d.ly)shiftLine(+d.ly);else if(d.lx)shiftCol(+d.lx);else if(d.zm==='w'){FITW=!FITW;ls.set('cl_fitw_'+PID,FITW);fitBtn();kNow=null;drawImg(false)}else if(d.zm){FITW=false;ls.set('cl_fitw_'+PID,false);fitBtn();zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
     else if(d.sg){const a=$('#ana');a.value=(a.value?a.value+'; ':'')+d.sg;a.dispatchEvent(new Event('input'))}
     else if(d.cd){rootLock=true;$('#root').value=d.cd;document.querySelectorAll('#cands button').forEach(b=>b.classList.toggle('on',b===tg));showDict(d.cd)}});
@@ -575,12 +581,12 @@ function bind(){
     else if(e.altKey&&e.shiftKey&&e.key==='ArrowDown'){e.preventDefault();wordDown()}else if(e.altKey&&e.shiftKey&&e.key==='ArrowUp'){e.preventDefault();wordUp()}
     else if(e.altKey&&e.key==='Enter'){e.preventDefault();pushNextPage()}
     else if(e.altKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();nextPhoto(e.key==='ArrowRight'?1:-1)}
-    else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();commitLine(true);setSt('ok');go(pos+1)}
+    else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();commitLine(true);setSt('ok');step(1)}
     else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopPropagation();commitLine()}
-    else if(e.key==='Enter'&&!e.shiftKey&&!e.altKey){e.preventDefault();go(pos+1)}
+    else if(e.key==='Enter'&&!e.shiftKey&&!e.altKey){e.preventDefault();step(1)}
     else if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();shiftLine(e.key==='ArrowUp'?-1:1)}
-    else if(!e.ctrlKey&&!e.metaKey&&e.key==='ArrowDown'){e.preventDefault();go(pos+1)}
-    else if(!e.ctrlKey&&!e.metaKey&&e.key==='ArrowUp'){e.preventDefault();go(pos-1)}
+    else if(!e.ctrlKey&&!e.metaKey&&e.key==='ArrowDown'){e.preventDefault();step(1)}
+    else if(!e.ctrlKey&&!e.metaKey&&e.key==='ArrowUp'){e.preventDefault();step(-1)}
     else if(e.key==='PageDown'){e.preventDefault();goPage(1)}else if(e.key==='PageUp'){e.preventDefault();goPage(-1)}});
   $('#note').addEventListener('input',e=>{LN[pos].note=e.target.value;touch()});
   $('#ana').addEventListener('input',e=>{const l=LN[pos],w=curWord;if(!w)return;l.w=l.w||{};const v=e.target.value.trim();if(v)l.w[w]=e.target.value;else delete l.w[w];touch()});
@@ -604,6 +610,7 @@ function bind(){
     const a=q.selectionStart,b=q.selectionEnd;q.value=v.replace(/\u060C/g,',').replace(/\u061B/g,';').replace(/\u061F/g,'?').replace(/[\u00A0\u2000-\u200A\u202F]/g,' ');try{q.setSelectionRange(a,b)}catch(_){}},true);
   /* клавиатура открылась/закрылась или окно изменилось — окно фото подстраивается */
   if(window.ResizeObserver){let lh=0,tm=null;new ResizeObserver(()=>{const h=$('#lscroll').clientHeight;if(Math.abs(h-lh)<4)return;lh=h;clearTimeout(tm);tm=setTimeout(()=>{if(LN.length&&!$('#work').hidden){kNow=null;drawImg(false)}},120)}).observe($('#lscroll'))}
+  $('#bFilt').onclick=()=>{FILT=!FILT;ls.set('cl_filt_'+PID,FILT);if(FILT&&isDone(LN[pos])){const i=nbr(pos,1),j=nbr(pos,-1);go(i<LN.length?i:j>=0?j:pos)}else go(pos,true);cntUpd();$('#cur').focus()};
   $('#calOk').onclick=()=>calDone(true);$('#calNo').onclick=()=>calDone(false);
 }
 
