@@ -85,3 +85,8 @@ body.edmk .mkb{z-index:70}
 .fld textarea{padding-right:46px}.fld .kbb.ta{top:6px;bottom:auto}
 
 .mkb .mtop .brt{font:600 17px 'Noto Sans',sans-serif}.mkb .mtop .mvb.ue.brt.on{background:var(--lap);color:var(--bg)}.mkb .brk{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:6px 4px}.mkb .brk button{all:unset;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:2px 4px;border-radius:9px;background:var(--bg);color:var(--ink);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 30%,transparent);text-align:center;-webkit-tap-highlight-color:transparent}.mkb .brk button b{font:400 22px/1 var(--lex)}.mkb .brk button small{font:500 11px/1.15 'Noto Sans',sans-serif;color:var(--mut)}.mkb .brk.one{grid-template-columns:repeat(6,minmax(0,1fr))}.mkb .brk.one button{min-height:46px;font:400 22px/1 var(--lex)}.mkb .brk button.tap{background:var(--lap);color:var(--bg)}
+/* верхняя строка эфиопской клавиатуры (EKB_CFG.gezRow) */
+#kb .ktop .kin{display:flex;gap:inherit;flex:1 1 auto}
+#kb .ktop .kk button{min-height:34px;font-size:1.15em}
+#kb .ktop .kf button{background:#fff3c4}
+#kb .ktop .kp button{background:#eef3f8}

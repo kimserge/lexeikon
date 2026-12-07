@@ -9,7 +9,7 @@ if(!document.getElementById('mkb'))document.body.insertAdjacentHTML('beforeend',
 /* ---- on-screen keyboards (ported from the main app: desktop #kb, touch #mkb) ---- */
 const LS={get:(k,d)=>ls.get('lexkb_'+k,d),set:(k,v)=>ls.set('lexkb_'+k,v)},trCfg={syr:'sci'};
 let KT=null;const KQ=()=>KT,kDeb=()=>{if(KT)KT.dispatchEvent(new Event('input',{bubbles:true}))};
-const COARSE=matchMedia('(pointer: coarse)').matches;let mkbL='tr',kbLang='tr',gezBase=null;
+const COARSE=matchMedia('(pointer: coarse)').matches;let mkbL='tr',kbLang='tr',gezBase=null,gezSel=null;
 const KBL={
  tr:['Translit',['q w e r t y u i o p','a s d f g h j k l ł','z x c v b n m ʒ ə'],'ʾ ʿ',0,'tr2','š̱'],
  tr2:['Translit',['̄ ̈ ̌ ̇ ̣ ̱ ́ ̀ ̂ ̆','̃ ̊ ̧ ̨ ̋ ̑ ̥ ̮ ̰ ̤ ̭ ̦','ʰ ʷ ð þ ŋ ɣ χ ħ ʃ ɛ ɔ θ'],'',0,'tr','ab'],
@@ -90,6 +90,18 @@ function kbRows(l){const [,rows]=KBL[l],L=kBase(l),M=PK[l];if(isAux(l)||!M)retur
   const N=F.length,n2=Math.max(1,Math.round((N+6.4)/3)),n1=Math.max(1,n2-2);return [F.slice(0,n1),F.slice(n1,n1+n2),F.slice(n1+n2)]}
 function kbKey(o,l){return `<span class="kk"><button type="button" class="${kMark(o.c)?'dm':''}" data-c="${o.c}">${o.k?`<span class="pk">${esc(o.k)}</span>`:''}${kGl(o.c)||kLab(o.c,l)}</button></span>`}
 let kbUp=false;
+/* EKB_CFG.gezRow: верхняя строка эфиопской клавиатуры — обычно цифры и основная пунктуация, после согласной — её формы по порядкам */
+const GEZTOP='፩ ፪ ፫ ፬ ፭ ፮ ፯ ፰ ፱ ፲ ፳ ፻',GEZPN='፡ ። ፣ ፤ ፥ ፦ ፧';
+function gezTop(){const q=KQ();let ks;
+  if(gezSel!=null&&q){const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0);
+    if((x&~7)===gezSel){const o=[];for(let k=0;k<8;k++){const ch=String.fromCharCode(gezSel+k);if(/\p{L}/u.test(ch))o.push(ch)}
+      ks=o.map(c=>`<span class="kk kf"><button type="button" data-c="${c}" data-r="1"><span class="pk">${(c.charCodeAt(0)&7)+1}</span>${c}</button></span>`)}}
+  if(!ks)ks=GEZTOP.split(' ').map(c=>`<span class="kk kn"><button type="button" data-c="${c}">${c}</button></span>`);
+  ks=ks.concat(GEZPN.split(' ').map(c=>`<span class="kk kp"><button type="button" data-c="${c}">${c}</button></span>`));
+  return `<div class="kbr ktop"><div class="kin">${ks.join('')}</div></div>`}
+function gezAfter(){if(!EKB.gezRow||kBase(kbLang)!=='gez'||$('#kbp').hidden)return;const q=KQ();if(!q)return;
+  const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0),prev=gezSel;
+  gezSel=(x>=0x1200&&x<=0x135A&&(x&7)===0&&/\p{L}/u.test(String.fromCharCode(x)))?x:null;if(prev!==gezSel)renderKb()}
 function kbNext(){const cur=kBase(kbLang),A1=KBL[cur][4],A2=KBL[cur][6];return kbLang===cur?A1:kbLang===A1&&A2?A2:cur}
 function renderKb(){
   if($('#kbp').hidden)return;const k=$('#kb');
@@ -108,6 +120,7 @@ function renderKb(){
   const shL=`<button type="button" class="fn shf${kbUp?' on':''}" data-shift="1" title="Shift"><span class="shk">⇧ Shift</span></button>`;
   const shR=A1?`<button type="button" class="fn sh" data-alt="${nx}" title="Shift ⇧"><span class="shl">${esc(nl)}</span><span class="shk">Shift ⇧</span></button>`:'<span class="sh0"></span>';
   let h=R.map((r,i)=>`<div class="kbr"><div class="kin"${pr?'':d}${i===0||i===2?` style="flex:${r.length} 1 0"`:''}>${r.join('')}</div>${i===0?`<button type="button" class="fn bs" style="flex:2 1 0;max-width:none" data-bs="1" title="${esc(I.bksp.replace('⌫','').trim())}">${BSI}</button>`:''}</div>`).join('');
+  if(EKB.gezRow&&kbLang==='gez')h=gezTop()+h;
   h=h.replace(/(<div class="kbr">)(?![\s\S]*<div class="kbr">)/,'$1'+shL).replace(/<\/div><\/div>$/,'</div>'+shR+'</div>');
   h+=`<div class="kbr k4"><button type="button" class="fn gl" data-a="gl" title="🌐"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>${esc(cur==='tr'?'Translit':cur==='cu'?'Slav.':lname(cur))}</span></button><button type="button" class="fn sp" data-c=" " title="${esc(I.space)}"><bdi>${esc(nm)}</bdi></button><button type="button" class="fn ar" data-mv="-1" title="←">←</button><button type="button" class="fn ar" data-mv="1" title="→">→</button></div>`;
   k.innerHTML=h;k.dir='ltr';k.classList.toggle('up',kbUp);kbFit();
@@ -142,9 +155,9 @@ $('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.shift){kbUp=!kbUp;renderKb();return}
   if(b.dataset.a==='gl'){const m=$('#kb .lmenu');if(m){m.remove();return}const cur=kBase(kbLang);b.insertAdjacentHTML('afterend',`<div class="lmenu">${KBO.map(l=>`<button type="button" data-k="${l}" class="${l===cur?'on':''}"><bdi>${esc(KBL[l][0])}</bdi><span>${esc(l==='tr'?'':l==='cu'?'Slav.':(EKL.includes(l)?lname(l):''))}</span></button>`).join('')}</div>`);return}
   if(b.dataset.mv){caret(b.dataset.mv==='-1'?'L':'R');return}
-  if(b.dataset.r){const q=KQ(),a=q.selectionStart??q.value.length,c=q.value.slice(0,a).slice(-1),x=c?c.charCodeAt(0):0;if(x>=0x1200&&x<=0x137F&&(x&~7)===(b.dataset.c.charCodeAt(0)&~7)){q.value=q.value.slice(0,a-1)+b.dataset.c+q.value.slice(a);q.setSelectionRange(a,a);kDeb()}else kbType(b.dataset.c);kbLang=kBase(kbLang);renderKb();return}
+  if(b.dataset.r){const q=KQ(),a=q.selectionStart??q.value.length,c=q.value.slice(0,a).slice(-1),x=c?c.charCodeAt(0):0;if(x>=0x1200&&x<=0x137F&&(x&~7)===(b.dataset.c.charCodeAt(0)&~7)){q.value=q.value.slice(0,a-1)+b.dataset.c+q.value.slice(a);q.setSelectionRange(a,a);kDeb()}else kbType(b.dataset.c);kbLang=kBase(kbLang);gezSel=null;renderKb();return}
   if(b.dataset.bs){kbBack();return}
-  if(b.dataset.c!=null){if(kbUp&&b.closest('.kk')){const u=b.dataset.c.toUpperCase();kbUp=false;kbType(u);renderKb();return}kbType(b.dataset.c);if(kbLang==='gez'){const g=$('#kb .sh .shl');$('#kb').querySelectorAll('.sh .shl').forEach(x=>x.textContent=gezE()+'፥')}}
+  if(b.dataset.c!=null){if(kbUp&&b.closest('.kk')){const u=b.dataset.c.toUpperCase();kbUp=false;kbType(u);renderKb();return}kbType(b.dataset.c);gezAfter();if(kbLang==='gez'){const g=$('#kb .sh .shl');$('#kb').querySelectorAll('.sh .shl').forEach(x=>x.textContent=gezE()+'፥')}}
 });
 {let sh=null;document.addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat)sh=e.code;else sh=null},true);document.addEventListener('keyup',e=>{if(e.key!=='Shift'||sh!==e.code){sh=null;return}sh=null;if(COARSE||$('#kbp').hidden)return;const cur=kBase(kbLang),[,,,,alt,,alt2]=KBL[cur];if(e.code!=='ShiftRight'||!alt)return;kbLang=kbNext();gezBase=null;renderKb()},true)}
 
@@ -204,7 +217,7 @@ function kbScroll(){requestAnimationFrame(()=>{if(!KT)return;const r=KT.getBound
 document.addEventListener('focusin',e=>{const x=e.target;if(!x.closest||x.closest('#kbp,#mkb'))return;
   if(kbFld(x)){KT=x;if(COARSE){if(!mkbNo.has(x))mkbOn(x);return}if(!$('#kbp').hidden)kbOpen(x);return}
   if(x.matches('input,textarea,select,[contenteditable]')){if(COARSE)mkbOff();else kbOff()}});
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!KT||e.target!==KT)return;if(physType(e))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!KT||e.target!==KT)return;if(physType(e)){e.preventDefault();gezAfter()}});
 $('#kbh').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('#kbh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mv){caret(b.dataset.mv==='-1'?'L':'R');return}if(b.dataset.kx){kbOff();if(KT)KT.focus({preventScroll:true})}});
 addEventListener('resize',()=>{if(!$('#mkb').hidden){mkbDraw();document.documentElement.style.setProperty('--mkbh',$('#mkb').offsetHeight+'px')}});
