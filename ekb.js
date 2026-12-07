@@ -115,7 +115,7 @@ function syrTop(){let ks;const L=syrLast();
   return `<div class="kbr ktop" dir="ltr"><div class="kin">${sw+ks.join('')}</div></div>`}
 function syrAfter(){if(!EKB.syrRow||kBase(kbLang)!=='syr'||$('#kbp').hidden)return;const prev=syrSel;syrSel=SYRLET.test(syrLast());if(prev!==syrSel)renderKb()}
 /* цифры на физической клавиатуре — выбор порядка (геэз 1–8) / огласовки (сирийский; Shift — подстрочные) */
-function topDigit(e){const m=(e.code||'').match(/^(?:Digit|Numpad)([0-9])$/);if(!m)return false;const q=KQ();if(!q)return false;const n=+m[1],d=n===0?10:n;
+function topDigit(e){const m=(e.code||'').match(/^(?:Digit|Numpad)([0-9])$/);if(!m)return false;const q=KQ();if(!q)return false;if(kBase(kbLang)==='syr')syrSel=SYRLET.test(syrLast());if(kBase(kbLang)==='gez'){const b=q.selectionStart??q.value.length,y=(q.value.slice(0,b).slice(-1)||' ').charCodeAt(0);gezSel=(y>=0x1200&&y<=0x135A&&/\p{L}/u.test(String.fromCharCode(y)))?(y&~7):null}const n=+m[1],d=n===0?10:n;
   if(EKB.gezRow&&kBase(kbLang)==='gez'&&gezSel!=null&&!e.shiftKey&&d<=8){const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0);
     if((x&~7)!==gezSel)return false;const ch=String.fromCharCode(gezSel+d-1);if(!/\p{L}/u.test(ch))return true;q.value=q.value.slice(0,a-1)+ch+q.value.slice(a);q.setSelectionRange(a,a);kDeb();gezSel=null;renderKb();return true}
   if(EKB.syrRow&&kBase(kbLang)==='syr'&&syrSel){const lab=(e.shiftKey?'⇧':'')+String(n),k=syrKeys().find(x=>x[0]===lab);if(!k)return false;insert(k[1]);syrSel=SYRLET.test(syrLast());renderKb();return true}
@@ -249,3 +249,5 @@ if(EKB.kbb){document.addEventListener('mousedown',e=>{if(e.target.closest&&e.tar
   document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.kbb[data-kb]');if(!k)return;const inp=k.parentNode.querySelector('input,textarea');if(!inp)return;
     if(COARSE){if(!$('#mkb').hidden&&KT===inp){mkbOff(true);return}inp.blur();mkbOn(inp);inp.focus({preventScroll:true});return}
     if(!$('#kbp').hidden&&KT===inp){kbOff();inp.focus();return}kbOpen(inp);inp.focus({preventScroll:true})})}
+/* ввод с системной раскладки, вставка, перемещение курсора — обновить верхнюю строку */
+document.addEventListener('input',e=>{if(KT&&e.target===KT)gezAfter()});document.addEventListener('keyup',e=>{if(KT&&e.target===KT&&/^(Arrow|Home|End|Page|Backspace|Delete)/.test(e.key))gezAfter()});document.addEventListener('mouseup',e=>{if(KT&&e.target===KT)setTimeout(gezAfter,0)});
