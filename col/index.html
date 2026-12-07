@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ColLexEikôn</title>
 <script>/* если страница из кэша старее опубликованной версии — один раз перезагрузить без кэша */
-(function(){var PV='1.21';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+(function(){var PV='1.22';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(j&&j.ver&&j.ver!==PV&&sessionStorage.getItem('cl_rl')!==j.ver){sessionStorage.setItem('cl_rl',j.ver);location.replace(location.pathname+'?u='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
-<link rel="stylesheet" href="../ekb.css?v=1.21">
-<link rel="stylesheet" href="app.css?v=1.21">
+<link rel="stylesheet" href="../ekb.css?v=1.22">
+<link rel="stylesheet" href="app.css?v=1.22">
 </head>
 <body>
 <div id="upd" hidden><span data-i18n="upd_bar"></span> <b id="updV"></b> <button data-act="upd" class="pri" data-i18n="upd_btn"></button> <button class="lnk" onclick="this.parentNode.hidden=true" data-i18n="later"></button></div>
@@ -91,6 +91,8 @@
           <button id="bCal" data-i18n-t="b_cal_t" data-i18n="b_cal"></button>
           <button data-ly="-1" data-i18n-t="ly_up">▲</button>
           <button data-ly="1" data-i18n-t="ly_dn">▼</button>
+          <button data-lx="-1" data-i18n-t="lx_l">◀</button>
+          <button data-lx="1" data-i18n-t="lx_r">▶</button>
           <label data-i18n-t="ly_all_t"><input type="checkbox" id="lyAll" checked> <span data-i18n="ly_all"></span></label>
           <span class="sep"></span>
           <button id="bView" data-i18n-t="view_t"></button>
@@ -183,9 +185,9 @@
 </div>
 
 <script>window.EKB_CFG={sel:'#cur,#ana,#note,#root,#anc,#blk',fields:'#cur',scroller:'#lscroll',kbb:false,gezRow:true,syrRow:true};</script>
-<script src="i18n.js?v=1.21"></script>
-<script src="app.js?v=1.21"></script>
-<script src="../ekb.js?v=1.21"></script>
+<script src="i18n.js?v=1.22"></script>
+<script src="app.js?v=1.22"></script>
+<script src="../ekb.js?v=1.22"></script>
 <script>appStart()</script>
 </body>
 </html>
