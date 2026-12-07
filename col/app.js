@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.39';
+const VER='1.40';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -636,8 +636,8 @@ function spAt(i){const P=spPages(),f=folOf(P[i]||'');
   if(f.sd==='v'){const r=i+1<P.length&&folOf(P[i+1]).sd!=='v'?i+1:null;return {L:i,R:r}}
   if(f.sd==='r'){const l=i>0&&folOf(P[i-1]).sd==='v'?i-1:null;return {L:l,R:i}}
   return i%2?{L:i,R:i+1<P.length?i+1:null}:{L:i>0?i-1:null,R:i}}
-function spOpen(){const P=spPages(),i=Math.max(0,P.indexOf(CL().pg));SP={P,cur:spAt(i),z:1,x:0,y:0,src:ls.get('cl_spsrc','')};$('#spread').hidden=false;spDraw()}
-function spClose(){$('#spread').hidden=true;SP=null;actF()}
+function spOpen(){const P=spPages(),i=Math.max(0,P.indexOf(CL().pg));SP={P,cur:spAt(i),z:1,x:0,y:0,src:ls.get('cl_spsrc',''),dim:ls.get('cl_spdim',true)};$('#spDim').classList.toggle('on',SP.dim);$('#spread').hidden=false;spDraw()}
+function spClose(){if(SPC)spCropMode(false);$('#spread').hidden=true;SP=null;actF()}
 function spNav(d){const {L,R}=SP.cur,P=SP.P;const i=d>0?(R??L)+1:(L??R)-1;if(i<0||i>=P.length)return;SP.cur=spAt(i);SP.z=1;SP.x=SP.y=0;spDraw().then(()=>spFlash(d))}
 /* без анимации перелистывания — только ясный знак направления */
 function spFlash(d){const c=SP.cur,f=i=>i==null?'':(folOf(SP.P[i]).nf||'?'),t=$('#spFl');
@@ -657,29 +657,55 @@ async function spDraw(){const {L,R}=SP.cur,P=SP.P;const sides=[['L',L],['R',R]];
   $('#spSrc').innerHTML=[...srcs].map(([k,n])=>{const miss=sides.filter(([,i])=>i!=null&&!P[i].split(/\s*\|\s*/).some(p=>srcOf(p).k===k)).length;return `<button data-k="${esc(k)}" class="${k===SP.src?'on':''}" title="${miss?esc(_t('sp_miss')):''}">📷 ${esc(n)}${miss?' *':''}</button>`}).join('');
   $('#spSrc').querySelectorAll('button').forEach(b=>b.onclick=()=>{SP.src=b.dataset.k;ls.set('cl_spsrc',SP.src);spDraw()});
   const fl=i=>i==null?null:folOf(P[i]);const a=fl(L),b=fl(R);
-  $('#spTtl').textContent=_t('sp_title')+': '+[a&&(a.nf||'?'),b&&(b.nf||'?')].filter(Boolean).join(' | ')+((a&&a.old)||(b&&b.old)?'  ·  '+[a&&a.old,b&&b.old].filter(Boolean).join(' | '):'');
+  $('#spTtl').textContent=_t('sp_title')+': '+[a&&(a.nf||'?'),b&&(b.nf||'?')].filter(Boolean).join(' | ');
   $('#spPrev').disabled=(L??R)<=0;$('#spNext').disabled=(R??L)>=P.length-1;
   for(const [s,i] of sides){const pane=$('#sp'+s),cap=$('#sp'+s+'c');pane.innerHTML='';
-    if(i==null){pane.innerHTML=`<div class="spNone">${esc(_t('sp_none'))}</div>`;cap.innerHTML='';continue}
+    const side=$('#sp'+s+'s');
+    if(i==null){pane.innerHTML=`<div class="spNone">${esc(_t('sp_none'))}</div>`;cap.innerHTML='';side.innerHTML='';continue}
     const f=folOf(P[i]),p=spPick(P[i]),so=srcOf(p),fell=SP.src&&so.k!==SP.src;
-    cap.innerHTML=`<span class="spF"><span class="mut">${esc(_t('sp_leaf'))}</span> <b>${esc(f.nf||'—')}</b></span>`+(f.old?` <span class="spF"><span class="mut">${esc(_t('sp_old'))}</span> <b>${esc(f.old)}</b></span>`:'')+` <span class="spF${fell?' warn':''}"><span class="mut">${esc(_t('sp_photo'))}</span> <b>${esc(so.n)}</b>${so.f?' · '+esc(so.f):''}</span>`;
+    side.innerHTML=`<div class="spBig" title="${esc(_t('sp_leaf'))}">A ${esc(f.nf||'—')}</div>`+(f.old?`<hr><div class="spBig spOld" title="${esc(_t('sp_old'))}">${esc(f.old)}</div>`:'');
+    cap.innerHTML=`<span class="spF${fell?' warn':''}"><span class="mut">${esc(_t('sp_photo'))}</span> <b>${esc(so.n)}</b>${so.f?' · '+esc(so.f):''}</span>`;
     cap.title=so.fn;
-    try{const im=await img(p);if(!SP||SP.cur[s==='L'?'L':'R']!==i)return;const e=new Image();e.src=im.src;e.draggable=false;pane.appendChild(e)}catch(er){pane.innerHTML=`<div class="spNone">${esc(er.message)}</div>`}}
-  spTf()}
+    const cr=LAY[p+'|@crop'];if(cr)cap.innerHTML+=` <button class="lnk spCrX" data-p="${esc(p)}" title="${esc(_t('sp_crx_t'))}">✕ ${esc(_t('sp_crx'))}</button>`;
+    try{const im=await img(p);if(!SP||SP.cur[s==='L'?'L':'R']!==i)return;
+      const w=document.createElement('div');w.className='spImg';w.dataset.p=p;w.dataset.w=im.naturalWidth;w.dataset.h=im.naturalHeight;
+      const e=new Image();e.src=im.src;e.draggable=false;w.appendChild(e);w.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${im.naturalWidth} ${im.naturalHeight}" preserveAspectRatio="none"></svg>`);pane.appendChild(w);spMask(w)}
+    catch(er){pane.innerHTML=`<div class="spNone">${esc(er.message)}</div>`}}
+  $('#spread').querySelectorAll('.spCrX').forEach(b=>b.onclick=()=>{delete LAY[b.dataset.p+'|@crop'];layDirty=true;touch();spDraw()});
+  spFitImgs();spTf()}
+/* вписать фото в половину разворота (явные размеры — чтобы маска легла точно на снимок) */
+function spFitImgs(){document.querySelectorAll('#spStage .spImg').forEach(w=>{const pn=w.parentNode,W=pn.clientWidth,H=pn.clientHeight,k=Math.min(W/w.dataset.w,H/w.dataset.h);w.style.width=Math.floor(w.dataset.w*k)+'px';w.style.height=Math.floor(w.dataset.h*k)+'px'})}
+/* затемнение всего, что вне рамки страницы (4 точки) */
+function spMask(w){const sv=w.querySelector('svg'),W=+w.dataset.w,H=+w.dataset.h,p=w.dataset.p,cr=LAY[p+'|@crop'];let h='';
+  const pts=SPC&&SPC.p===p?SPC.pts:null;
+  if(cr&&SP.dim){const q=cr.q.map(([x,y])=>x+','+y).join(' L');h+=`<path d="M0,0 H${W} V${H} H0 Z M${q} Z" fill-rule="evenodd" class="spDim"/>`;
+    h+=`<path d="M${q} Z" class="spEdge"/>`}
+  if(pts){h+=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${Math.max(W,H)/120}" class="spPt"/>`).join('');if(pts.length>1)h+=`<path d="M${pts.map(([x,y])=>x+','+y).join(' L')}" class="spEdge"/>`}
+  sv.innerHTML=h}
+/* режим «рамка страницы»: 4 щелчка по углам листа на любой из двух страниц */
+let SPC=null;
+function spCropMode(on){SPC=on?{p:null,pts:[]}:null;$('#spCrop').classList.toggle('on',!!on);$('#spView').classList.toggle('crop',!!on);$('#spMsg').textContent=on?_t('sp_crop_msg'):'';$('#spMsg').hidden=!on;document.querySelectorAll('#spStage .spImg').forEach(spMask)}
+function spCropClick(e){const w=e.target.closest('.spImg');if(!w)return;const r=w.getBoundingClientRect(),x=Math.round((e.clientX-r.left)/r.width*w.dataset.w),y=Math.round((e.clientY-r.top)/r.height*w.dataset.h);
+  if(SPC.p!==w.dataset.p)SPC={p:w.dataset.p,pts:[]};SPC.pts.push([x,y]);
+  if(SPC.pts.length===4){LAY[SPC.p+'|@crop']={q:qOrder(SPC.pts)};layDirty=true;touch();SP.dim=true;ls.set('cl_spdim',true);$('#spDim').classList.add('on');spCropMode(false);spDraw();return}
+  $('#spMsg').textContent=_t('sp_crop_msg')+' — '+SPC.pts.length+'/4';spMask(w)}
 function spInit(){const v=$('#spView');let drag=null;
   $('#spClose').onclick=spClose;$('#spPrev').onclick=()=>spNav(-1);$('#spNext').onclick=()=>spNav(1);$('#spIn').onclick=()=>spZoom(1.4);$('#spOut').onclick=()=>spZoom(1/1.4);$('#spFit').onclick=()=>{SP.z=1;SP.x=SP.y=0;spTf()};
   $('#spGo').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();spGoto(e.target.value)}e.stopPropagation()};
   $('#spOpenPg').onclick=()=>{const i=SP.cur.R??SP.cur.L,pg=SP.P[i],k=LN.findIndex(l=>l.pg===pg);spClose();if(k>=0)go(k,true)};
   v.addEventListener('wheel',e=>{if(!SP)return;e.preventDefault();const r=v.getBoundingClientRect();spZoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
-  v.addEventListener('dblclick',e=>{const r=v.getBoundingClientRect();spZoom(SP.z>=3?1/SP.z:2,e.clientX-r.left,e.clientY-r.top)});
-  v.addEventListener('pointerdown',e=>{if(SP.z<=1)return;drag={x:e.clientX-SP.x,y:e.clientY-SP.y};v.setPointerCapture(e.pointerId);v.classList.add('grab')});
+  v.addEventListener('dblclick',e=>{if(SPC)return;const r=v.getBoundingClientRect();spZoom(SP.z>=3?1/SP.z:2,e.clientX-r.left,e.clientY-r.top)});
+  v.addEventListener('click',e=>{if(SPC)spCropClick(e)});
+  v.addEventListener('pointerdown',e=>{if(SPC||SP.z<=1)return;drag={x:e.clientX-SP.x,y:e.clientY-SP.y};v.setPointerCapture(e.pointerId);v.classList.add('grab')});
   v.addEventListener('pointermove',e=>{if(!drag)return;SP.x=e.clientX-drag.x;SP.y=e.clientY-drag.y;spTf()});
   const up=()=>{drag=null;v.classList.remove('grab')};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
   /* жест «щипок» на тачпаде/экране (Safari) */
   let g0=1;v.addEventListener('gesturestart',e=>{e.preventDefault();g0=SP.z});v.addEventListener('gesturechange',e=>{e.preventDefault();const r=v.getBoundingClientRect();spZoom(g0*e.scale/SP.z,e.clientX-r.left,e.clientY-r.top)});
   addEventListener('keydown',e=>{if(!SP||$('#spread').hidden||e.target===$('#spGo'))return;const k=e.key;
-    if(k==='Escape'){spClose()}else if(k==='ArrowRight'||k==='PageDown'){spNav(1)}else if(k==='ArrowLeft'||k==='PageUp'){spNav(-1)}else if(k==='+'||k==='='){spZoom(1.4)}else if(k==='-'){spZoom(1/1.4)}else if(k==='0'){SP.z=1;SP.x=SP.y=0;spTf()}else return;
+    if(k==='Escape'){if(SPC)spCropMode(false);else spClose()}else if(k==='ArrowRight'||k==='PageDown'){spNav(1)}else if(k==='ArrowLeft'||k==='PageUp'){spNav(-1)}else if(k==='+'||k==='='){spZoom(1.4)}else if(k==='-'){spZoom(1/1.4)}else if(k==='0'){SP.z=1;SP.x=SP.y=0;spTf()}else return;
     e.preventDefault();e.stopPropagation()},true);
+  $('#spCrop').onclick=()=>spCropMode(!SPC);$('#spDim').onclick=()=>{SP.dim=!SP.dim;ls.set('cl_spdim',SP.dim);$('#spDim').classList.toggle('on',SP.dim);document.querySelectorAll('#spStage .spImg').forEach(spMask)};
+  addEventListener('resize',()=>{if(SP)spFitImgs()});
   $('#bSpread').onclick=spOpen}
 
 

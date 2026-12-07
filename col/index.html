@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ColLexEikôn</title>
 <script>/* если страница из кэша старее опубликованной версии — один раз перезагрузить без кэша */
-(function(){var PV='1.39';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+(function(){var PV='1.40';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(j&&j.ver&&j.ver!==PV&&sessionStorage.getItem('cl_rl')!==j.ver){sessionStorage.setItem('cl_rl',j.ver);location.replace(location.pathname+'?u='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
 <link rel="stylesheet" href="ekb.css?v=1.36">
-<link rel="stylesheet" href="app.css?v=1.39">
+<link rel="stylesheet" href="app.css?v=1.40">
 </head>
 <body>
 <div id="upd" hidden><span data-i18n="upd_bar"></span> <b id="updV"></b> <button data-act="upd" class="pri" data-i18n="upd_btn"></button> <button class="lnk" onclick="this.parentNode.hidden=true" data-i18n="later"></button></div>
@@ -80,14 +80,20 @@
     <span class="grow"></span>
     <button id="spOut" data-i18n-t="zm_out">−</button><span id="spZ" class="mut">100%</span><button id="spIn" data-i18n-t="zm_in">+</button>
     <button id="spFit" data-i18n="sp_fit"></button>
+    <span class="sep"></span>
+    <button id="spCrop" data-i18n="sp_crop" data-i18n-t="sp_crop_t"></button>
+    <button id="spDim" data-i18n="sp_dim" data-i18n-t="sp_dim_t"></button>
     <button id="spOpenPg" data-i18n="sp_work" data-i18n-t="sp_work_t"></button>
     <button id="spClose" class="pri" data-i18n-t="sp_close_t">✕</button>
   </header>
+  <div class="spRow"><div id="spLs" class="spSide"></div>
   <div id="spView"><div id="spStage">
     <div id="spL" class="spPane"></div><div id="spR" class="spPane"></div>
   </div></div>
+  <div id="spRs" class="spSide"></div></div>
   <div class="spCaps"><div id="spLc"></div><div id="spRc"></div></div>
   <div id="spFl" class="spFl" hidden></div>
+  <div id="spMsg" class="spMsg" hidden></div>
   <p class="spHelp mut" data-i18n="sp_help"></p>
 </section>
 
@@ -211,8 +217,8 @@
 </div>
 
 <script>window.EKB_CFG={sel:'#cur,#ana,#note,#root,#anc,#blk',fields:'#cur',scroller:'#lscroll',kbb:false,gezRow:true,syrRow:true};</script>
-<script src="i18n.js?v=1.39"></script>
-<script src="app.js?v=1.39"></script>
+<script src="i18n.js?v=1.40"></script>
+<script src="app.js?v=1.40"></script>
 <script src="ekb.js?v=1.36"></script>
 <script>appStart()</script>
 </body>
