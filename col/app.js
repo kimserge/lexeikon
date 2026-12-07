@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.17';
+const VER='1.18';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);

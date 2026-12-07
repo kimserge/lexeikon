@@ -103,11 +103,11 @@ function gezTop(){const q=KQ();let ks;
    Западная система: 1–5 надстрочные, Shift+1–5 подстрочные; восточная: 1–6 точечные огласовки; 6–9 (зап.) / 7–0 (вост.) — quššāyā, rukkākhā, seyāmē, linea occultans (подстрочная) */
 const SYRW=['ܰ','ܳ','ܶ','ܺ','ܽ'],SYRWB=['ܱ','ܴ','ܷ','ܻ','ܾ'],SYRE=['ܲ','ܵ','ܸ','ܹ','ܼ','ܿ'],SYRX=['݁','݂','̈','݈'],SYRPN='܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉';
 let syrSel=false,syrEast=!!ls.get('lexkb_syrEast',false);
-const syrLast=()=>{const q=KQ();if(!q)return '';const a=q.selectionStart??q.value.length;return q.value.slice(0,a).replace(/[\u0730-\u074A\u0308\u0304]+$/,'').slice(-1)};
+const syrLast=()=>{const q=KQ();if(!q)return '';const a=q.selectionStart??q.value.length;return q.value.slice(0,a).replace(/[\u0730-\u074A\u0308\u0304\u0307\u0323]+$/,'').slice(-1)};
 const SYRLET=/[ܐ-ܯݍ-ݏ]/;
-function syrKeys(){/* [метка клавиши, знак] */const K=[];
-  if(syrEast){SYRE.forEach((v,i)=>K.push([String(i+1),v]));SYRX.forEach((v,i)=>K.push([String((i+7)%10),v]))}
-  else{SYRW.forEach((v,i)=>K.push([String(i+1),v]));SYRWB.forEach((v,i)=>K.push(['⇧'+(i+1),v]));SYRX.forEach((v,i)=>K.push([String(i+6),v]))}return K}
+function syrKeys(){/* [метка клавиши, знак]: точка над буквой U+0307 (о над вавом, ж.р. над хе) и под буквой U+0323 — на своих цифрах */const K=[],DA='̇',DB='̣';
+  if(syrEast){SYRE.forEach((v,i)=>K.push([String(i+1),v]));K.push(['7',DA],['8',DB],['9','݁'],['0','݂'],['⇧9','̈'],['⇧0','݈'])}
+  else{SYRW.forEach((v,i)=>K.push([String(i+1),v]));SYRWB.forEach((v,i)=>K.push(['⇧'+(i+1),v]));K.push(['6',DA],['7',DB],['8','݁'],['9','݂'],['0','̈'],['⇧6','݈'])}return K}
 function syrTop(){let ks;const L=syrLast();
   const sw=`<span class="kk kp"><button type="button" data-syrsys="1" title="West / East">${syrEast?'ܡܕܢܚܝܐ':'ܡܥܪܒܝܐ'}</button></span>`;
   if(syrSel&&SYRLET.test(L))ks=syrKeys().map(([k,v])=>`<span class="kk kf"><button type="button" data-c="${v}"><span class="pk">${k}</span>${L}${v}</button></span>`);
@@ -118,7 +118,7 @@ function syrAfter(){if(!EKB.syrRow||kBase(kbLang)!=='syr'||$('#kbp').hidden)retu
 function topDigit(e){const m=(e.code||'').match(/^(?:Digit|Numpad)([0-9])$/);if(!m)return false;const q=KQ();if(!q)return false;const n=+m[1],d=n===0?10:n;
   if(EKB.gezRow&&kBase(kbLang)==='gez'&&gezSel!=null&&!e.shiftKey&&d<=8){const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0);
     if((x&~7)!==gezSel)return false;const ch=String.fromCharCode(gezSel+d-1);if(!/\p{L}/u.test(ch))return true;q.value=q.value.slice(0,a-1)+ch+q.value.slice(a);q.setSelectionRange(a,a);kDeb();gezSel=null;renderKb();return true}
-  if(EKB.syrRow&&kBase(kbLang)==='syr'&&syrSel){const lab=(e.shiftKey&&!syrEast?'⇧':'')+String(n),k=syrKeys().find(x=>x[0]===lab);if(!k)return false;insert(k[1]);syrSel=SYRLET.test(syrLast());renderKb();return true}
+  if(EKB.syrRow&&kBase(kbLang)==='syr'&&syrSel){const lab=(e.shiftKey?'⇧':'')+String(n),k=syrKeys().find(x=>x[0]===lab);if(!k)return false;insert(k[1]);syrSel=SYRLET.test(syrLast());renderKb();return true}
   return false}
 function gezAfter(){syrAfter();if(!EKB.gezRow||kBase(kbLang)!=='gez'||$('#kbp').hidden)return;const q=KQ();if(!q)return;
   const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0),prev=gezSel;
