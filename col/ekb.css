@@ -1,0 +1,111 @@
+/* LexEikôn on-screen keyboards (see ekb.js) */
+.fld{position:relative}
+.fld input{padding-right:46px}
+.kbb{position:absolute;right:6px;bottom:6px;width:34px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--mut);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.kbb.on{color:var(--lap);border-color:var(--lap)}
+.fld input[dir=rtl]{padding-right:12px;padding-left:46px}
+.fld input[dir=rtl]+.kbb{right:auto;left:6px}
+
+/* on-screen keyboard: desktop panel */
+.kb{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(1180px,100vw);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-bottom:0;background:var(--card);border-radius:14px 14px 0 0;z-index:12;box-shadow:0 -8px 30px rgb(0 0 0/.18);user-select:none;-webkit-user-select:none}
+.kb .kh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:2px}
+.kb .mv,.mkb .mvs{display:flex;gap:6px}
+.kb .mv button,.mkb .mvb{min-width:52px;min-height:34px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.mkb .mtop{display:flex;align-items:center;gap:10px;padding:2px 4px 4px;font-size:13px}.mkb .mtop .sep{flex:1 1 0}.mkb .mtop .lnk{max-width:none;flex:0 0 auto;font-size:14px}.mkb .mtop .mvb.ue{min-width:52px;display:flex;align-items:center;justify-content:center;color:var(--lap)}
+.mkb .mtop .lnk{padding:6px 8px;font:500 14px 'Noto Sans',sans-serif;background:none;border:0;color:var(--lap);text-decoration:underline}
+body.mkbo{padding-bottom:calc(var(--mkbh,240px) + 24px)}
+body.edmk .mkb{z-index:70}
+#kb .kbr{display:flex;justify-content:center;gap:4px;margin:4px 0;position:relative}
+#kb .kin{display:flex;gap:4px;flex:1 1 auto;min-width:0}
+#kb .kk{position:relative;display:flex;flex:1 1 0;min-width:14px}
+#kb .kbr .kk>button:not(.ks2){flex:1 1 auto;width:100%;max-width:none;padding:12px 0 0 14px}
+#kb .kbr .kk>button:not(.ks2):not(:has(.pk)){padding:0}
+#kb .kk .ks2{position:absolute;top:3px;right:4px;flex:none;width:auto;min-width:0;height:auto;padding:0 2px;border:0;background:transparent;font:400 13px/1 var(--lex);color:var(--lap);cursor:pointer;z-index:1}
+#kb .kk .ks2:hover{color:var(--ink);text-decoration:underline}
+#kb .kbr button.fn.shf{flex:1.5 1 0;min-width:calc(var(--u,40px)*2.2);font:600 11px 'Noto Sans',sans-serif;color:var(--mut)}
+#kb .kbr button.shf.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#kb.up .kk>button{text-transform:uppercase}
+#kb .sh0{flex:1.5 1 0;min-width:calc(var(--u,40px)*2.2)}
+#kb .kbr button.sh{flex:1.5 1 0;min-width:calc(var(--u,40px)*2.2);flex-direction:column;gap:3px;background:var(--lap);color:var(--bg);border-color:var(--lap);font:400 15px/1 var(--lex)}
+#kb .sh .shk{font:600 10px 'Noto Sans',sans-serif;opacity:.85;white-space:nowrap}
+#kb .kbr button.fn.gl{flex:0 0 calc(var(--kw,var(--u,40px))*1.5 + 2px);gap:5px;font:600 11px 'Noto Sans',sans-serif}
+#kb .kbr button.ar{flex:0 0 var(--u,40px);font:500 18px 'Noto Sans',sans-serif}
+#kb .lmenu{position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgb(0 0 0/.18);min-width:300px}
+#kb .lmenu button{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);cursor:pointer;font:400 16px var(--lex);color:var(--ink)}
+#kb .lmenu button span{font:500 11px 'Noto Sans',sans-serif;color:var(--mut)}
+#kb .lmenu button.on{border-color:var(--ink)}
+#kb .kbr .ks{display:flex;gap:4px;flex:1 1 auto;min-width:0}
+#kb .kbr button{position:relative;flex:0 1 var(--u,40px);min-width:14px;height:42px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 20px/1 var(--lex);cursor:pointer}
+#kb .kbr button.dm,.mkb button.dm{color:var(--lap);font-size:23px}
+#kb .kbr button:hover{border-color:var(--ink)}
+#kb .kbr button.fn{flex:0 0 calc(var(--u,40px)*1.2);padding:0 6px;font:500 14px 'Noto Sans',sans-serif;color:var(--mut);display:flex;align-items:center;justify-content:center}
+#kb .kbr button.bs{flex:0 0 calc(var(--u,40px)*1.5)}
+#kb .kbr button.sp{flex:1 1 calc(var(--u,40px)*7.6);overflow:hidden;white-space:nowrap;font:400 13px var(--lex);color:var(--mut)}
+#kb .kbr button.alt{flex:0 0 calc(var(--u,40px)*1.3);background:var(--lap);color:var(--bg);border-color:var(--lap);font:400 17px/1 var(--lex)}
+#kb .kbr button.alt:hover{filter:brightness(1.1)}
+#kb .pk{direction:ltr;unicode-bidi:isolate;position:absolute;top:3px;left:4px;font:700 12px/1 'Noto Sans',sans-serif;color:light-dark(#b8281c,#ffa394);opacity:1;pointer-events:none}
+#kb .keys.forms{display:flex;gap:4px;justify-content:center}
+.mkb{--kw:34px;--fw:46px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--ink) 12%,var(--bg));padding:4px 3px calc(6px + env(safe-area-inset-bottom));touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mkb[hidden]{display:none}
+.mkb .r{display:flex;justify-content:center;gap:5px;margin:6px auto;height:44px;max-width:640px}
+.mkb button{all:unset;flex:1 1 0;min-width:0;max-width:44px;border-radius:7px;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;font:400 21px/1 var(--lex);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 30%,transparent);-webkit-tap-highlight-color:transparent}
+.mkb button:active,.mkb button.tap{background:var(--lap);color:var(--bg)}
+.mkb .ks{display:flex;justify-content:center;gap:5px;flex:1;min-width:0}
+.mkb .alt.gzk{background:var(--lap);color:var(--bg);font:400 22px/1 var(--lex)}
+.gl{display:flex;flex-direction:column;align-items:center;line-height:1}
+.gl small{font:500 10px/1 'Noto Sans',sans-serif;color:var(--mut);margin-top:2px}
+.mkb .rb .sr button.alt.wide{flex:0 0 calc(var(--kw) * 1.3 + 2px);max-width:none}
+.mkb{position:fixed}
+.mkb .lmenu{position:absolute;left:4px;bottom:calc(52px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgb(0 0 0/.2);z-index:2}
+.mkb .lmenu button{all:unset;display:flex;justify-content:space-between;gap:14px;min-width:190px;padding:9px 12px;border-radius:8px;font:400 18px var(--lex);color:var(--ink)}
+.mkb .lmenu button span{font:500 13px 'Noto Sans',sans-serif;color:var(--mut)}
+.mkb .lmenu button.on{background:var(--lap);color:var(--bg)}
+.mkb .lmenu button.on span{color:var(--bg)}
+.mkb button.ap,#kb .kbr button.ap{font-size:32px;line-height:1}
+.mkb .alt{background:var(--lap)!important;color:var(--bg)!important;font:400 16px/1 var(--lex);overflow:hidden;white-space:nowrap}
+@media (max-width:699px){.mkb .sp{font-size:12px;letter-spacing:-.01em}}
+@media (max-width:380px){.mkb .sp{font-size:11px}.mkb .sp span{margin-inline-start:.2em!important}}
+.mkb .sp bdi{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mkb .sp span{flex:none}
+.mkb .f{flex:0 0 46px;max-width:46px;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+.mkb .bs{flex:0 0 40px;max-width:40px;background:var(--bg)}
+.mkb .rb .sl,.mkb .rb .sr{display:flex;gap:var(--g,5px);min-width:0}
+.mkb .rb .sl{flex:0 0 var(--L);width:var(--L);min-width:0}
+.mkb .rb .sr{flex:0 0 var(--R);width:var(--R);min-width:0;justify-content:flex-end}
+.mkb .rb .sr button.alt{flex:0 0 var(--fw);max-width:var(--fw)}
+.mkb .rb .sr{justify-content:flex-end}
+.mkb .rb .sl button:not(.f),.mkb .rb .sr button{flex:0 0 var(--kw);max-width:var(--kw)}
+.mkb .sp{flex:1 1 0;min-width:0;max-width:none;font:500 13px 'Noto Sans',sans-serif;color:var(--mut);overflow:hidden;white-space:nowrap}
+@media (min-width:700px){.mkb{--kw:62px;--fw:84px;--g:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}.mkb .r{max-width:980px;height:min(56px,7.2vh);gap:8px;margin:8px auto}.mkb .ks,.mkb .rb .sl,.mkb .rb .sr{gap:8px}.mkb button{max-width:72px;font-size:26px;border-radius:9px}.mkb button.dm{font-size:28px}.mkb .f{flex:0 0 84px;max-width:84px}.mkb .bs{flex:0 0 84px;max-width:84px}.mkb .sp{font-size:16px}.mkb svg{width:26px;height:26px}}
+#kb .kbsp{visibility:hidden}
+#kb .kbr button.sh{background:color-mix(in srgb,var(--lap) 22%,#fff)!important;border-color:var(--lap)!important}
+#kb .kbr button.sh,#kb .kbr button.sh span{color:#000!important;opacity:1!important}
+#kb .kbr button.sh .shk{opacity:.75!important}
+
+.fld textarea{padding-right:46px}.fld .kbb.ta{top:6px;bottom:auto}
+
+.mkb .mtop .brt{font:600 17px 'Noto Sans',sans-serif}.mkb .mtop .mvb.ue.brt.on{background:var(--lap);color:var(--bg)}.mkb .brk{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:6px 4px}.mkb .brk button{all:unset;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:2px 4px;border-radius:9px;background:var(--bg);color:var(--ink);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 30%,transparent);text-align:center;-webkit-tap-highlight-color:transparent}.mkb .brk button b{font:400 22px/1 var(--lex)}.mkb .brk button small{font:500 11px/1.15 'Noto Sans',sans-serif;color:var(--mut)}.mkb .brk.one{grid-template-columns:repeat(6,minmax(0,1fr))}.mkb .brk.one button{min-height:46px;font:400 22px/1 var(--lex)}.mkb .brk button.tap{background:var(--lap);color:var(--bg)}
+/* верхняя строка эфиопской клавиатуры (EKB_CFG.gezRow) */
+#kb .ktop .kin{display:flex;gap:inherit;flex:1 1 auto}
+#kb .ktop .kk button{min-height:34px;font-size:1.15em}
+#kb .ktop .kf button{background:#fff3c4}
+#kb .ktop .kp button{background:#eef3f8}
+
+/* огласовки на клавишах: крупный знак без согласной над линией (надстрочные) или под ней (подстрочные) */
+#kb .vk,.mkb .vk{position:relative;display:inline-block;width:78%;height:1em;font:400 48px/1 'Noto Sans Syriac',var(--lex);text-align:center;white-space:nowrap;direction:rtl;pointer-events:none}
+#kb .vk::after,.mkb .vk::after{content:'';position:absolute;left:0;right:0;top:.62em;border-top:2px solid currentColor;opacity:.45}
+#kb .ktop .kk button:has(.vk){height:58px;min-height:58px}
+#kb .kbr:has(.vk) button{height:58px}
+#kb .kbr .kk>button:has(.vk){padding:0!important;display:flex;align-items:center;justify-content:center}
+#kb .vk{margin-top:-6px}
+#kb .kbr:not(.ktop) .vk{margin-top:12px}
+#kb img.vki,.mkb img.vki{display:block;margin:auto;width:auto;height:52px;max-width:96%;object-fit:contain;pointer-events:none}
+#kb .kbr:has(img.vki) button{height:60px}
+#kb .kbr .kk>button:has(img.vki){padding:0!important;display:flex;align-items:center;justify-content:center;min-height:60px}
+/* верхняя строка всегда одной высоты — и с пунктуацией, и с огласовками/порядками */
+#kb .ktop .kk button,#kb .ktop .kk button:has(img.vki),#kb .ktop button{height:48px!important;min-height:48px!important;max-height:48px!important}
+#kb[data-l=syr] .ktop .kk button,#kb[data-l=syr] .ktop button{height:60px!important;min-height:60px!important;max-height:60px!important}
+#kb[data-l=syr] .kbr:not(.ktop) button{height:60px}
+#kb .ktop img.vki{height:52px}
+/* своё выделение в смешанной строке: родное выделение браузера скрыто */
+.vsel::selection{background:transparent}
