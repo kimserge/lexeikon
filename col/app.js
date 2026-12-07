@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.42';
+const VER='1.43';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -670,17 +670,17 @@ async function spDraw(){const {L,R}=SP.cur,P=SP.P;const sides=[['L',L],['R',R]];
     side.innerHTML=`<div class="spBig" title="${esc(_t('sp_leaf'))}">A ${esc(f.nf||'—')}</div>`+(f.old?`<hr><div class="spBig spOld" title="${esc(_t('sp_old'))}">${esc(f.old)}</div>`:'');
     cap.innerHTML=`<span class="spF${fell?' warn':''}"><span class="mut">${esc(_t('sp_photo'))}</span> <b>${esc(so.n)}</b>${so.f?' · '+esc(so.f):''}</span>`;
     cap.title=so.fn;
-    const cr=LAY[p+'|@crop'];if(cr)cap.innerHTML+=` <button class="lnk spCrX" data-p="${esc(p)}" title="${esc(_t('sp_crx_t'))}">✕ ${esc(_t('sp_crx'))}</button>`;
+    const cr=LAY[p+'|@crop'];if(cr)cap.innerHTML+=` <button class="lnk spCrX" data-ph="${esc(p)}" title="${esc(_t('sp_crx_t'))}">✕ ${esc(_t('sp_crx'))}</button>`;
     try{const im=await img(p);if(!SP||SP.cur[s==='L'?'L':'R']!==i)return;
-      const w=document.createElement('div');w.className='spImg';w.dataset.p=p;w.dataset.w=im.naturalWidth;w.dataset.h=im.naturalHeight;
+      const w=document.createElement('div');w.className='spImg';w.dataset.ph=p;w.dataset.w=im.naturalWidth;w.dataset.h=im.naturalHeight;
       const e=new Image();e.src=im.src;e.draggable=false;w.appendChild(e);w.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${im.naturalWidth} ${im.naturalHeight}" preserveAspectRatio="none"></svg>`);pane.appendChild(w);spMask(w)}
     catch(er){pane.innerHTML=`<div class="spNone">${esc(er.message)}</div>`}}
-  $('#spread').querySelectorAll('.spCrX').forEach(b=>b.onclick=()=>{delete LAY[b.dataset.p+'|@crop'];layDirty=true;touch();spDraw()});
+  $('#spread').querySelectorAll('.spCrX').forEach(b=>b.onclick=()=>{delete LAY[b.dataset.ph+'|@crop'];layDirty=true;touch();spDraw()});
   spFitImgs();spTf()}
 /* вписать фото в половину разворота (явные размеры — чтобы маска легла точно на снимок) */
 function spFitImgs(){document.querySelectorAll('#spStage .spImg').forEach(w=>{const pn=w.parentNode,W=pn.clientWidth,H=pn.clientHeight,k=Math.min(W/w.dataset.w,H/w.dataset.h);w.style.width=Math.floor(w.dataset.w*k)+'px';w.style.height=Math.floor(w.dataset.h*k)+'px'})}
 /* затемнение всего, что вне рамки страницы (4 точки) */
-function spMask(w){const sv=w.querySelector('svg'),W=+w.dataset.w,H=+w.dataset.h,p=w.dataset.p,cr=LAY[p+'|@crop'];let h='';
+function spMask(w){const sv=w.querySelector('svg'),W=+w.dataset.w,H=+w.dataset.h,p=w.dataset.ph,cr=LAY[p+'|@crop'];let h='';
   const pts=SPC&&SPC.p===p?SPC.pts:null;
   if(cr&&SP.dim){const q=cr.q.map(([x,y])=>x+','+y).join(' L');h+=`<path d="M0,0 H${W} V${H} H0 Z M${q} Z" fill-rule="evenodd" class="spDim"/>`;
     h+=`<path d="M${q} Z" class="spEdge"/>`}
@@ -690,7 +690,7 @@ function spMask(w){const sv=w.querySelector('svg'),W=+w.dataset.w,H=+w.dataset.h
 let SPC=null;
 function spCropMode(on){SPC=on?{p:null,pts:[]}:null;$('#spCrop').classList.toggle('on',!!on);$('#spView').classList.toggle('crop',!!on);$('#spMsg').textContent=on?_t('sp_crop_msg'):'';$('#spMsg').hidden=!on;document.querySelectorAll('#spStage .spImg').forEach(spMask)}
 function spCropClick(e){const w=e.target.closest('.spImg');if(!w)return;const r=w.getBoundingClientRect(),x=Math.round((e.clientX-r.left)/r.width*w.dataset.w),y=Math.round((e.clientY-r.top)/r.height*w.dataset.h);
-  if(SPC.p!==w.dataset.p)SPC={p:w.dataset.p,pts:[]};SPC.pts.push([x,y]);
+  if(SPC.p!==w.dataset.ph)SPC={p:w.dataset.ph,pts:[]};SPC.pts.push([x,y]);
   if(SPC.pts.length===4){LAY[SPC.p+'|@crop']={q:qOrder(SPC.pts)};layDirty=true;touch();SP.dim=true;ls.set('cl_spdim',true);$('#spDim').classList.add('on');spCropMode(false);spDraw();return}
   $('#spMsg').textContent=_t('sp_crop_msg')+' — '+SPC.pts.length+'/4';spMask(w)}
 function spInit(){const v=$('#spView');let drag=null;
