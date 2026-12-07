@@ -22184,15 +22184,16 @@
   skos:definition "illuxit; accendit; illuminavit"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܢܘܗܪܐ> a ontolex:LexicalEntry ;
-  rdfs:label "ܢܽܘܗܪ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܢܽܘܗܪ"@syc ] ;
-  gis:header "ܢܽܘܗܪ et ܢܽܘܗܪܳܐ, emph. ܢܽܘܗܪܳܐ et ܢܽܘܗܪܳܐ" ;
+  rdfs:label "ܢܗܳܘܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܢܗܳܘܪ"@syc ] ;
+  gis:header "ܢܗܳܘܪ et ܢܽܘܗܪ, emph. ܢܗܳܘܪܳܐ et ܢܽܘܗܪܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 37" ;
-  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܢܽܘܗܪܳܐ"@syc ] ;
-  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܢܽܘܗܪܳܐ"@syc ; gis:label "emph." ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܢܽܘܗܪ"@syc ; gis:doubtfulReading true ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܢܗܳܘܪܳܐ"@syc ; gis:label "emph." ] ;
   ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ܢܽܘܗܪܳܐ"@syc ; gis:label "emph." ] ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܢܘܗܪܐ/s0> ;
-  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0037.webp#xywh=94,1440,448,78> .
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0037.webp#xywh=94,1440,448,78> ;
+  gis:doubtfulReading true .
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܢܘܗܪܐ/s0> a ontolex:LexicalSense ;
   skos:definition "lux, lumen; splendor"@la .
 
