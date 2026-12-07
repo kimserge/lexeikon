@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.12';
+const VER='1.13';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -199,7 +199,7 @@ function applyLines(A){const used=new Set();
   A.forEach((a,i)=>{const x=Array.isArray(a)?{t:a[0],st:a[1],note:a[2],w:a[3],o:a[4]}:a;let l=LN[i];
     if(x.o!=null&&(!l||l.o!==x.o)){const k=LN.findIndex((y,j)=>!used.has(j)&&y.o===x.o);l=k>=0?LN[k]:null;if(k>=0)used.add(k)}else used.add(i);
     if(!l)return;if(x.t!=null)l.t=x.t;l.st=x.st||'';l.note=x.note||'';l.w=x.w||{}})}
-function fromFull(A){const L=A.map(x=>({pg:x.pg,col:x.col||'',o:x.o??x.t,t:x.t??x.o,st:x.st||'',note:x.note||'',w:x.w||{}}));renum(L);return L}
+function fromFull(A){const L=A.map(x=>({pg:x.pg,col:x.col||'',o:x.o??x.t,t:x.t??x.o,st:x.st||'',note:x.note||'',w:x.w||{},an:x.an?1:0}));renum(L);return L}
 const dkey=()=>'cl_draft_'+(SRC.repo||'local')+'_'+PID;
 
 /* ---------- навигация и отрисовка строк ---------- */
@@ -219,11 +219,11 @@ function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));
   drawImg(!force);caretWord();autosave()}
 const whereH=l=>{const w=esc(where(l));return /\) /.test(w)?w.replace(/\) /,')<br>'):/\), \d+$/.test(w)?w.replace(/\), (\d+)$/,')<br>$1'):w.replace(/, (\d+)$/,'<br>$1')};
 function rowHtml(el,l){if(!l){el.innerHTML='<span class="ln"></span><span class="tx"> </span>';el.onclick=null;return}
-  el.innerHTML=`<span class="ln">${whereH(l)}</span><span class="tx">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}</span>`;
+  el.innerHTML=`<span class="ln">${whereH(l)}</span><span class="tx">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}${l.an?'⚓':''}</span>`;
   el.onclick=()=>go(LN.indexOf(l))}
 function stBtns(){const s=LN[pos].st;document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',!!s&&b.dataset.st===s))}
 function origLine(){const l=LN[pos];$('#orig').innerHTML=l.t!==l.o?esc(_t('orig'))+' <del>'+esc(l.o)+'</del>':''}
-function setSt(s){commitLine(true);LN[pos].st=s;stBtns();touch()}
+function setSt(s){commitLine(true);if(s==='')LN[pos].an=0;LN[pos].st=s;stBtns();touch()}
 
 /* ---------- слово под курсором ---------- */
 const WCH=/[\p{L}\p{M}\p{N}ʾʿ]/u;
@@ -365,6 +365,31 @@ function wordDown(){commitLine(true);const l=LN[pos],n=LN[pos+1];if(!n)return;co
   const sl=l.t===l.o,sn=n.t===n.o;l.t=rest;if(sl)l.o=l.t;n.t=(w+' '+n.t).trim();if(sn&&sl)n.o=n.t;touch();srvSave();go(pos,true);const c=$('#cur');c.setSelectionRange(c.value.length,c.value.length)}
 function wordUp(){commitLine(true);const l=LN[pos],n=LN[pos+1];if(!n)return;const m=n.t.match(/^(\S+)\s*(.*)$/);if(!m)return;
   const sl=l.t===l.o,sn=n.t===n.o;l.t=(l.t+' '+m[1]).trim();if(sl&&sn)l.o=l.t;n.t=m[2];if(sn)n.o=n.t;touch();srvSave();go(pos,true);const c=$('#cur');c.setSelectionRange(c.value.length,c.value.length)}
+/* ⚓ якорь: «строка на фото начинается с …» — текст вокруг перераспределяется: до якоря — от предыдущего якоря (или начала предыдущей страницы),
+   после — до следующего якоря (или конца следующей страницы); число строк не меняется, строки ✓ и якоря служат границами */
+const skel=s=>{let o='',m=[];const EQ={0x1210:0x1200,0x1280:0x1200,0x1220:0x1230,0x12D0:0x12A0,0x1340:0x1338};
+  for(let i=0;i<s.length;i++){let x=s.charCodeAt(i);if(x>=0x1200&&x<=0x137F){if(x>=0x1369)continue;let b=x&~7;b=EQ[b]||b;o+=String.fromCharCode(b);m.push(i)}else if(/[\p{L}]/u.test(s[i])){o+=s[i].toLowerCase();m.push(i)}}return [o,m]};
+function pageIdx(i){const P=pageStarts();let k=0;for(let j=0;j<P.length;j++)if(P[j]<=i)k=j;return [k,P]}
+function rewrap(a,b,txt,typ){const N=b-a+1;if(N<=0)return;const W=txt.split(/\s+/).filter(Boolean),tot=W.reduce((x,w)=>x+w.length+1,0),per=Math.max(tot/N,(typ||0)*.85),out=Array.from({length:N},()=>[]);let k=0,len=0;
+  if(tot/N>=(typ||0)*.85){let acc=0;for(const w of W){out[Math.min(N-1,Math.floor((acc+w.length/2)/tot*N))].push(w);acc+=w.length+1}}
+  else for(const w of W){if(len&&len+w.length>per*1.08&&k<N-1){k++;len=0}out[k].push(w);len+=w.length+1}
+  for(let i=0;i<N;i++){const l=LN[a+i],t=out[i].join(' '),same=l.t===l.o;l.t=t;if(same)l.o=t}}
+function anchorAt(q){commitLine(true);const [qs]=skel(q);if(qs.length<2){alert(_t('anc_short'));return}
+  const [k,P]=pageIdx(pos),lo=P[Math.max(0,k-1)],hi=(P[k+2]??LN.length)-1;
+  /* поток текста окна lo..hi с отметкой начала каждой строки */
+  let str='',st=[];for(let i=lo;i<=hi;i++){st.push(str.length);str+=LN[i].t+' '}
+  const [sk,map]=skel(str);let best=-1,bd=1e9;const here=st[pos-lo];
+  for(let j=sk.indexOf(qs);j>=0;j=sk.indexOf(qs,j+1)){const off=map[j],d=Math.abs(off-here);if(d<bd){bd=d;best=off}}
+  if(best<0){alert(_t('anc_nf',{q}));return}
+  let off=best;while(off>0&&!/\s/.test(str[off-1]))off--;   /* к началу слова */
+  /* границы: предыдущий/следующий якорь или ✓ */
+  let A=lo;for(let i=pos-1;i>=lo;i--)if(LN[i].an||LN[i].st==='ok'){A=i+1;break}
+  let B=hi;for(let i=pos+1;i<=hi;i++)if(LN[i].an||LN[i].st==='ok'){B=i-1;break}
+  const sA=st[A-lo],sB=(B+1-lo<st.length?st[B+1-lo]:str.length);
+  if(off<sA||off>sB){alert(_t('anc_far'));return}
+  const ed=[];for(let i=A;i<=B;i++)if(LN[i].t!==LN[i].o)ed.push(i);if(ed.length&&!confirm(_t('anc_ed',{n:ed.length})))return;
+  const LL=[];for(let i=lo;i<=hi;i++)if(LN[i].t.length>3)LL.push(LN[i].t.length+1);LL.sort((x,y)=>x-y);const typ=LL[LL.length>>1]||20;
+  rewrap(A,pos-1,str.slice(sA,off),typ);rewrap(pos,B,str.slice(off,sB),typ);LN[pos].an=1;touch();srvSave();go(pos,true)}
 function joinNext(){commitLine(true);const l=LN[pos],n=LN[pos+1];if(!n)return;const same=l.t===l.o&&n.t===n.o,p=l.t.length;
   l.t=(l.t+' '+n.t).trim();l.o=same?l.t:(l.o+' '+n.o).trim();if(n.note)l.note=(l.note?l.note+'; ':'')+n.note;Object.assign(l.w,n.w);
   if(n.k!==l.k&&n.n===1){n.t=n.o='';n.note='';n.w={}}else LN.splice(pos+1,1);renum();touch();go(pos,true);$('#cur').setSelectionRange(p,p)}
@@ -397,10 +422,10 @@ function calDone(ok){if(ok&&CAL.r){const r=CAL.r,{l}=CAL,x0=Math.min(r.x0,r.x1),
 /* ---------- сохранение ---------- */
 function touch(){dirty=true;setSave();autosave()}
 let BASEH='';const hashS=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)+':'+x.length};
-const autosave=deb(()=>{if(!PID)return;ls.set('cl_pos_'+PID,pos);if(!dirty)return;ls.set(dkey(),{ts:Date.now(),base:BASEH,pos,ph:PH,full:LN.map(l=>({pg:l.pg,col:l.col,o:l.o,t:l.t,st:l.st,note:l.note,w:l.w})),lay:layDirty?layOwn():null})},700);
+const autosave=deb(()=>{if(!PID)return;ls.set('cl_pos_'+PID,pos);if(!dirty)return;ls.set(dkey(),{ts:Date.now(),base:BASEH,pos,ph:PH,full:LN.map(l=>({pg:l.pg,col:l.col,o:l.o,t:l.t,st:l.st,note:l.note,w:l.w,an:l.an||0})),lay:layDirty?layOwn():null})},700);
 function setSave(x){$('#saveSt').textContent=x||(dirty?_t('unsaved'):COLTS?_t('saved_at',{d:new Date(COLTS).toLocaleString(UIL)}):'')}
 function collation(){return {app:'ColLexEikôn',ver:VER,project:PID,title:META.title||PID,lang,user:SRC.user||'',ts:Date.now(),pos,
-  ph:PH,lines:LN.map(l=>{const o={pg:l.pg,col:l.col,o:l.o,t:l.t};if(l.st)o.st=l.st;if(l.note)o.note=l.note;if(l.w&&Object.keys(l.w).length)o.w=l.w;return o})}}
+  ph:PH,lines:LN.map(l=>{const o={pg:l.pg,col:l.col,o:l.o,t:l.t};if(l.st)o.st=l.st;if(l.an)o.an=1;if(l.note)o.note=l.note;if(l.w&&Object.keys(l.w).length)o.w=l.w;return o})}}
 function report(c){const N=LN.length,ok=LN.filter(l=>l.st==='ok').length,q=LN.filter(l=>l.st==='q').length,ch=LN.filter(l=>l.t!==l.o);
   const cell=s=>String(s||'').replace(/\|/g,'\\|');
   let r=`# ${_t('r_title')}: ${META.title||PID}\n\nColLexEikôn v${VER} · ${new Date(c.ts).toLocaleString(UIL)} · ${c.user}\n\n${_t('r_lines')}: ${N} · ${_t('r_ok')} ${ok} · ${_t('r_q')} ${q} · ${_t('r_ch')} ${ch.length}\n`;
@@ -422,7 +447,7 @@ function setUIL(v){if(!L10N[v])return;UIL=v;try{localStorage.setItem('lex_ui',JS
 function viewBtns(){$('#bView').textContent=VIEW==='col'?_t('v_col'):_t('v_page');$('#bFull').textContent=FULL?_t('v_3'):_t('v_full');$('#bView').disabled=FULL}
 /* ---------- события ---------- */
 function bind(){
-  $('#lgGo').onclick=login;$('#bWd').onclick=()=>{wordDown();$('#cur').focus()};$('#bWu').onclick=()=>{wordUp();$('#cur').focus()};$('#bLine').onclick=()=>{commitLine();$('#cur').focus()};
+  $('#lgGo').onclick=login;$('#bWd').onclick=()=>{wordDown();$('#cur').focus()};$('#bWu').onclick=()=>{wordUp();$('#cur').focus()};$('#anc').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();anchorAt(e.target.value);e.target.value=''}};$('#bAnc').onclick=()=>{anchorAt($('#anc').value);$('#anc').value=''};$('#bLine').onclick=()=>{commitLine();$('#cur').focus()};
   $('#bView').onclick=()=>{VIEW=VIEW==='col'?'page':'col';ls.set('cl_view',VIEW);viewBtns();kNow=null;drawImg(false);$('#cur').focus()};
   document.querySelectorAll('select.uil').forEach(x=>x.onchange=e=>setUIL(e.target.value));
   $('#bFull').onclick=()=>{FULL=!FULL;viewBtns();kNow=null;drawImg(false);$('#cur').focus()};viewBtns();
