@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.31';
+const VER='1.32';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -212,8 +212,8 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
     else if(E&&confirm(_t('c_draft_old',{d:new Date(dr.ts).toLocaleString(UIL),n:E}))){const keep=LN.length;applyLines(A.filter(x=>x&&(x.t!==x.o||x.st||x.note||(x.w&&Object.keys(x.w).length))));if(LN.length===keep)dirty=true;if(dr.lay){LAY=Object.assign(LAY,dr.lay);layDirty=true}}
     else ls.del(dkey())}
   $('#pTitle').textContent=(META.title||id)+' · '+lname(lang)+' · '+_t('lines_n',{n:LN.length});
-  const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#rPrev','#rNext','#root','#blk'])$(s).dir=dir;$('#cur').lang=lang;$('#blk').lang=lang;$('#root').lang=lang;
-  zoom=ls.get('cl_zoom_'+id,1);FITW=ls.get('cl_fitw_'+id,false);fitBtn();buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
+  const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#root','#blk'])$(s).dir=dir;/* подписи строк (Gismondi p. 5 …) всегда слева: ряды — слева направо, текст в них — по своему направлению */$('#rPrev').dir=$('#rNext').dir='ltr';$('#cur').lang=lang;$('#blk').lang=lang;$('#root').lang=lang;
+  MODE=(META.blk||'').toLowerCase()==='off'?'lin':ls.get('cl_mode','blk');applyMode();zoom=ls.get('cl_zoom_'+id,1);FITW=ls.get('cl_fitw_'+id,false);fitBtn();buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
   if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen(MODE==='blk'?$('#blk'):$('#cur'));(MODE==='blk'?$('#blk'):$('#cur')).focus()}
 function applyLines(A){const used=new Set();
   A.forEach((a,i)=>{const x=Array.isArray(a)?{t:a[0],st:a[1],note:a[2],w:a[3],o:a[4]}:a;let l=LN[i];
@@ -430,7 +430,9 @@ function blkPush(){const B=$('#blk'),p=B.selectionStart,rest=B.value.slice(p).re
   const [a,b]=pageRange(pos);if(b+1>=LN.length){alert(_t('no_more'));return}const n=LN[b+1],same=n.t===n.o;n.t=(rest.replace(/\s*\n\s*/g,' ')+' '+n.t).trim();if(same)n.o=n.t;touch();srvSave();go(b+1,true)}
 function setMode(m){if(MODE==='blk')commitBlock(true);else commitLine(true);MODE=m;ls.set('cl_mode',m);VL=null;applyMode();go(pos,true);const f=m==='blk'?$('#blk'):$('#cur');if(typeof kbOpen==='function'&&!$('#kbp').hidden)kbOpen(f);f.focus()}
 function applyMode(){const blk=MODE==='blk';$('#blkBox').hidden=!blk;document.querySelectorAll('#txtBox .row,#txtBox .lctl,#orig').forEach(e=>e.hidden=blk);
-  document.querySelectorAll('.ttab').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE))}
+  document.querySelectorAll('.ttab').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
+  /* @blk off в text.txt (проверка словарей): вкладка «Разбивка на строки» видна, но неактивна */
+  const off=(META.blk||'').toLowerCase()==='off',tb=document.querySelector('.ttab[data-mode=blk]');if(tb){tb.disabled=off;tb.classList.toggle('dis',off)}}
 
 /* ---------- разбивка текста на строки рукописи ---------- */
 /* разрез у курсора: знаки препинания (፡ ። …) остаются в конце первой части */
