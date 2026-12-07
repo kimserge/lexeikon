@@ -9,7 +9,7 @@ const LNAME={tr:'транслитерация',syr:'сирийский',gez:'г�
 const lname=l=>LNAME[l]||l;
 
 const appStart=(()=>{
-const VER='1.3';
+const VER='1.4';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -85,7 +85,7 @@ async function login(){const nick=$('#lgNick').value.trim(),pass=$('#lgPass').va
     if(!r.ok){m.className='msg err';m.textContent='Сервер недоступен ('+r.status+').';return}
     const j=await r.json();ls.set('cl_sess',j.token);$('#lgPass').value='';await session(j.token)}
   catch(e){m.className='msg err';m.textContent='Ошибка сети: '+e.message}}
-function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#fIn').hidden=t!=='in';$('#fReg').hidden=t!=='reg';$('#fReq').hidden=t!=='req';$('.tabs').hidden=t==='req';$('#lgMsg').textContent=''}
+function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#fIn').hidden=t!=='in';$('#fReg').hidden=t!=='reg';$('#fReq').hidden=t!=='req';$('#fFor').hidden=t!=='for';$('#fNew').hidden=t!=='new';$('.tabs').hidden=['req','for','new'].includes(t);$('#lgMsg').textContent=''}
 async function session(tok){const m=$('#lgMsg'),s=wsSource(tok);
   const r=await s.call('/col/me').catch(()=>null);
   if(!r||r.status===401){ls.del('cl_sess');show('#login');tab('in');return}
@@ -102,6 +102,14 @@ async function register(){const m=$('#lgMsg'),nick=$('#rgNick').value.trim().toL
     ls.set('cl_sess',j.token);await wsSource(j.token).call('/col/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note})});
     $('#rgPass').value='';await session(j.token)}
   catch(e){m.className='msg err';m.textContent='Ошибка сети: '+e.message}}
+async function forgot(){const m=$('#lgMsg'),nick=$('#fgNick').value.trim();if(!nick)return;m.className='msg';m.textContent='Отправляю…';
+  try{await fetch(API+'/reset-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick,back:location.origin+location.pathname})});
+    m.textContent='Если такая учётная запись есть, на её e-mail ушло письмо со ссылкой (действует 1 час). Проверьте и папку «Спам».'}catch(e){m.className='msg err';m.textContent='Ошибка сети: '+e.message}}
+let RESET=null;
+async function newPass(){const m=$('#lgMsg'),password=$('#npPass').value;m.className='msg';m.textContent='Сохраняю…';
+  try{const r=await fetch(API+'/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:RESET,password})});const j=await r.json().catch(()=>({}));
+    if(!r.ok){m.className='msg err';m.textContent=j.error==='password'?'Пароль — не короче 8 знаков.':j.error==='expired'?'Ссылка устарела или уже использована — запросите новую.':'Ошибка ('+r.status+').';return}
+    RESET=null;history.replaceState(null,'',location.pathname);ls.set('cl_sess',j.token);$('#npPass').value='';await session(j.token)}catch(e){m.className='msg err';m.textContent='Ошибка сети: '+e.message}}
 async function requestAccess(){const r=await SRC.call('/col/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:$('#rqNote').value.trim()})}).catch(()=>null);
   if(r&&r.ok)session(ls.get('cl_sess'));else{$('#lgMsg').className='msg err';$('#lgMsg').textContent='Не удалось отправить заявку.'}}
 /* администратор: заявки и доступ */
@@ -328,7 +336,7 @@ async function save(){if(!LN.length)return;const b=$('#bSave');b.disabled=true;s
 
 /* ---------- события ---------- */
 function bind(){
-  $('#lgGo').onclick=login;$('#rgGo').onclick=register;$('#rqGo').onclick=requestAccess;$('#rgNote').onkeydown=e=>{if(e.key==='Enter')register()};$('#lgPass').onkeydown=e=>{if(e.key==='Enter')login()};
+  $('#lgGo').onclick=login;$('#rgGo').onclick=register;$('#lgForgot').onclick=()=>{$('#fgNick').value=$('#lgNick').value;tab('for')};$('#fgGo').onclick=forgot;$('#npGo').onclick=newPass;$('#npPass').onkeydown=e=>{if(e.key==='Enter')newPass()};$('#rqGo').onclick=requestAccess;$('#rgNote').onkeydown=e=>{if(e.key==='Enter')register()};$('#lgPass').onkeydown=e=>{if(e.key==='Enter')login()};
   $('#lgLocal').onclick=()=>$('#lgDir').click();
   $('#lgDir').onchange=e=>{const F=[...e.target.files];if(!F.length)return;SRC=localSource(F);SRC.user='local';
     const T=Object.keys(SRC.M).filter(p=>/(^|\/)text\.txt$/.test(p)&&!/^results\//.test(p));
@@ -375,5 +383,5 @@ function bind(){
   $('#calOk').onclick=()=>calDone(true);$('#calNo').onclick=()=>calDone(false);
 }
 
-return function start(){bind();const t=ls.get('cl_sess');show('#login');if(t)session(t)};
+return function start(){bind();show('#login');const m=location.hash.match(/reset=([A-Za-z0-9]+)/);if(m){RESET=m[1];tab('new');return}const t=ls.get('cl_sess');if(t)session(t)};
 })();

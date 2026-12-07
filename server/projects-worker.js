@@ -193,6 +193,27 @@ export default {
         const token = rand(40); await db.prepare('INSERT INTO sessions VALUES (?1,?2,?3)').bind(token, u.id, now()).run();
         return reply({ token, nick: u.nick, email: u.email, sig: u.sig || '', admin: isAdmin(env, u) });
       }
+      // ---- forgotten password: link by e-mail, valid 1 hour ----
+      if (request.method === 'POST' && (P[0] === 'reset-request' || P[0] === 'reset')) {
+        await db.prepare('CREATE TABLE IF NOT EXISTS pw_reset (token TEXT PRIMARY KEY, user_id INTEGER NOT NULL, created TEXT NOT NULL)').run();
+        const b = await body();
+        if (P[0] === 'reset-request') {
+          const id = clean(b.nick, 200).toLowerCase(), u = id ? await db.prepare('SELECT * FROM users WHERE nick=?1 OR lower(email)=?1').bind(id).first() : null;
+          if (u) { const t = rand(40), back = /^https:\/\/kimserge\.github\.io\/lexeikon\/[a-z0-9_./-]*$/i.test(String(b.back || '')) ? b.back : 'https://kimserge.github.io/lexeikon/col/';
+            await db.prepare('DELETE FROM pw_reset WHERE user_id=?1').bind(u.id).run();
+            await db.prepare('INSERT INTO pw_reset VALUES (?1,?2,?3)').bind(t, u.id, now()).run();
+            await mail(env, u.email, 'LexEikôn: новый пароль', 'Здравствуйте, ' + u.nick + '!\n\nЧтобы задать новый пароль, откройте ссылку (действует 1 час):\n' + back + '#reset=' + t + '\n\nЕсли вы не просили смену пароля, просто не обращайте внимания на это письмо.'); }
+          return reply({ ok: true });   // same answer whether or not the account exists
+        }
+        const pass = String(b.password || ''); if (pass.length < 8) return reply({ error: 'password' }, 400);
+        const r = await db.prepare('SELECT * FROM pw_reset WHERE token=?1').bind(String(b.token || '')).first();
+        if (!r || Date.now() - Date.parse(r.created) > 3600e3) return reply({ error: 'expired' }, 400);
+        const salt = rand(16), hash = await pbkdf2(pass, salt);
+        await db.batch([db.prepare('UPDATE users SET salt=?1, hash=?2 WHERE id=?3').bind(salt, hash, r.user_id), db.prepare('DELETE FROM pw_reset WHERE user_id=?1').bind(r.user_id), db.prepare('DELETE FROM sessions WHERE user_id=?1').bind(r.user_id)]);
+        const u = await db.prepare('SELECT * FROM users WHERE id=?1').bind(r.user_id).first(), token = rand(40);
+        await db.prepare('INSERT INTO sessions VALUES (?1,?2,?3)').bind(token, u.id, now()).run();
+        return reply({ token, nick: u.nick, email: u.email, sig: u.sig || '', admin: isAdmin(env, u) });
+      }
       const tok = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/, '');
       const user = tok ? await db.prepare('SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token=?1').bind(tok).first() : null;
       if (!user) return reply({ error: 'auth' }, 401);

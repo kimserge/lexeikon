@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
 <link rel="stylesheet" href="../ekb.css">
-<link rel="stylesheet" href="app.css?v=1.3">
+<link rel="stylesheet" href="app.css?v=1.4">
 </head>
 <body>
 
@@ -21,7 +21,15 @@
     <div id="fIn">
       <label>Ник или e-mail <input id="lgNick" autocomplete="username" spellcheck="false"></label>
       <label>Пароль <input id="lgPass" type="password" autocomplete="current-password"></label>
-      <button id="lgGo" class="pri">Войти</button>
+      <button id="lgGo" class="pri">Войти</button> <button id="lgForgot" class="lnk">Забыли пароль?</button>
+    </div>
+    <div id="fFor" hidden>
+      <label>Ник или e-mail <input id="fgNick" spellcheck="false"></label>
+      <button id="fgGo" class="pri">Прислать ссылку на e-mail</button> <button class="lnk" data-tab="in">назад</button>
+    </div>
+    <div id="fNew" hidden>
+      <label>Новый пароль (не короче 8 знаков) <input id="npPass" type="password" autocomplete="new-password"></label>
+      <button id="npGo" class="pri">Сохранить пароль и войти</button>
     </div>
     <div id="fReg" hidden>
       <label>Ник (латиница, цифры, - _; от 3 знаков) <input id="rgNick" autocomplete="username" spellcheck="false"></label>
@@ -147,7 +155,7 @@
 </div>
 
 <script>window.EKB_CFG={sel:'#cur,#ana,#note,#root',fields:'#cur',scroller:null,kbb:false};</script>
-<script src="app.js?v=1.3"></script>
+<script src="app.js?v=1.4"></script>
 <script src="../ekb.js"></script>
 <script>appStart()</script>
 </body>
