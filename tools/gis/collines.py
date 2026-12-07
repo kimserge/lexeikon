@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Уточнить в проекте ColLexEikôn dict-check, на какой напечатанной строке скана стоит каждая строка проверки.
 
-python3 tools/gis/collines.py COLLEXEIKON_DIR [-n]
+python3 tools/gis/collines.py COLLEXEIKON_DIR [-n] [--lines]
+По умолчанию рамка = фрагмент статьи из распознавания LexEikôn (tools/gis/scan); --lines — отдельная строка по OCR.
 Фрагмент статьи на скане (tools/gis/scan) делится на напечатанные строки по проекции чернил; латинский текст
 каждой строки читается tesseract. Строка проверки ставится на ту напечатанную строку, с которой совпадает её
 латинская часть (с учётом переноса «As-/syria»); строка H без латиницы — на первую строку статьи.
@@ -11,7 +12,7 @@ import json, os, re, sys
 import numpy as np, pytesseract
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(HERE, '..', '..'))
-col = sys.argv[1]; dry = '-n' in sys.argv; P = os.path.join(col, 'projects/dict-check'); S = 1.2
+col = sys.argv[1]; dry = '-n' in sys.argv; FRAG = '--lines' not in sys.argv; P = os.path.join(col, 'projects/dict-check'); S = 1.2
 refs = json.load(open(P + '/refs.json')); lay = json.load(open(P + '/layout.json'))
 rows = []; pg = c = None
 for t in open(P + '/text.txt', encoding='utf-8').read().split('\n'):
@@ -59,6 +60,10 @@ for (pg, c, t), r in zip(rows, refs):
     fr = sc.get(f'{hw}|{int(p)}')
     if not fr: continue
     fp, cc = fr[0].split(':'); x0, y0, x1, y1 = [round(int(v) * S) for v in cc.split(',')]
+    if FRAG:   # область скана — фрагмент статьи из распознавания LexEikôn (tools/gis/scan), целиком
+        yc, lh = (y0 + y1) / 2, (y1 - y0) + 8
+        if L['ys'] != [round(yc)] or L.get('lh') != lh: changed += 1
+        L['ys'] = [round(yc)]; L['lh'] = lh; continue
     a = img(pg); PL = plines(a, x0, y0, x1, y1)
     if not PL: continue
     want = lat(re.sub(r'[܀-ݏ̀-ͯ]+|\(\?\)', ' ', t))

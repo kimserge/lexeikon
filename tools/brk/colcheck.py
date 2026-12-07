@@ -11,7 +11,7 @@ import re, glob, json, os, shutil, sys
 import numpy as np, pytesseract
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(HERE, '..', '..'))
-COL = sys.argv[1]; PID = sys.argv[2] if len(sys.argv) > 2 else 'dict-check-brk'
+_a = [x for x in sys.argv[1:] if not x.startswith('--')]; COL = _a[0]; PID = _a[1] if len(_a) > 1 else 'dict-check-brk'
 P = os.path.join(COL, 'projects', PID); os.makedirs(P + '/img', exist_ok=True)
 S = 1.2                       # thousandths of page width → px of the 1200-px scan
 TAGS = ('H', 'W', 'P', 'V', 'E', 'G', 'N')
@@ -100,8 +100,10 @@ for f in sorted(glob.glob(f'{R}/tools/brk/src/p*.txt'), key=pnum):
             out += ['', f'@page img/{pg}.webp', f'@folio Brk. p. {int(pg[1:])}', f'@col {col}']
             for q, (ln, pre, txt) in keep:
                 out.append(txt); refs.append({'ref': f'{p}:{ln}:{pre}', 'o': txt})
-            box = (round(x0 * S), round(y0 * S), round(x1 * S), round(y1 * S)); Y = [locate(pg, box, b[1], b[2], (y0 + lh * (q + .5)) * S) for q, b in keep]
-            lay[f'img/{pg}.webp|{col}'] = {'x0': round(x0 * S) - 6, 'x1': round(x1 * S) + 6, 'ys': [y for y, _ in Y], 'lh': sorted(h for _, h in Y)[len(Y) // 2]}
+            box = (round(x0 * S), round(y0 * S), round(x1 * S), round(y1 * S))
+            # область скана — фрагмент статьи из распознавания LexEikôn (S-строка), целиком; --lines — отдельная строка по OCR
+            Y = [locate(pg, box, b[1], b[2], (y0 + lh * (q + .5)) * S) for q, b in keep] if '--lines' in sys.argv else [(round((box[1] + box[3]) / 2), box[3] - box[1] + 8)] * len(keep)
+            lay[f'img/{pg}.webp|{col}'] = {'x0': round(x0 * S) - 6, 'x1': round(x1 * S) + 6, 'ys': [y for y, _ in Y], 'lh': max(h for _, h in Y)}
 open(P + '/text.txt', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 json.dump(lay, open(P + '/layout.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(refs, open(P + '/refs.json', 'w'), ensure_ascii=False, indent=0)
