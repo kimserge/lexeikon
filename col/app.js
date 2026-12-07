@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.43';
+const VER='1.44';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -370,28 +370,37 @@ function pageBox(l,I0){const P=ph(l),A=AUTO[P];let x0=Infinity,x1=-Infinity,y0=I
   for(const [k,v] of Object.entries(LAY))if(k.startsWith(P+'|')&&v&&!v.auto&&v.ys&&v.ys.length){const h=lhOf(v);x0=Math.min(x0,v.x0);x1=Math.max(x1,v.x1);y0=Math.min(y0,v.ys[0]-h);y1=Math.max(y1,v.ys[v.ys.length-1]+h)}
   return isFinite(x0)?[x0,y0,x1,y1]:[0,0,I0.width,I0.height]}
 /* окно фото фиксированного размера: ширина окна × постоянная высота (3 строки) или ×0.62 экрана (вся страница) */
-const boxH=()=>{const L=$('#lscroll'),av=L?L.clientHeight-(MODE==='blk'?230:(($('#txtBox')||{}).offsetHeight||260))-60:innerHeight;
+const boxH=()=>{const L=$('#lscroll'),av=L?L.clientHeight-(MODE==='blk'?230:(($('#txtBox')||{}).offsetHeight||260))-((($('#imgBox .tools')||{}).offsetHeight||44)+16):innerHeight;
   /* окно фото подстраивается под место над клавиатурой, чтобы ничего не уходило под неё */
   return FULL?Math.round(Math.max(200,Math.min(innerHeight*.62,av))):Math.round(Math.max(110,Math.min(270,innerHeight*.27,av)))};
 function fullPage(I0,a){const l=CL(),W=$('#imgBox').clientWidth,H=boxH(),[x0,y0,x1,y1]=pageBox(l,I0),pw=(x1-x0)*1.08,phh=(y1-y0)*1.06;
   const s=FITW?W/((x1-x0)*1.03):Math.min(W/pw,H/phh),sw=W/s,sh=H/s,px=(x0+x1)/2-sw/2,yc=FITW&&a&&a.ys?Math.max(y0+sh/2-phh*.02,Math.min(y1-sh/2+phh*.02,yNow??a.ys[l.j])):(y0+y1)/2,py=yc-sh/2;paint(I0,px,py,sw,sh,W,H,0);if(!a||!a.ys)return;
   const g=$('#cv').getContext('2d'),lh=lhOf(a),dy=(yNow??a.ys[l.j])-a.ys[l.j],[L,R]=lineLR(a,l.j),an=lineAng(a,l.j),ox=-Math.sin(an)*lh/2,oy=Math.cos(an)*lh/2;
-  const P=[[L[0]-ox,L[1]-oy],[R[0]-ox,R[1]-oy],[R[0]+ox,R[1]+oy],[L[0]+ox,L[1]+oy]].map(([x,y])=>[(x-px)*s,(y+dy-py)*s]);
+  const kt=(lh/2+(a.et||0))/(lh/2),kb=(lh/2+(a.eb||0))/(lh/2),P=[[L[0]-ox*kt,L[1]-oy*kt],[R[0]-ox*kt,R[1]-oy*kt],[R[0]+ox*kb,R[1]+oy*kb],[L[0]+ox*kb,L[1]+oy*kb]].map(([x,y])=>[(x-px)*s,(y+dy-py)*s]);
   g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle='rgba(91,155,213,.18)';g.fill();g.strokeStyle='#2f6fb0';g.lineWidth=2;g.stroke();
   if(a.q){g.setLineDash([5,4]);g.strokeStyle='rgba(224,68,43,.7)';g.lineWidth=1;g.beginPath();a.q.forEach(([x,y],i)=>{x=(x-px)*s;y=(y-py)*s;i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.stroke();g.setLineDash([])}}
 function frame(I0,a){if(FULL)return fullPage(I0,a);let X0=a.x0,X1=a.x1;const lj=CL().j;if(VIEW==='page'){const b=pageBox(CL(),I0);X0=Math.min(X0,b[0]);X1=Math.max(X1,b[2])}
   const W=$('#imgBox').clientWidth,H=boxH(),lh=lhOf(a),cx=(X0+X1)/2;
   const s=FITW?W/((X1-X0)*(VIEW==='page'?1.04:1.06)):Math.min(H/(3*lh),W/((X1-X0)*(VIEW==='page'?1.12:1.35)))*zoom,sw=W/s,sh=H/s;
   let rot=null,cxx=cx;if(a.q&&a.ys[lj]!=null){const [L,R]=lineLR(a,lj),m=[(L[0]+R[0])/2,(L[1]+R[1])/2+(yNow-a.ys[lj])];rot={a:lineAng(a,lj),cx:m[0],cy:m[1]};cxx=VIEW==='page'?cx:m[0]}
-  paint(I0,cxx-sw/2,(rot?rot.cy:yNow)-sh/2,sw,sh,W,H,lh*s,rot,[(a.x0-(cxx-sw/2))*W/sw,(a.x1-(cxx-sw/2))*W/sw])}
+  paint(I0,cxx-sw/2,(rot?rot.cy:yNow)-sh/2,sw,sh,W,H,lh*s,rot,[(a.x0-(cxx-sw/2))*W/sw,(a.x1-(cxx-sw/2))*W/sw],[(a.et||0)*s,(a.eb||0)*s])}
 /* поворот снимка (выпрямление строк): угол из авторазметки, все координаты разметки — в выпрямленном снимке */
 const angOf=()=>{const A=AUTO[ph(CL())];return A&&A.a?A.a:0};
 function drawRot(g,I0,ang){if(ang){const cx=I0.width/2,cy=I0.height/2;g.translate(cx,cy);g.rotate(-ang*Math.PI/180);g.translate(-cx,-cy)}g.drawImage(I0,0,0)}
-function paint(I0,sx,sy,sw,sh,dw,dh,band,rot,box){const cv=$('#cv'),dpr=devicePixelRatio||1;
+function paint(I0,sx,sy,sw,sh,dw,dh,band,rot,box,ex){const cv=$('#cv'),dpr=devicePixelRatio||1;
   if(cv.width!==Math.round(dw*dpr)||cv.height!==Math.round(dh*dpr)){cv.style.width=dw+'px';cv.style.height=dh+'px';cv.width=Math.round(dw*dpr);cv.height=Math.round(dh*dpr)}
   const g=cv.getContext('2d'),k=dw/sw;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#222';g.fillRect(0,0,dw,dh);g.imageSmoothingQuality='high';
-  g.setTransform(dpr*k,0,0,dpr*k,-sx*dpr*k,-sy*dpr*k);if(rot&&rot.a){g.translate(rot.cx,rot.cy);g.rotate(-rot.a);g.translate(-rot.cx,-rot.cy)}drawRot(g,I0,angOf());g.setTransform(dpr,0,0,dpr,0,0);if(!band)return;const y1=dh/2-band/2,y2=dh/2+band/2;g.fillStyle='rgba(20,20,20,.38)';g.fillRect(0,0,dw,y1);g.fillRect(0,y2,dw,dh-y2);
+  g.setTransform(dpr*k,0,0,dpr*k,-sx*dpr*k,-sy*dpr*k);if(rot&&rot.a){g.translate(rot.cx,rot.cy);g.rotate(-rot.a);g.translate(-rot.cx,-rot.cy)}drawRot(g,I0,angOf());g.setTransform(dpr,0,0,dpr,0,0);if(!band)return;const y1=dh/2-band/2-((ex&&ex[0])||0),y2=dh/2+band/2+((ex&&ex[1])||0);band=y2-y1;g.fillStyle='rgba(20,20,20,.38)';g.fillRect(0,0,dw,y1);g.fillRect(0,y2,dw,dh-y2);
   /* рамка: обводится только своя колонка строки, остальное в полосе затемнено */if(box&&box[1]-box[0]<dw*.9){const bx0=Math.max(0,box[0]-6),bx1=Math.min(dw,box[1]+6);g.fillRect(0,y1,bx0,band);g.fillRect(bx1,y1,dw-bx1,band);g.strokeStyle='#5b9bd5';g.lineWidth=2.5;g.strokeRect(bx0,y1,bx1-bx0,band);return}g.strokeStyle='#5b9bd5';g.lineWidth=2;g.beginPath();g.moveTo(0,y1);g.lineTo(dw,y1);g.moveTo(0,y2);g.lineTo(dw,y2);g.stroke()}
+/* размер рамки строки: края колонки слева/справа (вся колонка), запас сверху/снизу (et/eb, для всей колонки) */
+function frEdge(v){const l=CL(),a=getLay(l);if(!a||!a.ys)return;
+  if(v==='0'){delete a.et;delete a.eb}else{const [sd,d0]=v.split(','),d=+d0,sx=Math.max(2,(a.x1-a.x0)/60),sy=Math.max(1,lhOf(a)/10);
+    if(sd==='l'){a.x0-=sx*d;if(a.q){a.q[0][0]-=sx*d;a.q[3][0]-=sx*d}}
+    else if(sd==='r'){a.x1+=sx*d;if(a.q){a.q[1][0]+=sx*d;a.q[2][0]+=sx*d}}
+    else if(sd==='t')a.et=Math.max(-lhOf(a)*.45,(a.et||0)+sy*d);
+    else if(sd==='b')a.eb=Math.max(-lhOf(a)*.45,(a.eb||0)+sy*d);
+    if(a.x1-a.x0<10){if(sd==='l')a.x0=a.x1-10;else a.x1=a.x0+10}}
+  a.auto=false;layDirty=true;kNow=null;drawImg(false);touch()}
 function shiftCol(d){const l=CL(),a=getLay(l);if(!a||!a.ys)return;const st=Math.max(2,(a.x1-a.x0)/60)*d;a.x0+=st;a.x1+=st;if(a.q)a.q=a.q.map(([x,y])=>[x+st,y]);a.auto=false;layDirty=true;kNow=null;drawImg(false);touch()}
 function shiftLine(d){const l=CL(),a=getLay(l);if(!a||!a.ys)return;const st=lhOf(a)/10*d;
   if($('#lyAll').checked)for(let j=l.j;j<a.ys.length;j++)a.ys[j]+=st;else a.ys[l.j]+=st;a.auto=false;layDirty=true;yNow=a.ys[l.j];kNow=lk(l);img(ph(l)).then(I0=>frame(I0,a));touch()}
@@ -565,11 +574,11 @@ function bind(){
     if(!T.length){alert(_t('no_text'));return}
     const pick=T.length===1?T[0]:prompt(_t('which')+T.join('\n'),T[0]);if(!pick)return;
     const base=pick.replace(/text\.txt$/,''),id=(base.match(/projects\/([^/]+)\/$/)||[])[1]||(F[0].webkitRelativePath||'').split('/')[0]||'local';openProject(id,base)};
-  document.addEventListener('click',e=>{const tg=e.target.closest('[data-tab],[data-adm],[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-lx],[data-zm],[data-sg],[data-cd],[data-pg]');if(!tg)return;const d=tg.dataset;
+  document.addEventListener('click',e=>{const tg=e.target.closest('[data-tab],[data-adm],[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-lx],[data-fe],[data-zm],[data-sg],[data-cd],[data-pg]');if(!tg)return;const d=tg.dataset;
     if(d.tab){tab(d.tab);return}if(d.adm){admAct(d.adm,d.n);return}
     if(d.act==='logout')logout();else if(d.act==='projects'){if(dirty&&!confirm(_t('c_leave')))return;SRC.kind==='gh'?projects():location.reload()}
     else if(d.pg)goPage(+d.pg);else if(d.p)openProject(d.p);else if(d.nav)step(+d.nav);else if(d.st!=null&&tg.closest('.lctl')){setSt(d.st);$('#cur').focus()}
-    else if(d.ly)shiftLine(+d.ly);else if(d.lx)shiftCol(+d.lx);else if(d.zm==='w'){FITW=!FITW;ls.set('cl_fitw_'+PID,FITW);fitBtn();kNow=null;drawImg(false)}else if(d.zm){FITW=false;ls.set('cl_fitw_'+PID,false);fitBtn();zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
+    else if(d.ly)shiftLine(+d.ly);else if(d.lx)shiftCol(+d.lx);else if(d.fe)frEdge(d.fe);else if(d.zm==='w'){FITW=!FITW;ls.set('cl_fitw_'+PID,FITW);fitBtn();kNow=null;drawImg(false)}else if(d.zm){FITW=false;ls.set('cl_fitw_'+PID,false);fitBtn();zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
     else if(d.sg){const a=$('#ana');a.value=(a.value?a.value+'; ':'')+d.sg;a.dispatchEvent(new Event('input'))}
     else if(d.cd){rootLock=true;$('#root').value=d.cd;document.querySelectorAll('#cands button').forEach(b=>b.classList.toggle('on',b===tg));showDict(d.cd)}});
   const c=$('#cur');

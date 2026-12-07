@@ -39,10 +39,10 @@ input,textarea{font:inherit;border:1px solid var(--line);border-radius:7px;paddi
 #imgBox{position:relative;border:1px solid var(--line);border-radius:10px;background:#222;overflow:hidden}
 #cv{display:block;margin:0 auto}
 #imgMsg{position:absolute;inset:0 0 37px 0;pointer-events:none;display:flex;align-items:center;justify-content:center;color:#eee;text-align:center;padding:20px;background:rgb(0 0 0/.45)}
-#imgBox .tools{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;padding:5px 8px;background:var(--card);border-top:1px solid var(--line);font-size:13px}
+#imgBox .tools{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-height:44px;box-sizing:border-box;overflow:hidden;padding:5px 8px;background:var(--card);border-top:1px solid var(--line);font-size:13px}
 #imgBox .tools button{padding:2px 9px;white-space:nowrap;flex:0 0 auto}
 #imgBox .tools label{white-space:nowrap;flex:0 0 auto}
-#bView,#bFull{min-width:8.5em}
+#bView,#bFull{min-width:0}
 #pgLbl{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 #txtBox{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
@@ -199,3 +199,14 @@ h1 select.uil{font-family:'Noto Sans',sans-serif}
 #spLf hr,#spRf hr{width:100%}
 #spread,#spread *{-webkit-user-select:none;user-select:none}
 #spread input{-webkit-user-select:text;user-select:text}
+
+#imgBox .tools .br{flex-basis:100%;height:0}
+#imgBox .tools .frg{display:inline-flex;flex:0 0 auto}
+#imgBox .tools .frg button{padding:2px 7px;border-radius:0}
+#imgBox .tools .frg button:first-child{border-radius:6px 0 0 6px}
+#imgBox .tools .frg button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+#imgBox .tools .frg button.sh{opacity:.75}
+#imgBox .tools{font-size:13px;gap:4px 5px;padding:4px 6px}
+#imgBox .tools button{padding:2px 7px;min-width:0}
+#imgBox .tools #pgLbl{display:none}
+#imgBox .tools .sep{margin:0 1px}
