@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.10';
+const VER='1.11';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -271,10 +271,29 @@ async function showDict(root){const el=$('#dres');if(!root){el.innerHTML='';retu
     :'<div class="none">'+_t('not_found')+'</div>'}
 
 /* --- анализ формы: кандидаты в леммы/корни и подсказки --- */
+/* геэз: упрощённый анализ — каждая часть слитной формы отдельно: «praep. (ለ) + n. pr. m. sg. (ኢየሱስ)» */
+const GZPOS=[['Independent Personal Pronoun','pron. pers.'],['Personal Pronoun','pron. pers.'],['Relative Pronoun','pron. rel.'],['Demonstrative Pronoun','pron. dem.'],['Interrogative Pronoun','pron. interr.'],
+ ['Pronominal Suffix','suff.'],['Proper Name','n. pr.'],['Common Noun','n.'],['Negative Particle','part. neg.'],['Interrogative Particle','part. interr.'],['Quotative Particle','part. quot.'],['Preposition','praep.'],['Conjunction','conj.'],
+ ['Adjective','adj.'],['Adverb','adv.'],['Interjection','interj.'],['Cardinal','num. card.'],['Ordinal','num. ord.'],['Numeral','num.'],['Particle','part.'],['Pronoun','pron.'],['Verb','v.'],['Noun','n.']];
+const GZF={Perfect:'pf.',Imperfect:'impf.',Subjunctive:'subj.',Imperative:'imp.',Gerund:'ger.',Infinitive:'inf.',First:'1',Second:'2',Third:'3',Masculine:'m.',Feminine:'f.',Communis:'c.',Singular:'sg.',Plural:'pl.',Accusative:'acc.',Vocative:'voc.'};
+function gzPart(p){p=p.replace(/Construct state/g,'§cs').replace(/Pronominal state/g,'§pr').replace(/(Nominal|Absolute) state/g,'');let pos='';
+  for(const [k,v] of GZPOS)if(p.includes(k)){pos=v;p=p.replace(k,'');break}
+  const o=[];for(let t of p.split(/\s+/)){if(!t)continue;if(t==='§cs'){o.push('st. cs.');continue}if(t==='§pr'){o.push('st. pron.');continue}
+    t=t.replace(/[SP]$/,'');t=t[0].toUpperCase()+t.slice(1).toLowerCase();const v=GZF[t];if(v&&!o.includes(v))o.push(v)}
+  return [pos,...o].filter(Boolean).join(' ')}
+function gzSimple(x){const m=String(x).match(/^(.*?)\s+—\s+(.*?)\s*\(([^()]*)\)\s*$/);if(!m)return x;const A=m[2].split(/\s*\+\s*/),L=m[3].split(/\s*\+\s*/);
+  if(!m[2].trim())return null;if(!/[A-Z][a-z]/.test(m[2]))return `${m[2]} (${m[3]})`;
+  return A.map((a,i)=>`${gzPart(a)||'?'} (${L[i]||'?'})`).join(' + ')}
+const GZPRE=[['ወ','conj.'],['ለ','praep.'],['በ','praep.'],['ዘ','pron. rel.'],['ከ','praep.'],['እም','praep.'],['እስከ','praep.'],['እንበለ','praep.']];
+async function gzLook(fm,G,PM){const S=[],C=[];for(const x of (PM&&PM[fm])||[]){S.push(x);const m=x.match(/\(([^()]+)\)\s*$/);if(m)C.push(...m[1].split(/\s*\+\s*/).slice(-1))}
+  for(const lem of (G&&G.F[fm])||[]){C.push(lem);for(const e of G.L[lem]||[])if(e[0]===fm)S.push(`${e[1]} — ${e[2]} (${lem})`)}return {S,C}}
 async function analyse(w){const f=kn(w),C=[],S=[];const add=x=>{x=kn(x);if(x&&!C.includes(x))C.push(x)};
-  if(lang==='gez'){const G=await mget(LEX+'lem/gez.json');const fm=w.replace(/[፡\s]/g,'');
-    const PM=await projMorph();for(const x of (PM&&PM[fm])||[]){S.push(x);const m=x.match(/\(([^()]+)\)\s*$/);if(m)add(m[1])}
-    for(const lem of (G&&G.F[fm])||[]){add(lem);for(const e of G.L[lem]||[])if(e[0]===fm)S.push(`${e[1]} — ${e[2]} (${lem})`)}add(fm)}
+  if(lang==='gez'){const G=await mget(LEX+'lem/gez.json');const fm=w.replace(/[፡።\s]/g,'');const PM=await projMorph();
+    const r=await gzLook(fm,G,PM);r.C.forEach(add);for(const x of r.S){const y=gzSimple(x);if(y&&!S.includes(y))S.push(y)}
+    /* слитные предлоги/союзы: если формы целиком нет — отделить и разобрать остаток */
+    if(!S.length)for(const [p,lab] of GZPRE)if(fm.startsWith(p)&&fm.length>p.length+1){const rest=fm.slice(p.length),q=await gzLook(rest,G,PM);
+      if(q.S.length||q.C.length){q.C.forEach(add);const sub=q.S.map(gzSimple).filter(Boolean);for(const y of (sub.length?sub:[`? (${q.C[0]||rest})`])){const z=`${lab} (${p}) + ${y}`;if(!S.includes(z))S.push(z)}}}
+    add(fm)}
   else if(lang==='syr'){add(f);for(const c of syrCands(f))add(c)}
   else if(lang==='ka'){const K=await mget(LEX+'lem/ka.json');for(const x of (K&&K.F[w.replace(/[^ა-ჿ]/g,'')])||[])add(x);add(f)}
   else if(lang==='cop'){const K=await mget(LEX+'lem/cop.json');for(const x of (K&&K.F[f])||[])add(x);add(f)}
