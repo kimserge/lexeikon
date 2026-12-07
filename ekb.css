@@ -90,3 +90,12 @@ body.edmk .mkb{z-index:70}
 #kb .ktop .kk button{min-height:34px;font-size:1.15em}
 #kb .ktop .kf button{background:#fff3c4}
 #kb .ktop .kp button{background:#eef3f8}
+
+/* огласовки на клавишах: крупный знак без согласной над линией (надстрочные) или под ней (подстрочные) */
+#kb .vk,.mkb .vk{position:relative;display:inline-block;width:78%;height:1em;font:400 48px/1 'Noto Sans Syriac',var(--lex);text-align:center;white-space:nowrap;direction:rtl;pointer-events:none}
+#kb .vk::after,.mkb .vk::after{content:'';position:absolute;left:0;right:0;top:.62em;border-top:2px solid currentColor;opacity:.45}
+#kb .ktop .kk button:has(.vk){height:58px;min-height:58px}
+#kb .kbr:has(.vk) button{height:58px}
+#kb .kbr .kk>button:has(.vk){padding:0!important;display:flex;align-items:center;justify-content:center}
+#kb .vk{margin-top:-6px}
+#kb .kbr:not(.ktop) .vk{margin-top:12px}
