@@ -140,3 +140,33 @@ h1 select.uil{font-family:'Noto Sans',sans-serif}
 .ttabs{align-items:center}.ttabs .grow{flex:1}#lcnt{margin-right:8px;white-space:nowrap}
 #bFilt{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:3px;white-space:nowrap}
 #bFilt.on{background:var(--lap,#2f5d8a);color:#fff;border-color:var(--lap,#2f5d8a)}
+/* выбор набора фото */
+.phSet{display:inline-flex;gap:4px;flex:0 0 auto}
+.phSet button{padding:2px 8px;white-space:nowrap}
+.phSet button.on{background:var(--lap,#2f5d8a);color:#fff;border-color:var(--lap,#2f5d8a)}
+/* разворот */
+#spread{position:fixed;inset:0;z-index:60;background:#2b2b2b;color:#eee;display:flex;flex-direction:column}
+#spread[hidden]{display:none}
+.spBar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#1d1d1d;border-bottom:1px solid #444;flex-wrap:wrap}
+.spBar button{padding:3px 10px;font-size:14px}
+.spBar #spPrev,.spBar #spNext{font-size:18px;padding:2px 14px}
+.spBar button.hit{background:#e0a030;color:#000}
+.spBar #spTtl{font-size:15px;min-width:12em;text-align:center}
+.spBar input{font-size:14px;padding:2px 6px}
+.spBar input.bad{outline:2px solid #c33}
+.spBar .grow{flex:1}.spBar .sep{width:1px;height:22px;background:#555}
+#spZ{min-width:3.5em;text-align:center;color:#bbb}
+#spView{flex:1;overflow:hidden;position:relative;cursor:zoom-in;touch-action:none}
+#spView.grab{cursor:grabbing}
+#spStage{position:absolute;inset:0;display:flex;gap:6px;padding:6px;box-sizing:border-box;transform-origin:0 0}
+.spPane{flex:1 1 50%;min-width:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center}
+#spL{justify-content:flex-end}#spR{justify-content:flex-start}
+.spPane img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.spNone{color:#888;font-style:italic}
+.spCaps{display:flex;gap:6px;background:#1d1d1d;border-top:1px solid #444}.spCaps>div{flex:1 1 50%;text-align:center;font-size:13px;padding:5px 2px;line-height:1.5}
+.spF{display:inline-block;margin:0 8px;white-space:nowrap}.spF b{color:#fff}.spF.warn b{color:#f0b040}
+#spread .mut{color:#aaa}
+.spHelp{margin:0;padding:3px 10px;font-size:12px;text-align:center;background:#1d1d1d}
+.spFl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:#fff;padding:14px 26px;border-radius:10px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+.spFl.show{opacity:1}.spFl b{display:block;font-size:26px}.spFl span{font-size:16px;color:#ddd}
+.spFl.fwd{left:auto;right:6%;transform:translateY(-50%)}.spFl.back{left:6%;transform:translateY(-50%)}

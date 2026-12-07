@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.38';
+const VER='1.39';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -354,7 +354,7 @@ function qOrder(P){const s=P.slice().sort((a,b)=>a[1]-b[1]),t=s.slice(0,2).sort(
 function lineLR(a,j){if(!a.q)return [[a.x0,a.ys[j]],[a.x1,a.ys[j]]];const n=a.ys.length,f=(j+.5)/n,L=lerp(a.q[0],a.q[3],f),R=lerp(a.q[1],a.q[2],f),d=a.ys[j]-(L[1]+R[1])/2;return [[L[0],L[1]+d],[R[0],R[1]+d]]}
 const lineAng=(a,j)=>{if(!a||!a.q)return 0;const [L,R]=lineLR(a,j);return Math.atan2(R[1]-L[1],R[0]-L[0])};
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;const bp=$('#bPh');bp.hidden=false;bp.style.visibility=P.length<2?'hidden':'';bp.textContent='📷 '+(pi+1)+'/'+P.length;
+async function drawImg(animate){const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(CL()!==l)return;const a=getLay(l),K=lk(l);
   if(FULL&&(!a||!a.ys)){kNow=null;fullPage(I0,null);return}
@@ -596,7 +596,7 @@ function bind(){
   $('#dchk').addEventListener('change',()=>{ls.set('cl_dicts2_'+lang,[...document.querySelectorAll('#dchk input:checked')].map(x=>x.value));const w=curWord;curWord=null;if(w!=null){const r=rootLock?$('#root').value:null;wordPanel(w).then(()=>{if(r){rootLock=true;$('#root').value=r;showDict(r)}})}});
   $('#bRevert').onclick=()=>{const l=LN[pos];if(l.t===l.o)return;l.t=l.o;go(pos,true);touch()};
   $('#bKb').onclick=()=>{if(typeof kbOpen==='function')kbOpen($('#cur'));$('#cur').focus()};
-  $('#bSave').onclick=save;$('#bCal').onclick=calOpen;$('#bPh').onclick=()=>nextPhoto(1);$('#bSplit').onclick=()=>{splitLine();$('#cur').focus()};$('#bJoin').onclick=()=>{joinNext();$('#cur').focus()};$('#bPush').onclick=()=>{pushNextPage();$('#cur').focus()};$('#bDel').onclick=()=>{delLine();$('#cur').focus()};
+  $('#bSave').onclick=save;$('#bCal').onclick=calOpen;spInit();$('#bSplit').onclick=()=>{splitLine();$('#cur').focus()};$('#bJoin').onclick=()=>{joinNext();$('#cur').focus()};$('#bPush').onclick=()=>{pushNextPage();$('#cur').focus()};$('#bDel').onclick=()=>{delLine();$('#cur').focus()};
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='s'&&!$('#work').hidden){e.preventDefault();save()}if(e.key==='Escape'&&CAL)calDone(false)});
   addEventListener('resize',deb(()=>{if(!$('#work').hidden&&LN.length)drawImg(false)},150));
   addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
@@ -616,5 +616,73 @@ function bind(){
   $('#calOk').onclick=()=>calDone(true);$('#calNo').onclick=()=>calDone(false);
 }
 
+/* ---------- источники фото и разворот (verso предыдущего листа | recto текущего) ---------- */
+function srcOf(p){const fn=String(p||'').replace(/^.*\//,'');let m;
+  if(m=fn.match(/Img0*(\d+)/))return {k:'hmml',n:'HMML 2012',f:_t('sp_frame')+' '+m[1],fn};
+  if(/MERC/.test(fn)){m=fn.match(/CIMG0*(\d+)/);return {k:'merc',n:'Mercier 2005',f:m?'CIMG '+m[1]:'',fn}}
+  if(/Davies/.test(fn)){m=fn.match(/Page_0*(\d+)/);return {k:'dav',n:'Davies 1968',f:m?_t('sp_page')+' '+m[1]:'',fn}}
+  if(/HAbdu/.test(fn))return {k:'habdu',n:'HAbdu',f:'',fn};
+  return {k:'f:'+fn,n:fn.replace(/\.[a-z0-9]+$/i,''),f:'',fn}}
+/* кнопки фото текущей страницы: по одной на каждый набор */
+function phBtns(){const l=CL();if(!l)return;const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1),box=$('#phSet');if(!box)return;
+  box.innerHTML=P.length<2?'':P.map((p,i)=>{const s=srcOf(p);return `<button data-phi="${i}" class="${i===pi?'on':''}" title="${esc(s.fn)}">📷 ${esc(s.n)}</button>`}).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{PH[l.pg]=+b.dataset.phi;kNow=null;touch();drawImg(false)})}
+/* фолиации страницы: лист рукописи (наша нумерация) и старая (AG I, …) */
+function folOf(pg){const f=FOL[pg]||'',m=f.match(/^\s*(\d+)\s*([rv])?/i),o=f.match(/\(=\s*([^)]+)\)/),fm=(pg.match(/A-0*(\d+)([rv])/i)||[]);
+  const n=m?+m[1]:(fm[1]?+fm[1]:null),sd=((m&&m[2])||fm[2]||'').toLowerCase();return {n,sd,nf:n!=null?n+sd:'',old:o?o[1].trim():'',raw:f}}
+let SP=null;
+function spPages(){const r=[];let p=null;for(const l of LN)if(l.pg!==p){r.push(l.pg);p=l.pg}return r}
+function spAt(i){const P=spPages(),f=folOf(P[i]||'');
+  if(f.sd==='v'){const r=i+1<P.length&&folOf(P[i+1]).sd!=='v'?i+1:null;return {L:i,R:r}}
+  if(f.sd==='r'){const l=i>0&&folOf(P[i-1]).sd==='v'?i-1:null;return {L:l,R:i}}
+  return i%2?{L:i,R:i+1<P.length?i+1:null}:{L:i>0?i-1:null,R:i}}
+function spOpen(){const P=spPages(),i=Math.max(0,P.indexOf(CL().pg));SP={P,cur:spAt(i),z:1,x:0,y:0,src:ls.get('cl_spsrc','')};$('#spread').hidden=false;spDraw()}
+function spClose(){$('#spread').hidden=true;SP=null;actF()}
+function spNav(d){const {L,R}=SP.cur,P=SP.P;const i=d>0?(R??L)+1:(L??R)-1;if(i<0||i>=P.length)return;SP.cur=spAt(i);SP.z=1;SP.x=SP.y=0;spDraw().then(()=>spFlash(d))}
+/* без анимации перелистывания — только ясный знак направления */
+function spFlash(d){const c=SP.cur,f=i=>i==null?'':(folOf(SP.P[i]).nf||'?'),t=$('#spFl');
+  t.className='spFl '+(d>0?'fwd':'back');t.innerHTML=d>0?`<b>${esc(_t('sp_fwd'))} ▶</b><span>${esc([f(c.L),f(c.R)].filter(Boolean).join(' | '))}</span>`:`<b>◀ ${esc(_t('sp_back'))}</b><span>${esc([f(c.L),f(c.R)].filter(Boolean).join(' | '))}</span>`;
+  t.hidden=false;void t.offsetWidth;t.classList.add('show');clearTimeout(spFlash.t);spFlash.t=setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.hidden=true,250)},900);
+  const b=$(d>0?'#spNext':'#spPrev');b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),400)}
+function spGoto(q){q=String(q||'').trim().toLowerCase();if(!q)return;const old=/^ag/.test(q),m=q.replace(/^ag\s*(i{1,3}|iv)?\s*,?\s*/,'').match(/^(\d+)\s*([rv]?)/);if(!m)return;
+  const k=SP.P.findIndex(pg=>{const f=folOf(pg);if(old){const o=f.old.toLowerCase().match(/(\d+)\s*([rv]?)/);return o&&+o[1]===+m[1]&&(!m[2]||o[2]===m[2])}return f.n===+m[1]&&(!m[2]||f.sd===m[2])});
+  if(k<0){$('#spGo').classList.add('bad');setTimeout(()=>$('#spGo').classList.remove('bad'),900);return}SP.cur=spAt(k);SP.z=1;SP.x=SP.y=0;$('#spGo').value='';spDraw()}
+function spPick(pg){const A=pg.split(/\s*\|\s*/).filter(Boolean);if(!A.length)return '';const k=A.findIndex(p=>srcOf(p).k===SP.src);return A[k>=0?k:0]}
+function spTf(){$('#spStage').style.transform=`translate(${SP.x}px,${SP.y}px) scale(${SP.z})`;$('#spZ').textContent=Math.round(SP.z*100)+'%'}
+function spZoom(f,cx,cy){const st=$('#spView').getBoundingClientRect();cx=cx??st.width/2;cy=cy??st.height/2;const z=Math.max(1,Math.min(12,SP.z*f));const k=z/SP.z;SP.x=cx-(cx-SP.x)*k;SP.y=cy-(cy-SP.y)*k;SP.z=z;if(z===1)SP.x=SP.y=0;spTf()}
+async function spDraw(){const {L,R}=SP.cur,P=SP.P;const sides=[['L',L],['R',R]];
+  /* наборы фото на развороте */
+  const srcs=new Map();for(const [,i] of sides)if(i!=null)for(const p of P[i].split(/\s*\|\s*/).filter(Boolean)){const s=srcOf(p);if(!srcs.has(s.k))srcs.set(s.k,s.n)}
+  if(!srcs.has(SP.src))SP.src=srcs.keys().next().value||'';
+  $('#spSrc').innerHTML=[...srcs].map(([k,n])=>{const miss=sides.filter(([,i])=>i!=null&&!P[i].split(/\s*\|\s*/).some(p=>srcOf(p).k===k)).length;return `<button data-k="${esc(k)}" class="${k===SP.src?'on':''}" title="${miss?esc(_t('sp_miss')):''}">📷 ${esc(n)}${miss?' *':''}</button>`}).join('');
+  $('#spSrc').querySelectorAll('button').forEach(b=>b.onclick=()=>{SP.src=b.dataset.k;ls.set('cl_spsrc',SP.src);spDraw()});
+  const fl=i=>i==null?null:folOf(P[i]);const a=fl(L),b=fl(R);
+  $('#spTtl').textContent=_t('sp_title')+': '+[a&&(a.nf||'?'),b&&(b.nf||'?')].filter(Boolean).join(' | ')+((a&&a.old)||(b&&b.old)?'  ·  '+[a&&a.old,b&&b.old].filter(Boolean).join(' | '):'');
+  $('#spPrev').disabled=(L??R)<=0;$('#spNext').disabled=(R??L)>=P.length-1;
+  for(const [s,i] of sides){const pane=$('#sp'+s),cap=$('#sp'+s+'c');pane.innerHTML='';
+    if(i==null){pane.innerHTML=`<div class="spNone">${esc(_t('sp_none'))}</div>`;cap.innerHTML='';continue}
+    const f=folOf(P[i]),p=spPick(P[i]),so=srcOf(p),fell=SP.src&&so.k!==SP.src;
+    cap.innerHTML=`<span class="spF"><span class="mut">${esc(_t('sp_leaf'))}</span> <b>${esc(f.nf||'—')}</b></span>`+(f.old?` <span class="spF"><span class="mut">${esc(_t('sp_old'))}</span> <b>${esc(f.old)}</b></span>`:'')+` <span class="spF${fell?' warn':''}"><span class="mut">${esc(_t('sp_photo'))}</span> <b>${esc(so.n)}</b>${so.f?' · '+esc(so.f):''}</span>`;
+    cap.title=so.fn;
+    try{const im=await img(p);if(!SP||SP.cur[s==='L'?'L':'R']!==i)return;const e=new Image();e.src=im.src;e.draggable=false;pane.appendChild(e)}catch(er){pane.innerHTML=`<div class="spNone">${esc(er.message)}</div>`}}
+  spTf()}
+function spInit(){const v=$('#spView');let drag=null;
+  $('#spClose').onclick=spClose;$('#spPrev').onclick=()=>spNav(-1);$('#spNext').onclick=()=>spNav(1);$('#spIn').onclick=()=>spZoom(1.4);$('#spOut').onclick=()=>spZoom(1/1.4);$('#spFit').onclick=()=>{SP.z=1;SP.x=SP.y=0;spTf()};
+  $('#spGo').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();spGoto(e.target.value)}e.stopPropagation()};
+  $('#spOpenPg').onclick=()=>{const i=SP.cur.R??SP.cur.L,pg=SP.P[i],k=LN.findIndex(l=>l.pg===pg);spClose();if(k>=0)go(k,true)};
+  v.addEventListener('wheel',e=>{if(!SP)return;e.preventDefault();const r=v.getBoundingClientRect();spZoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  v.addEventListener('dblclick',e=>{const r=v.getBoundingClientRect();spZoom(SP.z>=3?1/SP.z:2,e.clientX-r.left,e.clientY-r.top)});
+  v.addEventListener('pointerdown',e=>{if(SP.z<=1)return;drag={x:e.clientX-SP.x,y:e.clientY-SP.y};v.setPointerCapture(e.pointerId);v.classList.add('grab')});
+  v.addEventListener('pointermove',e=>{if(!drag)return;SP.x=e.clientX-drag.x;SP.y=e.clientY-drag.y;spTf()});
+  const up=()=>{drag=null;v.classList.remove('grab')};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  /* жест «щипок» на тачпаде/экране (Safari) */
+  let g0=1;v.addEventListener('gesturestart',e=>{e.preventDefault();g0=SP.z});v.addEventListener('gesturechange',e=>{e.preventDefault();const r=v.getBoundingClientRect();spZoom(g0*e.scale/SP.z,e.clientX-r.left,e.clientY-r.top)});
+  addEventListener('keydown',e=>{if(!SP||$('#spread').hidden||e.target===$('#spGo'))return;const k=e.key;
+    if(k==='Escape'){spClose()}else if(k==='ArrowRight'||k==='PageDown'){spNav(1)}else if(k==='ArrowLeft'||k==='PageUp'){spNav(-1)}else if(k==='+'||k==='='){spZoom(1.4)}else if(k==='-'){spZoom(1/1.4)}else if(k==='0'){SP.z=1;SP.x=SP.y=0;spTf()}else return;
+    e.preventDefault();e.stopPropagation()},true);
+  $('#bSpread').onclick=spOpen}
+
+
 return function start(){applyI18n();setI();bind();show('#login');const m=location.hash.match(/reset=([A-Za-z0-9]+)/);if(m){RESET=m[1];tab('new');return}const t=ls.get('cl_sess');if(t)session(t)};
+
 })();
