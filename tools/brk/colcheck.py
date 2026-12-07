@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Выгрузить Брокельмана (tools/brk/src) в проект ColLexEikôn для сверки со сканом.
+"""Выгрузить из Брокельмана (tools/brk/src) строки с ⟨?⟩ в проект ColLexEikôn для сверки со сканом.
 
 python3 tools/brk/colcheck.py COLLEXEIKON_DIR [ID]      (ID по умолчанию dict-check-brk)
 
@@ -13,9 +13,10 @@ COL = sys.argv[1]; PID = sys.argv[2] if len(sys.argv) > 2 else 'dict-check-brk'
 P = os.path.join(COL, 'projects', PID); os.makedirs(P + '/img', exist_ok=True)
 S = 1.2                       # thousandths of page width → px of the 1200-px scan
 TAGS = ('H', 'W', 'P', 'V', 'E', 'G', 'N')
+ONLY = '⟨?⟩'
 out = ['# ColLexEikôn — проверка словарей: Brockelmann, Lexicon Syriacum (2-е изд., 1928)',
-       '# Каждая строка — строка карточки LexEikôn (форма, пометы, скобка, значение с локусами); колонка — словарная статья.',
-       '# ✓ — верно · правка текста — исправление · ? — сомнение (с примечанием)',
+       '# Только строки с ⟨?⟩ — нечитаемое место или неуверенное чтение (слово⟨?⟩); колонка — словарная статья.',
+       '# Правка: вписать прочитанное вместо ⟨?⟩ (или убрать ⟨?⟩ после верного слова), ✓ · ? — сомнение остаётся (с примечанием)',
        '@title Проверка словарей — Brockelmann', '@lang syr', '@dir ltr', '@blk off']
 lay, refs, pages, seen = {}, [], set(), set()
 def pnum(f): return int(re.search(r'p(\d+)\.txt$', f).group(1))
@@ -42,15 +43,17 @@ for f in sorted(glob.glob(f'{R}/tools/brk/src/p*.txt'), key=pnum):
             m = min(m, n - k)
             if m <= 0: continue
             part = body[k:k + m]; k += m
+            x0, y0, x1, y1 = c; lh = (y1 - y0) / len(part)
+            keep = [(q, b) for q, b in enumerate(part) if ONLY in b[2]]   # только строки с ⟨?⟩ — нечитаемое / неуверенное место
+            if not keep: continue
             col = hw + (f' ({fi + 1})' if len(frs) > 1 else '')
             while (pg, col) in seen: col += "'"
             seen.add((pg, col)); pages.add(pg)
-            x0, y0, x1, y1 = c; lh = (y1 - y0) / len(part)
             out += ['', f'@page img/{pg}.webp', f'@folio Brk. p. {int(pg[1:])}', f'@col {col}']
-            for ln, pre, txt in part:
+            for q, (ln, pre, txt) in keep:
                 out.append(txt); refs.append({'ref': f'{p}:{ln}:{pre}', 'o': txt})
             lay[f'img/{pg}.webp|{col}'] = {'x0': round(x0 * S) - 6, 'x1': round(x1 * S) + 6,
-                                           'ys': [round((y0 + lh * (q + .5)) * S) for q in range(len(part))], 'lh': max(24, round(lh * S))}
+                                           'ys': [round((y0 + lh * (q + .5)) * S) for q, _ in keep], 'lh': max(24, round(lh * S))}
 open(P + '/text.txt', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 json.dump(lay, open(P + '/layout.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(refs, open(P + '/refs.json', 'w'), ensure_ascii=False, indent=0)
