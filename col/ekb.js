@@ -46,13 +46,14 @@ const kMark=c=>!!KDIA[c]||/^\p{M}$/u.test(c);
 /* огласовка на клавише — крупно, на линии (татвиль) почти во всю ширину клавиши, без согласной */
 /* знак рисуется на холсте: линия во всю ширину, знак крупно над ней (надстрочный) или под ней (подстрочный); размер — от шрифта Noto Sans Syriac */
 const VKC={};let VKF=0;
-function vkImg(c){if(VKC[c])return VKC[c];const W=180,H=110,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),fam="'Noto Sans Syriac','Noto Sans',serif";
-  if(!VKF){g.font='100px '+fam;const m=g.measureText(' ܳ'),h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;if(!(h>2))return null;VKF=Math.min(500,100*48/h)}
-  g.font=VKF+'px '+fam;const m=g.measureText(' '+c),A=m.actualBoundingBoxAscent,D=m.actualBoundingBoxDescent,L=m.actualBoundingBoxLeft,R=m.actualBoundingBoxRight;if(!(A+D>0.5))return null;
-  /* композиция (знак + зазор + линия) по центру клавиши по вертикали — не прилипает к краю */
-  const above=(D-A)/2<0,ih=A+D,gap=10,tot=ih+gap,top0=(H-tot)/2,ly=above?top0+tot:top0;g.strokeStyle='#666';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(10,ly);g.lineTo(W-10,ly);g.stroke();
-  let x=W/2-(R-L)/2,y=above?ly-gap-D:ly+gap+A;g.fillStyle='#111';g.fillText(' '+c,x+L-L,y);
-  return VKC[c]=cv.toDataURL()}
+function vkInk(c){/* знак рисуется на пробном холсте и обрезается по чернилам — одинаково во всех браузерах */const S=320,o=document.createElement('canvas');o.width=S;o.height=S;const g=o.getContext('2d',{willReadFrequently:true});
+  g.font="120px 'Noto Sans Syriac','Noto Sans',serif";g.fillStyle='#000';g.fillText(' '+c,110,200);const d=g.getImageData(0,0,S,S).data;let x0=S,y0=S,x1=-1,y1=-1;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(d[(y*S+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return x1<0?null:{o,x0,y0,x1,y1,above:(y0+y1)/2<200-30}}
+function vkImg(c){if(VKC[c])return VKC[c];if(!VKF){const z=vkInk('ܳ');if(!z)return null;VKF=40/(z.y1-z.y0+1)}const k=vkInk(c);if(!k)return null;
+  const W=180,H=110,ly=H*.5,gap=6,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.strokeStyle='#666';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(10,ly);g.lineTo(W-10,ly);g.stroke();
+  let w=(k.x1-k.x0+1)*VKF,h=(k.y1-k.y0+1)*VKF;const f=Math.min(1,(W-24)/w,(ly-gap-4)/h);w*=f;h*=f;const x=(W-w)/2,y=k.above?ly-gap-h:ly+gap;
+  g.drawImage(k.o,k.x0,k.y0,k.x1-k.x0+1,k.y1-k.y0+1,x,y,w,h);return VKC[c]=cv.toDataURL()}
 const vkey=c=>{const u=vkImg(c);return u?`<img class="vki" src="${u}" alt="${c}">`:`<span class="vk"> ${c}</span>`};
 if(document.fonts&&document.fonts.load)document.fonts.load("40px 'Noto Sans Syriac'",'ܐܰ').then(()=>{for(const k in VKC)delete VKC[k];VKF=0;if(typeof renderKb==='function'&&$('#kbp')&&!$('#kbp').hidden)renderKb()}).catch(()=>{});
 const kLab=(c,l)=>KDIA[c]?c:/^\p{M}$/u.test(c)?(/[\u0600-\u074F]/.test(c)||kBase(l)==='syr'?vkey(c):'\u25CC'+c):c;
@@ -61,7 +62,7 @@ function kbType(c){const q=KQ();c=KDIA[c]||c;if(kMark(c)){const a=q.selectionSta
 function kbBack(){const q=KQ(),a=q.selectionStart??q.value.length,b=q.selectionEnd??a;if(a!==b||!a){backspace();return}const d=[...q.value.slice(0,a).normalize('NFD')];d.pop();const pre=d.join('').normalize('NFC');q.value=pre+q.value.slice(a);q.setSelectionRange(pre.length,pre.length);kDeb()}
 const PK={
  he:{')':'א','(':'ע',a:'א',b:'ב',g:'ג',d:'ד',h:'ה',v:'ו',z:'ז',x:'ח',y:'ט',i:'י',k:'כ',l:'ל',m:'מ',n:'נ',s:'ס',e:'ע',p:'פ',c:'צ',q:'ק',r:'ר',w:'ש',t:'ת',j:'י',u:'ו',o:'ע',f:'פ'},
- syr:{')':'ܐ',"'":'ܐ','(':'ܥ',b:'ܒ',g:'ܓ',d:'ܕ',h:'ܗ',w:'ܘ',z:'ܙ',x:'ܚ',T:'ܛ',y:'ܝ',k:'ܟ',l:'ܠ',m:'ܡ',n:'ܢ',s:'ܣ',S:'ܫ',p:'ܦ',c:'ܨ',q:'ܩ',r:'ܪ',t:'ܬ',v:'ܫ',f:'ܦ',a:'\u0730',A:'\u0733',o:'\u0733',e:'\u0736',i:'\u073A',u:'\u073D',j:'\u0304','-':'\u0331',':':'\u0308'},
+ syr:{')':'ܐ',"'":'ܐ','(':'ܥ','"':'ܥ',b:'ܒ',g:'ܓ',d:'ܕ',h:'ܗ',w:'ܘ',z:'ܙ',x:'ܚ',T:'ܛ',y:'ܝ',k:'ܟ',l:'ܠ',m:'ܡ',n:'ܢ',s:'ܣ',S:'ܫ',p:'ܦ',c:'ܨ',q:'ܩ',r:'ܪ',t:'ܬ',v:'ܫ',f:'ܦ',a:'\u0730',A:'\u0733',o:'\u0733',e:'\u0736',i:'\u073A',u:'\u073D',j:'\u0304','-':'\u0331',':':'\u0308'},
  ar:{')':'ا','(':'ع',a:'ا',b:'ب',t:'ت',T:'ث',j:'ج',x:'ح',X:'خ',d:'د',D:'ذ',r:'ر',z:'ز',s:'س',S:'ش',c:'ص',C:'ض',y:'ط',Y:'ظ',g:'غ',f:'ف',q:'ق',k:'ك',l:'ل',m:'م',n:'ن',h:'ه',w:'و',W:'ؤ',i:'ي',"'":'ء',I:'ئ',A:'ى',H:'ة',e:'ع',u:'و',o:'ع',v:'و',p:'ب'},
  ka:{a:'ა',b:'ბ',g:'გ',d:'დ',e:'ე',v:'ვ',z:'ზ',T:'თ',i:'ი',k:'კ',l:'ლ',m:'მ',n:'ნ',o:'ო',p:'პ',J:'ჟ',r:'რ',s:'ს',t:'ტ',u:'უ',f:'ფ',q:'ქ',R:'ღ',y:'ყ',S:'შ',C:'ჩ',c:'ც',Z:'ძ',w:'წ',W:'ჭ',x:'ხ',j:'ჯ',h:'ჰ'},
  hy:{a:'ա',b:'բ',g:'գ',d:'դ',e:'ե',E:'է',z:'զ',Z:'ժ',y:'յ',Y:'ը',i:'ի',l:'լ',L:'ղ',x:'խ',c:'ծ',C:'ց',k:'կ',K:'ք',h:'հ',D:'ձ',m:'մ',n:'ն',s:'ս',S:'շ',o:'ո',O:'օ',q:'չ',Q:'ճ',p:'պ',P:'փ',j:'ջ',R:'ռ',r:'ր',v:'վ',t:'տ',T:'թ',w:'ւ',f:'ֆ'},
@@ -118,10 +119,11 @@ let syrSel=false,syrEast=!!ls.get('lexkb_syrEast',false);
 const syrLast=()=>{const q=KQ();if(!q)return '';const a=q.selectionStart??q.value.length;return q.value.slice(0,a).replace(/[\u0730-\u074A\u0308\u0304\u0307\u0323]+$/,'').slice(-1)};
 const SYRLET=/[ܐ-ܯݍ-ݏ]/;
 function syrKeys(){/* [метка клавиши, знак]: точка над буквой U+0307 (о над вавом, ж.р. над хе) и под буквой U+0323 — на своих цифрах */const K=[],DA='̇',DB='̣';
-  if(syrEast){SYRE.forEach((v,i)=>K.push([String(i+1),v]));K.push(['7',DA],['8',DB],['9','݁'],['0','݂'],['⇧9','̈'],['⇧0','̱'])}
-  else{SYRW.forEach((v,i)=>K.push([String(i+1),v]));SYRWB.forEach((v,i)=>K.push(['⇧'+(i+1),v]));K.push(['6',DA],['7',DB],['8','݁'],['9','݂'],['0','̈'],['⇧6','̱'])}return K}
+  if(syrEast){SYRE.forEach((v,i)=>K.push([String(i+1),v]));K.push(['7',DA],['⇧7',DB],['8','݁'],['9','݂'],['0','̈'],['⇧0','̱'])}
+  else{SYRW.forEach((v,i)=>K.push([String(i+1),v]));SYRWB.forEach((v,i)=>K.push(['⇧'+(i+1),v]));K.push(['6',DA],['⇧6',DB],['7','݁'],['8','݂'],['0','̈'],['⇧0','̱'])}return K}
 function syrTop(){let ks;const L=syrLast();
-  const sw=`<span class="kk kp"><button type="button" data-syrsys="1" title="West / East">${syrEast?'ܡܕܢܚܝܐ':'ܡܥܪܒܝܐ'}</button></span>`;
+  const SYL={ru:['Зап.','Вост.'],en:['West','East'],de:['West','Ost'],fr:['Occ.','Or.'],it:['Occ.','Or.']}[(document.documentElement.lang||'en').slice(0,2)]||['West','East'];
+  const sw=`<span class="kk kp ksys"><button type="button" class="fn" data-syrsys="1" title="${syrEast?'ܡܕܢܚܝܐ':'ܡܥܪܒܝܐ'}">${SYL[syrEast?1:0]}</button></span>`;
   if(syrSel&&SYRLET.test(L))ks=syrKeys().map(([k,v])=>`<span class="kk kf"><button type="button" data-c="${v}" title="${L}${v}"><span class="pk">${k}</span>${vkey(v)}</button></span>`);
   else ks=SYRPN.split(' ').map(c=>`<span class="kk kp"><button type="button" data-c="${c}">${c}</button></span>`);
   return `<div class="kbr ktop" dir="ltr"><div class="kin">${sw+ks.join('')}</div></div>`}
@@ -303,7 +305,7 @@ $('#mkb').addEventListener('click',e=>{if(Date.now()-mkbT<800)return;mkbAct(e.ta
 const ARW=d=>`<button type="button" class="mvb" data-a="mv" data-d="${d}" aria-label="${d==='L'?'←':'→'}">${d==='L'?'◀':'▶'}</button>`;
 function mkbTop(){return `<div class="mtop"><button type="button" class="mvb ue" data-a="undo" aria-label="↶"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="mvb ue brt${mkbBr?' on':''}" data-a="brt" aria-label="{ }">{ }</button><span class="sep"></span><span class="mvs">${ARW('L')}${ARW('R')}</span><span class="sep"></span><button type="button" class="mvb ue" data-a="enter" aria-label="↵"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 5v7a3 3 0 0 1-3 3H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m9 11-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lnk" data-a="hide">${esc(I.kbClose)}</button></div>`}
 const kbFld=x=>!!(x&&x.matches&&x.matches(EKB.sel)&&KBL[x.lang]);
-const EKBV='1.33';
+const EKBV='1.34';
 const kbTop=()=>`<span>${esc(I.kbd)} · ${esc(lname(kBase(kbLang)==='tr'?'tr':kBase(kbLang)))} <small style="opacity:.45">kb ${EKBV}${EKB.syrRow||EKB.gezRow?'':' · no-top'}</small></span><button type="button" class="lnk" data-kx="1">${esc(I.kbClose)}</button>`;
 function kbOpen(x){KT=x;const l=x.lang;if(kBase(kbLang)!==l){kbLang=l;gezBase=null}$('#kbp').hidden=false;$('#kbh').innerHTML=kbTop();renderKb();markKb();kbScroll()}
 function kbOff(){$('#kbp').hidden=true;markKb()}
