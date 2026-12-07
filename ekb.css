@@ -102,3 +102,8 @@ body.edmk .mkb{z-index:70}
 #kb img.vki,.mkb img.vki{display:block;margin:auto;width:auto;height:52px;max-width:96%;object-fit:contain;pointer-events:none}
 #kb .kbr:has(img.vki) button{height:60px}
 #kb .kbr .kk>button:has(img.vki){padding:0!important;display:flex;align-items:center;justify-content:center;min-height:60px}
+/* верхняя строка всегда одной высоты — и с пунктуацией, и с огласовками/порядками */
+#kb .ktop .kk button,#kb .ktop .kk button:has(img.vki),#kb .ktop button{height:48px!important;min-height:48px!important;max-height:48px!important}
+#kb[data-l=syr] .ktop .kk button,#kb[data-l=syr] .ktop button{height:60px!important;min-height:60px!important;max-height:60px!important}
+#kb[data-l=syr] .kbr:not(.ktop) button{height:60px}
+#kb .ktop img.vki{height:52px}
