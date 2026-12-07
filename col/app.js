@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.36';
+const VER='1.37';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -239,11 +239,11 @@ function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));
   if(MODE==='blk'){loadBlock();autosave();return}
   drawImg(!force);caretWord();autosave()}
 /* список (проверка словарей, @blk off): нумерация, счётчик «проверено N из M», фильтр непроверенных */
-const LIST=()=>(META.blk||'').toLowerCase()==='off',isDone=l=>l.st==='ok'||l.st==='q';let FILT=false;
+const LIST=()=>(META.blk||'').toLowerCase()==='off',isDone=l=>l.st==='ok'||l.st==='q'||l.t!==l.o;/* исправленная строка тоже проверена */let FILT=false;
 function nbr(i,d){i+=d;if(LIST()&&FILT)while(i>=0&&i<LN.length&&isDone(LN[i]))i+=d;return i}
 function step(d){const i=nbr(pos,d);if(i>=0&&i<LN.length)go(i);else if(LIST()&&FILT)setSave(_t('f_none'))}
 function cntUpd(){const c=$('#lcnt'),b=$('#bFilt'),on=LIST();if(!c)return;c.hidden=b.hidden=!on;if(!on)return;const n=LN.length,a=LN.filter(isDone).length;
-  c.textContent=_t('cnt',{a,n});b.textContent=FILT?_t('f_all'):_t('f_un');b.classList.toggle('on',FILT)}
+  const e=LN.filter(l=>l.t!==l.o).length;c.textContent=_t('cnt',{a,n})+(e?' · '+_t('cnt_e',{e}):'');b.textContent=FILT?_t('f_all'):_t('f_un');b.classList.toggle('on',FILT)}
 const whereH=l=>{if(LIST())return `<b>№ ${LN.indexOf(l)+1}</b> · `+esc(where(l)).replace(/, \d+$/,'').replace(/ (\S+)$/,'<br>$1');const w=esc(where(l));return /\) /.test(w)?w.replace(/\) /,')<br>'):/\), \d+$/.test(w)?w.replace(/\), (\d+)$/,')<br>$1'):w.replace(/, (\d+)$/,'<br>$1')};
 function rowHtml(el,l){if(!l){el.innerHTML='<span class="ln"></span><span class="tx"> </span>';el.onclick=null;return}
   el.innerHTML=`<span class="ln">${whereH(l)}</span><span class="tx" dir="${dirOf(l.t)}">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}${l.an?'⚓':''}</span>`;
@@ -515,7 +515,7 @@ function calDone(ok){if(ok&&CAL.pts.length===4){const q=qOrder(CAL.pts).map(([x,
   $('#cal').hidden=true;CAL=null;drawImg(false);$('#cur').focus()}
 
 /* ---------- сохранение ---------- */
-function touch(){dirty=true;setSave();autosave()}
+function touch(){dirty=true;setSave();autosave();if(typeof cntUpd==="function"&&LN.length)cntUpd()}
 let BASEH='';const hashS=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)+':'+x.length};
 const autosave=deb(()=>{if(!PID)return;ls.set('cl_pos_'+PID,pos);if(!dirty)return;ls.set(dkey(),{ts:Date.now(),base:BASEH,pos,ph:PH,full:LN.map(l=>({pg:l.pg,col:l.col,o:l.o,t:l.t,st:l.st,note:l.note,w:l.w,an:l.an||0})),lay:layDirty?layOwn():null})},700);
 function setSave(x){$('#saveSt').textContent=x||(dirty?_t('unsaved'):COLTS?_t('saved_at',{d:new Date(COLTS).toLocaleString(UIL)}):'')}
