@@ -158,6 +158,8 @@ function visStops(q){const v=q.__raw?q.__raw():q.value,n=v.length,cs=getComputed
   const t=document.createTextNode(v+'​');m.appendChild(t);document.body.appendChild(m);const R=document.createRange(),B=[],RT=[];
   const isR=c=>/[\p{Script=Syriac}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thaana}]/u.test(c),isM=c=>/\p{M}/u.test(c);
   for(let j=0;j<=n;j++){if(j<n&&/[\udc00-\udfff]/.test(v[j])&&j>0){B[j]=B[j-1];RT[j]=RT[j-1];continue}const e=j<n&&v.codePointAt(j)>0xffff?j+2:j+1;R.setStart(t,j);R.setEnd(t,Math.min(e,n+1));const rs=R.getClientRects();B[j]=rs[0]||R.getBoundingClientRect();const c=j<n?v[j]:'';RT[j]=c&&isM(c)&&j>0?RT[j-1]:isR(c)}
+  {/* нейтральные знаки (пробел, запятая, скобки): направление по соседним сильным буквам, иначе — направление абзаца */const isL=c=>/[\p{L}\p{N}]/u.test(c)&&!isR(c),pr=cs.direction==='rtl',sd=k=>{const c=v[k];return isR(c)?1:isL(c)?-1:0};
+   for(let j=0;j<n;j++){if(isM(v[j])||sd(j))continue;let a=0,b=0;for(let k=j-1;k>=0&&v[k]!=='\n';k--){a=sd(k);if(a)break}for(let k=j+1;k<n&&v[k]!=='\n';k++){b=sd(k);if(b)break}RT[j]=a&&a===b?a>0:pr}}
   m.remove();const S=[];
   for(let i=0;i<=n;i++){const a=(i>0&&v[i-1]!=='\n')?i-1:i,b=B[a];if(!b)continue;const r=RT[a];const x=a===i-1?(r?b.left:b.right):(r?b.right:b.left);S.push({i,x,y:Math.round(b.top+b.height/2),t:r?-i:i})}
   if(q.__raw){/* скрытые метки направления (LRM) — не остановки; индексы — в чистом тексте */const ci=k=>k-(v.slice(0,k).match(/\u200E/g)||[]).length;return S.filter(s=>v[s.i-1]!=='\u200E').map(s=>({...s,i:ci(s.i),t:s.t<0?-ci(s.i):ci(s.i)}))}
