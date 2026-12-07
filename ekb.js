@@ -14,7 +14,7 @@ const KBL={
  tr:['Translit',['q w e r t y u i o p','a s d f g h j k l ł','z x c v b n m ʒ ə'],'ʾ ʿ',0,'tr2','š̱'],
  tr2:['Translit',['̄ ̈ ̌ ̇ ̣ ̱ ́ ̀ ̂ ̆','̃ ̊ ̧ ̨ ̋ ̑ ̥ ̮ ̰ ̤ ̭ ̦','ʰ ʷ ð þ ŋ ɣ χ ħ ʃ ɛ ɔ θ'],'',0,'tr','ab'],
  syr:['ܣܘܪܝܝܐ',['ܐ ܒ ܓ ܕ ܗ ܘ ܙ ܚ','ܛ ܝ ܟ ܠ ܡ ܢ ܣ','ܥ ܦ ܨ ܩ ܪ ܫ ܬ'],'\u0730 \u0733 \u0736 \u073A \u073D',1,'syr2','ܐܳ'],
- syr2:['ܣܘܪܝܝܐ',['\u0730 \u0731 \u0732 \u0733 \u0734 \u0735 \u0736 \u0737 \u0738 \u0739','\u073A \u073B \u073C \u073D \u073E \u073F \u0740 \u0741 \u0742 \u0308 \u0748','܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉ \u0304'],'',1,'syr','ܐ'],
+ syr2:['ܣܘܪܝܝܐ',['\u0730 \u0731 \u0732 \u0733 \u0734 \u0735 \u0736 \u0737 \u0738 \u0739','\u073A \u073B \u073C \u073D \u073E \u073F \u0740 \u0741 \u0742 \u0308 \u0331','܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉ \u0304'],'',1,'syr','ܐ'],
  gez:['ግዕዝ',['ሀ ለ ሐ መ ሠ ረ ሰ ቀ ቈ በ','ተ ኀ ኈ ነ አ ከ ኰ ወ ዐ ዘ የ','ደ ገ ጐ ጠ ጰ ጸ ፀ ፈ ፐ'],'',0,'gez2','ቡ'],
  gez2:['ግዕዝ',['@forms','፡ ። ፣ ፤ ፥ ፦ ፧ ፨','፩ ፪ ፫ ፬ ፭ ፮ ፯ ፰ ፱ ፲'],'',0,'gez','ሀለ'],
  ka:['ქართული',['ა ბ გ დ ე ვ ზ თ ი კ ლ','მ ნ ო პ ჟ რ ს ტ უ ფ ქ','ღ ყ შ ჩ ც ძ წ ჭ ხ ჯ ჰ'],'',0,'ka2','Ⴀ'],
@@ -44,7 +44,17 @@ const KBO=['tr','syr','gez','ka','grc','hy','ar','he','cop','cu'];
 const KDIA={'᾿':'\u0313','῾':'\u0314','´':'\u0301','`':'\u0300','῀':'\u0342','ͺ':'\u0345','¨':'\u0308'};
 const kMark=c=>!!KDIA[c]||/^\p{M}$/u.test(c);
 /* огласовка на клавише — крупно, на линии (татвиль) почти во всю ширину клавиши, без согласной */
-const vkey=c=>`<span class="vk">\u00A0${c}</span>`;
+/* знак рисуется на холсте: линия во всю ширину, знак крупно над ней (надстрочный) или под ней (подстрочный); размер — от шрифта Noto Sans Syriac */
+const VKC={};let VKF=0;
+function vkImg(c){if(VKC[c])return VKC[c];const W=180,H=110,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),fam="'Noto Sans Syriac','Noto Sans',serif";
+  if(!VKF){g.font='100px '+fam;const m=g.measureText(' ܳ'),h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;if(!(h>2))return null;VKF=Math.min(500,100*48/h)}
+  g.font=VKF+'px '+fam;const m=g.measureText(' '+c),A=m.actualBoundingBoxAscent,D=m.actualBoundingBoxDescent,L=m.actualBoundingBoxLeft,R=m.actualBoundingBoxRight;if(!(A+D>0.5))return null;
+  /* композиция (знак + зазор + линия) по центру клавиши по вертикали — не прилипает к краю */
+  const above=(D-A)/2<0,ih=A+D,gap=10,tot=ih+gap,top0=(H-tot)/2,ly=above?top0+tot:top0;g.strokeStyle='#666';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(10,ly);g.lineTo(W-10,ly);g.stroke();
+  let x=W/2-(R-L)/2,y=above?ly-gap-D:ly+gap+A;g.fillStyle='#111';g.fillText(' '+c,x+L-L,y);
+  return VKC[c]=cv.toDataURL()}
+const vkey=c=>{const u=vkImg(c);return u?`<img class="vki" src="${u}" alt="${c}">`:`<span class="vk"> ${c}</span>`};
+if(document.fonts&&document.fonts.load)document.fonts.load("40px 'Noto Sans Syriac'",'ܐܰ').then(()=>{for(const k in VKC)delete VKC[k];VKF=0;if(typeof renderKb==='function'&&$('#kbp')&&!$('#kbp').hidden)renderKb()}).catch(()=>{});
 const kLab=(c,l)=>KDIA[c]?c:/^\p{M}$/u.test(c)?(/[\u0600-\u074F]/.test(c)||kBase(l)==='syr'?vkey(c):'\u25CC'+c):c;
 function kbKeys(str,gez,l){return str?str.split(' ').map(c=>`<button type="button" class="${kMark(c)?'dm':''}${/^[ʾʿʔʕ]$/.test(c)?' ap':''}" ${gez?'data-g':'data-c'}="${c}">${kGl(c)||kLab(c,l)}</button>`).join(''):''}
 function kbType(c){const q=KQ();c=KDIA[c]||c;if(kMark(c)){const a=q.selectionStart??q.value.length;if(!a)return;q.value=q.value.slice(0,a)+c+q.value.slice(a);const pre=q.value.slice(0,a+c.length).normalize('NFC');q.value=pre+q.value.slice(a+c.length);q.setSelectionRange(pre.length,pre.length);kDeb()}else insert(c)}
@@ -103,13 +113,13 @@ function gezTop(){const q=KQ();let ks;
   return `<div class="kbr ktop"><div class="kin">${ks.join('')}</div></div>`}
 /* EKB_CFG.syrRow: верхняя строка сирийской клавиатуры — после буквы огласовки, иначе пунктуация.
    Западная система: 1–5 надстрочные, Shift+1–5 подстрочные; восточная: 1–6 точечные огласовки; 6–9 (зап.) / 7–0 (вост.) — quššāyā, rukkākhā, seyāmē, linea occultans (подстрочная) */
-const SYRW=['ܰ','ܳ','ܶ','ܺ','ܽ'],SYRWB=['ܱ','ܴ','ܷ','ܻ','ܾ'],SYRE=['ܲ','ܵ','ܸ','ܹ','ܼ','ܿ'],SYRX=['݁','݂','̈','݈'],SYRPN='܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉';
+const SYRW=['ܰ','ܳ','ܶ','ܺ','ܽ'],SYRWB=['ܱ','ܴ','ܷ','ܻ','ܾ'],SYRE=['ܲ','ܵ','ܸ','ܹ','ܼ','ܿ'],SYRX=['݁','݂','̈','̱'],SYRPN='܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉';
 let syrSel=false,syrEast=!!ls.get('lexkb_syrEast',false);
 const syrLast=()=>{const q=KQ();if(!q)return '';const a=q.selectionStart??q.value.length;return q.value.slice(0,a).replace(/[\u0730-\u074A\u0308\u0304\u0307\u0323]+$/,'').slice(-1)};
 const SYRLET=/[ܐ-ܯݍ-ݏ]/;
 function syrKeys(){/* [метка клавиши, знак]: точка над буквой U+0307 (о над вавом, ж.р. над хе) и под буквой U+0323 — на своих цифрах */const K=[],DA='̇',DB='̣';
-  if(syrEast){SYRE.forEach((v,i)=>K.push([String(i+1),v]));K.push(['7',DA],['8',DB],['9','݁'],['0','݂'],['⇧9','̈'],['⇧0','݈'])}
-  else{SYRW.forEach((v,i)=>K.push([String(i+1),v]));SYRWB.forEach((v,i)=>K.push(['⇧'+(i+1),v]));K.push(['6',DA],['7',DB],['8','݁'],['9','݂'],['0','̈'],['⇧6','݈'])}return K}
+  if(syrEast){SYRE.forEach((v,i)=>K.push([String(i+1),v]));K.push(['7',DA],['8',DB],['9','݁'],['0','݂'],['⇧9','̈'],['⇧0','̱'])}
+  else{SYRW.forEach((v,i)=>K.push([String(i+1),v]));SYRWB.forEach((v,i)=>K.push(['⇧'+(i+1),v]));K.push(['6',DA],['7',DB],['8','݁'],['9','݂'],['0','̈'],['⇧6','̱'])}return K}
 function syrTop(){let ks;const L=syrLast();
   const sw=`<span class="kk kp"><button type="button" data-syrsys="1" title="West / East">${syrEast?'ܡܕܢܚܝܐ':'ܡܥܪܒܝܐ'}</button></span>`;
   if(syrSel&&SYRLET.test(L))ks=syrKeys().map(([k,v])=>`<span class="kk kf"><button type="button" data-c="${v}" title="${L}${v}"><span class="pk">${k}</span>${vkey(v)}</button></span>`);
@@ -152,39 +162,55 @@ function renderKb(){
 
 function insert(c){const q=KQ();if(!q)return;const a=q.selectionStart??q.value.length,b=q.selectionEnd??a;q.value=q.value.slice(0,a)+c+q.value.slice(b);q.setSelectionRange(a+c.length,a+c.length);kDeb()}
 function backspace(){const q=KQ();if(!q)return;const a=q.selectionStart??q.value.length,b=q.selectionEnd??a;if(a!==b){q.value=q.value.slice(0,a)+q.value.slice(b);q.setSelectionRange(a,a)}else if(a>0){const s=[...q.value.slice(0,a)];s.pop();const p=s.join('');q.value=p+q.value.slice(a);q.setSelectionRange(p.length,p.length)}kDeb()}
-/* caret by one character, vowel signs included (so a single vowel sign can be replaced); ◀ ▶ follow the screen, also in RTL */
-/* visual caret: ◀ ▶ move the caret one position left/right on screen, also inside RTL words in LTR text; vowel signs are separate stops */
-function visStops(q){const v=q.__raw?q.__raw():q.value,n=v.length,cs=getComputedStyle(q),m=document.createElement('div');
+/* ===== визуальный курсор: ← и → всегда ведут влево и вправо по экрану, буква за буквой (буква вместе со своими огласовками),
+   в сирийском, иврите, арабском и в смешанной строке; Shift — выделение так же. Курсор не прыгает: позиция на экране запоминается. ===== */
+const VC_R=/[\p{Script=Syriac}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thaana}]/u,VC_M=/[\p{M}‍]/u,VC_L=/[\p{L}\p{N}]/u;
+function visGeo(q){const v=q.__raw?q.__raw():q.value,n=v.length,cs=getComputedStyle(q),m=document.createElement('div');
   for(const p of ['fontFamily','fontSize','fontWeight','fontStyle','fontVariant','fontFeatureSettings','letterSpacing','wordSpacing','lineHeight','textTransform','textIndent','tabSize','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','boxSizing','direction','textAlign','unicodeBidi'])m.style[p]=cs[p];
-  Object.assign(m.style,{position:'fixed',left:'0',top:'0',visibility:'hidden',borderStyle:'solid',width:q.getBoundingClientRect().width+'px',whiteSpace:q.tagName==='TEXTAREA'?'pre-wrap':'pre',overflowWrap:'break-word',wordBreak:cs.wordBreak});
-  const t=document.createTextNode(v+'​');m.appendChild(t);document.body.appendChild(m);const R=document.createRange(),B=[],RT=[];
-  const isR=c=>/[\p{Script=Syriac}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thaana}]/u.test(c),isM=c=>/\p{M}/u.test(c);
-  for(let j=0;j<=n;j++){if(j<n&&/[\udc00-\udfff]/.test(v[j])&&j>0){B[j]=B[j-1];RT[j]=RT[j-1];continue}const e=j<n&&v.codePointAt(j)>0xffff?j+2:j+1;R.setStart(t,j);R.setEnd(t,Math.min(e,n+1));const rs=R.getClientRects();B[j]=rs[0]||R.getBoundingClientRect();const c=j<n?v[j]:'';RT[j]=c&&isM(c)&&j>0?RT[j-1]:isR(c)}
-  {/* нейтральные знаки (пробел, запятая, скобки): направление по соседним сильным буквам, иначе — направление абзаца */const isL=c=>/[\p{L}\p{N}]/u.test(c)&&!isR(c),pr=cs.direction==='rtl',sd=k=>{const c=v[k];return isR(c)?1:isL(c)?-1:0};
-   for(let j=0;j<n;j++){if(isM(v[j])||sd(j))continue;let a=0,b=0;for(let k=j-1;k>=0&&v[k]!=='\n';k--){a=sd(k);if(a)break}for(let k=j+1;k<n&&v[k]!=='\n';k++){b=sd(k);if(b)break}RT[j]=a&&a===b?a>0:pr}}
-  m.remove();const S=[];
-  for(let i=0;i<=n;i++){const a=(i>0&&v[i-1]!=='\n')?i-1:i,b=B[a];if(!b)continue;const r=RT[a];const x=a===i-1?(r?b.left:b.right):(r?b.right:b.left);S.push({i,x,y:Math.round(b.top+b.height/2),t:r?-i:i})}
-  if(q.__raw){/* скрытые метки направления (LRM) — не остановки; индексы — в чистом тексте */const ci=k=>k-(v.slice(0,k).match(/\u200E/g)||[]).length;return S.filter(s=>v[s.i-1]!=='\u200E').map(s=>({...s,i:ci(s.i),t:s.t<0?-ci(s.i):ci(s.i)}))}
-  return S}
-function visCaret(q,d){if(!q)return;const S=visStops(q);if(!S.length)return;
-  if(q.selectionStart!==q.selectionEnd){/* выделение — свернуть к его видимому левому/правому краю */const A=S.find(s=>s.i===q.selectionStart),Z=S.find(s=>s.i===q.selectionEnd);let c=d==='R'?q.selectionEnd:q.selectionStart;
-    if(A&&Z&&Math.abs(A.y-Z.y)<4)c=(d==='R')===(A.x>Z.x)?q.selectionStart:q.selectionEnd;q.focus({preventScroll:true});q.setSelectionRange(c,c);return}
-  const to=visTo(q,q.selectionStart,d,S);if(document.activeElement!==q)q.focus({preventScroll:true});if(to!=null)q.setSelectionRange(to,to)}
-/* куда ведёт стрелка ← / → от позиции cur — по экрану, а не по логическому порядку (сирийский, иврит, смешанный текст) */
-function visTo(q,cur,d,S){S=S||visStops(q);const me=S.find(s=>s.i===cur);if(!me)return null;
-  const lines=[...new Set(S.map(s=>s.y))].sort((a,b)=>a-b),ln=y=>S.filter(s=>Math.abs(s.y-y)<4).sort((a,b)=>Math.abs(a.x-b.x)>0.5?a.x-b.x:a.t-b.t);
-  const L=ln(me.y),k=L.findIndex(s=>s.i===cur);let to=null;
-  if(d==='R'){if(k<L.length-1)to=L[k+1];else{const nx=lines.find(y=>y>me.y+3);if(nx!=null)to=ln(nx)[0]}}
-  else{if(k>0)to=L[k-1];else{const pv=[...lines].reverse().find(y=>y<me.y-3);if(pv!=null){const P=ln(pv);to=P[P.length-1]}}}
-  return to?to.i:null}
+  const qr=q.getBoundingClientRect();Object.assign(m.style,{position:'fixed',left:'0',top:'0',visibility:'hidden',borderStyle:'solid',width:qr.width+'px',whiteSpace:q.tagName==='TEXTAREA'?'pre-wrap':'pre',overflowWrap:'break-word',wordBreak:cs.wordBreak});
+  const t=document.createTextNode(v+'​');m.appendChild(t);document.body.appendChild(m);const R=document.createRange(),pr=cs.direction==='rtl';
+  const sd=k=>{const c=v[k];return VC_R.test(c)?1:VC_L.test(c)?-1:0},dirAt=j=>{const s=sd(j);if(s)return s>0;let a=0,b=0;for(let k=j-1;k>=0&&v[k]!=='\n';k--){a=sd(k);if(a)break}for(let k=j+1;k<n&&v[k]!=='\n';k++){b=sd(k);if(b)break}return a&&a===b?a>0:pr};
+  const mr=m.getBoundingClientRect(),x0=pr?mr.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth):mr.left+parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth);
+  const rectOf=(a,b)=>{R.setStart(t,a);R.setEnd(t,b);const rs=[...R.getClientRects()].filter(r=>r.height>0);return rs[0]||null},C=[];
+  const empty=j=>{const r=rectOf(j,j+1);if(r)C.push({k0:j,k1:j,xL:x0,xR:x0,y:Math.round(r.top+r.height/2),e:1})};
+  let j=0;while(j<n){const ch=v[j];if(ch==='\n'){if(j===0||v[j-1]==='\n')empty(j);j++;continue}
+    let k=j+1;if(/[\ud800-\udbff]/.test(ch))k++;while(k<n&&VC_M.test(v[k]))k++;
+    if(ch!=='‎'&&ch!=='‏'){const r=rectOf(j,k);if(r&&r.width>=0.5)C.push({k0:j,k1:k,xL:r.left,xR:r.right,y:Math.round(r.top+r.height/2),rtl:dirAt(j)})}j=k}
+  if(n===0||v[n-1]==='\n')empty(n);
+  m.remove();return {C,v,pr}}
+const vcL=c=>c.e?c.k0:c.rtl?c.k1:c.k0,vcR=c=>c.e?c.k0:c.rtl?c.k0:c.k1;
+const vcRaw=(q,k)=>{if(!q.__raw)return k;const r=q.__raw();let i=0,c=0;while(i<r.length&&(c<k||r[i]==='‎')){if(r[i]!=='‎')c++;i++}return i};
+const vcCln=(q,G,k)=>q.__raw?k-(G.v.slice(0,k).match(/‎/g)||[]).length:k;
+/* где на экране стоит курсор в позиции p (сырой индекс): сначала запомненное место, потом — край предыдущей буквы */
+function vcPos(q,G,p,cl){if(q.__vp===cl&&q.__vv===G.v&&q.__vx!=null)return {x:q.__vx,y:q.__vy};
+  /* начало и конец строки — у её края на экране (как после Home / End) */
+  {const st=p===0||G.v[p-1]==='\n',en=p===G.v.length||G.v[p]==='\n';if(st!==en){const L=G.C.filter(c=>!c.e&&(st?c.k0>=p:c.k1<=p)&&!G.v.slice(Math.min(p,c.k0),Math.max(p,c.k1)).includes('\n'));
+    if(L.length){const y=st?L.reduce((a,c)=>c.k0<a.k0?c:a).y:L.reduce((a,c)=>c.k1>a.k1?c:a).y,M=L.filter(c=>Math.abs(c.y-y)<4),left=(st&&!G.pr)||(en&&G.pr);
+      return {x:left?Math.min(...M.map(c=>c.xL)):Math.max(...M.map(c=>c.xR)),y}}}}
+  let c=G.C.find(c=>!c.e&&c.k1===p);if(c)return {x:c.rtl?c.xL:c.xR,y:c.y};c=G.C.find(c=>c.k0===p);if(c)return {x:c.e?c.xL:c.rtl?c.xR:c.xL,y:c.y};
+  c=G.C.find(c=>c.k0<p&&c.k1>p);return c?{x:(c.xL+c.xR)/2,y:c.y}:null}
+function visTo(q,cl,d,G){G=G||visGeo(q);if(!G.C.length)return null;const p=vcRaw(q,cl),cur=vcPos(q,G,p,cl);if(!cur)return null;
+  const same=c=>Math.abs(c.y-cur.y)<4,line=G.C.filter(same),ys=[...new Set(G.C.map(c=>c.y))].sort((a,b)=>a-b);let r=null;
+  const mid=c=>(c.xL+c.xR)/2;
+  if(d==='L'){let b=null;for(const c of line){if(c.e)continue;if(mid(c)<cur.x-0.5&&(!b||mid(c)>mid(b)))b=c}
+    if(b)r={i:vcL(b),x:b.xL,y:b.y};else{const ny=G.pr?ys.find(y=>y>cur.y+3):[...ys].reverse().find(y=>y<cur.y-3);if(ny!=null){const L=G.C.filter(c=>Math.abs(c.y-ny)<4);const m=L.reduce((a,c)=>!a||c.xR>a.xR?c:a,null);r={i:vcR(m),x:m.xR,y:m.y}}}}
+  else{let b=null;for(const c of line){if(c.e)continue;if(mid(c)>cur.x+0.5&&(!b||mid(c)<mid(b)))b=c}
+    if(b)r={i:vcR(b),x:b.xR,y:b.y};else{const ny=G.pr?[...ys].reverse().find(y=>y<cur.y-3):ys.find(y=>y>cur.y+3);if(ny!=null){const L=G.C.filter(c=>Math.abs(c.y-ny)<4);const m=L.reduce((a,c)=>!a||c.xL<a.xL?c:a,null);r={i:vcL(m),x:m.xL,y:m.y}}}}
+  if(r)r.i=vcCln(q,G,r.i);return r}
+function vcSet(q,a,b,dir,to){if(document.activeElement!==q)q.focus({preventScroll:true});q.setSelectionRange(a,b,dir);if(to){q.__vp=to.i;q.__vx=to.x;q.__vy=to.y;q.__vv=q.__raw?q.__raw():q.value}}
+function visCaret(q,d){if(!q)return;const G=visGeo(q);
+  if(q.selectionStart!==q.selectionEnd){/* выделение — свернуть к его левому или правому краю на экране */const s=q.selectionStart,e=q.selectionEnd,A=vcPos(q,G,vcRaw(q,s),-1),Z=vcPos(q,G,vcRaw(q,e),-1);
+    let c=d==='R'?e:s;if(A&&Z&&Math.abs(A.y-Z.y)<4)c=(d==='R')===(A.x>Z.x)?s:e;const P=c===s?A:Z;vcSet(q,c,c,'none',P?{i:c,x:P.x,y:P.y}:null);return}
+  const to=visTo(q,q.selectionStart,d,G);if(to)vcSet(q,to.i,to.i,'none',to)}
 function caret(d){visCaret(KQ(),d)}
-/* физические стрелки ← → в полях с письмом справа налево: всегда в ту сторону, куда нарисована стрелка (Shift — выделение) */
-const RTLCH=/[\p{Script=Syriac}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thaana}]/u;
+/* физические стрелки ← → (и Shift — выделение) в полях с письмом справа налево */
 document.addEventListener('keydown',e=>{if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const q=e.target;
-  if(!q||!(q.tagName==='TEXTAREA'||(q.tagName==='INPUT'&&/^(text|search|)$/i.test(q.getAttribute('type')||''))))return;if(!RTLCH.test(q.value))return;
-  e.preventDefault();const d=e.key==='ArrowRight'?'R':'L';if(!e.shiftKey){visCaret(q,d);return}
-  const back=q.selectionDirection==='backward',anc=back?q.selectionEnd:q.selectionStart,foc=back?q.selectionStart:q.selectionEnd,to=visTo(q,foc,d);if(to==null)return;
-  if(to<anc)q.setSelectionRange(to,anc,'backward');else q.setSelectionRange(anc,to,'forward')},true);
+  if(!q||!(q.tagName==='TEXTAREA'||(q.tagName==='INPUT'&&/^(text|search|)$/i.test(q.getAttribute('type')||''))))return;if(!VC_R.test(q.value))return;
+  e.preventDefault();e.stopImmediatePropagation();const d=e.key==='ArrowRight'?'R':'L';if(!e.shiftKey){visCaret(q,d);return}
+  const back=q.selectionDirection==='backward',anc=back?q.selectionEnd:q.selectionStart,foc=back?q.selectionStart:q.selectionEnd,to=visTo(q,foc,d);if(!to)return;
+  const sv=[q.__vp,q.__vx,q.__vy];if(to.i<anc)vcSet(q,to.i,anc,'backward',to);else vcSet(q,anc,to.i,'forward',to)},true);
+/* щелчок мышью или правка текста — забыть запомненное место курсора */
+for(const ev of ['mousedown','input'])document.addEventListener(ev,e=>{const q=e.target;if(q&&'__vp' in q)q.__vp=null},true);
 $('#kb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k){kbLang=b.dataset.k;gezBase=null;renderKb();return}
@@ -244,7 +270,7 @@ $('#mkb').addEventListener('click',e=>{if(Date.now()-mkbT<800)return;mkbAct(e.ta
 const ARW=d=>`<button type="button" class="mvb" data-a="mv" data-d="${d}" aria-label="${d==='L'?'←':'→'}">${d==='L'?'◀':'▶'}</button>`;
 function mkbTop(){return `<div class="mtop"><button type="button" class="mvb ue" data-a="undo" aria-label="↶"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="mvb ue brt${mkbBr?' on':''}" data-a="brt" aria-label="{ }">{ }</button><span class="sep"></span><span class="mvs">${ARW('L')}${ARW('R')}</span><span class="sep"></span><button type="button" class="mvb ue" data-a="enter" aria-label="↵"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 5v7a3 3 0 0 1-3 3H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m9 11-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lnk" data-a="hide">${esc(I.kbClose)}</button></div>`}
 const kbFld=x=>!!(x&&x.matches&&x.matches(EKB.sel)&&KBL[x.lang]);
-const EKBV='1.28';
+const EKBV='1.29';
 const kbTop=()=>`<span>${esc(I.kbd)} · ${esc(lname(kBase(kbLang)==='tr'?'tr':kBase(kbLang)))} <small style="opacity:.45">kb ${EKBV}${EKB.syrRow||EKB.gezRow?'':' · no-top'}</small></span><button type="button" class="lnk" data-kx="1">${esc(I.kbClose)}</button>`;
 function kbOpen(x){KT=x;const l=x.lang;if(kBase(kbLang)!==l){kbLang=l;gezBase=null}$('#kbp').hidden=false;$('#kbh').innerHTML=kbTop();renderKb();markKb();kbScroll()}
 function kbOff(){$('#kbp').hidden=true;markKb()}

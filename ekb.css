@@ -99,3 +99,6 @@ body.edmk .mkb{z-index:70}
 #kb .kbr .kk>button:has(.vk){padding:0!important;display:flex;align-items:center;justify-content:center}
 #kb .vk{margin-top:-6px}
 #kb .kbr:not(.ktop) .vk{margin-top:12px}
+#kb img.vki,.mkb img.vki{display:block;margin:auto;width:auto;height:52px;max-width:96%;object-fit:contain;pointer-events:none}
+#kb .kbr:has(img.vki) button{height:60px}
+#kb .kbr .kk>button:has(img.vki){padding:0!important;display:flex;align-items:center;justify-content:center;min-height:60px}
