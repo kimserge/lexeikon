@@ -146,6 +146,21 @@ function getLay(l){const a=LAY[lk(l)];if(a&&a.top!=null&&a.bot!=null&&a.ys&&a.ys
 function exportText(){const o=[];if(META.title)o.push('@title '+META.title);o.push('@lang '+lang);let pg=null,col=null;
   for(const l of LN){if(l.pg!==pg){o.push('','@page '+l.pg);if(FOL[l.pg])o.push('@folio '+FOL[l.pg]);pg=l.pg;col=''}if(l.col!==col){o.push('@col '+l.col);col=l.col}o.push(l.t)}return o.join('\n')+'\n'}
 const where=l=>FOL[l.pg]?FOL[l.pg]+(l.col?' '+l.col:'')+', '+(l.j+1):(pgs(l)[0]||'').replace(/^.*\//,'').replace(/\.[a-z0-9]+$/i,'').replace(/=.*$/,'')+(l.col?' '+l.col:'')+', '+(l.j+1);
+/* перелистывание: по страницам (листам) и переход к листу по новой или старой фолиации */
+function pageStarts(){const r=[];let p=null;LN.forEach((l,i)=>{if(l.pg!==p){r.push(i);p=l.pg}});return r}
+function goPage(d){const S=pageStarts();let k=0;for(let i=0;i<S.length;i++)if(S[i]<=pos)k=i;
+  const t=d<0&&pos>S[k]?k:k+d;go(S[Math.max(0,Math.min(S.length-1,t))],true);$('#cur').focus()}
+function goFolio(q){q=String(q||'').trim().toLowerCase().replace(/\s+/g,' ');if(!q)return;const S=pageStarts();
+  const old=/^ag\b/.test(q),m=q.replace(/^ag\s*(i{1,3}|iv)?\s*,?\s*/,'').match(/^(\d+)\s*([rv]?)/);
+  let hit=-1;
+  if(m){const n=+m[1],sd=m[2];for(const i of S){const f=(FOL[LN[i].pg]||'').toLowerCase();
+      const mm=old?f.match(/ag\s*[iv]+,\s*(\d+)([rv]?)/):f.match(/^(\d+)([rv]?)/);
+      const ph=old?null:(LN[i].pg.match(/A-(\d{3})(r|v)?/i)||[]);
+      const N=mm?+mm[1]:(ph[1]?+ph[1]:NaN),SD=mm?mm[2]:(ph[2]||'');
+      if(N===n&&(!sd||!SD||SD===sd)){hit=i;break}}}
+  if(hit<0)for(const i of S)if(((FOL[LN[i].pg]||'')+' '+LN[i].pg).toLowerCase().includes(q)){hit=i;break}
+  if(hit<0){$('#goF').classList.add('bad');setTimeout(()=>$('#goF').classList.remove('bad'),900);return}
+  go(hit,true);$('#goF').value='';$('#cur').focus()}
 
 /* ---------- открыть проект ---------- */
 async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id}/`;SRC.base=B;
@@ -337,17 +352,17 @@ async function save(){if(!LN.length)return;const b=$('#bSave');b.disabled=true;s
 
 /* ---------- события ---------- */
 function bind(){
-  $('#lgGo').onclick=login;$('#rgGo').onclick=register;$('#lgForgot').onclick=()=>{$('#fgNick').value=$('#lgNick').value;tab('for')};$('#fgGo').onclick=forgot;$('#npGo').onclick=newPass;$('#npPass').onkeydown=e=>{if(e.key==='Enter')newPass()};$('#rqGo').onclick=requestAccess;$('#rgNote').onkeydown=e=>{if(e.key==='Enter')register()};$('#lgPass').onkeydown=e=>{if(e.key==='Enter')login()};
+  $('#lgGo').onclick=login;$('#goF').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();goFolio(e.target.value)}};$('#rgGo').onclick=register;$('#lgForgot').onclick=()=>{$('#fgNick').value=$('#lgNick').value;tab('for')};$('#fgGo').onclick=forgot;$('#npGo').onclick=newPass;$('#npPass').onkeydown=e=>{if(e.key==='Enter')newPass()};$('#rqGo').onclick=requestAccess;$('#rgNote').onkeydown=e=>{if(e.key==='Enter')register()};$('#lgPass').onkeydown=e=>{if(e.key==='Enter')login()};
   $('#lgLocal').onclick=()=>$('#lgDir').click();
   $('#lgDir').onchange=e=>{const F=[...e.target.files];if(!F.length)return;SRC=localSource(F);SRC.user='local';
     const T=Object.keys(SRC.M).filter(p=>/(^|\/)text\.txt$/.test(p)&&!/^results\//.test(p));
     if(!T.length){alert('В папке нет text.txt');return}
     const pick=T.length===1?T[0]:prompt('Какой проект открыть?\n'+T.join('\n'),T[0]);if(!pick)return;
     const base=pick.replace(/text\.txt$/,''),id=(base.match(/projects\/([^/]+)\/$/)||[])[1]||(F[0].webkitRelativePath||'').split('/')[0]||'local';openProject(id,base)};
-  document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-adm],[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-zm],[data-sg],[data-cd]');if(!t)return;const d=t.dataset;
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-adm],[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-zm],[data-sg],[data-cd],[data-pg]');if(!t)return;const d=t.dataset;
     if(d.tab){tab(d.tab);return}if(d.adm){admAct(d.adm,d.n);return}
     if(d.act==='logout')logout();else if(d.act==='projects'){if(dirty&&!confirm('Есть несохранённые изменения (они останутся в браузере). Выйти к списку проектов?'))return;SRC.kind==='gh'?projects():location.reload()}
-    else if(d.p)openProject(d.p);else if(d.nav)go(pos+ +d.nav);else if(d.st!=null&&t.closest('.lctl')){setSt(d.st);$('#cur').focus()}
+    else if(d.pg)goPage(+d.pg);else if(d.p)openProject(d.p);else if(d.nav)go(pos+ +d.nav);else if(d.st!=null&&t.closest('.lctl')){setSt(d.st);$('#cur').focus()}
     else if(d.ly)shiftLine(+d.ly);else if(d.zm){zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
     else if(d.sg){const a=$('#ana');a.value=(a.value?a.value+'; ':'')+d.sg;a.dispatchEvent(new Event('input'))}
     else if(d.cd){rootLock=true;$('#root').value=d.cd;document.querySelectorAll('#cands button').forEach(b=>b.classList.toggle('on',b===t));showDict(d.cd)}});
@@ -366,7 +381,7 @@ function bind(){
     else if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();shiftLine(e.key==='ArrowUp'?-1:1)}
     else if(!e.ctrlKey&&!e.metaKey&&e.key==='ArrowDown'){e.preventDefault();go(pos+1)}
     else if(!e.ctrlKey&&!e.metaKey&&e.key==='ArrowUp'){e.preventDefault();go(pos-1)}
-    else if(e.key==='PageDown'){e.preventDefault();go(pos+10)}else if(e.key==='PageUp'){e.preventDefault();go(pos-10)}});
+    else if(e.key==='PageDown'){e.preventDefault();goPage(1)}else if(e.key==='PageUp'){e.preventDefault();goPage(-1)}});
   $('#note').addEventListener('input',e=>{LN[pos].note=e.target.value;touch()});
   $('#ana').addEventListener('input',e=>{const l=LN[pos],w=curWord;if(!w)return;l.w=l.w||{};const v=e.target.value.trim();if(v)l.w[w]=e.target.value;else delete l.w[w];touch()});
   $('#root').addEventListener('input',deb(e=>{rootLock=true;document.querySelectorAll('#cands button').forEach(b=>b.classList.toggle('on',b.dataset.cd===kn($('#root').value)));showDict($('#root').value)},350));

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
 <link rel="stylesheet" href="../ekb.css">
-<link rel="stylesheet" href="app.css?v=1.5">
+<link rel="stylesheet" href="app.css?v=1.6">
 </head>
 <body>
 
@@ -89,6 +89,10 @@
           <span class="sep"></span>
           <button data-zm="-1" title="Уменьшить">−</button>
           <button data-zm="1" title="Увеличить">+</button>
+          <span class="sep"></span>
+          <button data-pg="-1" title="Предыдущий лист / страница (PageUp)">◀ стр.</button>
+          <input id="goF" size="9" placeholder="58r · AG 68" title="Перейти к странице: новая фолиация (58r) или старая (AG 68v); Enter" spellcheck="false">
+          <button data-pg="1" title="Следующая страница (PageDown)">стр. ▶</button>
           <span id="pgLbl" class="mut"></span>
         </div>
       </div>
@@ -155,7 +159,7 @@
 </div>
 
 <script>window.EKB_CFG={sel:'#cur,#ana,#note,#root',fields:'#cur',scroller:null,kbb:false};</script>
-<script src="app.js?v=1.5"></script>
+<script src="app.js?v=1.6"></script>
 <script src="../ekb.js"></script>
 <script>appStart()</script>
 </body>
