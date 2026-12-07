@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.44';
+const VER='1.45';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -370,9 +370,13 @@ function pageBox(l,I0){const P=ph(l),A=AUTO[P];let x0=Infinity,x1=-Infinity,y0=I
   for(const [k,v] of Object.entries(LAY))if(k.startsWith(P+'|')&&v&&!v.auto&&v.ys&&v.ys.length){const h=lhOf(v);x0=Math.min(x0,v.x0);x1=Math.max(x1,v.x1);y0=Math.min(y0,v.ys[0]-h);y1=Math.max(y1,v.ys[v.ys.length-1]+h)}
   return isFinite(x0)?[x0,y0,x1,y1]:[0,0,I0.width,I0.height]}
 /* окно фото фиксированного размера: ширина окна × постоянная высота (3 строки) или ×0.62 экрана (вся страница) */
-const boxH=()=>{const L=$('#lscroll'),av=L?L.clientHeight-(MODE==='blk'?230:(($('#txtBox')||{}).offsetHeight||260))-((($('#imgBox .tools')||{}).offsetHeight||44)+16):innerHeight;
+const boxH=()=>{const tb=$('#txtBox');if(tb&&MODE!=='blk'){const avl=()=>$('#lscroll').clientHeight-tb.offsetHeight-((($('#imgBox .tools')||{}).offsetHeight||44)+16);
+    /* мало места над клавиатурой: прячем соседние строки, чтобы ничего не уходило под клавиатуру */
+    if(!tb.classList.contains('tight')&&avl()<110)tb.classList.add('tight');else if(tb.classList.contains('tight')&&avl()>220)tb.classList.remove('tight');
+    const bc=document.body.classList;if(tb.classList.contains('tight')&&!bc.contains('kbc')&&avl()<70)bc.add('kbc');else if(bc.contains('kbc')&&(!tb.classList.contains('tight')||avl()>200))bc.remove('kbc')}else document.body.classList.remove('kbc');
+  const L=$('#lscroll'),av=L?L.clientHeight-(MODE==='blk'?230:(($('#txtBox')||{}).offsetHeight||260))-((($('#imgBox .tools')||{}).offsetHeight||44)+16):innerHeight;
   /* окно фото подстраивается под место над клавиатурой, чтобы ничего не уходило под неё */
-  return FULL?Math.round(Math.max(200,Math.min(innerHeight*.62,av))):Math.round(Math.max(110,Math.min(270,innerHeight*.27,av)))};
+  return FULL?Math.round(Math.max(120,Math.min(innerHeight*.62,av))):Math.round(Math.max(64,Math.min(270,innerHeight*.27,av)))};
 function fullPage(I0,a){const l=CL(),W=$('#imgBox').clientWidth,H=boxH(),[x0,y0,x1,y1]=pageBox(l,I0),pw=(x1-x0)*1.08,phh=(y1-y0)*1.06;
   const s=FITW?W/((x1-x0)*1.03):Math.min(W/pw,H/phh),sw=W/s,sh=H/s,px=(x0+x1)/2-sw/2,yc=FITW&&a&&a.ys?Math.max(y0+sh/2-phh*.02,Math.min(y1-sh/2+phh*.02,yNow??a.ys[l.j])):(y0+y1)/2,py=yc-sh/2;paint(I0,px,py,sw,sh,W,H,0);if(!a||!a.ys)return;
   const g=$('#cv').getContext('2d'),lh=lhOf(a),dy=(yNow??a.ys[l.j])-a.ys[l.j],[L,R]=lineLR(a,l.j),an=lineAng(a,l.j),ox=-Math.sin(an)*lh/2,oy=Math.cos(an)*lh/2;

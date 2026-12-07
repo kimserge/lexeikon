@@ -210,3 +210,10 @@ h1 select.uil{font-family:'Noto Sans',sans-serif}
 #imgBox .tools button{padding:2px 7px;min-width:0}
 #imgBox .tools #pgLbl{display:none}
 #imgBox .tools .sep{margin:0 1px}
+#txtBox.tight #rPrev,#txtBox.tight #rNext{display:none}
+/* мало места по высоте: клавиатура компактнее, чтобы фото и строка не уходили под неё */
+body.kbc #kb .kbr button{height:34px!important;min-height:34px!important;font-size:18px}
+body.kbc #kb .ktop .kk button,body.kbc #kb .ktop button{height:36px!important;min-height:36px!important;max-height:36px!important}
+body.kbc #kb .kbr .kk>button:has(img.vki){min-height:34px}
+body.kbc #kb img.vki{height:30px}
+body.kbc #kbwrap .kb{padding:3px}
