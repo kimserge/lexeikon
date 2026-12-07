@@ -1967,9 +1967,9 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܣܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܣܦ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܣܝܐ-1> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ-1> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ-1> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܝܥ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܝܥܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܝܥܬܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܦ-2> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܦܐ-2> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܦܣܛܐ> ;
@@ -2033,9 +2033,9 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܢܝܪ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܣܝܐ-2> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܐ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܣܬܥܪ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܦܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܦܬܐ> ;
@@ -24147,39 +24147,36 @@
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܣܝܐ-1/s0> a ontolex:LexicalSense ;
   skos:definition "equus"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ-1> a ontolex:LexicalEntry ;
-  rdfs:label "ܣܰܥܰܪ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܣܰܥܰܪ"@syc ] ;
-  gis:header "ܣܥܐ — ܣܰܥܰܪ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܝܥ> a ontolex:LexicalEntry ;
+  rdfs:label "ܣܰܝܰܥ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܣܰܝܰܥ"@syc ] ;
+  gis:header "ܣܥ — ܣܰܝܰܥ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 41" ;
-  gis:homonymNumber 1 ;
-  gis:root "ܣܥܐ"@syc ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ-1/s0> ;
+  gis:root "ܣܥ"@syc ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܝܥ/s0> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0041.webp#xywh=91,203,452,42> .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ-1/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܝܥ/s0> a ontolex:LexicalSense ;
   skos:definition "adjuvit, curam egit"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ-1> a ontolex:LexicalEntry ;
-  rdfs:label "ܣܽܘܥܳܪܳܢܳܐ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܣܽܘܥܳܪܳܢܳܐ"@syc ] ;
-  gis:header "ܣܽܘܥܳܪܳܢܳܐ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܝܥܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܣܽܘܝܳܥܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܣܽܘܝܳܥܳܐ"@syc ] ;
+  gis:header "ܣܽܘܝܳܥܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 41" ;
-  gis:homonymNumber 1 ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ-1/s0> ;
-  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0041.webp#xywh=91,242,452,42> ;
-  gis:doubtfulReading true .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ-1/s0> a ontolex:LexicalSense ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܝܥܐ/s0> ;
+  gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0041.webp#xywh=91,242,452,42> .
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܝܥܐ/s0> a ontolex:LexicalSense ;
   skos:definition "auxilium"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪܬܐ> a ontolex:LexicalEntry ;
-  rdfs:label "ܣܰܥܪܬܳܐ"@syc ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܣܰܥܪܬܳܐ"@syc ] ;
-  gis:header "ܣܰܥܪܬܳܐ" ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܝܥܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܣܺܝܥܬܳܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܣܺܝܥܬܳܐ"@syc ] ;
+  gis:header "ܣܺܝܥܬܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 41" ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪܬܐ/s0> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܝܥܬܐ/s0> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0041.webp#xywh=91,280,452,82> ;
   gis:doubtfulReading true .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪܬܐ/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܝܥܬܐ/s0> a ontolex:LexicalSense ;
   skos:definition "auxilium; cœtus, turma; asseclæ"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܦ-2> a ontolex:LexicalEntry ;
@@ -24854,15 +24851,14 @@
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܐ/s0> a ontolex:LexicalSense ;
   skos:definition "invasit; proterve egit, se audacem præbuit"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ-2> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ> a ontolex:LexicalEntry ;
   rdfs:label "ܣܥܰܪ"@syc ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܣܥܰܪ"@syc ] ;
   gis:header "ܣܥܰܪ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 42" ;
-  gis:homonymNumber 2 ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ-2/s0> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ/s0> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0042.webp#xywh=180,848,450,80> .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ-2/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪ/s0> a ontolex:LexicalSense ;
   skos:definition "visitavit, inspexit; benigne aspexit; operatus est, fecit"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܣܬܥܪ> a ontolex:LexicalEntry ;
@@ -24875,15 +24871,14 @@
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܐܣܬܥܪ/s0> a ontolex:LexicalSense ;
   skos:definition "visitatus est; effectus est"@la .
 
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ-2> a ontolex:LexicalEntry ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ> a ontolex:LexicalEntry ;
   rdfs:label "ܣܽܘܥܪܳܢܳܐ"@syc ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܣܽܘܥܪܳܢܳܐ"@syc ] ;
   gis:header "ܣܽܘܥܪܳܢܳܐ" ;
   dct:bibliographicCitation "Gismondi 1900, Glossarium, p. 42" ;
-  gis:homonymNumber 2 ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ-2/s0> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ/s0> ;
   gis:scan <https://kimserge.github.io/lexeikon/data/gis-scan/g0042.webp#xywh=180,964,450,119> .
-<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ-2/s0> a ontolex:LexicalSense ;
+<https://kimserge.github.io/lexeikon/lod/gis/e/ܣܘܥܪܢܐ/s0> a ontolex:LexicalSense ;
   skos:definition "munus; actio, res, negotium; factum, id quod realiter exstat"@la .
 
 <https://kimserge.github.io/lexeikon/lod/gis/e/ܣܥܪܐ> a ontolex:LexicalEntry ;
