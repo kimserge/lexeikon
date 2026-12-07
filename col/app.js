@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.37';
+const VER='1.38';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -231,7 +231,7 @@ function askLine(){if(!PEND)return true;const c=$('#cur'),l=LN[pos];
   if(confirm(_t('c_line',{w:where(l),a:l.t,b:c.value}))){commitLine(true);return true}
   PEND=false;c.classList.remove('pend');return true}
 const srvSave=deb(()=>{if(dirty&&SRC.kind==='gh'&&!PEND)save(true)},20000);
-function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));if(MODE==='blk'&&BPEND&&LN[i].pg!==BPG)askBlock();if(i!==pos)askLine();VL=null;PEND=false;$('#cur').classList.remove('pend');$('#bLine')&&($('#bLine').disabled=true);const same=i===pos&&!force;pos=i;
+function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));if(MODE==='blk'&&BPEND&&bk(LN[i])!==BPG)askBlock();if(i!==pos)askLine();VL=null;PEND=false;$('#cur').classList.remove('pend');$('#bLine')&&($('#bLine').disabled=true);const same=i===pos&&!force;pos=i;
   const l=LN[pos],c=$('#cur');c.dir=$('#hl').dir=dirOf(l.t);lrmOn(c,c.dir==='ltr'&&RTL.has(lang));c.value=l.t;c.classList.toggle('ch',l.t!==l.o);
   rowHtml($('#rPrev'),LN[nbr(pos,-1)]);rowHtml($('#rNext'),LN[nbr(pos,1)]);cntUpd();$('#lnCur').innerHTML=whereH(l);
   $('#note').value=l.note||'';stBtns();origLine();
@@ -399,26 +399,24 @@ function shiftLine(d){const l=CL(),a=getLay(l);if(!a||!a.ys)return;const st=lhOf
 /* ---------- режим «блок»: вся страница одним полем; строки — по Enter, колонки — через пустую строку; фото следует за курсором ---------- */
 let MODE=ls.get('cl_mode','blk'),VL=null,BPEND=false,BPG=null;
 const CL=()=>VL||LN[pos];
-function pageRange(i){const pg=LN[i].pg;let a=i,b=i;while(a>0&&LN[a-1].pg===pg)a--;while(b<LN.length-1&&LN[b+1].pg===pg)b++;return [a,b]}
+/* блок разбивки — одна колонка (сначала одна колонка, потом другая) */
+const bk=l=>l.pg+'|'+l.col;
+function pageRange(i){const k=bk(LN[i]);let a=i,b=i;while(a>0&&bk(LN[a-1])===k)a--;while(b<LN.length-1&&bk(LN[b+1])===k)b++;return [a,b]}
 function pageCols(a,b){const K=[];for(let i=a;i<=b;i++)if(!K.includes(LN[i].col))K.push(LN[i].col);return K}
 function blockText(a,b){const G=[];let c=null;for(let i=a;i<=b;i++){if(LN[i].col!==c){G.push([]);c=LN[i].col}G[G.length-1].push(LN[i].t)}return G.map(g=>g.join('\n')).join('\n\n')}
-function loadBlock(){const [a,b]=pageRange(pos),B=$('#blk');BPG=LN[pos].pg;{const t=blockText(a,b);B.dir=dirOf(t);lrmOn(B,B.dir==='ltr'&&RTL.has(lang));B.value=t}BPEND=false;B.classList.remove('pend');$('#bBlkSave').disabled=true;
+function loadBlock(){const [a,b]=pageRange(pos),B=$('#blk');BPG=bk(LN[pos]);{const t=blockText(a,b);B.dir=dirOf(t);lrmOn(B,B.dir==='ltr'&&RTL.has(lang));B.value=t}BPEND=false;B.classList.remove('pend');$('#bBlkSave').disabled=true;
   /* курсор — на строку pos */
   const tx=B.value.split('\n');let ln=0,c=null,cnt=0;for(let i=a;i<=b;i++){if(i>a&&LN[i].col!==LN[i-1].col)ln++;if(i===pos)break;ln++}
   let off=0;for(let k=0;k<ln&&k<tx.length;k++)off+=tx[k].length+1;B.setSelectionRange(off,off);if(B.dir==='ltr'&&typeof visEdge==='function'&&/[\u0590-\u08FF]/.test(tx[ln]||''))visEdge(B,'S');blkCaret();blkBtns()}
-function blkPos(){const B=$('#blk'),pre=B.value.slice(0,B.selectionStart).split('\n'),L=B.value.split('\n');let col=0,j=0,seen=false;
-  for(let k=0;k<pre.length-1;k++){if(!L[k].trim()){if(seen){col++;j=0;seen=false}}else{j++;seen=true}}
-  /* число строк в этой колонке */
-  let n=0,cc=0,sn=false;for(const x of L){if(!x.trim()){if(sn){cc++;sn=false}continue}sn=true;if(cc===col)n++}
-  return {col,j,n:Math.max(n,j+1)}}
+function blkPos(){const B=$('#blk'),pre=B.value.slice(0,B.selectionStart).split('\n'),L=B.value.replace(/\s+$/,'').split('\n');const j=pre.length-1;return {col:0,j,n:Math.max(L.length,j+1)}}
 function blkCaret(){if(MODE!=='blk'||!LN.length)return;const [a,b]=pageRange(pos),K=pageCols(a,b),p=blkPos();
   const col=K[p.col]??(K.length?String.fromCharCode(97+p.col):'');VL={pg:LN[pos].pg,col,j:p.j,n:p.n,k:LN[pos].pg+'|'+col};
   $('#lnBlk').innerHTML=esc((FOL[VL.pg]||'')+(col?' · '+_t('col')+' '+col:''))+' · '+_t('line')+' '+(p.j+1);drawImg(true)}
-function commitBlock(quiet){if(MODE!=='blk'||!BPEND||BPG==null)return;const i0=LN.findIndex(l=>l.pg===BPG);if(i0<0)return;pos=i0;const [a,b]=pageRange(i0),K=pageCols(a,b),old=LN.slice(a,b+1);
+function commitBlock(quiet){if(MODE!=='blk'||!BPEND||BPG==null)return;const i0=LN.findIndex(l=>bk(l)===BPG);if(i0<0)return;pos=i0;const [a,b]=pageRange(i0),K=pageCols(a,b),old=LN.slice(a,b+1);
   const byT=new Map();for(const l of old)if(!byT.has(l.t))byT.set(l.t,l);
-  const G=$('#blk').value.replace(/\r/g,'').split(/\n[ \t]*\n+/).map(g=>g.split('\n').map(x=>x.replace(/\s+$/,'')).filter((x,k,A)=>x.trim()||k<A.length-1));
-  const N=[];G.forEach((g,ci)=>{const col=K[ci]??(K.length&&K[0]!==''?String.fromCharCode(97+ci):'');for(const t of (g.length?g:[''])){const p=byT.get(t);N.push({pg:BPG,col,o:p?p.o:t,t,st:p?p.st:'',note:p?p.note:'',w:p?p.w:{},an:p?p.an:0})}});
-  if(!N.length)N.push({pg:BPG,col:K[0]||'',o:'',t:'',st:'',note:'',w:{}});
+  const G=[$('#blk').value.replace(/\r/g,'').replace(/\s+$/,'').split('\n').map(x=>x.replace(/\s+$/,''))];/* одна колонка: пустые строки внутри — просто пустые строки */
+  const N=[];G.forEach((g,ci)=>{const col=K[ci]??(K.length&&K[0]!==''?String.fromCharCode(97+ci):'');for(const t of (g.length?g:[''])){const p=byT.get(t);N.push({pg:old[0].pg,col:old[0].col,o:p?p.o:t,t,st:p?p.st:'',note:p?p.note:'',w:p?p.w:{},an:p?p.an:0})}});
+  if(!N.length)N.push({pg:old[0].pg,col:old[0].col,o:'',t:'',st:'',note:'',w:{}});
   LN.splice(a,b-a+1,...N);renum();BPEND=false;$('#blk').classList.remove('pend');$('#bBlkSave').disabled=true;touch();srvSave();if(!quiet)setSave(_t('page_saved'))}
 function askBlock(){if(!BPEND)return;if(confirm(_t('c_block')))commitBlock(true);else{BPEND=false}}
 /* остаток блока после курсора — в начало следующей страницы */
@@ -428,7 +426,7 @@ function blkBtns(){const s=blkSel(),[a0,b0]=LN.length?pageRange(pos):[0,0];$('#b
 function blkPrev(){const s=blkSel();if(!s.head)return;const [a0]=pageRange(pos);if(a0<=0)return;const S=s.v.slice(0,s.b),B=$('#blk');
   B.value=s.v.slice(s.b);BPEND=true;commitBlock(true);const [p0,p1]=pageRange(a0-1),L=S.split('\n'),last=LN[p1],sm=last.t===last.o;
   last.t=last.t+L[0];if(sm)last.o=last.t;const add=L.slice(1).filter((x,k,A)=>x.length||k<A.length-1).map(t=>({pg:last.pg,col:last.col,o:t,t,st:'',note:'',w:{}}));
-  if(add.length)LN.splice(p1+1,0,...add);renum();touch();srvSave();go(LN.findIndex(l=>l.pg===LN[p0].pg),true);setSave(_t('sent_prev'))}
+  if(add.length)LN.splice(p1+1,0,...add);renum();touch();srvSave();go(p0,true);setSave(_t('sent_prev'))}
 function blkNext(){const s=blkSel(),B=$('#blk');if(s.a===s.b){B.setSelectionRange(s.a,s.v.length)}const t=blkSel();if(!t.tail)return;const T=t.v.slice(t.a);
   B.value=t.v.slice(0,t.a);BPEND=true;commitBlock(true);const [,b0]=pageRange(pos);if(b0+1>=LN.length){alert(_t('no_more'));return}
   const L=T.split('\n'),n=LN[b0+1],sm=n.t===n.o;n.t=L[L.length-1]+n.t;if(sm)n.o=n.t;
@@ -547,7 +545,11 @@ function bind(){
    for(const ev of ['keyup','click'])B.addEventListener(ev,e=>{if(ev==='keyup'&&!/Arrow|Home|End|Page|Enter|Backspace|Delete/.test(e.key))return;blkCaret()});
    B.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopPropagation();commitBlock();save()}
      else if(e.altKey&&e.key==='Enter'){e.preventDefault();blkPush()}else if(e.key==='PageDown'){e.preventDefault();goPage(1)}else if(e.key==='PageUp'){e.preventDefault();goPage(-1)}
-     else if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();shiftLine(e.key==='ArrowUp'?-1:1)}});
+     else if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();shiftLine(e.key==='ArrowUp'?-1:1)}
+     /* ↓ на последней строке колонки — следующая колонка, ↑ на первой — предыдущая */
+     else if(!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='ArrowDown'||e.key==='ArrowUp')){const v=B.value,p=B.selectionStart;const last=!v.slice(p).includes('\n'),first=!v.slice(0,p).includes('\n');
+       if(e.key==='ArrowDown'&&last){if(BPEND)commitBlock(true);const [,b]=pageRange(pos);if(b+1<LN.length){e.preventDefault();go(b+1)}}
+       else if(e.key==='ArrowUp'&&first){if(BPEND)commitBlock(true);const [a]=pageRange(pos);if(a>0){e.preventDefault();go(a-1)}}}});
    $('#bBlkPrev').onclick=()=>{blkPrev();$('#blk').focus()};$('#bBlkNext').onclick=()=>{blkNext();$('#blk').focus()};
    for(const ev of ['select','keyup','mouseup','input'])B.addEventListener(ev,blkBtns);document.addEventListener('selectionchange',()=>{if(document.activeElement===B)blkBtns()});
    $('#bBlkKb').onclick=()=>{if($('#kbp').hidden&&typeof kbOpen==='function')kbOpen(B);else if(typeof kbClose==='function')kbClose();B.focus()};$('#bBlkSave').onclick=()=>{commitBlock();B.focus()}}
