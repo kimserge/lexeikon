@@ -99,19 +99,26 @@ function gezTop(){const q=KQ();let ks;
   if(!ks)ks=GEZTOP.split(' ').map(c=>`<span class="kk kn"><button type="button" data-c="${c}">${c}</button></span>`);
   ks=ks.concat(GEZPN.split(' ').map(c=>`<span class="kk kp"><button type="button" data-c="${c}">${c}</button></span>`));
   return `<div class="kbr ktop"><div class="kin">${ks.join('')}</div></div>`}
-/* EKB_CFG.syrRow: верхняя строка сирийской клавиатуры — после буквы огласовки (надстрочные и подстрочные), иначе пунктуация */
-const SYRV=['\u0730','\u0733','\u0736','\u073A','\u073D','\u0731','\u0734','\u0737','\u073B','\u073E'],SYRPN='܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉',SYRX=['\u0741','\u0742','\u0308','\u0748'];let syrSel=false;
-const syrLast=()=>{const q=KQ();if(!q)return '';const a=q.selectionStart??q.value.length;return q.value.slice(0,a).slice(-1)};
+/* EKB_CFG.syrRow: верхняя строка сирийской клавиатуры — после буквы огласовки, иначе пунктуация.
+   Западная система: 1–5 надстрочные, Shift+1–5 подстрочные; восточная: 1–6 точечные огласовки; 6–9 (зап.) / 7–0 (вост.) — quššāyā, rukkākhā, seyāmē, linea occultans (подстрочная) */
+const SYRW=['ܰ','ܳ','ܶ','ܺ','ܽ'],SYRWB=['ܱ','ܴ','ܷ','ܻ','ܾ'],SYRE=['ܲ','ܵ','ܸ','ܹ','ܼ','ܿ'],SYRX=['݁','݂','̈','݈'],SYRPN='܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉';
+let syrSel=false,syrEast=!!ls.get('lexkb_syrEast',false);
+const syrLast=()=>{const q=KQ();if(!q)return '';const a=q.selectionStart??q.value.length;return q.value.slice(0,a).replace(/[\u0730-\u074A\u0308\u0304]+$/,'').slice(-1)};
+const SYRLET=/[ܐ-ܯݍ-ݏ]/;
+function syrKeys(){/* [метка клавиши, знак] */const K=[];
+  if(syrEast){SYRE.forEach((v,i)=>K.push([String(i+1),v]));SYRX.forEach((v,i)=>K.push([String((i+7)%10),v]))}
+  else{SYRW.forEach((v,i)=>K.push([String(i+1),v]));SYRWB.forEach((v,i)=>K.push(['⇧'+(i+1),v]));SYRX.forEach((v,i)=>K.push([String(i+6),v]))}return K}
 function syrTop(){let ks;const L=syrLast();
-  if(syrSel&&/[\u0710-\u072F\u074D-\u074F]/.test(L))ks=SYRV.concat(SYRX).map((v,i)=>`<span class="kk kf"><button type="button" data-c="${v}" data-sv="1">${i<10?`<span class="pk">${(i+1)%10}</span>`:''}${L}${v}</button></span>`);
+  const sw=`<span class="kk kp"><button type="button" data-syrsys="1" title="West / East">${syrEast?'ܡܕܢܚܝܐ':'ܡܥܪܒܝܐ'}</button></span>`;
+  if(syrSel&&SYRLET.test(L))ks=syrKeys().map(([k,v])=>`<span class="kk kf"><button type="button" data-c="${v}"><span class="pk">${k}</span>${L}${v}</button></span>`);
   else ks=SYRPN.split(' ').map(c=>`<span class="kk kp"><button type="button" data-c="${c}">${c}</button></span>`);
-  return `<div class="kbr ktop" dir="ltr"><div class="kin">${ks.join('')}</div></div>`}
-function syrAfter(){if(!EKB.syrRow||kBase(kbLang)!=='syr'||$('#kbp').hidden)return;const prev=syrSel;syrSel=/[\u0710-\u072F\u074D-\u074F]/.test(syrLast());if(prev!==syrSel)renderKb()}
-/* цифры 1–8 (геэз) / 1–0 (сирийский) на физической клавиатуре — выбор порядка/огласовки из верхней строки */
-function topDigit(e){if(!/^[0-9]$/.test(e.key))return false;const q=KQ();if(!q)return false;const d=e.key==='0'?10:+e.key;
-  if(EKB.gezRow&&kBase(kbLang)==='gez'&&gezSel!=null&&d<=8){const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0);
+  return `<div class="kbr ktop" dir="ltr"><div class="kin">${sw+ks.join('')}</div></div>`}
+function syrAfter(){if(!EKB.syrRow||kBase(kbLang)!=='syr'||$('#kbp').hidden)return;const prev=syrSel;syrSel=SYRLET.test(syrLast());if(prev!==syrSel)renderKb()}
+/* цифры на физической клавиатуре — выбор порядка (геэз 1–8) / огласовки (сирийский; Shift — подстрочные) */
+function topDigit(e){const m=(e.code||'').match(/^(?:Digit|Numpad)([0-9])$/);if(!m)return false;const q=KQ();if(!q)return false;const n=+m[1],d=n===0?10:n;
+  if(EKB.gezRow&&kBase(kbLang)==='gez'&&gezSel!=null&&!e.shiftKey&&d<=8){const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0);
     if((x&~7)!==gezSel)return false;const ch=String.fromCharCode(gezSel+d-1);if(!/\p{L}/u.test(ch))return true;q.value=q.value.slice(0,a-1)+ch+q.value.slice(a);q.setSelectionRange(a,a);kDeb();gezSel=null;renderKb();return true}
-  if(EKB.syrRow&&kBase(kbLang)==='syr'&&syrSel){insert(SYRV[d-1]);syrSel=false;renderKb();return true}
+  if(EKB.syrRow&&kBase(kbLang)==='syr'&&syrSel){const lab=(e.shiftKey&&!syrEast?'⇧':'')+String(n),k=syrKeys().find(x=>x[0]===lab);if(!k)return false;insert(k[1]);syrSel=SYRLET.test(syrLast());renderKb();return true}
   return false}
 function gezAfter(){syrAfter();if(!EKB.gezRow||kBase(kbLang)!=='gez'||$('#kbp').hidden)return;const q=KQ();if(!q)return;
   const a=q.selectionStart??q.value.length,x=(q.value.slice(0,a).slice(-1)||' ').charCodeAt(0),prev=gezSel;
@@ -168,6 +175,7 @@ $('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.k){kbLang=b.dataset.k;gezBase=null;renderKb();return}
   if(b.dataset.alt){kbLang=b.dataset.alt;gezBase=null;renderKb();return}
   if(b.dataset.shift){kbUp=!kbUp;renderKb();return}
+  if(b.dataset.syrsys){syrEast=!syrEast;ls.set('lexkb_syrEast',syrEast);renderKb();return}
   if(b.dataset.a==='gl'){const m=$('#kb .lmenu');if(m){m.remove();return}const cur=kBase(kbLang);b.insertAdjacentHTML('afterend',`<div class="lmenu">${KBO.map(l=>`<button type="button" data-k="${l}" class="${l===cur?'on':''}"><bdi>${esc(KBL[l][0])}</bdi><span>${esc(l==='tr'?'':l==='cu'?'Slav.':(EKL.includes(l)?lname(l):''))}</span></button>`).join('')}</div>`);return}
   if(b.dataset.mv){caret(b.dataset.mv==='-1'?'L':'R');return}
   if(b.dataset.r){const q=KQ(),a=q.selectionStart??q.value.length,c=q.value.slice(0,a).slice(-1),x=c?c.charCodeAt(0):0;if(x>=0x1200&&x<=0x137F&&(x&~7)===(b.dataset.c.charCodeAt(0)&~7)){q.value=q.value.slice(0,a-1)+b.dataset.c+q.value.slice(a);q.setSelectionRange(a,a);kDeb()}else kbType(b.dataset.c);kbLang=kBase(kbLang);gezSel=null;renderKb();return}
