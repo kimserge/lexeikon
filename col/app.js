@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.11';
+const VER='1.12';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -176,7 +176,7 @@ function goFolio(q){q=String(q||'').trim().toLowerCase().replace(/\s+/g,' ');if(
 async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id}/`;SRC.base=B;
   show('#work');$('#pTitle').textContent=_t('loading2');
   const txt=await SRC.text(B+'text.txt');if(txt==null){alert(_t('e_nofile',{p:B+'text.txt'}));return projects()}
-  const P=parseText(txt);META=P.meta;LN=P.L;lang=(META.lang||'syr').toLowerCase();
+  BASEH=hashS(txt);const P=parseText(txt);META=P.meta;LN=P.L;pos=ls.get('cl_pos_'+id,0);lang=(META.lang||'syr').toLowerCase();
   LAY=JSON.parse(await SRC.text(B+'layout.json')||'{}');try{AUTO=JSON.parse(await SRC.text(B+'autolayout.json')||'{}')}catch(e){AUTO={}}
   const resP=SRC.kind==='gh'?`results/${id}/collation.json`:'collation.json';
   let col=null;try{col=JSON.parse(await SRC.text(resP)||'null')}catch(e){}
@@ -184,7 +184,13 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
   COLTS=0;PH={};if(col&&Array.isArray(col.lines)&&col.lines.length&&col.lines.every(x=>x.pg!=null)){LN=fromFull(col.lines);pos=col.pos||0;COLTS=col.ts||0;PH=col.ph||{}}
   else if(col&&Array.isArray(col.lines)){applyLines(col.lines);pos=col.pos||0;COLTS=col.ts||0;PH=col.ph||{};
     if(col.lines.length!==LN.length)alert(_t('c_mism',{a:col.lines.length,b:LN.length}))}
-  const dr=ls.get(dkey());if(dr&&dr.ts>COLTS&&confirm(_t('c_draft',{d:new Date(dr.ts).toLocaleString(UIL)}))){if(dr.full)LN=fromFull(dr.full);else applyLines(dr.lines);pos=dr.pos||0;PH=dr.ph||PH;if(dr.lay){LAY=dr.lay;layDirty=true}dirty=true}
+  const dr=ls.get(dkey());
+  /* локальный черновик: только если в нём есть настоящие правки; если текст проекта с тех пор обновлён — переносим лишь правки (по исходному тексту строк) */
+  if(dr&&dr.ts>COLTS){const A=dr.full||dr.lines||[],E=A.filter(x=>x&&!Array.isArray(x)&&(x.t!==x.o||x.st||x.note||(x.w&&Object.keys(x.w).length))).length;
+    if(!E&&!dr.lay)ls.del(dkey());
+    else if(dr.base===BASEH){if(confirm(_t('c_draft',{d:new Date(dr.ts).toLocaleString(UIL)})+'\n('+_t('c_edits',{n:E})+')')){if(dr.full)LN=fromFull(dr.full);else applyLines(dr.lines);pos=dr.pos||0;PH=dr.ph||PH;if(dr.lay){LAY=dr.lay;layDirty=true}dirty=true}else ls.del(dkey())}
+    else if(E&&confirm(_t('c_draft_old',{d:new Date(dr.ts).toLocaleString(UIL),n:E}))){const keep=LN.length;applyLines(A.filter(x=>x&&(x.t!==x.o||x.st||x.note||(x.w&&Object.keys(x.w).length))));if(LN.length===keep)dirty=true;if(dr.lay){LAY=Object.assign(LAY,dr.lay);layDirty=true}}
+    else ls.del(dkey())}
   $('#pTitle').textContent=(META.title||id)+' · '+lname(lang)+' · '+_t('lines_n',{n:LN.length});
   const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#rPrev','#rNext','#root'])$(s).dir=dir;$('#cur').lang=lang;$('#root').lang=lang;
   zoom=ls.get('cl_zoom_'+id,1);buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
@@ -390,7 +396,8 @@ function calDone(ok){if(ok&&CAL.r){const r=CAL.r,{l}=CAL,x0=Math.min(r.x0,r.x1),
 
 /* ---------- сохранение ---------- */
 function touch(){dirty=true;setSave();autosave()}
-const autosave=deb(()=>{if(!PID)return;ls.set(dkey(),{ts:Date.now(),pos,ph:PH,full:LN.map(l=>({pg:l.pg,col:l.col,o:l.o,t:l.t,st:l.st,note:l.note,w:l.w})),lay:layDirty?layOwn():null})},700);
+let BASEH='';const hashS=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)+':'+x.length};
+const autosave=deb(()=>{if(!PID)return;ls.set('cl_pos_'+PID,pos);if(!dirty)return;ls.set(dkey(),{ts:Date.now(),base:BASEH,pos,ph:PH,full:LN.map(l=>({pg:l.pg,col:l.col,o:l.o,t:l.t,st:l.st,note:l.note,w:l.w})),lay:layDirty?layOwn():null})},700);
 function setSave(x){$('#saveSt').textContent=x||(dirty?_t('unsaved'):COLTS?_t('saved_at',{d:new Date(COLTS).toLocaleString(UIL)}):'')}
 function collation(){return {app:'ColLexEikôn',ver:VER,project:PID,title:META.title||PID,lang,user:SRC.user||'',ts:Date.now(),pos,
   ph:PH,lines:LN.map(l=>{const o={pg:l.pg,col:l.col,o:l.o,t:l.t};if(l.st)o.st=l.st;if(l.note)o.note=l.note;if(l.w&&Object.keys(l.w).length)o.w=l.w;return o})}}
