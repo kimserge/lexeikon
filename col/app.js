@@ -131,9 +131,10 @@ async function projects(){show('#plist');$('#plRepo').textContent=SRC.repo;$('#p
 
 /* ---------- разбор text.txt ----------
    # комментарий · @title … · @lang syr|gez|… · @page путь/к/фото.jpg · @col a · остальные непустые строки — строки рукописи */
-function parseText(src){const meta={title:'',lang:'syr'},L=[];let pg='',col='';
+let FOL={};
+function parseText(src){const meta={title:'',lang:'syr'},L=[];let pg='',col='';FOL={};
   for(const raw of String(src).replace(/^﻿/,'').split(/\r?\n/)){const s=raw.trim();if(!s||s.startsWith('#'))continue;
-    const m=s.match(/^@(\w+)\s*(.*)$/);if(m){const k=m[1].toLowerCase(),v=m[2].trim();if(k==='page'){pg=v;col=''}else if(k==='col')col=v;else meta[k]=v;continue}
+    const m=s.match(/^@(\w+)\s*(.*)$/);if(m){const k=m[1].toLowerCase(),v=m[2].trim();if(k==='page'){pg=v;col=''}else if(k==='col')col=v;else if(k==='folio')FOL[pg]=v;else meta[k]=v;continue}
     L.push({pg,col,o:s,t:s,st:'',note:'',w:{}})}
   renum(L);return {meta,L}}
 function renum(L=LN){const cnt={};for(const l of L){l.k=l.pg+'|'+l.col;l.j=cnt[l.k]=(cnt[l.k]??-1)+1}for(const l of L)l.n=cnt[l.k]+1}
@@ -143,8 +144,8 @@ let PH={};const ph=l=>{const P=pgs(l);return P[Math.min(PH[l.pg]||0,P.length-1)]
 const lk=l=>ph(l)+'|'+l.col;
 function getLay(l){const a=LAY[lk(l)];if(a&&a.top!=null&&a.bot!=null&&a.ys&&a.ys.length!==l.n){const lh=(a.bot-a.top)/l.n;a.ys=Array.from({length:l.n},(_,i)=>Math.round(a.top+lh*(i+.5)))}return a}
 function exportText(){const o=[];if(META.title)o.push('@title '+META.title);o.push('@lang '+lang);let pg=null,col=null;
-  for(const l of LN){if(l.pg!==pg){o.push('','@page '+l.pg);pg=l.pg;col=''}if(l.col!==col){o.push('@col '+l.col);col=l.col}o.push(l.t)}return o.join('\n')+'\n'}
-const where=l=>(pgs(l)[0]||'').replace(/^.*\//,'').replace(/\.[a-z0-9]+$/i,'').replace(/=.*$/,'')+(l.col?' '+l.col:'')+', '+(l.j+1);
+  for(const l of LN){if(l.pg!==pg){o.push('','@page '+l.pg);if(FOL[l.pg])o.push('@folio '+FOL[l.pg]);pg=l.pg;col=''}if(l.col!==col){o.push('@col '+l.col);col=l.col}o.push(l.t)}return o.join('\n')+'\n'}
+const where=l=>FOL[l.pg]?FOL[l.pg]+(l.col?' '+l.col:'')+', '+(l.j+1):(pgs(l)[0]||'').replace(/^.*\//,'').replace(/\.[a-z0-9]+$/i,'').replace(/=.*$/,'')+(l.col?' '+l.col:'')+', '+(l.j+1);
 
 /* ---------- открыть проект ---------- */
 async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id}/`;SRC.base=B;
@@ -260,7 +261,7 @@ function syrCands(s){const P='ܘܕܒܠ',SUF=['ܝܗܘܢ','ܗܘܢ','ܟܘܢ','ܝܗ�
 async function img(pg){if(!IMG[pg])IMG[pg]=SRC.blob(SRC.base+pg).then(b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('не читается '+pg));i.src=URL.createObjectURL(b)}));return IMG[pg]}
 let yNow=null,kNow=null,anim=0;
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){const l=LN[pos],msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);$('#pgLbl').textContent=ph(l)+(l.col?' · кол. '+l.col:'');const bp=$('#bPh');bp.hidden=P.length<2;bp.textContent='📷 '+(pi+1)+'/'+P.length;
+async function drawImg(animate){const l=LN[pos],msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);$('#pgLbl').textContent=(FOL[l.pg]?FOL[l.pg]+' · ':'')+ph(l).replace(/^.*\//,'')+(l.col?' · кол. '+l.col:'');const bp=$('#bPh');bp.hidden=P.length<2;bp.textContent='📷 '+(pi+1)+'/'+P.length;
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(LN[pos]!==l)return;const a=getLay(l),K=lk(l);
   if(!a||!a.ys||a.ys.length<l.n){kNow=null;const W=$('#imgBox').clientWidth,s=Math.min(W/I0.width,innerHeight*.42/I0.height);paint(I0,0,0,I0.width,I0.height,W,I0.height*s,s,null);
