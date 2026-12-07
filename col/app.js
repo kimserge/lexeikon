@@ -356,15 +356,15 @@ function frame(I0,a){if(FULL)return fullPage(I0,a);let X0=a.x0,X1=a.x1;const lj=
   const W=$('#imgBox').clientWidth,H=boxH(),lh=lhOf(a),cx=(X0+X1)/2;
   const s=FITW?W/((X1-X0)*(VIEW==='page'?1.04:1.06)):Math.min(H/(3*lh),W/((X1-X0)*(VIEW==='page'?1.12:1.35)))*zoom,sw=W/s,sh=H/s;
   let rot=null,cxx=cx;if(a.q&&a.ys[lj]!=null){const [L,R]=lineLR(a,lj),m=[(L[0]+R[0])/2,(L[1]+R[1])/2+(yNow-a.ys[lj])];rot={a:lineAng(a,lj),cx:m[0],cy:m[1]};cxx=VIEW==='page'?cx:m[0]}
-  paint(I0,cxx-sw/2,(rot?rot.cy:yNow)-sh/2,sw,sh,W,H,lh*s,rot)}
+  paint(I0,cxx-sw/2,(rot?rot.cy:yNow)-sh/2,sw,sh,W,H,lh*s,rot,[(a.x0-(cxx-sw/2))*W/sw,(a.x1-(cxx-sw/2))*W/sw])}
 /* поворот снимка (выпрямление строк): угол из авторазметки, все координаты разметки — в выпрямленном снимке */
 const angOf=()=>{const A=AUTO[ph(CL())];return A&&A.a?A.a:0};
 function drawRot(g,I0,ang){if(ang){const cx=I0.width/2,cy=I0.height/2;g.translate(cx,cy);g.rotate(-ang*Math.PI/180);g.translate(-cx,-cy)}g.drawImage(I0,0,0)}
-function paint(I0,sx,sy,sw,sh,dw,dh,band,rot){const cv=$('#cv'),dpr=devicePixelRatio||1;
+function paint(I0,sx,sy,sw,sh,dw,dh,band,rot,box){const cv=$('#cv'),dpr=devicePixelRatio||1;
   if(cv.width!==Math.round(dw*dpr)||cv.height!==Math.round(dh*dpr)){cv.style.width=dw+'px';cv.style.height=dh+'px';cv.width=Math.round(dw*dpr);cv.height=Math.round(dh*dpr)}
   const g=cv.getContext('2d'),k=dw/sw;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#222';g.fillRect(0,0,dw,dh);g.imageSmoothingQuality='high';
   g.setTransform(dpr*k,0,0,dpr*k,-sx*dpr*k,-sy*dpr*k);if(rot&&rot.a){g.translate(rot.cx,rot.cy);g.rotate(-rot.a);g.translate(-rot.cx,-rot.cy)}drawRot(g,I0,angOf());g.setTransform(dpr,0,0,dpr,0,0);if(!band)return;const y1=dh/2-band/2,y2=dh/2+band/2;g.fillStyle='rgba(20,20,20,.38)';g.fillRect(0,0,dw,y1);g.fillRect(0,y2,dw,dh-y2);
-  g.strokeStyle='#5b9bd5';g.lineWidth=2;g.beginPath();g.moveTo(0,y1);g.lineTo(dw,y1);g.moveTo(0,y2);g.lineTo(dw,y2);g.stroke()}
+  /* рамка: обводится только своя колонка строки, остальное в полосе затемнено */if(box&&box[1]-box[0]<dw*.9){const bx0=Math.max(0,box[0]-6),bx1=Math.min(dw,box[1]+6);g.fillRect(0,y1,bx0,band);g.fillRect(bx1,y1,dw-bx1,band);g.strokeStyle='#5b9bd5';g.lineWidth=2.5;g.strokeRect(bx0,y1,bx1-bx0,band);return}g.strokeStyle='#5b9bd5';g.lineWidth=2;g.beginPath();g.moveTo(0,y1);g.lineTo(dw,y1);g.moveTo(0,y2);g.lineTo(dw,y2);g.stroke()}
 function shiftCol(d){const l=CL(),a=getLay(l);if(!a||!a.ys)return;const st=Math.max(2,(a.x1-a.x0)/60)*d;a.x0+=st;a.x1+=st;if(a.q)a.q=a.q.map(([x,y])=>[x+st,y]);a.auto=false;layDirty=true;kNow=null;drawImg(false);touch()}
 function shiftLine(d){const l=CL(),a=getLay(l);if(!a||!a.ys)return;const st=lhOf(a)/10*d;
   if($('#lyAll').checked)for(let j=l.j;j<a.ys.length;j++)a.ys[j]+=st;else a.ys[l.j]+=st;a.auto=false;layDirty=true;yNow=a.ys[l.j];kNow=lk(l);img(ph(l)).then(I0=>frame(I0,a));touch()}
