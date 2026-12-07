@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.9';
+const VER='1.10';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -207,12 +207,13 @@ function askLine(){if(!PEND)return true;const c=$('#cur'),l=LN[pos];
 const srvSave=deb(()=>{if(dirty&&SRC.kind==='gh'&&!PEND)save(true)},20000);
 function go(i,force){if(!LN.length)return;i=Math.max(0,Math.min(LN.length-1,i));if(i!==pos)askLine();PEND=false;$('#cur').classList.remove('pend');$('#bLine')&&($('#bLine').disabled=true);const same=i===pos&&!force;pos=i;
   const l=LN[pos],c=$('#cur');c.value=l.t;c.classList.toggle('ch',l.t!==l.o);
-  rowHtml($('#rPrev'),LN[pos-1]);rowHtml($('#rNext'),LN[pos+1]);$('#lnCur').textContent=where(l);
+  rowHtml($('#rPrev'),LN[pos-1]);rowHtml($('#rNext'),LN[pos+1]);$('#lnCur').innerHTML=whereH(l);
   $('#note').value=l.note||'';stBtns();origLine();
   if(!same){c.focus({preventScroll:true});c.setSelectionRange(0,0);curWord=null}
   drawImg(!force);caretWord();autosave()}
+const whereH=l=>{const w=esc(where(l));return /\) /.test(w)?w.replace(/\) /,')<br>'):/\), \d+$/.test(w)?w.replace(/\), (\d+)$/,')<br>$1'):w.replace(/, (\d+)$/,'<br>$1')};
 function rowHtml(el,l){if(!l){el.innerHTML='<span class="ln"></span><span class="tx"> </span>';el.onclick=null;return}
-  el.innerHTML=`<span class="ln">${esc(where(l))}</span><span class="tx">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}</span>`;
+  el.innerHTML=`<span class="ln">${whereH(l)}</span><span class="tx">${esc(l.t)}</span><span class="st ${l.st}">${l.st==='ok'?'✓':l.st==='q'?'?':''}</span>`;
   el.onclick=()=>go(LN.indexOf(l))}
 function stBtns(){const s=LN[pos].st;document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',!!s&&b.dataset.st===s))}
 function origLine(){const l=LN[pos];$('#orig').innerHTML=l.t!==l.o?esc(_t('orig'))+' <del>'+esc(l.o)+'</del>':''}
@@ -294,13 +295,13 @@ function syrCands(s){const P='ܘܕܒܠ',SUF=['ܝܗܘܢ','ܗܘܢ','ܟܘܢ','ܝܗ�
 async function img(pg){if(!IMG[pg])IMG[pg]=SRC.blob(SRC.base+pg).then(b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(_t('e_img',{p:pg})));i.src=URL.createObjectURL(b)}));return IMG[pg]}
 let yNow=null,kNow=null,anim=0;
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){const l=LN[pos],msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);$('#pgLbl').textContent=(FOL[l.pg]?FOL[l.pg]+' · ':'')+ph(l).replace(/^.*\//,'')+(l.col?' · '+_t('col')+' '+l.col:'');const bp=$('#bPh');bp.hidden=P.length<2;bp.textContent='📷 '+(pi+1)+'/'+P.length;
+async function drawImg(animate){const l=LN[pos],msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;const bp=$('#bPh');bp.hidden=false;bp.style.visibility=P.length<2?'hidden':'';bp.textContent='📷 '+(pi+1)+'/'+P.length;
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(LN[pos]!==l)return;const a=getLay(l),K=lk(l);
   if(FULL&&(!a||!a.ys)){kNow=null;fullPage(I0,null);return}
   if(!a||!a.ys||a.ys.length<l.n){kNow=null;const W=$('#imgBox').clientWidth,H=boxH(),s=Math.min(W/I0.width,H/I0.height),sw=W/s,sh=H/s;paint(I0,I0.width/2-sw/2,I0.height/2-sh/2,sw,sh,W,H,0);
     msg.hidden=false;msg.textContent=a?_t('lay_mism',{a:(a.ys||[]).length,b:l.n}):_t('lay_none',{n:l.n});return}
-  $('#pgLbl').title=a.auto?_t('auto_t'):'';if(a.auto&&!$('#pgLbl').textContent.includes(_t('auto')))$('#pgLbl').textContent+=' · '+_t('auto');
+  if(a.auto)$('#pgLbl').title=$('#pgLbl').title.split('\n')[0]+'\n'+_t('auto_t');
   const target=a.ys[l.j];if(animate&&kNow===K&&yNow!=null&&Math.abs(target-yNow)<lhOf(a)*4){const y0=yNow,t0=performance.now(),id=++anim;
     const step=t=>{if(id!==anim)return;const k=Math.min(1,(t-t0)/180),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;yNow=y0+(target-y0)*e;frame(I0,a);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
   else{anim++;yNow=target;kNow=K;frame(I0,a)}}

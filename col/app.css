@@ -39,12 +39,15 @@ input,textarea{font:inherit;border:1px solid var(--line);border-radius:7px;paddi
 #imgBox{position:relative;border:1px solid var(--line);border-radius:10px;background:#222;overflow:hidden}
 #cv{display:block;margin:0 auto}
 #imgMsg{position:absolute;inset:0 0 37px 0;pointer-events:none;display:flex;align-items:center;justify-content:center;color:#eee;text-align:center;padding:20px;background:rgb(0 0 0/.45)}
-#imgBox .tools{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--card);border-top:1px solid var(--line);font-size:13px}
-#imgBox .tools button{padding:2px 9px}
+#imgBox .tools{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;padding:5px 8px;background:var(--card);border-top:1px solid var(--line);font-size:13px}
+#imgBox .tools button{padding:2px 9px;white-space:nowrap;flex:0 0 auto}
+#imgBox .tools label{white-space:nowrap;flex:0 0 auto}
+#bView,#bFull{min-width:8.5em}
+#pgLbl{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 #txtBox{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
-#txtBox .row{display:flex;align-items:center;gap:10px;min-height:2.3em;font:400 24px/1.5 var(--lex)}
-#txtBox .row .ln{flex:0 0 92px;font:12px/1.2 'Noto Sans',sans-serif;color:var(--mut);text-align:right}
+#txtBox .row{display:flex;align-items:center;gap:10px;min-height:2.3em;height:2.3em;font:400 24px/1.5 var(--lex)}
+#txtBox .row .ln{flex:0 0 118px;white-space:nowrap;overflow:hidden;font:12px/1.2 'Noto Sans',sans-serif;color:var(--mut);text-align:right}
 #txtBox .row.prev,#txtBox .row.next{color:var(--mut);cursor:pointer;font-size:21px}
 #txtBox .row.prev:hover,#txtBox .row.next:hover{color:var(--ink)}
 #txtBox .row .tx{flex:1 1 auto;white-space:pre;overflow:hidden;text-overflow:ellipsis}
