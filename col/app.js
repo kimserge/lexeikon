@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.47';
+const VER='1.48';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -728,6 +728,8 @@ function spInit(){const v=$('#spView');let drag=null;
 
 /* мобильный: место над экранной клавиатурой и панель разбора по кнопке ⓘ */
 function mobInit(){const r=document.documentElement,m=$('#mkb');
+  /* Safari на iPhone: плавающая панель браузера закрывает низ экрана */
+  if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)document.body.classList.add('iosbar');
   const upd=()=>{const on=m&&!m.hidden&&m.offsetHeight>0;document.body.classList.toggle('mkbOn',!!on);r.style.setProperty('--mkbh',(on?m.offsetHeight:0)+'px')};
   if(m){new MutationObserver(upd).observe(m,{attributes:true,attributeFilter:['hidden','style','class']});if(window.ResizeObserver)new ResizeObserver(upd).observe(m)}upd();
   $('#bAna').onclick=()=>document.body.classList.toggle('anaOn');$('#bAnaX').onclick=()=>document.body.classList.remove('anaOn')}

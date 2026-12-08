@@ -250,4 +250,11 @@ body.kbc #kbwrap .kb{padding:3px}
   .lctl button{padding:6px 10px}
   #txtBox .row{margin:2px 0}
   .curwrap #cur,.curwrap #hl{font-size:22px}
+  /* iOS увеличивает страницу при фокусе на поле со шрифтом меньше 16px */
+  input,textarea,select{font-size:16px!important}
+  html,body{overflow-x:hidden;max-width:100%}
+  #orig:empty{display:none}
+  #txtBox{padding-bottom:4px}
+  .mkb .r{height:40px!important;margin:4px auto!important}
+  body.iosbar .mkb{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)!important}
 }
