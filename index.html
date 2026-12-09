@@ -982,6 +982,9 @@ const idb={db:null,
 let dicts=[];const off=new Set(LS.get('offv',[]));
 let cloud=null;
 function setSync(t){$('#sync').textContent=t}
+/* Graf: the indented lines of an article are its terms (sub-entries), not usage examples; their Arabic heads are searchable like headwords */
+function grafTerms(d){if(!d.gk)d.gk=d.entries.map(e=>{const o=[];let prev=String(e[0]).split(' ')[0];String(e[1]).replace(/\x06([^\x07]*)\x07/g,(m,a)=>{a=a.replace(/\x0b[\s\S]*?\x0c/g,'').replace(/^\s*\d+\.\s*/,'');const w=a.match(/[~؀-ۿ]+(?:\s+[~؀-ۿ]+)*/);if(!w)return;let t=w[0].trim();if(t.includes('~'))t=t.replace(/\s*~\s*/g,' '+prev+' ').trim();else prev=t.split(' ')[0];o.push(t)});return o});return d.gk}
+function grafHit(d,i,f,Q){let s=-1;for(const t of grafTerms(d)[i]){const h=f(t);if(h===Q)return 0;if(mode!=='ex'&&h.startsWith(Q))s=s<0||s>1?1:s;else if(mode==='in'&&h.includes(Q)&&s<0)s=2}return s}
 function keys(d){if(!d.hk){d.hk=d.entries.map(e=>norm(String(e[0]).replace(/^\s*\d+[.)]\s*/,'')));d.dk=d.entries.map(e=>words(norm((e[1]||'')+(e[3]&&e[3].pair?' '+e[3].de.replace(/[\uE002\uE003]/g,''):''))));d.sk=d.entries.map((e,i)=>{const L=elang(d,i);return CL[L]&&CL[L].sem?semKey(e[0],L):null})}}
 
 async function upload(d){
@@ -1048,7 +1051,7 @@ async function loadUserDicts(){
   loadEdits();
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
-const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','jas'],BVER=676;const LAZY={jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','jas'],BVER=677;const LAZY={jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1113,12 +1116,13 @@ function search(){document.body.classList.toggle('qv',!!$('#q').value);
         const rx=lat&&RX[L];
         if(rx&&L==='gez'&&VX){const h=d.hk[i];if(VX.ex.test(h))s=0;else if(mode!=='ex'&&VX.pre.test(h))s=1;else if(mode==='in'&&VX.in.test(h))s=2;if(s>=0)voc=1}
         if(AR&&L==='ar'){const h=vn(E[i][0]);if(AR.ex.test(h))s=0;else if(mode!=='ex'&&AR.pre.test(h))s=1;else if(mode==='in'&&AR.in.test(h))s=2;if(s>=0)voc=1}
+        if(AR&&L==='ar'&&s<0&&d.id==='b-graf'){for(const t of grafTerms(d)[i]){const h=vn(t);if(AR.ex.test(h)){s=0;break}if(mode!=='ex'&&AR.pre.test(h))s=1;else if(mode==='in'&&AR.in.test(h)&&s<0)s=2}if(s>=0)voc=1}
         if(AR&&s<0&&scope){const w=arWords(d)[i];if(w){const m=(mode==='ex'?AR.wex:mode==='pre'?AR.wpre:AR.win).exec(w);if(m){s=3;pos=m.index}}}
         if(SV&&L==='syr'){const h=syrHead(d,i);if(SV.ex.test(h))s=0;else if(mode!=='ex'&&SV.pre.test(h))s=1;else if(mode==='in'&&SV.in.test(h))s=2;if(s>=0)voc=1}
         if(SV&&s<0&&scope){const w=syrWords(d)[i];if(w){const m=(mode==='ex'?SV.wex:mode==='pre'?SV.wpre:SV.win).exec(w);if(m){s=3;pos=m.index}}}
         if((AR&&L==='ar')||(SV&&L==='syr')){}
         else if(rx&&s<0&&!(L==='gez'&&qv)){if(rx.ok){const k=CL[L].sem?d.sk[i]:d.hk[i];if(rx.ex.test(k))s=0;else if(mode!=='ex'&&rx.pre.test(k))s=1;else if(mode==='in'&&rx.in.test(k))s=2}}
-        else if(!rx){const h=d.hk[i],Q=qhe&&d.id==='b-jas'?qhe:qh;if(h===Q)s=0;else if(mode!=='ex'&&h.startsWith(Q))s=1;else if(mode==='in'&&h.includes(Q))s=2}
+        else if(!rx){const h=d.hk[i],Q=qhe&&d.id==='b-jas'?qhe:qh;if(h===Q)s=0;else if(mode!=='ex'&&h.startsWith(Q))s=1;else if(mode==='in'&&h.includes(Q))s=2;if(s<0&&d.id==='b-graf')s=grafHit(d,i,norm,Q)}
         if(s<0&&scope&&lat&&!qv&&RX.syr&&RX.syr.ok){const w=syrSk(d)[i];if(w){const m=(mode==='ex'?RX.syr.wex:mode==='pre'?RX.syr.wpre:RX.syr.win).exec(w);if(m){s=3;pos=m.index}}}
         if(s<0&&scope&&qd&&!qa){const k=d.dk[i],x=mode==='ex'?k.indexOf(' '+qd+' '):mode==='pre'?k.indexOf(' '+qd):k.indexOf(qd);if(x>=0){s=3;pos=x}}
       }
@@ -1383,6 +1387,7 @@ function formatDef0(raw,L,hw,noRoot){
     if(L==='gez'&&!noRoot&&li===0&&l.length<40&&!/[ሀ-፿\x02-\x07]/.test(l)&&/[a-zʾʿḥḫṣśṭḍ']/.test(l)){return ''}
     if(l.startsWith('\x01')){l=l.slice(1);if(!ex&&!g){return `<span class="l x"><span class="ex">${l.replace(/[\u1200-\u137F][\u1200-\u137F፡\s]*[\u1200-\u137F፡]|[\u1200-\u137F]/g,'\x06$&\x07').replace(/\x02syn\.\x03/g,'<span class="syn">syn.</span>').replace(/\x02\u2063/g,'<i class="it">').replace(/\x02/g,'<i class="gr">').replace(/\x03/g,'</i>').replace(/\x04/g,'<span class="ex">').replace(/\x05/g,'</span>').replace(/\x06/g,'<b class="exb">').replace(/\x07/g,'</b>').replace(/\x0e/g,'<span class="et">').replace(/\x0f/g,'</span>').replace(/\x10/g,'<span class="nl">').replace(/\x11/g,'</span>').replace(/\uE040/g,'<span class="gq">').replace(/\uE041/g,'</span>').replace(/\uE060/g,'<span class="sicx">').replace(/\uE061/g,'</span>').replace(/\uE062/g,'<span class="sicn">').replace(/\uE063/g,'</span>')}</span></span>`}}
     if(FMD==='b-che'&&!ex&&!g){const m=l.match(/^\x02(II|III|IV|V|VI|VII|VIII|IX|X)\x03\s*/);if(m){cls=' s';l='<b class="sn kch">'+m[1]+'</b> '+l.slice(m[0].length)}else{const sub=l.startsWith('\uE050');if(sub){l=l.slice(1);cls=/^\s*\x04/.test(l)?' x si':' f si'}else if(li>0&&/^(?:\x02[^\x03]*\x03\s*)*\uE000/.test(l))cls=' f'}}
+    if(FMD==='b-graf'&&/^\s*\x04/.test(l)){cls=' f';l=l.replace(/^\s*\x04([^\x06]*)\x06([^\x07]*)\x07([\s\S]*?)\x05\s*$/,(m,a,b,c)=>a+'<b class="fm">'+b+'</b>'+c)}
     if(/^@\s*/.test(l)){cls=' f';l=l.replace(/^@\s*(.*)$/,'<b class="fm">$1</b>')}
     if(L==='syr'){const SY='[\\u0700-\\u074F\\u0300-\\u036F]+';
       const rx=new RegExp('^((?:\\x02[^\\x03]*\\x03\\s*)*)('+SY+'(?:\\s+(?:sive|et|vel|aut)\\s+'+SY+')*)');
@@ -1454,7 +1459,7 @@ function renderLgb(){const by={};for(const d of dicts){if(d.lang==='mix'||BHID.h
 const INTERIM=new Set(['b-psm','b-brk','b-kun','b-cos','b-ka','b-rai','b-mis','b-ciak','b-gis']);
 /* Graf (© CSCO): without signing in only pp. 1–3 (the part published before 9.12.2026) */
 const GRAF_OPEN=3,SIGNED=()=>{try{const a=JSON.parse(localStorage.getItem('lexp_auth'));return !!(a&&a.token)}catch(e){return false}};
-function grafGate(d){const sg=SIGNED();d.gauth=sg;if(!sg){d.entries=d.entries.filter(e=>{const m=/\x0bp\. (\d+)/.exec(String(e[1]));return m&&+m[1]<=GRAF_OPEN});d.gpart=true;INTERIM.add('b-graf')}else{d.gpart=false;INTERIM.delete('b-graf')}d._rng=null;return d}
+function grafGate(d){const sg=SIGNED();d.gauth=sg;if(!sg){d.entries=d.entries.filter(e=>{const m=/\x0bp\. (\d+)/.exec(String(e[1]));return m&&+m[1]<=GRAF_OPEN});d.gpart=true;INTERIM.add('b-graf')}else{d.gpart=false;INTERIM.delete('b-graf')}d._rng=null;d.hk=d.gk=null;return d}
 if(!SIGNED())INTERIM.add('b-graf');
 const RANGE={'b-gis':['ܐ','ܬܐܬܐ',3,67],'b-psm':['ܕܪܓܐ','ܘܝ'],'b-brk':[['ܐ','ܐܟܡܘܬ',1,230],['ܫܡܫ','ܡܫܦܥܢܐ',789,796]],'b-kun':['ա','ածեաց'],'b-che':['ا','يون'],'b-cos':['ܫܡܫ','ܫܢܕ',374,374],'b-mis':['ա','աքաղաղ'],'b-ciak':[['Ա','Աղօթահայց',1,29],['Աւելի','Աւետարանագործ',263,263]]};
 const ADDPG={'b-che':[485]};
