@@ -145,12 +145,14 @@ def main(argv):
         im = render(pdf, page)
         W, frags = segment(im)
         tag = f't{page:04d}'
-        # lines wrongly taken for heads (pencil marks in the margin): manual.json "#tNNNN": {"nohead": [y, …]} (600 dpi)
+        # lines wrongly taken for heads (pencil marks in the margin): manual.json "#tNNNN": {"nohead": [y, …]} (600 dpi);
+        # "skip": lines that belong to no entry (section titles across both columns)
         mj = os.path.join(os.path.dirname(__file__), 'scan', 'manual.json')
         mm = json.load(open(mj)).get('#' + tag, {}) if os.path.exists(mj) else {}
         nohead, mhead = mm.get('nohead', []), mm.get('head', [])
         hit = lambda f, ys: any(abs(f['s'] - (y[1] if isinstance(y, list) else y)) < 40 and
                                 (not isinstance(y, list) or y[0] == f['col']) for y in ys)   # y or [column, y]
+        frags = [f for f in frags if not hit(f, mm.get('skip', []))]   # titles etc.: belong to no entry
         for f in frags:
             if hit(f, nohead):
                 f['score'] = 0
