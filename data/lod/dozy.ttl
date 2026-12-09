@@ -15707,13 +15707,521 @@
 <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن> a ontolex:LexicalEntry, lexicog:Entry ;
   ontolex:canonicalForm [ ontolex:writtenRep "بجن"@ar ] ;
   rdfs:label "بجن"@ar ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/s1> ;
-  dct:bibliographicCitation "Dozy 1881, I, p. 51" ;
-  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10051.webp#xywh=545,1519,553,37> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/s2> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f2> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 51–52" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10051.webp#xywh=545,1519,553,37>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=32,109,564,382> ;
   lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بُجُّون"@ar ] ;
+  rdfs:label "بُجُّون"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 51–52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f2/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f2/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بُجُون"@ar ] ;
+  rdfs:label "بُجُون"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 51–52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f1/s1> .
 <https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/s1> a ontolex:LexicalSense ;
-  skos:definition "II battre la terre, le pavé, avec la hie, Alc. (pisar"@fr ;
+  skos:definition "II battre la terre, le pavé, avec la hie, Alc. (pisar con pison پ)."@fr ;
   dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/s2> a ontolex:LexicalSense ;
+  skos:definition "Clouer; بجّن المسمار est recourber la pointe d'un clou après l'avoir enfoncé, M."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f1/s1> a ontolex:LexicalSense ;
+  skos:definition "(esp.) pl. ات hie, demoiselle (instrument de paveur), Voc., Alc. (pison پ)."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f2/s1> a ontolex:LexicalSense ;
+  skos:definition "(esp.) pl. بَجاجِين queue des fruits, Alc. (peçon de fruta پ). Dans le Voc. le terme ficuum mota, qui y est traduit par غَرْس, عَرْجون et بُجُّون, doit avoir le même sens, mais je ne connais ce mota ni en b. lat., ni en catalan, ni en espagnol."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بجن/f2/s2> a ontolex:LexicalSense ;
+  skos:definition "Mamelon, petit bout des mamelles, Alc. (peçon, peçon de teta پ; despeçonar quitar el peçon قطع البجون)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بجاوة> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَجاوَة"@ar ] ;
+  rdfs:label "بَجاوَة"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بجاوة/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=32,506,564,74> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بجاوة/s1> a ontolex:LexicalSense ;
+  skos:definition ", chez Freytag, est la prononciation moderne, anciennement بُجاوَة, Ztschr. I, 65."@fr ;
+  dozy:source [ dozy:siglum src:Freytag ] ;
+  dozy:source [ dozy:siglum src:Ztschr ; dozy:locus "I, 65" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بحّ"@ar ] ;
+  rdfs:label "بحّ"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/s3> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f4> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=32,605,564,282> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f4> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مَبْحُوح"@ar ] ;
+  rdfs:label "مَبْحُوح"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f4/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f3> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَبَحّ"@ar ] ;
+  rdfs:label "أَبَحّ"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f3/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحِيح"@ar ] ;
+  rdfs:label "بَحِيح"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f2/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحّ"@ar ] ;
+  rdfs:label "بَحّ"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f1/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/s1> a ontolex:LexicalSense ;
+  skos:definition "II enrouer, Voc., Bc."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/s2> a ontolex:LexicalSense ;
+  skos:definition "V s'enrouer, Voc."@fr ;
+  dozy:stem "V" ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/s3> a ontolex:LexicalSense ;
+  skos:definition "VII. انبحّ حسّه s'enrouer, Bc."@fr ;
+  dozy:stem "VII" ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f1/s1> a ontolex:LexicalSense ;
+  skos:definition "vulg. pour بَحْباح, M."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f2/s1> a ontolex:LexicalSense ;
+  skos:definition "enroué, Payne Smith 1386."@fr ;
+  dozy:source [ dozy:siglum src:Payne_Smith ; dozy:locus "1386" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f3/s1> a ontolex:LexicalSense ;
+  skos:definition "enroué, Voc."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بح/f4/s1> a ontolex:LexicalSense ;
+  skos:definition "enroué, Bc, Hbrt."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Hbrt ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بحبح"@ar ] ;
+  rdfs:label "بحبح"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s7> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f6> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=32,889,564,658>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=592,110,560,64> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f6> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مُنْبَحْبِح"@ar ] ;
+  rdfs:label "مُنْبَحْبِح"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f6/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f5> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مُبَحْبَح"@ar ] ;
+  rdfs:label "مُبَحْبَح"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f5/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f5/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f4> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "تَبَحْبُح"@ar ] ;
+  rdfs:label "تَبَحْبُح"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f4/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f4/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f3> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بحبوحة"@ar ] ;
+  rdfs:label "بحبوحة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f3/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بحبوح"@ar ] ;
+  rdfs:label "بحبوح"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f2/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحْبَحَة"@ar ] ;
+  rdfs:label "بَحْبَحَة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f1/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s1> a ontolex:LexicalSense ;
+  skos:definition "I perdre la voix; se débattre en expirant, Cherb. C."@fr ;
+  dozy:source [ dozy:siglum src:Cherb_C ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s2> a ontolex:LexicalSense ;
+  skos:definition "Enrouer, rendre la voix rauque, Alc. (enronquecer a otro)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s3> a ontolex:LexicalSense ;
+  skos:definition "Desserrer, relâcher, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s4> a ontolex:LexicalSense ;
+  skos:definition "II s'affermir (domination), comme M. de Slane lit avec raison Prol. III, 91, 3; cf. Lane."@fr ;
+  dozy:stem "II" ;
+  dozy:source [ dozy:siglum src:de_Slane ] ;
+  dozy:source [ dozy:siglum src:Prol ; dozy:locus "III, 91, 3" ] ;
+  dozy:source [ dozy:siglum src:Lane ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s5> a ontolex:LexicalSense ;
+  skos:definition "Se réjouir, 1001 N. I, 450, 4."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s6> a ontolex:LexicalSense ;
+  skos:definition "Se divertir, s'ébattre, s'égayer, se faire fête de, se promener, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/s7> a ontolex:LexicalSense ;
+  skos:definition "S'enrouer, Alc. (enronquecerse)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f1/s1> a ontolex:LexicalSense ;
+  skos:definition "divertissement, Hbrt 226, Bc, gaîté, partie (divertissement), régal (grand plaisir), ribote; كلام بحبحة goguettes (propos joyeux), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "226" ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f2/s1> a ontolex:LexicalSense ;
+  skos:definition "pl. بحابح joyeux, gai, Hbrt 226, Bc, jovial, riboteur, Roger-bontemps, bon vivant, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "226" ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f3/s1> a ontolex:LexicalSense ;
+  skos:definition "enrouement, Bait. I, 195: بحبوحة الصوت «l'enrouement de la voix;» lisez de même J. A. 1853, I, 345, 1."@fr ;
+  dozy:source [ dozy:siglum src:Bait ; dozy:locus "I, 195" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f4/s1> a ontolex:LexicalSense ;
+  skos:definition "enrouement, Alc. (enrronquecimiento, ronquedad)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f4/s2> a ontolex:LexicalSense ;
+  skos:definition "Aphonie, Cherb. C."@fr ;
+  dozy:source [ dozy:siglum src:Cherb_C ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f5/s1> a ontolex:LexicalSense ;
+  skos:definition "enroué, Alc. (ronco), Domb. 108, Hbrt 35, Ht."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] ;
+  dozy:source [ dozy:siglum src:Domb ; dozy:locus "108" ] ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "35" ] ;
+  dozy:source [ dozy:siglum src:Ht ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f5/s2> a ontolex:LexicalSense ;
+  skos:definition "En bon état, en bonne santé, Cherb. C."@fr ;
+  dozy:source [ dozy:siglum src:Cherb_C ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحبح/f6/s1> a ontolex:LexicalSense ;
+  skos:definition "rauque, Ht."@fr ;
+  dozy:source [ dozy:siglum src:Ht ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحتر> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بحتر"@ar ] ;
+  rdfs:label "بحتر"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحتر/s1> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/بحتر/f1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=592,169,560,114> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحتر/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مُبَحْتَرَة"@ar ] ;
+  rdfs:label "مُبَحْتَرَة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحتر> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحتر/f1/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحتر/s1> a ontolex:LexicalSense ;
+  skos:definition "I semer clair, de loin à loin, Bc (pour بَعْثَر, à ce qu'il semble)."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحتر/f1/s1> a ontolex:LexicalSense ;
+  skos:definition "mets fait d'aubergines, etc., et d'œufs, M."@fr .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بحث"@ar ] ;
+  rdfs:label "بحث"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s7>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s8> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f6> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=592,284,560,1094> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f6> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مُباحِث"@ar ] ;
+  rdfs:label "مُباحِث"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f6/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f5> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مَبْحَث"@ar ] ;
+  rdfs:label "مَبْحَث"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f5/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f4> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "باحِث"@ar ] ;
+  rdfs:label "باحِث"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f4/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f4/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f4/s3> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f3> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحّاث"@ar ] ;
+  rdfs:label "بَحّاث"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f3/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f3/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحْثِىّ"@ar ] ;
+  rdfs:label "بَحْثِىّ"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f2/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحْث"@ar ] ;
+  rdfs:label "بَحْث"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f1/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s1> a ontolex:LexicalSense ;
+  skos:definition "I caver, creuser, fouir, miner, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s2> a ontolex:LexicalSense ;
+  skos:definition "C. عن expliquer, Berb. II, 7, l. 9."@fr ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "II, 7, l. 9" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s3> a ontolex:LexicalSense ;
+  skos:definition "Dans le sens d'examiner, faire des recherches sur, ce verbe ne se construit pas seulement avec عن, mais aussi avec على, Abbad. I, 249, 10; j'ai révoqué en doute cette construction III, 99, mais on en trouve un autre exemple Ztschr. XX, 486, 2 a f. (où بحشت, pour بحثت, est une faute d'impression), et le Voc. la donne également. Aussi avec l'accus.; بحث الامر ballotter une affaire, la discuter, بحث الدعوة approfondir une chose, بحث المسئلة aborder une question, Bc; étudier un livre (c. acc.) sous la direction (على) d'un professeur, Macc. I, 829, 3: بحث على الشيخ عَلَم الدين المحرّرَ للرافعى; cf. l. 5."@fr ;
+  dozy:source [ dozy:siglum src:Abbad ; dozy:locus "I, 249, 10" ] ;
+  dozy:source [ dozy:siglum src:Ztschr ; dozy:locus "XX, 486, 2 a f." ] ;
+  dozy:source [ dozy:siglum src:Voc ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "I, 829, 3" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s4> a ontolex:LexicalSense ;
+  skos:definition "C. على p. examiner la conduite de quelqu'un, Çalât 21 r°: رَفَعَ الى امير المومنين انهم يشربون الخمر"@fr ;
+  dozy:source [ dozy:siglum src:alat ; dozy:locus "21 r°" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s5> a ontolex:LexicalSense ;
+  skos:definition "فتأثّر الخليفة لقوله وبحث عليهم."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s6> a ontolex:LexicalSense ;
+  skos:definition "III examiner c. على, Voc."@fr ;
+  dozy:stem "III" ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s7> a ontolex:LexicalSense ;
+  skos:definition "Critiquer, examiner un ouvrage, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/s8> a ontolex:LexicalSense ;
+  skos:definition "IV chercher la trace, Alc. (buscar por rastro)."@fr ;
+  dozy:stem "IV" ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f1/s1> a ontolex:LexicalSense ;
+  skos:definition ". بحث فى الطبيعة observation sur les choses naturelles, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f2/s1> a ontolex:LexicalSense ;
+  skos:definition "critique (adj.), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f3/s1> a ontolex:LexicalSense ;
+  skos:definition "dans le Voc. v° scrutari."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f3/s2> a ontolex:LexicalSense ;
+  skos:definition "Le convive qui, l'œil sur ses voisins, les prévient, va prendre le morceau qu'ils avaient choisi et qu'eux-mêmes allaient prendre, Daumas V. A. 314."@fr ;
+  dozy:source [ dozy:siglum src:Daumas_V_A ; dozy:locus "314" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f4/s1> a ontolex:LexicalSense ;
+  skos:definition "critique sévère, mais équitable, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f4/s2> a ontolex:LexicalSense ;
+  skos:definition "Enquêteur (juge commis pour les enquêtes), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f4/s3> a ontolex:LexicalSense ;
+  skos:definition "Chercheur d'or, Gl. Edrîsî."@fr ;
+  dozy:source [ dozy:siglum src:Gl_Edrisi ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f5/s1> a ontolex:LexicalSense ;
+  skos:definition "preuve, 1001 N. II, 424, 9."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحث/f6/s1> a ontolex:LexicalSense ;
+  skos:definition "critique, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحج> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بحج"@ar ] ;
+  rdfs:label "بحج"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحج/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=592,1386,560,36> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحج/s1> a ontolex:LexicalSense ;
+  skos:definition "V se vanter, Voc."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بحر"@ar ] ;
+  rdfs:label "بحر"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s7>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s8>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s9>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s10>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s11>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s12>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s13>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s14> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10052.webp#xywh=592,1426,560,121> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بُحَيْرَة"@ar ] ;
+  rdfs:label "بُحَيْرَة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s5> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f6> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بُحَيْر"@ar ] ;
+  rdfs:label "بُحَيْر"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f6/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f5> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بُحْران"@ar ] ;
+  rdfs:label "بُحْران"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f5/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f5/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f4> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحْرِيَّة"@ar ] ;
+  rdfs:label "بَحْرِيَّة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f4/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحْرِى"@ar ] ;
+  rdfs:label "بَحْرِى"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s5> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحْرَة"@ar ] ;
+  rdfs:label "بَحْرَة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f2/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "بَحْر"@ar ] ;
+  rdfs:label "بَحْر"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 52" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s7>, <https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s8> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s1> a ontolex:LexicalSense ;
+  skos:definition "II dans le Voc. v° mare."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s2> a ontolex:LexicalSense ;
+  skos:definition "Gagner la pleine mer, Alc. (engolfar)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s3> a ontolex:LexicalSense ;
+  skos:definition "Jeter à la mer, Daumas V. A. 366."@fr ;
+  dozy:source [ dozy:siglum src:Daumas_V_A ; dozy:locus "366" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s4> a ontolex:LexicalSense ;
+  skos:definition "Cultiver, Cherb. Dial. 16."@fr ;
+  dozy:source [ dozy:siglum src:Cherb_Dial ; dozy:locus "16" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s5> a ontolex:LexicalSense ;
+  skos:definition "Regarder, contempler, Ztschr. XXII, 122, 148."@fr ;
+  dozy:source [ dozy:siglum src:Ztschr ; dozy:locus "XXII, 122, 148" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s6> a ontolex:LexicalSense ;
+  skos:definition "V dans le Voc. v° mare."@fr ;
+  dozy:stem "V" ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s7> a ontolex:LexicalSense ;
+  skos:definition "Se jeter en pleine mer, Alc. (engolfarse)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s8> a ontolex:LexicalSense ;
+  skos:definition "Abonder (voyez la Xe), Macc. I, 81, 3 a f.: تبحّر العمران, Berb. II, 84, 13: تبحّر عمارتها, Macc. I, 464, 13: كان له شعر يتكلّم به متبحّرا (abondamment)."@fr ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "I, 81, 3 a f." ] ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "II, 84, 13" ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "I, 464, 13" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s9> a ontolex:LexicalSense ;
+  skos:definition "X devenir une mer, être entièrement inondé, Ztschr. XVI, 594, Berb. I, 50, 1: المرج المستبحر, où l'on peut traduire avec de Slane: «marais formé par les eaux de la mer.»"@fr ;
+  dozy:stem "X" ;
+  dozy:source [ dozy:siglum src:Ztschr ; dozy:locus "XVI, 594" ] ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 50, 1" ] ;
+  dozy:source [ dozy:siglum src:de_Slane ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s10> a ontolex:LexicalSense ;
+  skos:definition "En parlant d'une mer, s'élargir, Prol. I, 77, dern. l."@fr ;
+  dozy:source [ dozy:siglum src:Prol ; dozy:locus "I, 77, dern. l." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s11> a ontolex:LexicalSense ;
+  skos:definition "En parlant d'un fleuve, être grand comme une mer, Abbad. II, 250, 5 a f."@fr ;
+  dozy:source [ dozy:siglum src:Abbad ; dozy:locus "II, 250, 5 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s12> a ontolex:LexicalSense ;
+  skos:definition "Au fig., être inondé par (ب), être abondamment pourvu de, Mi'yâr 22, 2 (où il faut substituer واستبحر à واستنجر), Berb. I, 153: مصر كبير مستبحر بالعمران البدوىّ «une grande ville abondamment pourvue de tous les produits de la civilisation nomade.» Mais pour exprimer qu'une ville est remplie d'habitants et qu'elle possède en abondance les produits de la civilisation, on dit aussi: استبحرت فى العمران (فى العمارة), Berb. I, 221, 267, 4 a f., II, 73, 9 et 10, 80, 4 a f., 81, 7, ou bien: استبحر عمرانها, Berb. I, 184, 197, II, 49, 3 a f., 72, 7 et 12; une telle ville est بلد مستبحر العمران (العمارة), Berb. I, 122, II, 66, 4 a f., Macc. I, 340, 13."@fr ;
+  dozy:source [ dozy:siglum src:Mi_yar ; dozy:locus "22, 2" ] ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 153" ] ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 221, 267, 4 a f., II, 73, 9 et 10, 80, 4 a f., 81, 7" ] ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 184, 197, II, 49, 3 a f., 72, 7 et 12" ] ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 122, II, 66, 4 a f." ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "I, 340, 13" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s13> a ontolex:LexicalSense ;
+  skos:definition "Dans le sens de s'étendre, ce verbe s'emploie en parlant de villes, Berb. I, 125, 2 a f., de jardins, Macc. III, 49, 22, mais aussi en parlant d'autres choses, p. e. de la guerre, Haiyân 106 r°: فوقعت الحرب واستجرت (l. واستبحرت)."@fr ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 125, 2 a f." ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "III, 49, 22" ] ;
+  dozy:source [ dozy:siglum src:Haiyan ; dozy:locus "106 r°" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/s14> a ontolex:LexicalSense ;
+  skos:definition "Par ellipse (pour استبحر فى العلوم) acquérir des connaissances très-profondes, Haiyân 34 r°: ولقى جماعة من اهل النظر فاستبحر."@fr ;
+  dozy:source [ dozy:siglum src:Haiyan ; dozy:locus "34 r°" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s1> a ontolex:LexicalSense ;
+  skos:definition ", mer, est fém. chez Abdarî; voyez le passage sous دُكّان."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s2> a ontolex:LexicalSense ;
+  skos:definition "Etang, Abbad. I, 97, n. 126 et 127, Mi'yâr 22, 7."@fr ;
+  dozy:source [ dozy:siglum src:Abbad ; dozy:locus "I, 97, n. 126 et 127" ] ;
+  dozy:source [ dozy:siglum src:Mi_yar ; dozy:locus "22, 7" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s3> a ontolex:LexicalSense ;
+  skos:definition "Bas-fonds sablonneux, Ghadamès 132."@fr ;
+  dozy:source [ dozy:siglum src:Ghadames ; dozy:locus "132" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s4> a ontolex:LexicalSense ;
+  skos:definition "بحر بلا ماء désert, Jackson 239; ce terme ou بحر مِلْح flaque large et ondée de sel nitreux sous laquelle se trouve de la boue durcie, Burton II, 73."@fr ;
+  dozy:source [ dozy:siglum src:Jackson ; dozy:locus "239" ] ;
+  dozy:source [ dozy:siglum src:Burton ; dozy:locus "II, 73" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s5> a ontolex:LexicalSense ;
+  skos:definition "البحر الفارغ reflux, Bc (Barb.)."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s6> a ontolex:LexicalSense ;
+  skos:definition "بَحْرُ السَّرْج le fonds de la selle, la partie entre le pommeau et le troussequin, Bc, Koseg. Chrest. 69, 3 a f., 1001 N. I, 368, III, 285."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Koseg_Chrest ; dozy:locus "69, 3 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s7> a ontolex:LexicalSense ;
+  skos:definition "T. d'archit., espèce de cartouche, d'ornement de mosaïque ou de peinture, qui portait une inscription ou des figures d'hommes, d'animaux, etc., Edrîsî 113, 3—6, 210, 2; cf. Gl. Esp. 71."@fr ;
+  dozy:source [ dozy:siglum src:Edrisi ; dozy:locus "113, 3—6, 210, 2" ] ;
+  dozy:source [ dozy:siglum src:Gl_Esp ; dozy:locus "71" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f1/s8> a ontolex:LexicalSense ;
+  skos:definition "Degré, marche d'un escalier (?), 1001 N. Bresl. II, 152, 3 a f.: قاعة معلّقة عن الارض سبع أبحر."@fr ;
+  dozy:source [ dozy:siglum src:1001_N_Bresl ; dozy:locus "II, 152, 3 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f2/s1> a ontolex:LexicalSense ;
+  skos:definition ". A Damas بَحَرات signifie: 1° les bassins de marbre, remplis d'eau courante et souvent ornés de mosaïques, qui se trouvent dans les salles des maisons; 2° les réservoirs qui se trouvent dans toutes les rues, Ztschr. XI, 476."@fr ;
+  dozy:source [ dozy:siglum src:Ztschr ; dozy:locus "XI, 476" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s1> a ontolex:LexicalSense ;
+  skos:definition "galérien, Alc. (galeote)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s2> a ontolex:LexicalSense ;
+  skos:definition "Garde du port, de la plage, Perron, Khalîl, V, 541."@fr ;
+  dozy:source [ dozy:siglum src:Perron_Khalil ; dozy:locus "V, 541" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s3> a ontolex:LexicalSense ;
+  skos:definition "Ce n'est pas seulement en Egypte qu'on emploie ce mot dans le sens de septentrional. On le trouve aussi avec cette acception dans une charte sicilienne, parce que, dans la province de Palerme, la mer est au nord, Amari MS; de même en Algérie, Daumas V. A. 435; dans le Sahara, vent du nord, Richardson Sahara II, 456."@fr ;
+  dozy:source [ dozy:siglum src:Amari_MS ] ;
+  dozy:source [ dozy:siglum src:Daumas_V_A ; dozy:locus "435" ] ;
+  dozy:source [ dozy:siglum src:Richardson_Sahara ; dozy:locus "II, 456" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s4> a ontolex:LexicalSense ;
+  skos:definition "Espèce de faucon, Gl. Esp. 232, le meilleur pour les oiseaux de marais, Margueritte 176. Ce renseignement explique peut-être l'origine du mot. Margueritte en donne (p. 186) la même étymologie que Tamarid et le Père Guadix; selon lui, ce faucon aurait été appelé ainsi parce qu'il vient de l'autre côté de la mer; mais peut-être le mot dérive-t-il de بَحْر dans le sens de marais, flaque, étang."@fr ;
+  dozy:source [ dozy:siglum src:Gl_Esp ; dozy:locus "232" ] ;
+  dozy:source [ dozy:siglum src:Margueritte ; dozy:locus "176" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f3/s5> a ontolex:LexicalSense ;
+  skos:definition "Tortue, Ibn-al-Djezzâr (Zâd al-mosâfir): البحرى وهو القلبق."@fr ;
+  dozy:source [ dozy:siglum src:Ibn_al_Djezzar ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f4/s1> a ontolex:LexicalSense ;
+  skos:definition "vent du nord, Djob. 116, 2 a f."@fr ;
+  dozy:source [ dozy:siglum src:Djob ; dozy:locus "116, 2 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f5/s1> a ontolex:LexicalSense ;
+  skos:definition ". L'auteur du Gl. Manç. dit que ce mot signifie en grec: المُناجَزَة بين المتغالبين."@fr ;
+  dozy:source [ dozy:siglum src:Gl_Manc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f5/s2> a ontolex:LexicalSense ;
+  skos:definition "غارق فى البحران évanoui, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f6/s1> a ontolex:LexicalSense ;
+  skos:definition "(ou بُحَيْرَة?) = بَحْر comme t. d'archit., Gl. Esp. 71."@fr ;
+  dozy:source [ dozy:siglum src:Gl_Esp ; dozy:locus "71" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s1> a ontolex:LexicalSense ;
+  skos:definition "(lac), pl. بحائر, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s2> a ontolex:LexicalSense ;
+  skos:definition "Avec le même pl., plaine, Richardson Mor. II, 118; Renou 33: «Bh'îra, diminutif de بَحْر [lisez de بَحْرة], ne s'applique qu'aux plaines unies;» Marmol II, 234 a (Bône): «Tiene unos llanos donde llaman el Bahayra que se estienden catorze leguas en largo,» etc.; Barth W. 241 parle d'une «weite Thalebene,» qui s'appelle bah'iret er Remada; l'anonyme de Copenhague 22: le sultan vint à Miquenès وعيّد عيد الاضحى فى بحيرته (l. بحيرتها) الكبرى"@fr ;
+  dozy:source [ dozy:siglum src:Richardson_Mor ; dozy:locus "II, 118" ] ;
+  dozy:source [ dozy:siglum src:Renou ; dozy:locus "33" ] ;
+  dozy:source [ dozy:siglum src:Marmol ; dozy:locus "II, 234 a" ] ;
+  dozy:source [ dozy:siglum src:Barth_W ; dozy:locus "241" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s3> a ontolex:LexicalSense ;
+  skos:definition "ووصل مدينة فاس"@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s4> a ontolex:LexicalSense ;
+  skos:definition "فنزل بالبحيرة وارتاح بها ثلاث ايام; Hist. Tun. 107: فوصل الكاف وحصن بها آله وماله ونزل بحيرة الكاف فى بحر الجزيريّين."@fr ;
+  dozy:source [ dozy:siglum src:Hist_Tun ; dozy:locus "107" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/بحر/f7/s5> a ontolex:LexicalSense ;
+  skos:definition "Jardin potager, Quatremère J. d. S. 1847, 484 (sur Cartâs"@fr ;
+  dozy:source [ dozy:siglum src:Quatremere_J_d_S ; dozy:locus "1847, 484" ] .
 
 # sources (sigla of the book; to be linked to the «Liste des auteurs cités», vol. I, p. VII ff.)
 src:1001_N_Bresl a dozy:Source ;
@@ -15776,6 +16284,8 @@ src:Barbier a dozy:Source ;
   rdfs:label "Barbier" .
 src:Barth a dozy:Source ;
   rdfs:label "Barth" .
+src:Barth_W a dozy:Source ;
+  rdfs:label "Barth W." .
 src:Barth_l_l a dozy:Source ;
   rdfs:label "Barth l. l." .
 src:Bassam a dozy:Source ;
@@ -15857,7 +16367,7 @@ src:Chenier a dozy:Source ;
 src:Cherb a dozy:Source ;
   rdfs:label "Cherb." .
 src:Cherb_C a dozy:Source ;
-  rdfs:label "Cherb. C" .
+  rdfs:label "Cherb. C." .
 src:Cherb_Dial a dozy:Source ;
   rdfs:label "Cherb. Dial." .
 src:Clement_Mullet a dozy:Source ;
@@ -16120,6 +16630,8 @@ src:Man_Escur a dozy:Source ;
   rdfs:label "Man. Escur." .
 src:Mantegazza a dozy:Source ;
   rdfs:label "Mantegazza" .
+src:Margueritte a dozy:Source ;
+  rdfs:label "Margueritte" .
 src:Marmol a dozy:Source ;
   rdfs:label "Marmol" .
 src:Martin a dozy:Source ;
@@ -16200,6 +16712,8 @@ src:Payne_Smith a dozy:Source ;
   rdfs:label "Payne Smith" .
 src:Pellissier a dozy:Source ;
   rdfs:label "Pellissier" .
+src:Perron_Khalil a dozy:Source ;
+  rdfs:label "Perron, Khalîl" .
 src:Pflugl_LXIX a dozy:Source ;
   rdfs:label "Pflügl LXIX" .
 src:Prax a dozy:Source ;
@@ -16216,6 +16730,8 @@ src:Quatrem_Mong a dozy:Source ;
   rdfs:label "Quatrem. Mong." .
 src:Quatremere_J_A a dozy:Source ;
   rdfs:label "Quatremère J. A." .
+src:Quatremere_J_d_S a dozy:Source ;
+  rdfs:label "Quatremère J. d. S." .
 src:Rauwolf a dozy:Source ;
   rdfs:label "Rauwolf" .
 src:Recherches a dozy:Source ;
@@ -16226,6 +16742,8 @@ src:Reinaud_F_G a dozy:Source ;
   rdfs:label "Reinaud F. G." .
 src:Relation_des_Voyages a dozy:Source ;
   rdfs:label "Relation des Voyages" .
+src:Renou a dozy:Source ;
+  rdfs:label "Renou" .
 src:Richardson_Central a dozy:Source ;
   rdfs:label "Richardson Central" .
 src:Richardson_Mor a dozy:Source ;
