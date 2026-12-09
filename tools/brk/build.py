@@ -83,7 +83,7 @@ def loci(s):
         buf.append(w)
         if is_place(w):
             j = len(buf) - 1
-            while j > 0 and sig_like(buf[j - 1]) and buf[j - 1] not in ('=', 'cf.') and not re.search(r'[ܐ-ݏ\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]', buf[j - 1]):
+            while j > 0 and sig_like(buf[j - 1]) and buf[j - 1] not in ('=', 'cf.') and (buf[j - 1] == 'ψ' or not re.search(r'[ܐ-ݏ\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]', buf[j - 1])):
                 j -= 1
             head = ' '.join(buf[j:-1])
             if head and not re.fullmatch(r'[\d\s]+', head):
@@ -120,12 +120,16 @@ def split_loci(t):
     """'tussis Geop 104₂₀, Dion T 116₆' -> ('tussis', 'Geop 104₂₀, Dion T 116₆'): the loci begin at the
     first source siglum (with its volume) that leads to a place (page with line number, column A–F, u/pu)"""
     w = t.split(' ')
+    dep, d = [], 0                  # bracket depth before each word: never split inside ( … ) or [ … ]
+    for x in w:
+        dep.append(d)
+        d = max(0, d + x.count('(') + x.count('[') - x.count(')') - x.count(']'))
     for k, x in enumerate(w):
         if is_place(x):
             j = k
-            while j > 0 and sig_like(w[j - 1]) and not re.search(r'[ܐ-ݏ\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]', w[j - 1]):
+            while j > 0 and dep[j - 1] == 0 and sig_like(w[j - 1]) and (w[j - 1] == 'ψ' or not re.search(r'[ܐ-ݏ\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]', w[j - 1])):
                 j -= 1
-            if j == k:              # a bare number: part of the text
+            if j == k or dep[j] > 0:    # a bare number, or a locus inside brackets: part of the text
                 continue
             return ' '.join(w[:j]).strip(), ' '.join(w[j:]).strip()
     return t.strip(), ''
