@@ -2,6 +2,7 @@
 src/pNNNN.txt (printed page NNNN of vol. I):
   '@L3 HW<TAB>text'   main entry starting on band 3 of the left column (R = right column)
   '> form | text'     word of the root (sub-entry)
+  '+ text'            new paragraph of the main entry (e.g. a verb stem: '+ {IV} …')
   {Siglum loc}        source reference (grey, technical); {(berb.)} language label; {V} verb stem
   _x_                 italic in the book (printed upright in LexEikôn)
 bands/T1_<pdfpage>_<L|R>.json  text-line bands (tools/dozy/heads.py), 600 dpi.
@@ -28,6 +29,8 @@ for f in sorted(glob.glob(os.path.join(ROOT,'src','p*.txt'))):
     pg=int(f[-8:-4]); vol=1
     for l in open(f,encoding='utf-8').read().split('\n'):
         if not l.strip(): continue
+        if l.startswith('+ '):
+            E[-1]['lines']+=senses(l[2:]); continue
         if l.startswith('> '):
             a,b=l[2:].split(' | ',1); S=senses(b)
             E[-1]['lines'].append('\x06'+a+'\x07'+('' if S[0].startswith(('.',',')) else ' ')+S[0])
@@ -45,13 +48,15 @@ for k,e in enumerate(E):
     a=e['start']; b=E[k+1]['start'] if k+1<len(E) else None
     fr=[]; vol,pg,c,i=a
     while True:
-        J=bands(vol,pg+OFF[vol],c); B=J['bands']; W=J['W']
+        try: J=bands(vol,pg+OFF[vol],c)
+        except FileNotFoundError: break
+        B=J['bands']; W=J['W']
         j0=i; j1=len(B)
         if b and (b[0],b[1],b[2])==(vol,pg,c): j1=b[3]
         if j1>j0:
             y0=B[j0][0]-12; y1=B[j1-1][1]+12
             fr.append('d%d%04d:%d,%d,%d,%d'%(vol,pg,J['x0']*1000//W,y0*1000//W,J['x1']*1000//W,y1*1000//W))
-        if not b or (b[0],b[1],b[2])==(vol,pg,c): break
+        if b and (b[0],b[1],b[2])==(vol,pg,c): break
         if c=='L': c='R'
         else: pg+=1; c='L'
         i=0
@@ -59,7 +64,7 @@ for k,e in enumerate(E):
     e['scan']=';'.join(fr); e['pgs']=sorted({int(x[2:6]) for x in fr})
 out=[]
 for e in E:
-    t='\n'.join(e['lines'])+'\n\x0bp. %s\x0c\x12%s\x13'%('–'.join(map(str,e['pgs'])) if len(e['pgs'])>1 else e['pg'],e['scan'])
+    t='\n'.join(e['lines'])+'\n\x0bp. %s\x0c\x12%s\x13'%('%d–%d'%(e['pgs'][0],e['pgs'][-1]) if len(e['pgs'])>1 else e['pg'],e['scan'])
     out.append([e['hw'],t])
 json.dump({'id':'b-dozy','name':'Dozy, Supplément aux dictionnaires arabes','lang':'ar','entries':out},open(os.path.join(REPO,'data','dozy.json'),'w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),'entries')
