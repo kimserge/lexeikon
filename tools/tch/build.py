@@ -113,7 +113,7 @@ def etyma(h):
 
 
 SIC = re.compile('_?\u27e6([^\u27e7\u21d0]*)\u21d0([^\u27e7]*)\u27e7_?')   # _⟦corrected⇐printed⟧_
-SIC_NOTE = "\ue062(Lê, {} Tchoub 1840)\ue063"   # app: corrected text \ue060…\ue061 coloured, note in grey sans
+SIC_NOTE = "\ue062corr. Lê\ue066{}\ue067\ue063"   # app: corrected text \ue060…\ue061 coloured; «(corr. Lê)» shows the printed reading (struck through) on click
 
 
 def unsic(s):
