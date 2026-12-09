@@ -2,6 +2,7 @@
 src/pNNNN.txt (printed page NNNN of vol. I):
   '@L3 HW<TAB>text'   main entry starting on band 3 of the left column (R = right column)
   '> form | text'     word of the root (sub-entry)
+  '& text'            continuation of the previous line (text running over a column or page break)
   '+ text'            new paragraph of the main entry (e.g. a verb stem: '+ {IV} …')
   {Siglum loc}        source reference (grey, technical); {(berb.)} language label; {V} verb stem
   _x_                 italic in the book (printed upright in LexEikôn)
@@ -29,6 +30,10 @@ for f in sorted(glob.glob(os.path.join(ROOT,'src','p*.txt'))):
     pg=int(f[-8:-4]); vol=1
     for l in open(f,encoding='utf-8').read().split('\n'):
         if not l.strip(): continue
+        if l.startswith('& '):
+            S=senses(l[2:]); last=E[-1]['lines'][-1]; pre='\uE050' if last.startswith('\uE050') else ''
+            if S[0]: E[-1]['lines'][-1]=last+' '+S[0]
+            E[-1]['lines']+=[pre+x for x in S[1:]]; continue
         if l.startswith('+ '):
             E[-1]['lines']+=senses(l[2:]); continue
         if l.startswith('> '):
