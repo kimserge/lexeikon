@@ -24,6 +24,13 @@ def lines(P):
         if M and l[0]-M[-1][1]<8 and (l[1]-l[0]<18 or M[-1][1]-M[-1][0]<18): M[-1][1]=l[1]
         else: M.append(l)
     M=[l for l in M if l[1]-l[0]>8]
+    # split two text lines glued by tall diacritics
+    S=[]
+    for y0,y1 in M:
+        if y1-y0>120:
+            r=rows[y0+40:y1-40]; c=y0+40+int(r.argmin()); S+= [[y0,c],[c,y1]]
+        else: S.append([y0,y1])
+    M=S
     out=[]
     for y0,y1 in M:
         cs=a[y0:y1].sum(0); win=np.convolve(cs,np.ones(20),'same'); cols=np.where(win>=60)[0]
@@ -40,7 +47,7 @@ def page(P):
         if body[i+1]['y0']<H*0.55 or gaps[i]<30: continue
         rest=body[i+1:]
         pit=[rest[j+1]['y0']-rest[j]['y0'] for j in range(len(rest)-1)]
-        small=(pit[0]<71 and sorted(pit)[len(pit)//2]<66) if pit else rest[0]['h']<46
+        small=(pit[0]<62 and sorted(pit)[len(pit)//2]<60) if pit else rest[0]['h']<46
         if (gaps[i]>max(40,mg*1.35) if len(rest)==1 else small): fn=i+1; break
     text,notes=body[:fn],body[fn:]
     xs=sorted(l['x0'] for l in text); m=xs[max(0,len(xs)//10)]
