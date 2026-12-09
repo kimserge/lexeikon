@@ -51,6 +51,7 @@ def page(P):
         if (gaps[i]>max(40,mg*1.35) if len(rest)==1 else small): fn=i+1; break
     text,notes=body[:fn],body[fn:]
     xs=sorted(l['x0'] for l in text); m=xs[max(0,len(xs)//10)]
+    if sum(x<m+45 for x in xs)>0.8*len(xs) and xs[0]<m-60: m=xs[0]   # page of mostly continuation lines
     for l in text: l['start']=l['x0']<m+45
     return text,notes,W,H
 if __name__=='__main__':
