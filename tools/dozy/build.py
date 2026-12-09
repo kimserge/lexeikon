@@ -18,7 +18,7 @@ def inl(s):
     s=re.sub(r'_([^_]+)_',r'\1',s)
     def br(m):
         a,loc=m.group(1),m.group(2)
-        if a.startswith('(') or a in STEM: return '\x02'+a+'\x03'+loc
+        if a.startswith('(') or a==')' or a in STEM: return '\x02'+a+'\x03'+loc
         return '\x0b'+a+loc+'\x0c'
     return re.sub(r'\{([^}]*)\}('+LOC+')',br,s)
 def senses(t): return [x for x in inl(t).split(' — ')]
