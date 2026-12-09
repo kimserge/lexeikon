@@ -2057,6 +2057,29 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսաբար> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսահաս> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր_անդրաբերութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր_եւս_քան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այս_օր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրածին> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրեայ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրեան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՏ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտնում> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտոյց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտուցումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտչիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
@@ -38171,9 +38194,11 @@
   ciak:headLine "Այսպիսի, պիսւոյ,  սոյ, սում, սեաւ, սեաց,  սոց, սեօք"@xcl ;
   ciak:page 58 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0058.webp#xywh=2643,4674,1160,980> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,270,1158,232> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի/s2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի/s3> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի/s4> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի/s1> a ontolex:LexicalSense ;
   skos:definition "ա. ։ ա. աստանկ ։ Ածական է, բայց յաճախ միայնակ վարի"@xcl ;
@@ -38188,6 +38213,523 @@
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի/s3> a ontolex:LexicalSense ;
   skos:definition "Կամ որ յայսպիսեաց իցեն ։ (ոպ̃ ի̃ այսոցիկ ։)"@xcl ;
   skos:definition "o quálche cosa símile a queste"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի/s4> a ontolex:LexicalSense ;
+  skos:definition "աղիսի ։ մեծ, սաստիկ, գերազանց, եւն"@xcl ;
+  skos:definition "Grande, eccellente"@it ;
+  ciak:collocation "այր"@xcl ;
+  ciak:collocation "կարգ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Այսպիսի հռչակելի"@xcl ; ciak:translation "sì rinomato"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի_1> a ontolex:LexicalEntry ;
+  rdfs:label "Այսպիսի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսպիսի"@xcl ] ;
+  ciak:headLine "— Այսպիսի"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,502,1158,399> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսպիսի_1/s1> a ontolex:LexicalSense ;
+  skos:definition "այսպէս ։ Տ. Այսպիսաբար ։ Այսպիսի օրէն, կամ Այսպիսօրէն, ա. եւ մ. ։ Տ. Այսպիսաբար"@xcl ;
+  ciak:printedText "այսպէս ։ Տ. Այսպիսաբար ։ Այսպիսի օրէն, կմ̃ Այսպիսօրէն, ա. եւ մ. ։ Տ. Այսպիսաբար" ;
+  ciak:collocation "այսպիսի օրինակաւ"@xcl ;
+  ciak:collocation "գործք"@xcl ;
+  ciak:collocation "խորհուրդք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր> a ontolex:LexicalEntry ;
+  rdfs:label "Այսր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսր"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,901,1158,1801> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s8> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s1> a ontolex:LexicalSense ;
+  skos:definition "յայս"@xcl ;
+  skos:definition "A quésto, a quésta"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s2> a ontolex:LexicalSense ;
+  skos:definition "գալ 'ի տօն այսր"@xcl ;
+  skos:definition "venire a quésta festa"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s3> a ontolex:LexicalSense ;
+  skos:definition "Մ. ։ Յայս տեղի"@xcl ;
+  skos:definition "quà, quì, a o in quésto luógo, quivi"@it ;
+  ciak:printedText "quà, quì, a կմ̃ in quésto luógo, quivi" ;
+  ciak:collocation "ածել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s4> a ontolex:LexicalSense ;
+  skos:definition "'Ի քէն եւ այսր ։ (ոպ̃ յայս կողմն ։)"@xcl ;
+  skos:definition "di quà da te"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Այսր, մ. ։ 'ի նախնեացն եւ այսր ։ (ոպ̃ մինչեւ ցայս ժմկ ։)"@xcl ; ciak:translation "dagli antichi fin ad ora"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s5> a ontolex:LexicalSense ;
+  skos:definition "Ամ̃ մարգարէք՝ որ 'ի Սամուէլէ եւ այսր խօսեցան"@xcl ;
+  skos:definition "tutt'i profeti, che hanno parlato da Samuéle in pói"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s6> a ontolex:LexicalSense ;
+  skos:definition "Անդստին այսր"@xcl ;
+  skos:definition "dal princípio sino alla fine"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Մինչեւ ցԱյսր ։ մինչեւ յայս տեղի ։ — 'ի Գալիլեէ մինչեւ ցայսր"@xcl ; ciak:translation "Fin quà"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s7> a ontolex:LexicalSense ;
+  skos:definition "Անդուստ մինչեւ ցայսր ։ մինչեւ յայս ժմկ"@xcl ;
+  skos:definition "D'allora in quà, da quel tempo fin adesso"@it ;
+  ciak:collocation "պատմիլ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այսր անդր, կամ Այսր եւ անդր ։ յայս տեղի, յայս եւ յայն կողմն ։ — ընթանալ, տարաբերիլ, երերեալք"@xcl ; ciak:translation "Quà e là"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր/s8> a ontolex:LexicalSense ;
+  skos:definition "կամ Յայս ինի̃ եւ յայն, 'ի տարակուսանս, վարանեալ"@xcl ;
+  ciak:printedText "կմ̃ Յայս ինի̃ եւ յայն, 'ի տարակուսանս, վարանեալ" ;
+  skos:definition "in quésta cosa, e in quélla, ansióso, in dúbbio"@it ;
+  ciak:collocation "հարկանել զմիտս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր_անդրաբերութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Այսր անդրաբերութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսր անդրաբերութիւն"@xcl ] ;
+  ciak:headLine "„Այսր անդրաբերութիւն"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,2702,1158,238> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր_անդրաբերութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր_անդրաբերութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "այսր անդր բերումն, երերումն"@xcl ;
+  skos:definition "Vacillamento, barcollamento"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր_եւս_քան> a ontolex:LexicalEntry ;
+  rdfs:label "Այսր եւս քան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսր եւս քան"@xcl ] ;
+  ciak:headLine "Այսր եւս քան, նխ"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,2940,1158,245> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր_եւս_քան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսր_եւս_քան/s1> a ontolex:LexicalSense ;
+  skos:definition "յայս կողմն, առաւել մօտ 'ի մեզ"@xcl ;
+  skos:definition "Più di quà, più vicino"@it ;
+  ciak:collocation "քան զնա"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն> a ontolex:LexicalEntry ;
+  rdfs:label "Այսրէն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսրէն"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,3185,1158,1090> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s5> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s1> a ontolex:LexicalSense ;
+  skos:definition "վերստին այսր կամ յայս տեղի, վերստին յետս"@xcl ;
+  ciak:printedText "վերստին այսր կմ̃ յայս տեղի, վերստին յետս" ;
+  skos:definition "Di nuóvo quà, di nuóvo quì, di nuóvo indiétro"@it ;
+  ciak:collocation "ելանել"@xcl ;
+  ciak:collocation "դառնալ"@xcl ;
+  ciak:collocation "դարձ դարձուցանել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s2> a ontolex:LexicalSense ;
+  skos:definition "Ելանել այսրէն"@xcl ;
+  skos:definition "riascéndere, risalire, rimontare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— դառնալ"@xcl ; ciak:translation "ritornare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s3> a ontolex:LexicalSense ;
+  skos:definition "Աստ, աստանօր"@xcl ;
+  skos:definition "Quì, quà"@it ;
+  ciak:collocation "հանդչել"@xcl ;
+  ciak:collocation "կալ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s4> a ontolex:LexicalSense ;
+  skos:definition "Վերստին"@xcl ;
+  skos:definition "di nuóvo, un altra volta"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Այսրէն դարձուցանել"@xcl ; ciak:translation "far ritornare, o restituire"@it ; ciak:printedText "far ritornare, կմ̃ restituire" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսրէն/s5> a ontolex:LexicalSense ;
+  skos:definition "Փոխարէն, փոխանակ այսր"@xcl ;
+  skos:definition "in contraccámbio di questo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Այսրէն չափիլ"@xcl ; ciak:translation "esser misurato colla stessa misura"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան> a ontolex:LexicalEntry ;
+  rdfs:label "Այսքան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսքան"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,4275,1158,163> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան/s1> a ontolex:LexicalSense ;
+  skos:definition "այսչափ"@xcl ;
+  skos:definition "Tanto, per tanto"@it ;
+  ciak:collocation "առաւելեալ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան_1> a ontolex:LexicalEntry ;
+  rdfs:label "Այսքան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսքան"@xcl ] ;
+  ciak:headLine "Այսքան, նոյ, նում"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,4438,1158,874> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան_1/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան_1/s1> a ontolex:LexicalSense ;
+  skos:definition "այսքանք, նից, զայսքանս, յայսքանս, ա. ։ վարի միայնակ կամ ընդ գոյականի"@xcl ;
+  ciak:printedText "այսքանք, նից, զայսքանս, յայսքանս, ա. ։ վարի միայնակ կմ̃ ընդ գոյականի" ;
+  skos:definition "Tanto, ta: di tanto, ta"@it ;
+  ciak:collocation "յայսքանս բաժանեալ"@xcl ;
+  ciak:collocation "յայսքան բարիս"@xcl ;
+  ciak:collocation "յայսքանս եւ 'ի սոյնպիսիս երգս"@xcl ;
+  ciak:collocation "այսքանից արկածից"@xcl ;
+  ciak:collocation "այսքանոյ շնորհի"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Այսքանոյ վաճառել"@xcl ; ciak:translation "véndere tanto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսքան_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Գոյ 'ի յոգնակին եւ այսքանեաց, այսքանօք կամ այսքանեօք ։ Բայց ոչ գործածական այսքանիք, կամ յայսքանիս"@xcl ;
+  ciak:printedText "Գոյ 'ի յոգնակին եւ այսքանեաց, այսքանօք կմ̃ այսքանեօք ։ Բայց ոչ գործածական այսքանիք, կմ̃ յայսքանիս" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այս_օր> a ontolex:LexicalEntry ;
+  rdfs:label "Այս օր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այս օր"@xcl ] ;
+  ciak:headLine "Այս օր, այսր աւուր, յայսմ օրէ, յայսմ աւուր, անուն"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=285,5312,1158,153> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այս_օր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այս_օր/s1> a ontolex:LexicalSense ;
+  skos:definition "Quésto giórno"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօր> a ontolex:LexicalEntry ;
+  rdfs:label "Այսօր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսօր"@xcl ] ;
+  ciak:headLine "— Այսօր"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,276,1157,476> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօր/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօր/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօր/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօր/s1> a ontolex:LexicalSense ;
+  skos:definition "ա. ասօր"@xcl ;
+  skos:definition "Oggi, quest'oggi"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօր/s2> a ontolex:LexicalSense ;
+  skos:definition "Այժմ"@xcl ;
+  skos:definition "ora, adesso, al presente"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ցԱյսօր, մինչեւ ցԱյսօր, մինչեւ ցԱյսօր ժմկի"@xcl ; ciak:translation "Fin ora, fin adesso, infin ad ora, fino a quésto punto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօր/s3> a ontolex:LexicalSense ;
+  skos:definition "Զայս օր ։ յայսմ աւուր"@xcl ;
+  skos:definition "Oggi"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրածին> a ontolex:LexicalEntry ;
+  rdfs:label "Այսօրածին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսօրածին"@xcl ] ;
+  ciak:headLine "Այսօրածին, ծնի"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,752,1157,304> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրածին/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրածին/s1> a ontolex:LexicalSense ;
+  skos:definition "այսօր ծնեալ, ոպ̃ նորածին"@xcl ;
+  skos:definition "Nato oggi, nato di fresco, nato poco fa, neonato"@it ;
+  ciak:collocation "տղայ"@xcl ;
+  ciak:collocation "որդի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրեայ> a ontolex:LexicalEntry ;
+  rdfs:label "Այսօրեայ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսօրեայ"@xcl ] ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,1056,1157,311> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրեայ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրեայ/s1> a ontolex:LexicalSense ;
+  skos:definition "որ է այսօր, ոպ̃ միօրեայ, սակաւաւուր"@xcl ;
+  skos:definition "Di un giórno, giornaliéro, che dura un giórno solo o poco tempo, sfuggévole, efímero"@it ;
+  ciak:printedText "Di un giórno, giornaliéro, che dura un giórno solo կմ̃ poco tempo, sfuggévole, efímero" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրեան> a ontolex:LexicalEntry ;
+  rdfs:label "Այսօրեան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այսօրեան"@xcl ] ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,1367,1157,236> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրեան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այսօրեան/s1> a ontolex:LexicalSense ;
+  skos:definition "այսր աւուր, ներկայ"@xcl ;
+  skos:definition "Odiérno, di quésto giórno"@it ;
+  ciak:collocation "տօնախմբութե̃"@xcl ;
+  ciak:collocation "օր"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՏ> a ontolex:LexicalEntry ;
+  rdfs:label "ԱՅՏ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱՅՏ"@xcl ] ;
+  ciak:headLine "ԱՅՏ, ի"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,1603,1157,150> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՏ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՏ/s1> a ontolex:LexicalSense ;
+  skos:definition "սովորաբար Այտք, ից ։ ա. թուշ"@xcl ;
+  skos:definition "Guáncia, mascella, gota"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի> a ontolex:LexicalEntry ;
+  rdfs:label "Այտի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտի"@xcl ] ;
+  ciak:headLine "Այտի,  Այդի, դեր. ածական, միջակ յեղաշրջակ(?)"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,1753,1157,612> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s6> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s1> a ontolex:LexicalSense ;
+  skos:definition "յայդմանէ, կամ յայդցանէ"@xcl ;
+  ciak:printedText "յայդմանէ, կմ̃ յայդցանէ" ;
+  skos:definition "Da cotésto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s2> a ontolex:LexicalSense ;
+  skos:definition ","@xcl ;
+  skos:definition "ta, da cotésti"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s3> a ontolex:LexicalSense ;
+  skos:definition ","@xcl ;
+  skos:definition "te"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s4> a ontolex:LexicalSense ;
+  skos:definition "'Ի տապանէ այտի"@xcl ;
+  skos:definition "da cotest'arca"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s5> a ontolex:LexicalSense ;
+  skos:definition "'Ի կողմանց այտի"@xcl ;
+  skos:definition "da cotéste bande"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի/s6> a ontolex:LexicalSense ;
+  skos:definition "յայդմ իրէ, կամ յայդց իրաց"@xcl ;
+  ciak:printedText "յայդմ իրէ, կմ̃ յայդց իրաց" ;
+  skos:definition "da cotésto, da cotésta cosa, da cotéste cose"@it ;
+  ciak:collocation "վրիպել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի_1> a ontolex:LexicalEntry ;
+  rdfs:label "Այտի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտի"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,2365,1157,433> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի_1/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի_1/s1> a ontolex:LexicalSense ;
+  skos:definition "յայդմ տեղւոջէ"@xcl ;
+  skos:definition "Da cotesto luógo, da quésto luógo, di quà, di costì, di costà, quindi, da cotesta parte"@it ;
+  ciak:collocation "ելանել"@xcl ;
+  ciak:collocation "անցանել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտի_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Այդր ։ յայդմ տեղւոջ"@xcl ;
+  skos:definition "costì, in cotesto luógo"@it ;
+  ciak:collocation "կալ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտնում> a ontolex:LexicalEntry ;
+  rdfs:label "Այտնում"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտնում"@xcl ] ;
+  ciak:headLine "Այտնում, այտնուլ, այտուցեալ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,2798,1157,223> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտնում/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտնում/s1> a ontolex:LexicalSense ;
+  skos:definition "ուռնուլ մարմնոյ կենդանեաց"@xcl ;
+  skos:definition "Gonfiársi, gonfiáre"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտոյց> a ontolex:LexicalEntry ;
+  rdfs:label "Այտոյց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտոյց"@xcl ] ;
+  ciak:headLine "Այտոյց, տուցի"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,3021,1157,322> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտոյց/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտոյց/s1> a ontolex:LexicalSense ;
+  skos:definition "ուռոյց 'ի մարմնի 'ի հարուածոց կամ յախտալից հիւթոց"@xcl ;
+  ciak:printedText "ուռոյց 'ի մարմնի 'ի հարուածոց կմ̃ յախտալից հիւթոց" ;
+  skos:definition "Gonfiamento, gonfiagióne, gonfiézza"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն> a ontolex:LexicalEntry ;
+  rdfs:label "Այտումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտումն"@xcl ] ;
+  ciak:headLine "Այտումն, տման"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,3343,1157,716> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն/s1> a ontolex:LexicalSense ;
+  skos:definition "Նոյն է ։ ա. ուռեցք"@xcl ;
+  skos:definition "Tumore, gonfiággine, enfiagióne, enfiatura, enfiamento, bozza"@it ;
+  ciak:collocation "'ի թիւնից"@xcl ;
+  ciak:collocation "ախտին"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն/s2> a ontolex:LexicalSense ;
+  skos:definition "Որ եւ իցէ ուռնուլ 'ի փչմանէ ։ )"@xcl ;
+  skos:definition "gonfiamento, gonfiatura"@it ;
+  ciak:collocation "փողոց (պարանոցին"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն/s3> a ontolex:LexicalSense ;
+  skos:definition "Փքացումն որտի, ամբարտաւանութիւն"@xcl ;
+  ciak:printedText "Փքացումն որտի, ամբարտաւանուի̃" ;
+  skos:definition "supérbia, alterígia, bória, fasto, gonfiézza, alterezza"@it ;
+  ciak:collocation "խորհրդոց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն_1> a ontolex:LexicalEntry ;
+  rdfs:label "Այտումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտումն"@xcl ] ;
+  ciak:headLine "* Այտումն, գռ̃ս(?)"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,4059,1157,231> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտումն_1/s1> a ontolex:LexicalSense ;
+  skos:definition "մազք այտից, կամ բիծք նշանցեալք 'ի ծաղկէ"@xcl ;
+  ciak:printedText "մազք այտից, կմ̃ բիծք նշանցեալք 'ի ծաղկէ" ;
+  skos:definition "Lanúgine, o búttero"@it ;
+  ciak:printedText "Lanúgine, կմ̃ búttero" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Այտուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտուցանեմ"@xcl ] ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,4290,1157,235> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտուցանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "ուռոյցս գործել 'ի մարմնի"@xcl ;
+  skos:definition "Gonfiáre, enfiáre, render gónfio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտուցումն> a ontolex:LexicalEntry ;
+  rdfs:label "Այտուցումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտուցումն"@xcl ] ;
+  ciak:headLine "Այտուցումն, ցման"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,4525,1157,162> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտուցումն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտուցումն/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Այտումն"@xcl ;
+  skos:definition "Il gonfiáre, gonfiatura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտչիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Այտչիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Այտչիմ"@xcl ] ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,4687,1157,75> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Այտչիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Այտչիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Այտնում"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ> a ontolex:LexicalEntry ;
+  rdfs:label "ԱՅՐ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱՅՐ"@xcl ] ;
+  ciak:headLine "ԱՅՐ, առն, յառնէ, արամբ"@xcl ;
+  ciak:page 59 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0059.webp#xywh=1459,4762,1157,703> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s9> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s10> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s11> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s1> a ontolex:LexicalSense ;
+  skos:definition "արք, արանց, արամբք ։ արու մարդ չափահաս"@xcl ;
+  skos:definition "Uómo, uómo fatto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s2> a ontolex:LexicalSense ;
+  skos:definition "Առն ամուսին ։ ա. էրիկ"@xcl ;
+  skos:definition "marito, sposo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s3> a ontolex:LexicalSense ;
+  skos:definition "Զաւակ առն. ընդ եբրայական ոճոյ զաւակ կամ որդեծնութի̃ ։ ընդ այլոց՝ արու զաւակ"@xcl ;
+  ciak:printedText "Զաւակ առն. ը̃ եբրայական ոճոյ զաւակ կամ որդեծնութի̃ ։ ը̃ այլոց՝ արու զաւակ" ;
+  skos:definition "prole o un figlio máschio"@it ;
+  ciak:printedText "prole կմ̃ un figlio máschio" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առն տալ ։ ամուսնացուցանել զաղջիկ"@xcl ; ciak:translation "Maritare, sposare, allogare, accasare, dare a marito la ragazza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առն կամ արանց լինել, կամ եղանիլ ։ ամուսնանալ աղջկան"@xcl ; ciak:translation "maritarsi, sposarsi, andare a marito, préndere marito o per marito, torre marito"@it ; ciak:printedText "maritarsi, sposarsi, andare a marito, préndere marito կմ̃ per marito, torre marito" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s4> a ontolex:LexicalSense ;
+  skos:definition "Զայլ արամբ գալ ։ սիրել զայր ոք, յարիլ յայր օտար"@xcl ;
+  skos:definition "Innamorarsi d'alcuno, invaghirsi"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s5> a ontolex:LexicalSense ;
+  skos:definition "Մանուկ այր մի ։ երիտասարդ մի"@xcl ;
+  skos:definition "un gióvine"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր ։ մարդ, եթէ արու եւ եթէ էգ"@xcl ; ciak:translation "Uómo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s6> a ontolex:LexicalSense ;
+  skos:definition "Արի, քաջ, զօրաւոր"@xcl ;
+  skos:definition "forte, coraggióso, uómo forte, valoroso"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s7> a ontolex:LexicalSense ;
+  skos:definition "Լերո̃ւք արք"@xcl ;
+  skos:definition "siáte uómini, o fatevi cuóre"@it ;
+  ciak:printedText "siáte uómini, կմ̃ fatevi cuóre" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s8> a ontolex:LexicalSense ;
+  skos:definition "Արք ։ անուն պատուոյ մեծամեծաց կամ իշխանաց"@xcl ;
+  ciak:printedText "Արք ։ անուն պատուոյ մեծամեծաց կմ̃ իշխանաց" ;
+  skos:definition "Grand'uómini, erói, signori, uómini di grand'affare, grandi personaggj, personaggj"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s9> a ontolex:LexicalSense ;
+  skos:definition "Քաջ արանց ։ է Անուն պատուոյ ընծայեալ կայսերաց հռովմայեցւոց"@xcl ;
+  skos:definition "Augusto, l'imperatore dei Romani, il Césare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s10> a ontolex:LexicalSense ;
+  skos:definition "Արի եւ զմեծամեծ արքայից"@xcl ;
+  skos:definition "augusto, augustissimo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Վատ արանց ։ վատթարագոյն յիշխանս կամ 'ի մարդիկ"@xcl ; ciak:translation "réo di tutti gli uómini, scelleratíssimo, ribaldo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր այր, առն առն, զայր այր ։ իւրաքանչիւր մարդ, իւրաքանչիւր ոք ։ — զառն առն քաջութի̃ պատմել"@xcl ; ciak:translation "Ciascuno, ciascheduno, ognuno. ռմկ. di ciascuno, d'ognuno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", եւն ։ — Այր ոք այր ։ ռմկ. առն ուրուք առն ։ (ոպ̃ ո՛ր եւ իցէ այր կամ մարդ ։)"@xcl ; ciak:translation "Chiúnque, chi che sía, ciascuno che"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր ոմն, կամ Այր ոք"@xcl ; ciak:translation "Uno, taluno, alcuno, un certo, un uómo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր ոք՝ որ"@xcl ; ciak:translation "Chiúnque che"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր իւրաքանչիւր"@xcl ; ciak:translation "Ciascheduno, ciascuno, cadauno, ognuno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առ այր, կամ Առ այր մի, կամ յԱյր ։ ի̃ իւրաքանչիւր մարդոյ ։ ա. մարդ գլուխ ։ — տալ"@xcl ; ciak:translation "Per testa, per uómo, per uno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր զարամբ ելանել ։ մարդ 'ի վ̃ մարդոյ կամ 'ի վ̃ միմեանց ելանել ։ ա. եառըշ բունել, իրար անցնիլ ։ — տիրել աշխարհին"@xcl ; ciak:translation "Prevalere o combáttersi insiéme l'uno contra l'altro, conténdere tra di loro"@it ; ciak:printedText "Prevalere կմ̃ combáttersi insiéme l'uno contra l'altro, conténdere tra di loro" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր զարամբ զինքն 'ի միջոյ անտի 'ի բաց մերժել ։ (ոպ̃ փախչել ընդ մէջ բազմութե̃ մարդկան ։) ա. մարդէ մարդ"@xcl ; ciak:translation "Fuggire attraversando la folla della gente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր ընդ առնէ ։ միմեանց զկնի"@xcl ; ciak:translation "L'uno dopo l'altro, ad uno ad uno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր ցընկեր, Այր զընկեր, Այր ընդ ընկեր, եւն ։ միմեանց, զմիմեանս, ընդ միմեանս"@xcl ; ciak:translation "Uno ad altro, l'uno l'altro, gli uni gli altri, vicendevolmente, scambievolmente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Այր զընկեր սպանանէ"@xcl ; ciak:translation "l'uno uccide l'altro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՅՐ/s11> a ontolex:LexicalSense ;
+  skos:definition "Հասեալ յաւս ։ անցեալ ընդ այրական հասակն, լցեալ աւուրբք"@xcl ;
+  ciak:printedText "Հասեալ յաւս ։ անցեալ ը̃ այրական հասակն, լցեալ աւուրբք" ;
+  skos:definition "Attempato, avanzato nell'età"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Այր խաղաղութե̃ ։ (ոպ̃ խաղաղականք ։) է եբրայական ոճ ընդ Գրոց. որպէս եւ յա-"@xcl ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
   rdfs:label "Աւելի"@xcl ;
