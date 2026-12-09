@@ -31,9 +31,10 @@ for f in sorted(glob.glob(os.path.join(ROOT,'src','p*.txt'))):
     for l in open(f,encoding='utf-8').read().split('\n'):
         if not l.strip(): continue
         if l.startswith('& '):
-            S=senses(l[2:]); last=E[-1]['lines'][-1]; pre='\uE050' if last.startswith('\uE050') else ''
-            if S[0]: E[-1]['lines'][-1]=last+' '+S[0]
-            E[-1]['lines']+=[pre+x for x in S[1:]]; continue
+            T=[x for x in E if x['end'] is None][-1]
+            S=senses(l[2:]); last=T['lines'][-1]; pre='\uE050' if last.startswith('\uE050') else ''
+            if S[0]: T['lines'][-1]=last+' '+S[0]
+            T['lines']+=[pre+x for x in S[1:]]; continue
         if l.startswith('+ '):
             E[-1]['lines']+=senses(l[2:]); continue
         if l.startswith('> '):
@@ -41,27 +42,29 @@ for f in sorted(glob.glob(os.path.join(ROOT,'src','p*.txt'))):
             E[-1]['lines'].append('\x06'+a+'\x07'+('' if S[0].startswith(('.',',')) else ' ')+S[0])
             E[-1]['lines']+=[''+x for x in S[1:]]
             continue
-        m=re.match(r'@([LR])(\d+) ',l)
+        m=re.match(r'@([LR])(\d+)(?:-(\d+))? ',l)
         if not m: sys.exit('no band mark: '+l[:40])
         l=l[m.end():]; hw,t=(l.split('\t',1)+[''])[:2]
         S=senses(t) if t.strip() else ['']
         first='\x06'+hw+'\x07'+('' if not S[0] or S[0].startswith(('.',',')) else ' ')+S[0]
-        E.append({'hw':key(hw),'pg':pg,'vol':vol,'start':(vol,pg,m.group(1),int(m.group(2))),'lines':[first]+S[1:]})
+        E.append({'hw':key(hw),'pg':pg,'vol':vol,'start':(vol,pg,m.group(1),int(m.group(2))),'end':int(m.group(3)) if m.group(3) else None,'lines':[first]+S[1:]})
 # scan fragments: from an entry's first band to the band before the next entry
 def order(vol,pg,c,i): return (vol,pg,0 if c=='L' else 1,i)
 for k,e in enumerate(E):
-    a=e['start']; b=E[k+1]['start'] if k+1<len(E) else None
+    a=e['start']; nx=[x for x in E[k+1:] if x['end'] is None]; b=nx[0]['start'] if nx else None
     fr=[]; vol,pg,c,i=a
     while True:
         try: J=bands(vol,pg+OFF[vol],c)
         except FileNotFoundError: break
         B=J['bands']; W=J['W']
-        j0=i; j1=len(B)
-        if b and (b[0],b[1],b[2])==(vol,pg,c): j1=b[3]
+        j0=i; j1=len(B); stop=False
+        if b and (b[0],b[1],b[2])==(vol,pg,c) and b[3]>j0: j1=b[3]; stop=True
+        if e['end'] is not None and (vol,pg,c)==a[:3]: j1=e['end']; stop=True
+        if b and (b[0],b[1])==(vol,pg) and c=='R' and b[2]=='L': stop=True
         if j1>j0:
             y0=B[j0][0]-12; y1=B[j1-1][1]+12
             fr.append('d%d%04d:%d,%d,%d,%d'%(vol,pg,max(0,J['x0']*1000//W-(25 if c=='L' else 8)),y0*1000//W,J['x1']*1000//W,y1*1000//W))
-        if b and (b[0],b[1],b[2])==(vol,pg,c): break
+        if stop: break
         if c=='L': c='R'
         else: pg+=1; c='L'
         i=0
