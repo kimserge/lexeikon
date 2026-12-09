@@ -60,7 +60,7 @@ for k,e in enumerate(E):
         if b and (b[0],b[1],b[2])==(vol,pg,c): j1=b[3]
         if j1>j0:
             y0=B[j0][0]-12; y1=B[j1-1][1]+12
-            fr.append('d%d%04d:%d,%d,%d,%d'%(vol,pg,J['x0']*1000//W,y0*1000//W,J['x1']*1000//W,y1*1000//W))
+            fr.append('d%d%04d:%d,%d,%d,%d'%(vol,pg,max(0,J['x0']*1000//W-(25 if c=='L' else 8)),y0*1000//W,J['x1']*1000//W,y1*1000//W))
         if b and (b[0],b[1],b[2])==(vol,pg,c): break
         if c=='L': c='R'
         else: pg+=1; c='L'
