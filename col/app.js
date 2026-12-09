@@ -294,7 +294,7 @@ function lookup(root){const on=dOn(),k=kn(root),R=[];if(!k)return R;
 function buildDchk(){const on=dOn();$('#dchk').innerHTML=(DREG[lang]||[]).map(([id,ab,nm])=>`<label data-d="${id}" title="${esc(nm)}"><input type="checkbox" value="${id}"${on.has(id)?' checked':''}> ${esc(ab)}</label>`).join('')||'<span class="mut">'+_t('no_dicts')+'</span>';
   $('#xl').innerHTML=(XLINK[lang]||[]).concat([['LexEikôn','https://kimserge.github.io/lexeikon/']]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}
 function fmt(raw){return esc(raw).replace(/\x12[^\x13]*\x13|\x14[^\x15]*\x15/g,'').replace(/\x02([^\x03]*)\x03/g,'<i>$1</i>').replace(/\x06([^\x07]*)\x07/g,'<b>$1</b>')
-  .replace(/\x04([^\x05]*)\x05/g,'<span class="ex">$1</span>').replace(/\x0b([^\x0c]*)\x0c/g,'<span class="rf">$1</span>').replace(/[\x00-\x08\x0b-\x1f]/g,'')}
+  .replace(/\x04([^\x05]*)\x05/g,'<span class="ex">$1</span>').replace(/\x0b([^\x0c]*)\x0c/g,'<span class="rf">$1</span>').replace(/[\x00-\x08\x0b-\x1f]/g,'').replace(/(^|\n)\u2063/g,'$1<span class="gsi"></span>')}
 async function showDict(root){const el=$('#dres');if(!root){el.innerHTML='';return}await loadChecked();
   let R=lookup(root),ft=false;
   if(!R.length){/* нет заголовка — ищем в тексте статей (производные внутри гнезда) */const on=dOn(),k=kn(root);ft=true;
