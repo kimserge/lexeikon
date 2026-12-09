@@ -1350,9 +1350,12 @@ function jasCard(raw){
       out+=`<span class="l ${c==='\uE0C0'?'s':'s jmo'}">${num?`<b class="sn">${esc(num)}</b> `:''}${pre?`<span class="jpre">${lab(pre)}</span> `:''}${gl?`<span class="jgl">${lab(gl)}</span>`:''}${nt?`<span class="jnt">${gl||pre?' ':''}${lab(nt)}</span>`:''}</span>`;return}
     out+=`<span class="l">${lab(ln)}</span>`});
   fold();tcf();return out}
+const KUNIN={ru:'Отдельно в Евангелиях не встречается — только в составе слов:',en:'Not attested on its own in the Gospels — only as part of:',de:'In den Evangelien nicht selbständig belegt — nur als Bestandteil von:',fr:'Non attesté seul dans les Évangiles — seulement comme élément de :',it:'Non attestato da solo nei Vangeli — solo come elemento di:'};
 function formatDef0(raw,L,hw,noRoot){
   if(!raw)return '—';if(FMD==='b-jas')return jasCard(raw);
   const lines=[];let src=String(raw);
+  /* Künzle: «[mot, dans/in: X ↗]» = the word is not attested alone in the Gospels, only inside X */
+  if(FMD==='b-kun'&&/^\[[^\]]*?dans\/?\s*in\b/.test(src))src='\x02'+(KUNIN[UIL]||KUNIN.en)+'\x03\n'+src;
   if(L==='ka'&&hw){const nl=src.indexOf('\n'),f=(nl<0?src:src.slice(0,nl)).replace(/[\x02-\x07]/g,'').trim(),k=x=>x.replace(/[()\-\s]/g,'');if(k(f)===k(hw))src=nl<0?'':src.slice(nl+1)}
   if((L==='hy'||L==='la')&&hw){const nl=src.indexOf('\n'),f=nl<0?src:src.slice(0,nl),m=f.match(/^([\x02-\x07]*)([\s\S]*)$/);
     if(m[2]===hw||m[2].startsWith(hw+' ')||m[2].startsWith(hw+',')||m[2].startsWith(hw+':')||m[2].startsWith(hw+'\x05')){const r=m[2].slice(hw.length).replace(/^[\s,]+/,'');const nf=m[1]+r;
