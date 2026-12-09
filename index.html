@@ -1793,7 +1793,7 @@ function markXr(raw){if(!raw||!raw.includes('↗'))return raw;
   return raw.split('\n').map(l=>{if(!l.includes('↗'))return l;
     l=l.replace(XB,mk).replace(/↗\s*([^\s,;↗()\ue020\ue021]+ \((?:син|syn)\.\))/g,(m,w)=>'↗ '+mk(w));
     return l.replace(XL,(m,li)=>'↗'+li.replace(/\([^()\n]*\)/g,x=>''+encodeURIComponent(x)+'').replace(new RegExp(`\\uE020[^\\uE021]*\\uE021|${XWS}`,'gu'),w=>w[0]===''?w:mk(w)).replace(/([^]*)/g,(x,y)=>decodeURIComponent(y)))}).join('\n')}
-function linkXr(html,d){return html.replace(/((?:[^<]|<[^>]*>)*)/g,(m,w)=>{const t=w.replace(/<[^>]*>/g,'').replace(/^-?[\d.]+/,'');return `<span class="xr" data-x="${esc(t)}" data-d="${d.id}">${w}</span>`})}
+function linkXr(html,d){return html.replace(/((?:[^<]|<[^>]*>)*)/g,(m,w)=>{const t=w.replace(/<[^>]*>/g,'').replace(/^-?[\d.]+/,'');return `<span class="xr" data-x="${esc(t)}" data-d="${d.id}">${w.replace(/ \((?:син|syn)\.\)$/,'<span hidden>$&</span>')}</span>`})}
 function xrFind(w,did){const SUP='¹²³⁴⁵⁶⁷⁸⁹',hm=String(w).match(/[¹²³⁴⁵⁶⁷⁸⁹]$/);if(hm){const r=xrFind(String(w).slice(0,-1),did).filter(x=>x[0].id===did);const q=r[SUP.indexOf(hm[0])];if(q)return [q]}const n=x=>norm(String(x).replace(/^[\d.]+/,'').replace(/[-‐()]/g,'')),k=n(w);
   const hit=d=>d.entries.map((e,i)=>i).filter(i=>n(d.entries[i][0])===k).map(i=>[d,i]);
   const d0=dicts.find(x=>x.id===did);if(d0&&d0.user){const L=scriptLang(w),r=[];for(const d of dicts)if(!srchOff(d.id)&&!d.user&&(d.lang===L||d.lang==='mix'))for(const x of hit(d))if(elang(x[0],x[1])===L)r.push(x);return r}let r=d0?hit(d0):[];

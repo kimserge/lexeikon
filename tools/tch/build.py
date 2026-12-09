@@ -314,8 +314,8 @@ SYN = ' (syn.)'
 
 def syn_links(blocks):
     """Synonym groups (appendix, «X (syn.)»): ↗ from the group to the members found in the
-    dictionary, and one «syn. ↗ a, ↗ b; ↗ X (syn.)» line in each member's entry
-    (all its groups merged, every word once)."""
+    dictionary, and one «syn. ↗ X · ↗ Y» line in each member's entry linking only to
+    its group cards (shown without «(syn.)»)."""
     main = {}
     for b in blocks:
         if not b['hw'].endswith(SYN):
@@ -343,9 +343,7 @@ def syn_links(blocks):
             if gk not in a[1]:
                 a[1].append(gk)
     for w, (ws, gs) in acc.items():
-        line = ', '.join('↗ ' + x for x in ws)
-        line = (line + '; ' if line else '') + ', '.join('↗ ' + x for x in gs)
-        main[w]['lines'] = main[w]['lines'] + [('R', '\x02syn.\x03 ' + line)]
+        main[w]['lines'] = main[w]['lines'] + [('R', '\x02syn.\x03 ' + ' · '.join('↗ ' + x for x in gs))]
 
 def main(argv):
     dry = '-n' in argv
