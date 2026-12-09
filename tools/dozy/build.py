@@ -68,7 +68,7 @@ for k,e in enumerate(E):
         if c=='L': c='R'
         else: pg+=1; c='L'
         i=0
-        if not b and pg>e['pg']+1: break
+        if not b and pg>e['pg']: break
     e['scan']=';'.join(fr); e['pgs']=sorted({int(x[2:6]) for x in fr})
 out=[]
 for e in E:
