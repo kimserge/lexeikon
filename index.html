@@ -1052,7 +1052,7 @@ async function loadUserDicts(){
   loadEdits();
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
-const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','jas','nbhl'],BVER=712;const LAZY={nbhl:'hy',jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={nbhl:54196,jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','jas','nbhl'],BVER=713;const LAZY={nbhl:'hy',jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={nbhl:54196,jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1071,12 +1071,12 @@ async function loadBuiltins0(){
   const gone=LS.get('gone',[]);
   for(const k of [...BUILTIN,latExtra()].filter(Boolean)){
     const id='b-'+k;if(k==='nbhl'&&!SIGNED()){if(dicts.some(d=>d.id===id)){dicts=dicts.filter(d=>d.id!==id);try{await idb.del(id)}catch(e){}refresh()}continue}
-    if(gone.includes(id)||dicts.some(d=>d.id===id&&d.v===BVER&&(k!=='graf'||d.gauth===SIGNED())))continue;if(LAZY[k]&&!dicts.some(d=>d.id===id&&!d.stub)&&!dicts.some(d=>d.lang===LAZY[k]&&!off.has(d.id))){if(!dicts.some(d=>d.id===id)){off.add(id);dicts.push({id,lang:LAZY[k],entries:[],demo:true,stub:true,cnt:LAZYN[k],created:BUILTIN.indexOf(k)});dicts.sort((a,b)=>a.created-b.created)}continue}
+    if(gone.includes(id)||dicts.some(d=>d.id===id&&d.v===BVER&&(k!=='graf'||!!d.gfull===SIGNED())))continue;if(LAZY[k]&&!dicts.some(d=>d.id===id&&!d.stub)&&!dicts.some(d=>d.lang===LAZY[k]&&!off.has(d.id))){if(!dicts.some(d=>d.id===id)){off.add(id);dicts.push({id,lang:LAZY[k],entries:[],demo:true,stub:true,cnt:LAZYN[k],created:BUILTIN.indexOf(k)});dicts.sort((a,b)=>a.created-b.created)}continue}
     try{setSync(I.loading);
       const d=await (await (k==='nbhl'?privFetch('nbhl.json'):fetch('data/'+k+'.json',{cache:'reload'}))).json();
       if(!Array.isArray(d.entries))continue;
       if(k!=='nbhl')try{const r=await fetch('data/fix/'+k+'.json',{cache:'reload'});if(r.ok)applyFix(d,await r.json())}catch(e){}
-      if(k==='graf')grafGate(d);
+      if(k==='graf')await grafLoad(d);
       d.demo=true;d.v=BVER;d.created=BUILTIN.includes(k)?BUILTIN.indexOf(k):7.5;dicts=dicts.filter(x=>x.id!==d.id);dicts.push(d);dicts.sort((a,b)=>a.created-b.created);
       await idb.put(d);refresh();
     }catch(e){}
@@ -1470,7 +1470,23 @@ const INTERIM=new Set(['b-psm','b-brk','b-kun','b-cos','b-ka','b-rai','b-mis','b
 const GRAF_OPEN=3,SIGNED=()=>{try{const a=JSON.parse(localStorage.getItem('lexp_auth'));return !!(a&&a.token)}catch(e){return false}};
 function grafGate(d){const sg=SIGNED();d.gauth=sg;if(!sg){d.entries=d.entries.filter(e=>{const m=/\x0bp\. (\d+)/.exec(String(e[1]));return m&&+m[1]<=GRAF_OPEN});d.gpart=true;INTERIM.add('b-graf')}else{d.gpart=false;INTERIM.delete('b-graf')}d._rng=null;d.hk=d.gk=null;return d}
 if(!SIGNED())INTERIM.add('b-graf');
+<<<<<<< ours
 const RANGE={'b-gis':['ܐ','ܬܐܬܐ',3,67],'b-psm':['ܕܪܓܐ','ܘܝ'],'b-brk':[['ܐ','ܚܘܬܢܐ',1,264],['ܫܡܫ','ܡܫܦܥܢܐ',789,796]],'b-kun':['ա','ածեաց'],'b-che':['ا','يون'],'b-cos':['ܫܡܫ','ܫܢܕ',374,374],'b-mis':['ա','աքաղաղ'],'b-ciak':[['Ա','Աղօթահայց',1,29],['Աւելի','Աւետարանագործ',263,263]]};
+=======
+/* full Graf for signed-in users: data/graf-x/*.bin are AES-GCM (12-byte IV + ciphertext); the key comes from the Worker (GET /bkey/graf) */
+let GKEY=null;const GIMG={};
+async function grafKey(){if(GKEY)return GKEY;let a=null;try{a=JSON.parse(localStorage.getItem('lexp_auth'))}catch(e){}if(!a||!a.token)return null;
+  try{const r=await fetch(PAPI+'/bkey/graf',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return null;const j=await r.json();if(!j.key)return null;
+    GKEY=await crypto.subtle.importKey('raw',Uint8Array.from(atob(j.key),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);return GKEY}catch(e){return null}}
+async function grafDec(url){const k=await grafKey();if(!k)return null;try{const r=await fetch(url);if(!r.ok)return null;const b=new Uint8Array(await r.arrayBuffer());return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)))}catch(e){return null}}
+async function grafLoad(d){if(SIGNED()){const b=await grafDec('data/graf-x/graf.bin');if(b){try{const F=JSON.parse(new TextDecoder().decode(b));d.entries=F.entries;d.gfull=true;d.gauth=true;d.gpart=false;INTERIM.delete('b-graf');d._rng=null;d.hk=d.gk=null;return d}catch(e){}}}
+  d.gfull=false;return grafGate(d)}
+async function grafImg(img){const m=/graf-scan\/(f(\d{3}))\.webp/.exec(img.getAttribute('src')||'');if(!m||+m[2]<=GRAF_OPEN||img.dataset.gx)return;img.dataset.gx=1;img.removeAttribute('src');
+  if(!GIMG[m[1]]){const b=await grafDec('data/graf-x/'+m[1]+'.bin');if(!b)return;GIMG[m[1]]=URL.createObjectURL(new Blob([b],{type:'image/webp'}))}img.src=GIMG[m[1]]}
+new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.querySelectorAll)(n.matches&&n.matches('img')?[n]:[...n.querySelectorAll('img[src*="graf-scan/"]')]).forEach(grafImg)}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('.grdf');if(!a)return;e.preventDefault();e.stopPropagation();const b=await grafDec('data/graf-x/graf-full.ttl.bin');if(!b)return;const u=URL.createObjectURL(new Blob([b],{type:'text/turtle'})),x=document.createElement('a');x.href=u;x.download='graf-full.ttl';document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)},true);
+const RANGE={'b-gis':['ܐ','ܬܐܬܐ',3,67],'b-psm':['ܕܪܓܐ','ܘܝ'],'b-brk':[['ܐ','ܚܫܝܟܐ',1,262],['ܫܡܫ','ܡܫܦܥܢܐ',789,796]],'b-kun':['ա','ածեաց'],'b-che':['ا','يون'],'b-cos':['ܫܡܫ','ܫܢܕ',374,374],'b-mis':['ա','աքաղաղ'],'b-ciak':[['Ա','Աղօթահայց',1,29],['Աւելի','Աւետարանագործ',263,263]]};
+>>>>>>> theirs
 const ADDPG={'b-che':[485]};
 function rangeOf(d){if(d._rng&&d._rng.n===d.entries.length)return d._rng.r;const P=[];d.entries.forEach((e,i)=>{const m=/p\. (\d+)(?:[–-](\d+))?\s*\x0c?\s*$/.exec(String(e[1]));if(m&&!(ADDPG[d.id]||[]).includes(+m[1]))P.push([+m[1],+(m[2]||m[1]),i,/[\/\[\]]/.test(e[0])?null:e[0]])});let r=[];
   if(P.length>d.entries.length*.8){P.sort((a,b)=>a[0]-b[0]||a[2]-b[2]);let cur=null;for(const x of P){if(cur&&x[0]<=cur.e+1){cur.e=Math.max(cur.e,x[1]);if(x[3]){cur.l=x[3];cur.f=cur.f||x[3]}}else{cur&&r.push([cur.f,cur.l,cur.s,cur.e]);cur={f:x[3],l:x[3],s:x[0],e:x[1]}}}cur&&r.push([cur.f,cur.l,cur.s,cur.e])}
@@ -1520,7 +1536,7 @@ const onlyOn=id=>!srchOff(id)&&dicts.length>1&&dicts.every(x=>x.id===id||srchOff
 function renderLib(){
   const HIDE=new Set([...BHID]);renderLgb();const vis=dicts.filter(d=>!HIDE.has(d.id)),act=vis.filter(d=>!off.has(d.id));$('#libn').textContent=I.libn(act.length,vis.length,act.reduce((n,d)=>n+d.entries.length,0).toLocaleString(UIL));
   const lo=['syr','gez',...Object.keys(LANGS).filter(k=>k!=='syr'&&k!=='gez')],lg=[...new Set(vis.map(d=>d.lang))].sort((a,b)=>LORD(a)-LORD(b));
-  $('#dl').innerHTML=lg.map((g,n)=>`<li class="dlg g${n%2}" data-lg="${esc(g)}">${esc(g==='mix'?'7 языков':(LANGS[g]||LANGS.xx)[0])}</li>`+vis.filter(d=>d.lang===g).map(d=>`<li class="g${n%2}"><input type="checkbox" data-t="${esc(d.id)}" ${srchOff(d.id)?'':'checked'} ${BNOS.has(d.id)?'disabled':''} aria-label="${I.usearia}" title="${I.usearia}" style="width:20px;height:20px;accent-color:var(--lap)"><input type="checkbox" class="only" data-o="${esc(d.id)}" ${onlyOn(d.id)?'checked':''} aria-label="${I.onlyaria}" title="${I.onlyaria}"><span>${SIG[d.id]?`<b class="sg">${esc(sgl(d))}</b> = `:''}<span class="nm">${esc(fullN(d))}</span>${INL.has(d.id)?`<span class="cpy inl">${esc(CPY[d.id]())}</span>`:''}<span class="mt">${d.lang==='mix'?'7 языков · ':''}${(d.stub?d.cnt:d.entries.length).toLocaleString(UIL)} ${I.abbr}</span>${CPY[d.id]&&!INL.has(d.id)?`<span class="cpy">${esc(CPY[d.id]())}</span>`:''}${d.id==='b-nbhl'?'<button type="button" class="nbrdf" onclick="nbhlRdf(this)">RDF (OntoLex, Turtle) ↓</button>':''}${INTERIM.has(d.id)?`<span class="cpy itm">⚠ ${esc(I.interim)}${d.gpart?' · '+esc(I.gsign):''}${(r=>r.length?` (${r.map(x=>`${x[2]?`p. ${x[2]}${x[3]>x[2]?'–'+x[3]:''}: `:''}<bdi>${esc(x[0])}</bdi> – <bdi>${esc(x[1])}</bdi>`).join('; ')})`:'')(rangeOf(d))}</span>`:''}</span></li>`).join('')).join('');
+  $('#dl').innerHTML=lg.map((g,n)=>`<li class="dlg g${n%2}" data-lg="${esc(g)}">${esc(g==='mix'?'7 языков':(LANGS[g]||LANGS.xx)[0])}</li>`+vis.filter(d=>d.lang===g).map(d=>`<li class="g${n%2}"><input type="checkbox" data-t="${esc(d.id)}" ${srchOff(d.id)?'':'checked'} ${BNOS.has(d.id)?'disabled':''} aria-label="${I.usearia}" title="${I.usearia}" style="width:20px;height:20px;accent-color:var(--lap)"><input type="checkbox" class="only" data-o="${esc(d.id)}" ${onlyOn(d.id)?'checked':''} aria-label="${I.onlyaria}" title="${I.onlyaria}"><span>${SIG[d.id]?`<b class="sg">${esc(sgl(d))}</b> = `:''}<span class="nm">${esc(fullN(d))}</span>${INL.has(d.id)?`<span class="cpy inl">${esc(CPY[d.id]())}</span>`:''}<span class="mt">${d.lang==='mix'?'7 языков · ':''}${(d.stub?d.cnt:d.entries.length).toLocaleString(UIL)} ${I.abbr}</span>${CPY[d.id]&&!INL.has(d.id)?`<span class="cpy">${esc(CPY[d.id]())}</span>`:''}${d.id==='b-nbhl'?'<button type="button" class="nbrdf" onclick="nbhlRdf(this)">RDF (OntoLex, Turtle) ↓</button>':''}${d.id==='b-graf'&&d.gfull?` <a href="#" class="grdf" title="OntoLex-Lemon">RDF</a>`:''}${INTERIM.has(d.id)?`<span class="cpy itm">⚠ ${esc(I.interim)}${d.gpart?' · '+esc(I.gsign):''}${(r=>r.length?` (${r.map(x=>`${x[2]?`p. ${x[2]}${x[3]>x[2]?'–'+x[3]:''}: `:''}<bdi>${esc(x[0])}</bdi> – <bdi>${esc(x[1])}</bdi>`).join('; ')})`:'')(rangeOf(d))}</span>`:''}</span></li>`).join('')).join('');
 }
 function allOn(){return dicts.filter(d=>!BHID.has(d.id)).every(d=>!off.has(d.id))}
 function setAll(){const ids=dicts.map(d=>d.id);markSeen(ids);if(allOn())ids.forEach(id=>off.add(id));else ids.forEach(id=>off.delete(id));if(!VIEW)LS.set('offv',[...off]);refresh()}
