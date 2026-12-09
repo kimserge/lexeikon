@@ -201,7 +201,7 @@ FONTS = {
     'real': r"""\setmainfont{Libertinus Serif}
 \newfontfamily\LAT{Libertinus Serif}
 \newfontfamily\ARM{Libertinus Serif}
-\newfontfamily\ARMX{Noto Serif Armenian}[Script=Armenian]""",
+\newfontfamily\ARMX{Arian Grqi}[Script=Armenian]   % Arian AMU Grqi (R. Tarumian), 19th-c. Mekhitarist book bolorgir""",
 }
 
 
