@@ -9905,19 +9905,708 @@
 <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم> a lexicog:Entry ;
   dozy:root "اكم"@ar ;
   rdfs:label "اكم"@ar ;
-  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f1> ;
-  dct:bibliographicCitation "Dozy 1881, I, p. 31" ;
-  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10031.webp#xywh=595,1436,568,78> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f2> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 31–32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10031.webp#xywh=595,1436,568,78>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=23,98,588,202> ;
   dct:isPartOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَكَمِى"@ar ] ;
+  rdfs:label "أَكَمِى"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 31–32" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f2/s1> .
 <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f1> a ontolex:LexicalEntry ;
   ontolex:canonicalForm [ ontolex:writtenRep "أَكَمَة"@ar ] ;
   rdfs:label "أَكَمَة"@ar ;
   dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم> ;
-  dct:bibliographicCitation "Dozy 1881, I, p. 31" ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 31–32" ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f1/s1> .
 <https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f1/s1> a ontolex:LexicalSense ;
-  skos:definition "butte, Auw. I, 249, 19: وبصان من ذلك بالاكمة"@fr ;
+  skos:definition "butte, Auw. I, 249, 19: وبصان من ذلك بالاكمة (car c'est ainsi qu'il faut lire) «ce contre quoi on peut le prémunir en le buttant» (Clément-Mullet)."@fr ;
   dozy:source [ dozy:siglum src:Auw ; dozy:locus "I, 249, 19" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اكم/f2/s1> a ontolex:LexicalSense ;
+  skos:definition ". العُمْرة الاكمية la visite sacrée dans le mois de Redjeb, ainsi nommée parce qu'elle commence à partir d'une petite hauteur (اكمة), qui est en face de la mosquée d'Aïcha; voyez Bat. I, 383."@fr ;
+  dozy:source [ dozy:siglum src:Bat ; dozy:locus "I, 383" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/أكيون> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أكيون"@ar ] ;
+  rdfs:label "أكيون"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/أكيون/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=23,314,588,57> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/أكيون/s1> a ontolex:LexicalSense ;
+  skos:definition "buglose des bois, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألا> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلَا"@ar ] ;
+  rdfs:label "أَلَا"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألا/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=23,367,588,35> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألا/s1> a ontolex:LexicalSense ;
+  skos:definition "courage! Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "إلَّا"@ar ] ;
+  rdfs:label "إلَّا"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s7>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s8> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/f1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=23,409,588,1122>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=617,98,546,394> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الّاوِى"@ar ] ;
+  rdfs:label "الّاوِى"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/f1/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s1> a ontolex:LexicalSense ;
+  skos:definition "certainement, Ztschr. XI, 676: حوشوا الهوى عنّى الّا الهوى يجرح «loin de moi l'amour! Certainement l'amour blesse». A expliquer par une ellipse: ما هو الّا, ما يكون الّا (ibid. n. 1). Aussi isolément, p. e.: «Me connaissez-vous? تعرفنى; réponse: certainement, الّا», Bc."@fr ;
+  dozy:source [ dozy:siglum src:Ztschr ; dozy:locus "XI, 676" ] ;
+  dozy:source [ dozy:siglum src:ibid ] ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s2> a ontolex:LexicalSense ;
+  skos:definition "De même والّا ou فالّا, dans des phrases comme celles-ci: فانْ لم يفعل فالّا سِرْتُ اليه «s'il ne le fait pas, certainement je marcherai contre lui», Valeton 69, n. 6 (cf. ٣٩, 1); Fakhrî 372, 2; R. N. 98 r°: انْ لم تنصرف والّا فقأتُ عينَك الاخرى «si tu ne t'en vas pas, certainement je te crève aussi l'autre œil»; 1001 N. Bresl. IX, 345: اذا لم تقلعى والّا قتلتك «si tu n'ôtes pas tes habits, certainement je te tue»; voyez aussi sous درك VI; Ztschr. XX, 487, 8: ولولا خوف الاطالة والّا ذكرت جميع اسماء الكتب «si je ne craignais de devenir trop long, j'indiquerais certainement les titres de tous ces livres». و الّا signifie aussi certainement, p. e. Cartâs 118, 5, où il faut lire avec le man. de Leyde: وكُلّ ما وصف به رسول الله صلّعم امراء الزمان الّا وقد نُسبَ اليهم."@fr ;
+  dozy:source [ dozy:siglum src:Valeton ; dozy:locus "69, n. 6" ] ;
+  dozy:source [ dozy:siglum src:Fakhri ; dozy:locus "372, 2" ] ;
+  dozy:source [ dozy:siglum src:1001_N_Bresl ; dozy:locus "IX, 345" ] ;
+  dozy:source [ dozy:siglum src:Ztschr ; dozy:locus "XX, 487, 8" ] ;
+  dozy:source [ dozy:siglum src:Cartas ; dozy:locus "118, 5" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s3> a ontolex:LexicalSense ;
+  skos:definition "الّا أنّ mais, cependant, Gl. Edrîsî, Gl. Belâdz., Bc (sous cependant); de même الّا seul, Macc. I, 154, n. a, Bc (sous couper), et الّا و, Koseg. Chrest. 89, 5 a f., Bait. I, 48 a: واذا بُخِرَ بجلده مكانٌ لم يَبْقَ فيه شىء من السباع الّا ويهرب منه, et والّا, Macc. I, 829, 2 a f. Sur الّا mais seulement, voyez mes remarques J. A. 1869, II, 210."@fr ;
+  dozy:source [ dozy:siglum src:Gl_Edrisi ] ;
+  dozy:source [ dozy:siglum src:Gl_Beladz ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "I, 154, n. a" ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Koseg_Chrest ; dozy:locus "89, 5 a f." ] ;
+  dozy:source [ dozy:siglum src:Bait ; dozy:locus "I, 48 a" ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "I, 829, 2 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s4> a ontolex:LexicalSense ;
+  skos:definition "الّا أنّ du moins; انْ كذبوا الّا انهم يخافوا من اليمين «s'ils mentent, du moins ils n'osent le faire avec serment», Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s5> a ontolex:LexicalSense ;
+  skos:definition "والّا ou, ou bien, voyez mes remarques J. A. 1869, II, 185, 186."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s6> a ontolex:LexicalSense ;
+  skos:definition "والّا suivi de ف mais mettant cela à part (de côté), alors, Fleischer sur Macc. II, 824, 1 et 2 Berichte 206."@fr ;
+  dozy:source [ dozy:siglum src:Fleischer_sur_Macc ; dozy:locus "II, 824, 1 et 2 Berichte 206" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s7> a ontolex:LexicalSense ;
+  skos:definition "الّا dans une phrase négative, au lieu de حتّى, comme on dit plus ordinairement, Ibn-Abdalmelic 162 r°: فلم يكن الّا عن قريب ووصل كتاب لابن حَسُّون بأنْ يفعل الخ."@fr ;
+  dozy:source [ dozy:siglum src:Ibn_Abdalmelic ; dozy:locus "162 r°" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/s8> a ontolex:LexicalSense ;
+  skos:definition "ما ذا والّا autrement (si non, sans quoi), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلا/f1/s1> a ontolex:LexicalSense ;
+  skos:definition "déiste, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الا_بالغى> a ontolex:MultiwordExpression, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الا بالغى"@ar ] ;
+  rdfs:label "الا بالغى"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الا_بالغى/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=617,493,546,57> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الا_بالغى/s1> a ontolex:LexicalSense ;
+  skos:definition "(turc) truite (poisson), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألاجة> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلَاجَة"@ar ] ;
+  rdfs:label "أَلَاجَة"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألاجة/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/ألاجة/s2> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=617,548,546,203> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألاجة/s1> a ontolex:LexicalSense ;
+  skos:definition "(turc) bariolé, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألاجة/s2> a ontolex:LexicalSense ;
+  skos:definition "Etoffe de soie rayée, Bc; Descr. de l'Eg. XVII, 308: «des étoffes de soie et coton de deux qualités, l'une appelée alâgâ Châmy, et l'autre, alâga Hendy»; cf. Browne II, 264; étoffe en coton, Ghadamès 40. الاجة كساوى étoffe assez grossière en soie et coton, Ouaday 337, cf. 341."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Descr_de_l_Eg ; dozy:locus "XVII, 308" ] ;
+  dozy:source [ dozy:siglum src:Browne ; dozy:locus "II, 264" ] ;
+  dozy:source [ dozy:siglum src:Ghadames ; dozy:locus "40" ] ;
+  dozy:source [ dozy:siglum src:Ouaday ; dozy:locus "337, cf. 341" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاسفاقس> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الاسفاقس"@ar ] ;
+  rdfs:label "الاسفاقس"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الاسفاقس/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=617,766,546,103> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاسفاقس/s1> a ontolex:LexicalSense ;
+  skos:definition "(ἐλελίσφακος) sauge (plante), Bait. I, 77 b (qui dit avec raison que les deux premières lettres sont radicales), Most. Pas à sa place chez Freytag."@fr ;
+  dozy:source [ dozy:siglum src:Bait ; dozy:locus "I, 77 b" ] ;
+  dozy:source [ dozy:siglum src:Most ] ;
+  dozy:source [ dozy:siglum src:Freytag ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاطى> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الاطى"@ar ] ;
+  rdfs:label "الاطى"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الاطى/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=617,874,546,38> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاطى/s1> a ontolex:LexicalSense ;
+  skos:definition "sapin, Bait. I, 78 c."@fr ;
+  dozy:source [ dozy:siglum src:Bait ; dozy:locus "I, 78 c" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاطينى> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الاطينى"@ar ] ;
+  rdfs:label "الاطينى"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الاطينى/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=617,925,546,69> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاطينى/s1> a ontolex:LexicalSense ;
+  skos:definition "(gr.) linaria elatine, Bait. I, 76 b, velvote ou élatine, Bc; الاطينى ذكر véronique, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bait ; dozy:locus "I, 76 b" ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاى> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الاى"@ar ] ;
+  rdfs:label "الاى"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الاى/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الاى/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الاى/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الاى/s4> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=617,998,546,159> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاى/s1> a ontolex:LexicalSense ;
+  skos:definition "(turc) appareil, cérémonie, pompe, Bc; بالالاى en grand cortége, en grande pompe, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاى/s2> a ontolex:LexicalSense ;
+  skos:definition "الاى جاوش héraut d'armes, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاى/s3> a ontolex:LexicalSense ;
+  skos:definition "الاى مدافع batterie, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الاى/s4> a ontolex:LexicalSense ;
+  skos:definition "Régiment, Bc; امير الاى colonel, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألب> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "ألب"@ar ] ;
+  rdfs:label "ألب"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألب/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/ألب/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/ألب/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/ألب/s4> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 32" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10032.webp#xywh=617,1152,546,374> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألب/s1> a ontolex:LexicalSense ;
+  skos:definition "II rassembler une armée contre quelqu'un c. على p., Nowairî Espagne 466, Ibn-Khaldoun man. 1350, IV, 3 v°."@fr ;
+  dozy:source [ dozy:siglum src:Nowairi_Espagne ; dozy:locus "466" ] ;
+  dozy:source [ dozy:siglum src:Ibn_Khaldoun_man ; dozy:locus "1350, IV, 3 v°" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألب/s2> a ontolex:LexicalSense ;
+  skos:definition "الّب على فلان exciter le peuple, le public, contre quelqu'un, Autob. 231 v°: فاتّفقوا على شانهم فى التاليب علىّ والسعاية بى, Amari 435, 3 a f. (cf. annot. crit.), 436, 10 (prononcez فألِّبْ)."@fr ;
+  dozy:source [ dozy:siglum src:Autob ; dozy:locus "231 v°" ] ;
+  dozy:source [ dozy:siglum src:Amari ; dozy:locus "435, 3 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألب/s3> a ontolex:LexicalSense ;
+  skos:definition "V se liguer contre quelqu'un c. a. p. (Lane d'après T), Macc. II, 266, 11, Amari 435, 8 a f. (cf. annot. crit.; bon dans A)."@fr ;
+  dozy:stem "V" ;
+  dozy:source [ dozy:siglum src:Lane ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "II, 266, 11" ] ;
+  dozy:source [ dozy:siglum src:Amari ; dozy:locus "435, 8 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألب/s4> a ontolex:LexicalSense ;
+  skos:definition "Rassembler une armée contre quelqu'un c. على p., Bidp. 4, l. 7."@fr ;
+  dozy:source [ dozy:siglum src:Bidp ; dozy:locus "4, l. 7" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/التماق> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الْتَمَاق"@ar ] ;
+  rdfs:label "الْتَمَاق"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/التماق/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10033.webp#xywh=23,113,557,107> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/التماق/s1> a ontolex:LexicalSense ;
+  skos:definition "(corruption du turc طوماق) pl. ات, en Espagne, botte, Vêtem. 49. Comparez plus loin تماق."@fr ;
+  dozy:source [ dozy:siglum src:Vetem ; dozy:locus "49" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألتون> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلْتُون"@ar ] ;
+  rdfs:label "أَلْتُون"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألتون/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10033.webp#xywh=23,215,557,43> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألتون/s1> a ontolex:LexicalSense ;
+  skos:definition "(turc) fil d'or, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الچى> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الْچِى"@ar ] ;
+  rdfs:label "الْچِى"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الچى/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10033.webp#xywh=23,258,557,96> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الچى/s1> a ontolex:LexicalSense ;
+  skos:definition "ou الشى, ايلْچِى (turc), pl. الْچِيَّة et أَلَاجِى ambassadeur, Bc, M."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الخ> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الخ"@ar ] ;
+  rdfs:label "الخ"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الخ/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10033.webp#xywh=23,360,557,88> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الخ/s1> a ontolex:LexicalSense ;
+  skos:definition ". En lisant, on prononce الى آخره, mais le vulgaire dit أَلَّخ, M."@fr .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الف"@ar ] ;
+  rdfs:label "الف"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s7>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s8>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s9>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s10>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s11>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s12>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s13>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s14>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s15>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s16> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f7>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f8>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f9>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f10>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f12>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f13> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10033.webp#xywh=23,454,557,1092>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10033.webp#xywh=584,100,579,1462>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,98,549,417> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f13> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مُؤْتَلِف"@ar ] ;
+  rdfs:label "مُؤْتَلِف"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f13/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f12> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مَأْلُوف"@ar ] ;
+  rdfs:label "مَأْلُوف"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f12/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f12/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "مُوَلِّف"@ar ] ;
+  rdfs:label "مُوَلِّف"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11/s4> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f10> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "تَوْلِيف"@ar ] ;
+  rdfs:label "تَوْلِيف"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f10/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f9> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "تَأْلِيفِى"@ar ] ;
+  rdfs:label "تَأْلِيفِى"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f9/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f8> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "تَأْلِيفَة"@ar ] ;
+  rdfs:label "تَأْلِيفَة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f8/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f7> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "تَأْلِيف"@ar ] ;
+  rdfs:label "تَأْلِيف"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f7/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f6> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلْفِى"@ar ] ;
+  rdfs:label "أَلْفِى"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f6/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f6/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f5> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أُلْفَة"@ar ] ;
+  rdfs:label "أُلْفَة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f5/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f4> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "إلْفَة"@ar ] ;
+  rdfs:label "إلْفَة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f4/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f3> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلِف"@ar ] ;
+  rdfs:label "أَلِف"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f3/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f3/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "إِلْف"@ar ] ;
+  rdfs:label "إِلْف"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f2/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f2/s2> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلْف"@ar ] ;
+  rdfs:label "أَلْف"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الف> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 33–34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f1/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f1/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f1/s3> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s1> a ontolex:LexicalSense ;
+  skos:definition "I s'apprivoiser, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s2> a ontolex:LexicalSense ;
+  skos:definition "II (chez Alc. et Bc ولّف dans toutes les acceptions que je donne sur leur autorité) apprivoiser, Bc, Ht, Hbrt 66; accoutumer, Ht, Hbrt 66."@fr ;
+  dozy:stem "II" ;
+  dozy:source [ dozy:siglum src:Alc ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Ht ] ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "66" ] ;
+  dozy:source [ dozy:siglum src:Ht ] ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "66" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s3> a ontolex:LexicalSense ;
+  skos:definition "En général préparer, apprêter, mettre une chose dans l'état convenable à l'usage auquel on la destine; le sens particulier est déterminé par le substantif qu'on joint à ce verbe. Ainsi en parlant de viande, c'est assaisonner, accommoder; en parlant de bois, limer, ou raboter, ou travailler artistement (خشب مؤلَّف الصنعة, Berb. I, 412, 2 a f.); en parlant de cuivre, battre; en parlant de verre, facetter, tailler à facettes, Gl. Edrîsî."@fr ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 412, 2 a f." ] ;
+  dozy:source [ dozy:siglum src:Gl_Edrisi ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s4> a ontolex:LexicalSense ;
+  skos:definition "En chimie, amalgamer, ibid."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s5> a ontolex:LexicalSense ;
+  skos:definition "Orner, parer, Alc. (apañar ataviar)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s6> a ontolex:LexicalSense ;
+  skos:definition "Forger (controuver), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s7> a ontolex:LexicalSense ;
+  skos:definition "Renfermer le bétail dans l'étable, Alc. (apriscar)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s8> a ontolex:LexicalSense ;
+  skos:definition "Commander des soldats, Alc. (capitanear gente)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s9> a ontolex:LexicalSense ;
+  skos:definition "Débaucher (entraîner à des parties de plaisir, et aussi: faire quitter le service de quelqu'un, embaucher), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s10> a ontolex:LexicalSense ;
+  skos:definition "C. على adapter (appliquer, ajuster une chose à une autre), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s11> a ontolex:LexicalSense ;
+  skos:definition "ولّف حاله (dans le Kasraouan) s'apprêter à, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s12> a ontolex:LexicalSense ;
+  skos:definition "V s'apprivoiser, Bc, Hbrt 66."@fr ;
+  dozy:stem "V" ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "66" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s13> a ontolex:LexicalSense ;
+  skos:definition "Se ranger, en parlant de cavaliers, Müller L. Z. 4, l. 11."@fr ;
+  dozy:source [ dozy:siglum src:Muller_L_Z ; dozy:locus "4, l. 11" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s14> a ontolex:LexicalSense ;
+  skos:definition "Quasi-passif de la IIe, Voc. v° compilare."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s15> a ontolex:LexicalSense ;
+  skos:definition "VIII être égal, uniforme, ne pas varier, Abd-al-wâhid 121, 9: ائتلاف أوانه, en parlant du printemps, où اوان est saison; l'auteur parle de l'égalité de la température au printemps, et ائتلاف est l'opposé de اختلاف dans la phrase qui suit. Hoogvliet (150, 3 et n. 185) ne me semble pas avoir saisi le sens de ce passage."@fr ;
+  dozy:stem "VIII" ;
+  dozy:source [ dozy:siglum src:Abd_al_wahid ; dozy:locus "121, 9" ] ;
+  dozy:source [ dozy:siglum src:Hoogvliet ; dozy:locus "150, 3 et n. 185)" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/s16> a ontolex:LexicalSense ;
+  skos:definition "X c. a. p. chercher à s'assurer l'amitié de quelqu'un, Haiyân 40 r°: فاستألف عوسجة من اهل الخليع التاكرنى وعاقده, Akhbâr 68, 2 (= Bayân II, 44, 16), 71, 1, Cartâs 54, 7, Cout. 41 v°: انْ أَمْكَنَنِى أنْ استألفه بهذه المصاهرة الى الطاعة فعلْتُ. Dans le passage Berb. I, 295, 6 a f. on lit استئلافا بهم, mais il faut y substituer لهم."@fr ;
+  dozy:stem "X" ;
+  dozy:source [ dozy:siglum src:Haiyan ; dozy:locus "40 r°" ] ;
+  dozy:source [ dozy:siglum src:Akhbar ; dozy:locus "68, 2" ] ;
+  dozy:source [ dozy:siglum src:Bayan ; dozy:locus "II, 44, 16" ] ;
+  dozy:source [ dozy:siglum src:Cartas ; dozy:locus "54, 7" ] ;
+  dozy:source [ dozy:siglum src:Cout ; dozy:locus "41 v°" ] ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 295, 6 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f1/s1> a ontolex:LexicalSense ;
+  skos:definition ". Pl. du pl. الافات; صاحب الافات millionnaire; بالالافات par milliers, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f1/s2> a ontolex:LexicalSense ;
+  skos:definition "الف دينار, ou خَيْرٌ مِنْ أَلْف دينار, ou خَيْرٌ من الف seul, noms de la pimprenelle chez le peuple en Espagne, Alc. (pinpinella الف دينار), Bait. I, 95 c: وهو نبات له ورق شبيه بورق النبات الذى يعرفه عامّة المغرب خير من الف وهو كزبرة الثعلب; ainsi dans A; B ajoute دينار après الف, mais sans nécessité absolue, comme le prouve II, 62 c, où AB portent: هذا النبات تسمّيه عامّتنا بالاندلس خير من الف."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] ;
+  dozy:source [ dozy:siglum src:Bait ; dozy:locus "I, 95 c" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f1/s3> a ontolex:LexicalSense ;
+  skos:definition "ذو الف وَرَقَة (Bait. I, 474 e) ou الف وَرَق (Alc. milhoja verde) mille-feuille, et aussi Stratiotes sauvage (Bait. l. l., après avoir dit que c'est Myriophyllum: وقد يسمّى ايضا اسطراطيوطس البرّى بهذا الاسم)."@fr ;
+  dozy:source [ dozy:siglum src:Bait ; dozy:locus "I, 474 e" ] ;
+  dozy:source [ dozy:siglum src:Alc ] ;
+  dozy:source [ dozy:siglum src:Bait_l_l ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f2/s1> a ontolex:LexicalSense ;
+  skos:definition ". Paroles de Mamoun: ذاك غرس يدى والف ادبى avec la traduction: «Hic est satio manus meæ et disciplinâ meâ excultus», Gl. Fragm.; mais je suppose que le mot a ici sa signification ordinaire, celle de compagnon, et qu'il faut traduire: «mon compagnon, mon égal, en savoir-vivre»."@fr ;
+  dozy:source [ dozy:siglum src:Gl_Fragm ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f2/s2> a ontolex:LexicalSense ;
+  skos:definition "Coll. amis, Gl. Mosl."@fr ;
+  dozy:source [ dozy:siglum src:Gl_Mosl ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f3/s1> a ontolex:LexicalSense ;
+  skos:definition ". الف باء A.B.C. (petit livret de l'alphabet), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f3/s2> a ontolex:LexicalSense ;
+  skos:definition "الالف واللام l'article, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f4/s1> a ontolex:LexicalSense ;
+  skos:definition "compagne, femelle d'oiseau, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f5/s1> a ontolex:LexicalSense ;
+  skos:definition "intrigue de galanterie, galanterie (commerce amoureux), commerce (union des sexes), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f6/s1> a ontolex:LexicalSense ;
+  skos:definition "du prix de mille piastres, vers dans la Descr. de l'Eg. XIV, 138, où il est question de la دكّة (تكّة) d'une jeune fille."@fr ;
+  dozy:source [ dozy:siglum src:Descr_de_l_Eg ; dozy:locus "XIV, 138" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f6/s2> a ontolex:LexicalSense ;
+  skos:definition "تاجر الفى un marchand qui possède mille bourses (trad. de Lane), 1001 N. IV, 640, 9, 683, 3 a f."@fr ;
+  dozy:source [ dozy:siglum src:Lane ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f7/s1> a ontolex:LexicalSense ;
+  skos:definition "synthèse, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f8/s1> a ontolex:LexicalSense ;
+  skos:definition "pièce (ouvrage en vers ou en prose), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f9/s1> a ontolex:LexicalSense ;
+  skos:definition "synthétique; تاليفيا synthétiquement, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f10/s1> a ontolex:LexicalSense ;
+  skos:definition "(pour تاليف) embauchage, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11/s1> a ontolex:LexicalSense ;
+  skos:definition "orateur, Alc. (orador que haze oracion)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11/s2> a ontolex:LexicalSense ;
+  skos:definition "Râpe (espèce de lime), Alc. (escofina)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11/s3> a ontolex:LexicalSense ;
+  skos:definition "Embaucheur, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f11/s4> a ontolex:LexicalSense ;
+  skos:definition "مؤلّف الكذب forgeur (qui controuve), Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f12/s1> a ontolex:LexicalSense ;
+  skos:definition "auquel on est accoutumé, qu'on mange ordinairement; Auw. I, 67, 9 nomme le riz parmi الحبوب المالوفة."@fr ;
+  dozy:source [ dozy:siglum src:Auw ; dozy:locus "I, 67, 9" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f12/s2> a ontolex:LexicalSense ;
+  skos:definition "مواليف doit avoir un sens qui ne m'est pas clair 1001 N. I, 365, 7."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الف/f13/s1> a ontolex:LexicalSense ;
+  skos:definition "(homonyme) se dit d'un isnâd dans lequel le nom d'un des rapporteurs s'écrit comme celui d'un autre rapporteur, mais se prononce différemment, de Slane Prol. II, 483."@fr ;
+  dozy:source [ dozy:siglum src:de_Slane_Prol ; dozy:locus "II, 483" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألفنسية> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلْفَنْسِيَة"@ar ] ;
+  rdfs:label "أَلْفَنْسِيَة"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألفنسية/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,512,549,42> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألفنسية/s1> a ontolex:LexicalSense ;
+  skos:definition "éléphantiasis, Alc. (elefancia dolencia)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الق> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الق"@ar ] ;
+  rdfs:label "الق"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الق/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,562,549,121> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الق/s1> a ontolex:LexicalSense ;
+  skos:definition "V et VIII chez les poètes briller, en parlant de fleurs, (Ve forme) P. Abbad. I, 24, dern. l. et 32, n. 106, P. Macc. II, 409, 3, et (VIIIe forme) P. Macc. II, 371, 3."@fr ;
+  dozy:source [ dozy:siglum src:P_Abbad ; dozy:locus "I, 24, dern. l. et 32, n. 106" ] ;
+  dozy:source [ dozy:siglum src:P_Macc ; dozy:locus "II, 409, 3" ] ;
+  dozy:source [ dozy:siglum src:P_Macc ; dozy:locus "II, 371, 3" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الكسينى> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الكسينى"@ar ] ;
+  rdfs:label "الكسينى"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الكسينى/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,698,549,57> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الكسينى/s1> a ontolex:LexicalSense ;
+  skos:definition "(ἑλξίνη) pariétaire, Payne Smith 1016."@fr ;
+  dozy:source [ dozy:siglum src:Payne_Smith ; dozy:locus "1016" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألكى> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أُلْكِى"@ar ] ;
+  rdfs:label "أُلْكِى"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألكى/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,750,549,78> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألكى/s1> a ontolex:LexicalSense ;
+  skos:definition "espèce d'exercice militaire; voyez J. A. 1848, II, 221."@fr .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "الم"@ar ] ;
+  rdfs:label "الم"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/s2> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,844,549,367> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلَم"@ar ] ;
+  rdfs:label "أَلَم"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الم> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s5> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أُلْم"@ar ] ;
+  rdfs:label "أُلْم"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/الم> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f1/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/s1> a ontolex:LexicalSense ;
+  skos:definition "II affliger, faire de la peine à quelqu'un, contrister, mortifier, Voc., Bc, torturer, tourmenter, Hbrt 214."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "214" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/s2> a ontolex:LexicalSense ;
+  skos:definition "V être supplicié, Hbrt 214."@fr ;
+  dozy:stem "V" ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "214" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f1/s1> a ontolex:LexicalSense ;
+  skos:definition "(olmus) orme, Cherb. C."@fr ;
+  dozy:source [ dozy:siglum src:Cherb_C ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s1> a ontolex:LexicalSense ;
+  skos:definition "peine afflictive, corporelle, tourment, supplice, torture, Bc, Hbrt 214."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "214" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s2> a ontolex:LexicalSense ;
+  skos:definition "الم يسوع المسيح la Passion, Bc, chez Hbrt 153 الالم seul."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Hbrt ; dozy:locus "153" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s3> a ontolex:LexicalSense ;
+  skos:definition "جمعة الآلام le vendredi saint, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s4> a ontolex:LexicalSense ;
+  skos:definition "زهرة الالم grenadille ou fleur de la Passion, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/الم/f2/s5> a ontolex:LexicalSense ;
+  skos:definition "اظهر الالم éclater, montrer son ressentiment à découvert, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألميم> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلْمَيَّم"@ar ] ;
+  rdfs:label "أَلْمَيَّم"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألميم/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,1218,549,107> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألميم/s1> a ontolex:LexicalSense ;
+  skos:definition "(t. de marine) espace vide en avant du gaillard d'arrière, J. A. 1841, I, 589."@fr .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألنجقة> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلْنَجْقَة"@ar ] ;
+  rdfs:label "أَلْنَجْقَة"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألنجقة/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,1322,549,42> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألنجقة/s1> a ontolex:LexicalSense ;
+  skos:definition "(esp. avec l'art. ar.) souchet, Alc. (juncia)."@fr ;
+  dozy:source [ dozy:siglum src:Alc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألنجوج> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلَنْجُوج"@ar ] ;
+  rdfs:label "أَلَنْجُوج"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألنجوج/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,1352,549,92> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألنجوج/s1> a ontolex:LexicalSense ;
+  skos:definition "voyez Freytag sous لنج, Macc. I, 90, 14, 364, 1."@fr ;
+  dozy:source [ dozy:siglum src:Freytag ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "I, 90, 14, 364, 1" ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "اله"@ar ] ;
+  rdfs:label "اله"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/s4> ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f3> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=23,1459,549,72>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=577,98,586,440> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f3> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "تَأَلُّه"@ar ] ;
+  rdfs:label "تَأَلُّه"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/اله> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f3/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f2> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَللّٰهُمَّ"@ar ] ;
+  rdfs:label "أَللّٰهُمَّ"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/اله> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f2/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f1> a ontolex:LexicalEntry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "إلَاهَة"@ar ] ;
+  rdfs:label "إلَاهَة"@ar ;
+  dozy:inArticle <https://kimserge.github.io/lexeikon/lod/dozy/e/اله> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f1/s1> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/s1> a ontolex:LexicalSense ;
+  skos:definition "II déifier, diviniser, apothéoser, Bc (aussi dans Freytag, mais comparez Lane)."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] ;
+  dozy:source [ dozy:siglum src:Freytag ] ;
+  dozy:source [ dozy:siglum src:Lane ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/s2> a ontolex:LexicalSense ;
+  skos:definition "V se proclamer Dieu, Macc. II, 131, 2 a f."@fr ;
+  dozy:stem "V" ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "II, 131, 2 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/s3> a ontolex:LexicalSense ;
+  skos:definition "Déifier, Voc."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/s4> a ontolex:LexicalSense ;
+  skos:definition "Voyez plus loin تألّه."@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f1/s1> a ontolex:LexicalSense ;
+  skos:definition "déesse, Bc."@fr ;
+  dozy:source [ dozy:siglum src:Bc ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f2/s1> a ontolex:LexicalSense ;
+  skos:definition ". Ibn-Khaldoun et d'autres écrivains maghribins oublient quelquefois la règle qui prescrit de faire suivre le mot اللهم par la particule الّا, p. e. Prol. I, 11, l. 13, 402, 2 a f., 403, 11."@fr ;
+  dozy:source [ dozy:siglum src:Prol ; dozy:locus "I, 11, l. 13, 402, 2 a f., 403, 11" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/اله/f3/s1> a ontolex:LexicalSense ;
+  skos:definition "amour-propre (proprement l'adoration de soi-même), Prol. I, 300, 7, II, 293, 4. Mais dans le passage Berb. I, 641, 3 a f.: والتأله على الندمان (dans notre man. 1351 والتاته), il faut lire والتأبّه (cf. Lane sous ابه V)."@fr ;
+  dozy:source [ dozy:siglum src:Prol ; dozy:locus "I, 300, 7, II, 293, 4" ] ;
+  dozy:source [ dozy:siglum src:Berb ; dozy:locus "I, 641, 3 a f." ] ;
+  dozy:source [ dozy:siglum src:Lane ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألهناك> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "أَلَهْناك"@ar ] ;
+  rdfs:label "أَلَهْناك"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/ألهناك/s1> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=577,546,586,47> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/ألهناك/s1> a ontolex:LexicalSense ;
+  skos:definition ", vulg. pour إلى هَنّاك, illic, Voc."@fr ;
+  dozy:source [ dozy:siglum src:Voc ] .
+
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى> a ontolex:LexicalEntry, lexicog:Entry ;
+  ontolex:canonicalForm [ ontolex:writtenRep "إِلَى"@ar ] ;
+  rdfs:label "إِلَى"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s1>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s2>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s3>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s4>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s5>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s6>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s7>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s8>, <https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s9> ;
+  dct:bibliographicCitation "Dozy 1881, I, p. 34–35" ;
+  dozy:scan <https://kimserge.github.io/lexeikon/data/dozy-scan/d10034.webp#xywh=577,589,586,946>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10035.webp#xywh=23,125,571,1436>, <https://kimserge.github.io/lexeikon/data/dozy-scan/d10035.webp#xywh=599,144,564,1414> ;
+  lime:entryOf <https://kimserge.github.io/lexeikon/lod/dozy> .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s1> a ontolex:LexicalSense ;
+  skos:definition ". Quand cette particule a le sens de jusqu'à, on y joint quelquefois la copulative, p. e. Bidp. 243, 2 a f.: ومنذ مجيّه والى الآن لم يطّلع له على خيانة (comme en hébreu מִן–וְעַד)."@fr ;
+  dozy:source [ dozy:siglum src:Bidp ; dozy:locus "243, 2 a f." ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s2> a ontolex:LexicalSense ;
+  skos:definition "Quand الى est répété, il signifie jusqu'à"@fr .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s3> a ontolex:LexicalSense ;
+  skos:definition "ou jusqu'à, p. e. Maml. I, 1, 34: عدّة من مائتى فارس الى مائة فارس الى سبعين فارس «un nombre de deux cents, cent ou soixante et dix cavaliers»."@fr ;
+  dozy:source [ dozy:siglum src:Maml ; dozy:locus "I, 1, 34" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s4> a ontolex:LexicalSense ;
+  skos:definition "Synonyme de عِنْد, si l'on veut (cf. Lane), p. e. Macc. I, 578, 10 et 16: رجل الى جانبه «un homme qui se trouvait à côté de lui»."@fr ;
+  dozy:source [ dozy:siglum src:Lane ] ;
+  dozy:source [ dozy:siglum src:Macc ; dozy:locus "I, 578, 10 et 16" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s5> a ontolex:LexicalSense ;
+  skos:definition "Synonyme de بَعْد après, p. e. Akhbâr 44, 8: مات الى ايام يسيرة «il mourut peu de jours après»; P. Macc. I, 465, 11: on n'y fait attention الّا الى زَمَنٍ «que longtemps après»."@fr ;
+  dozy:source [ dozy:siglum src:Akhbar ; dozy:locus "44, 8" ] ;
+  dozy:source [ dozy:siglum src:P_Macc ; dozy:locus "I, 465, 11" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s6> a ontolex:LexicalSense ;
+  skos:definition "Selon, eu égard à, à proportion de, p. e. Prol. II, 48, 15: وكانت دنانير الفرس ودراهمهم بين ايديهم يردّونها فى معاملتهم الى الوزن."@fr ;
+  dozy:source [ dozy:siglum src:Prol ; dozy:locus "II, 48, 15" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s7> a ontolex:LexicalSense ;
+  skos:definition "Quand on parie, الى signifie contre, p. e. 1001 N. Bresl. IV, 177, 10: والرهان بينى وبينك بستان النزه الى قصرك قصر التماثيل (car c'est ainsi qu'il faut lire, comme Lane l'a dit avec raison, et non pas وقصر; Lane traduit (II, 370): «and our wager shall be, that I stake the Garden of Delight against thy pavilion, the Pavilion of the Pictures»)."@fr ;
+  dozy:source [ dozy:siglum src:1001_N_Bresl ; dozy:locus "IV, 177, 10" ] ;
+  dozy:source [ dozy:siglum src:Lane ] ;
+  dozy:source [ dozy:siglum src:Lane ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s8> a ontolex:LexicalSense ;
+  skos:definition "الى à la place de ل, p. e. انقاد له = انقاد اليه, ردّى للجواب = ردّى الى الجواب, etc., voyez Fleischer sur Macc. I, 310, 3 a f. Berichte 181, 182."@fr ;
+  dozy:source [ dozy:siglum src:Fleischer_sur_Macc ; dozy:locus "I, 310, 3 a f. Berichte 181, 182" ] .
+<https://kimserge.github.io/lexeikon/lod/dozy/e/إلى/s9> a ontolex:LexicalSense ;
+  skos:definition "كان الى atteindre, parvenir à,"@fr .
 
 # sources (sigla of the book; to be linked to the «Liste des auteurs cités», vol. I, p. VII ff.)
 src:1001_N_Bresl a dozy:Source ;
@@ -9992,6 +10681,8 @@ src:Bidp a dozy:Source ;
   rdfs:label "Bidp." .
 src:Bresl a dozy:Source ;
   rdfs:label "Bresl." .
+src:Browne a dozy:Source ;
+  rdfs:label "Browne" .
 src:Bruce a dozy:Source ;
   rdfs:label "Bruce" .
 src:Burckhardt_Arabia a dozy:Source ;
@@ -10190,12 +10881,18 @@ src:Hist_Tun a dozy:Source ;
   rdfs:label "Hist. Tun." .
 src:Holal a dozy:Source ;
   rdfs:label "Holal" .
+src:Hoogvliet a dozy:Source ;
+  rdfs:label "Hoogvliet" .
 src:Ht a dozy:Source ;
   rdfs:label "Ht" .
 src:Ibn_Abd_al_melic a dozy:Source ;
   rdfs:label "Ibn-Abd-al-melic" .
+src:Ibn_Abdalmelic a dozy:Source ;
+  rdfs:label "Ibn-Abdalmelic" .
 src:Ibn_Djoldjol a dozy:Source ;
   rdfs:label "Ibn-Djoldjol" .
+src:Ibn_Khaldoun_man a dozy:Source ;
+  rdfs:label "Ibn-Khaldoun man." .
 src:Ibn_Loyon a dozy:Source ;
   rdfs:label "Ibn-Loyon" .
 src:Ibn_al_Djezzar a dozy:Source ;
@@ -10296,6 +10993,8 @@ src:P_Abd_al_wahid a dozy:Source ;
   rdfs:label "P. Abd-al-wâhid" .
 src:P_Becri a dozy:Source ;
   rdfs:label "P. Becrî" .
+src:P_Macc a dozy:Source ;
+  rdfs:label "P. Macc." .
 src:P_de_Sacy_Chrest a dozy:Source ;
   rdfs:label "P. de Sacy Chrest." .
 src:Pagni a dozy:Source ;
@@ -10420,10 +11119,14 @@ src:de_Slane a dozy:Source ;
   rdfs:label "de Slane" .
 src:de_Slane_Berb a dozy:Source ;
   rdfs:label "de Slane Berb." .
+src:de_Slane_Prol a dozy:Source ;
+  rdfs:label "de Slane Prol." .
 src:de_Slane_Prol_I_LXXVI_a a dozy:Source ;
   rdfs:label "de Slane Prol. I, LXXVI a" .
 src:de_Slane_trad_des_Prol a dozy:Source ;
   rdfs:label "de Slane trad. des Prol." .
+src:ibid a dozy:Source ;
+  rdfs:label "ibid." .
 src:v_Heuglin_dans_le_Ztschr_fur_agypt_Sprache_u_Alt_mai a dozy:Source ;
   rdfs:label "v. Heuglin dans le Ztschr. für ägypt. Sprache u. Alt., mai" .
 src:v_d_Berg a dozy:Source ;
