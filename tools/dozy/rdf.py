@@ -26,6 +26,7 @@ Model
   dozy:scan                                  <…/data/dozy-scan/d1NNNN.webp#xywh=x,y,w,h> (pixels of the 1200-px
                                              page image; one per column the article covers)
   dct:bibliographicCitation                  «Dozy 1881, I, p. N»
+  dozy:doubtfulReading true                  form marked ⟨?⟩ (to be checked against the scan in ColLexEikôn)
 """
 import json, re, sys, os, collections
 
@@ -60,6 +61,7 @@ def lit(s, lang=None):
 
 
 def clean(s):
+    s = s.replace('⟨?⟩', '')
     s = re.sub(r'\x0bp\.[^\x0c]*\x0c|\x12[^\x13]*\x13', '', s)
     return re.sub(r'[\x02\x03\x06\x07\x0b\x0c\ue050]', '', s).strip()
 
@@ -143,6 +145,7 @@ def main(a):
                 main_l.append(l)
         m = re.match(r'^\x06([^\x07]*)\x07', main_l[0])
         form = m.group(1) if m else hw
+        doubt = '⟨?⟩' in form; form = form.replace('⟨?⟩', '')
         first_rest = clean(main_l[0][m.end():] if m else main_l[0])
         is_root = not first_rest and len(main_l) == 1 and subs
         o = []
@@ -159,6 +162,7 @@ def main(a):
             mw = ' ' in form.strip()
             p = [f'<{uri}> a ontolex:' + ('MultiwordExpression' if mw else 'LexicalEntry') + ', lexicog:Entry',
                  f'  ontolex:canonicalForm [ ontolex:writtenRep {lit(form, "ar")} ]', f'  rdfs:label {lit(form, "ar")}']
+            if doubt: p.append('  dozy:doubtfulReading true')
             ml = [main_l[0][m.end():] if m else main_l[0]] + main_l[1:]
             k, so = sense_block(uri, ml)
             if k: p.append('  ontolex:sense ' + ', '.join(f'<{uri}/s{j + 1}>' for j in range(k)))
@@ -169,11 +173,12 @@ def main(a):
         desc = []
         for i, sb in enumerate(subs):
             fm = re.match(r'^\x06([^\x07]*)\x07', sb[0]); f = fm.group(1); su = f'{uri}/f{i + 1}'
+            fd = '⟨?⟩' in f; f = f.replace('⟨?⟩', '')
             n_ent += 1; desc.append(f'<{su}>')
             sl = [sb[0][fm.end():]] + sb[1:]
             q = [f'<{su}> a ontolex:' + ('MultiwordExpression' if ' ' in f.strip() else 'LexicalEntry'),
                  f'  ontolex:canonicalForm [ ontolex:writtenRep {lit(f, "ar")} ]', f'  rdfs:label {lit(f, "ar")}',
-                 f'  dozy:inArticle <{uri}>', f'  dct:bibliographicCitation {lit(cite)}']
+                 f'  dozy:inArticle <{uri}>', f'  dct:bibliographicCitation {lit(cite)}'] + (['  dozy:doubtfulReading true'] if fd else [])
             k, so = sense_block(su, sl)
             if k: q.append('  ontolex:sense ' + ', '.join(f'<{su}/s{j + 1}>' for j in range(k)))
             links, eo = ety_block(su, sl)

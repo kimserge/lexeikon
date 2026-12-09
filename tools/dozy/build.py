@@ -22,7 +22,7 @@ def inl(s):
         return '\x0b'+a+loc+'\x0c'
     return re.sub(r'\{([^}]*)\}('+LOC+')',br,s)
 def senses(t): return [x for x in inl(t).split(' — ')]
-def key(h): return H.sub('',h).replace('ّ','').strip()
+def key(h): return H.sub('',h).replace('ّ','').replace('⟨?⟩','').strip()
 def bands(vol,pdfp,c):
     return json.load(open(os.path.join(ROOT,'bands','T%d_%d_%s.json'%(vol,pdfp,c))))
 E=[];starts=[]
