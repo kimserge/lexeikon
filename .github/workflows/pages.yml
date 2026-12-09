@@ -1,0 +1,30 @@
+# Publish the site (GitHub Pages) from main.
+# Unlike the built-in "pages build and deployment", a new push does not cancel a deployment in progress:
+# it waits in the queue (only the newest waiting run is kept), so frequent commits no longer stop the site from updating.
+# Settings → Pages → Build and deployment → Source: «GitHub Actions».
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
