@@ -2,7 +2,7 @@
 
 Источник: C. Brockelmann, *Lexicon Syriacum*, editio secunda, Halis Saxonum: M. Niemeyer 1928.
 Скан: PDF 948 с., 300 dpi, битонал; страница словаря = страница PDF − 18.
-Сделано (OCR LexEikôn): с. 1–21, 789–796.
+Сделано (OCR LexEikôn): с. 1–22, 789–796.
 
 Карточки оформляются по принципам Künzle (`tools/kun/RULES.md`) и Чубинова (`tools/tch/RULES.md`),
 как Payne Smith (`tools/psm/RULES.md`), с поправкой на словарь с латинскими толкованиями и локусами.
