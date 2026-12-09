@@ -34,6 +34,10 @@ def load(src, page):
     to the text-block width the indentation constants are set for"""
     if not os.path.isdir(src):
         return render(src, page)                    # the PDF: 300 dpi, the constants' own scale
+    if not os.path.exists(os.path.join(src, f'HighRes_32882013057610_{page + LEAF:04d}.jp2')):
+        pdf = os.environ.get('BRK_PDF')            # no JP2 for this page: fall back to the PDF
+        if pdf:
+            return render(pdf, page)
     im = Image.open(os.path.join(src, f'HighRes_32882013057610_{page + LEAF:04d}.jp2')).convert('L')
     a = np.array(im) < 150                      # scale so that the text block is as wide as in the PDF (1310 px)
     H0 = a.shape[0]
