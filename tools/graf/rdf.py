@@ -3,7 +3,7 @@
 to RDF Turtle, following OntoLex-Lemon as tools/che/rdf.py, tools/tch/rdf.py and tools/kun/rdf.py
 (core + lexinfo + lime + lexicog + decomp; etymology: lemonEty).
 
-usage: python3 tools/graf/rdf.py [--open 3] [--out data/lod/graf.ttl]
+usage: python3 tools/graf/rdf.py [--in graf.json] [--open 3] [--out data/lod/graf.ttl]
        python3 tools/graf/rdf.py --out data/lod/graf-full.ttl      (all pp. 1–120, for signed-in users)
   --open N: only the articles of pp. 1–N (the part shown without signing in; see GRAF_OPEN in index.html)
 
@@ -270,7 +270,8 @@ def variants(rest):
 
 def main(argv):
     out = argv[argv.index('--out') + 1] if '--out' in argv else os.path.join(ROOT, 'data', 'lod', 'graf.ttl')
-    D = json.load(open(os.path.join(ROOT, 'data', 'graf.json'), encoding='utf-8'))
+    src = argv[argv.index('--in') + 1] if '--in' in argv else os.path.join(ROOT, 'data', 'graf.json')
+    D = json.load(open(src, encoding='utf-8'))
     E = D['entries']
     upto = int(argv[argv.index('--open') + 1]) if '--open' in argv else None
     if upto:
