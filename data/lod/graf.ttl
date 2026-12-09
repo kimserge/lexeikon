@@ -1,0 +1,630 @@
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
+@prefix ety: <http://lari-datasets.ilc.cnr.it/lemonEty#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix graf: <https://kimserge.github.io/lexeikon/lod/graf/vocab#> .
+
+<https://kimserge.github.io/lexeikon/lod/graf> a lime:Lexicon ;
+  lime:language "ar" ;
+  dct:language <http://lexvo.org/id/iso639-3/arb> , <http://lexvo.org/id/iso639-3/deu> ;
+  dct:title "Verzeichnis arabischer kirchlicher Termini"@de ;
+  dct:creator "Georg Graf" ;
+  dct:publisher "Louvain, L. Durbecq, 1954 (CSCO 147, Subsidia 8; 2. Auflage)" ;
+  dct:source "OCR LexEikôn, pp. 1–3" ;
+  dct:rights "© CSCO" ;
+  lime:lexicalEntries 48 ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/آب> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/أب> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابا> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/اباتى> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/اباركة> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/اباغمن> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابتمن> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابرخس> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابرسفار> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابرشرون> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابرشية> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابرطسبتيار> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابرك> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابركا> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابركا/t1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابركسيس> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابرلاغن> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروباطورن/t1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروجيازمانا> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسطوس> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفار> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفارين> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة/t1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروشوريون> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروشية> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروصوميا> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابروطس> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابريامين> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابريق> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابريل> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابستيخون> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابسطلس> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابسلط> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابصالى> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابصطولين/t1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابصلمدس> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابصلمودية> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابقطى> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابلوجيصن_دصبوطا> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابو> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t3> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t4> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابوتيجى> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابودياقن> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/graf/e/ابوستيخن> .
+
+graf:Chaldaer a skos:Concept ; skos:notation "Ch." ; skos:prefLabel "Chaldäer"@de .
+graf:Kopten a skos:Concept ; skos:notation "K." ; skos:prefLabel "Kopten"@de .
+graf:Lateiner a skos:Concept ; skos:notation "L." ; skos:prefLabel "Lateiner"@de .
+graf:Maroniten a skos:Concept ; skos:notation "Ma." ; skos:prefLabel "Maroniten"@de .
+graf:Melchiten a skos:Concept ; skos:notation "Me." ; skos:prefLabel "Melchiten (orthodoxe und katholische Anhänger des byzantinischen Ritus)"@de .
+graf:Nestorianer a skos:Concept ; skos:notation "N." ; skos:prefLabel "Nestorianer"@de .
+graf:Syrer a skos:Concept ; skos:notation "S." ; skos:prefLabel "Syrer (Jakobiten und katholische Syrer)"@de .
+graf:modern a skos:Concept ; skos:notation "m." ; skos:prefLabel "moderner Sprachgebrauch"@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/آب> a ontolex:LexicalEntry ;
+  rdfs:label "آب"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "آب"@ar ] ;
+  graf:formsAsPrinted "(= ܐܒ, אָב)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "ܐܒ"@syc ] , [ a ety:Etymon ; rdfs:label "אָב"@he ] ] ; rdfs:comment "(= ܐܒ, אָב)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/آب/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,331,935,56> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/آب/s0> a ontolex:LexicalSense ;
+  skos:definition "Monat August."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/أب> a ontolex:LexicalEntry ;
+  rdfs:label "أب"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "أب"@ar ] ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/graf/e/ابو> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/أب/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,388,935,56> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/أب/s0> a ontolex:LexicalSense ;
+  skos:definition "siehe ابو (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابا> a ontolex:LexicalEntry ;
+  rdfs:label "ابا"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابا"@ar ] ;
+  graf:xref "انبا"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابا/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,444,935,53> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابا/s0> a ontolex:LexicalSense ;
+  skos:definition "manchmal für انبا (siehe dieses, K.)."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/اباتى> a ontolex:LexicalEntry ;
+  rdfs:label "اباتى"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اباتى"@ar ] ;
+  graf:formsAsPrinted "(= ital. Abbate)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "Abbate"@it ] ] ; rdfs:comment "(= Abbate)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/اباتى/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,497,935,58> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/اباتى/s0> a ontolex:LexicalSense ;
+  skos:definition "Klosteroberer, Abt, Archimandrit (m.)."@de ;
+  graf:usedBy graf:modern .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/اباركة> a ontolex:LexicalEntry ;
+  rdfs:label "اباركة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اباركة"@ar ] ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/graf/e/ابركا> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/اباركة/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,554,935,53> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/اباركة/s0> a ontolex:LexicalSense ;
+  skos:definition "dasselbe wie ابركا."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/اباغمن> a ontolex:LexicalEntry ;
+  rdfs:label "اباغمن"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اباغمن"@ar ] ;
+  graf:formsAsPrinted "(< ἐπαγόμεναι ἡμέραι)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "ἐπαγόμεναι ἡμέραι"@grc ] ] ; rdfs:comment "(< ἐπαγόμεναι ἡμέραι)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/اباغمن/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,607,935,116> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/اباغمن/s0> a ontolex:LexicalSense ;
+  skos:definition "der auf fünf Tage gekürzte Schaltmonat im koptischen Jahr (النسى)."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابتمن> a ontolex:LexicalEntry ;
+  rdfs:label "ابتمن"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابتمن"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابثمن"@ar ; graf:label "variant" ] ;
+  graf:formsAsPrinted "und ابثمن (< ἐπιτίμιον)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "ἐπιτίμιον"@grc ] ] ; rdfs:comment "(< ἐπιτίμιον)" ] ;
+  graf:note "Vat. arab. 174, ff. 118r, 224r"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابتمن/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,724,935,54> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابتمن/s0> a ontolex:LexicalSense ;
+  skos:definition "Busse."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرخس> a ontolex:LexicalEntry ;
+  rdfs:label "ابرخس"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابرخس"@ar ] ;
+  graf:formsAsPrinted "(= ἔπαρχος, ὕπαρχος)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "ἔπαρχος"@grc ] , [ a ety:Etymon ; rdfs:label "ὕπαρχος"@grc ] ] ; rdfs:comment "(= ἔπαρχος, ὕπαρχος)" ] ;
+  graf:note "Synaxar, 21. tūt. PO I 288"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابرخس/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,778,935,61> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرخس/s0> a ontolex:LexicalSense ;
+  skos:definition "praefectus, Gouverneur."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرسفار> a ontolex:LexicalEntry ;
+  rdfs:label "ابرسفار"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابرسفار"@ar ] ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفار> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابرسفار/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,839,935,48> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرسفار/s0> a ontolex:LexicalSense ;
+  skos:definition "siehe ابروسفار."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرشرون> a ontolex:LexicalEntry ;
+  rdfs:label "ابرشرون"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابرشرون"@ar ] ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/graf/e/ابروشوريون> ;
+  graf:note "Siehe GCAL I 616 f"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابرشرون/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,887,935,64> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرشرون/s0> a ontolex:LexicalSense ;
+  skos:definition "das Rechtshandbuch ὁ πρόχειρος νόμος; vgl. ابروشوريون."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرشية> a ontolex:LexicalEntry ;
+  rdfs:label "ابرشية"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابرشية"@ar ] ;
+  graf:formsAsPrinted "(< ἐπαρχία)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "ἐπαρχία"@grc ] ] ; rdfs:comment "(< ἐπαρχία)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابرشية/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,950,935,56> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرشية/s0> a ontolex:LexicalSense ;
+  skos:definition "Diözese; Kirchenprovinz."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرطسبتيار> a ontolex:LexicalEntry ;
+  rdfs:label "ابرطسبتيار"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابرطسبتيار"@ar ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابرطسبتيار/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,1007,935,52> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرطسبتيار/s0> a ontolex:LexicalSense ;
+  skos:definition "< πρωτοσπαθάριος."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرك> a ontolex:LexicalEntry ;
+  rdfs:label "ابرك"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابرك"@ar ] ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/graf/e/ابركسيس> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابرك/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,1058,935,50> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرك/s0> a ontolex:LexicalSense ;
+  skos:definition "Abk. für ابركسيس Apostelgeschichte."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابركا> a ontolex:LexicalEntry ;
+  rdfs:label "ابركا"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابركا"@ar ] ;
+  graf:formsAsPrinted "(= ἀπαρχή)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "ἀπαρχή"@grc ] ] ; rdfs:comment "(= ἀπαρχή)" ] ;
+  graf:note "Can. S. Basilii, Athanasii nach Hss"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابركا/s0> ;
+  graf:term <https://kimserge.github.io/lexeikon/lod/graf/e/ابركا/t1> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,1109,935,119> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابركا/s0> a ontolex:LexicalSense ;
+  skos:definition "der zur Messe verwendete Wein."@de .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابركا/t1> a ontolex:MultiwordExpression ;
+  rdfs:label "قارورة الابركة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "قارورة الابركة"@ar ] ;
+  graf:inArticle <https://kimserge.github.io/lexeikon/lod/graf/e/ابركا> ;
+  graf:note "Ḫūlāǧī, S. 213"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابركا/t1/s0> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابركا/t1/s0> a ontolex:LexicalSense ;
+  skos:definition "die Messweinkanne (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابركسيس> a ontolex:LexicalEntry ;
+  rdfs:label "ابركسيس"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابركسيس"@ar ] ;
+  graf:formsAsPrinted "(< Πράξεις)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "Πράξεις"@grc ] ] ; rdfs:comment "(< Πράξεις)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابركسيس/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,1228,935,114> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابركسيس/s0> a ontolex:LexicalSense ;
+  skos:definition "Apostelgeschichte; die perikopische Lesung daraus."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرلاغن> a ontolex:LexicalEntry ;
+  rdfs:label "ابرلاغن"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابرلاغن"@ar ] ;
+  graf:formsAsPrinted "(< πρόλογος)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "πρόλογος"@grc ] ] ; rdfs:comment "(< πρόλογος)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابرلاغن/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,1342,935,55> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابرلاغن/s0> a ontolex:LexicalSense ;
+  skos:definition "Prolog."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروباطورن> a lexicog:Entry ;
+  rdfs:label "ابروباطورن"@ar ;
+  graf:root "ابروباطورن"@ar ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/graf/e/ابروباطورن/t1> ;
+  dct:bibliographicCitation "Graf 1954, S. 1" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f001.webp#xywh=134,1397,935,48> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروباطورن/t1> a ontolex:MultiwordExpression ;
+  rdfs:label "احد الاجداد الابروباطرون"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "احد الاجداد الابروباطرون"@ar ] ;
+  graf:inArticle <https://kimserge.github.io/lexeikon/lod/graf/e/ابروباطورن> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروباطورن/t1/s0> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروباطورن/t1/s0> a ontolex:LexicalSense ;
+  skos:definition "der Sonntag der Vorahnen Jesu (κυριακὴ τῶν προπατόρων), d. i. der vorletzte Sonntag vor Weihnachten (Me.)."@de ;
+  graf:usedBy graf:Melchiten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروجيازمانا> a ontolex:LexicalEntry ;
+  rdfs:label "ابروجيازمانا"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروجيازمانا"@ar ] ;
+  graf:formsAsPrinted "(= προηγιασμένα)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "προηγιασμένα"@grc ] ] ; rdfs:comment "(= προηγιασμένα)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروجيازمانا/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,253,926,113> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروجيازمانا/s0> a ontolex:LexicalSense ;
+  skos:definition "Präsanktifikatenmesse; die dafür konsekrierten Hostien."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسطوس> a ontolex:LexicalEntry ;
+  rdfs:label "ابروسطوس"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروسطوس"@ar ] ;
+  graf:formsAsPrinted "(< προστάτης)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "προστάτης"@grc ] ] ; rdfs:comment "(< προστάτης)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسطوس/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,366,926,52> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسطوس/s0> a ontolex:LexicalSense ;
+  skos:definition "Vorsteher."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفار> a ontolex:LexicalEntry ;
+  rdfs:label "ابروسفار"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروسفار"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابرسفارين"@ar ; graf:label "variant" ] ;
+  graf:formsAsPrinted "(< προσφορά), ابرسفارين" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "προσφορά"@grc ] ] ; rdfs:comment "(< προσφορά)" ] ;
+  graf:note "Simaika, Dalīl I 122. PO I 314, 2. OP 14, 11; 24, 18 (197)"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفار/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,418,926,115> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفار/s0> a ontolex:LexicalSense ;
+  skos:definition "die Decke, welche bei der Messfeier über Patene und Kelch gelegt wird (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفارين> a ontolex:LexicalEntry ;
+  rdfs:label "ابروسفارين"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروسفارين"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابرسفارن"@ar ; graf:label "variant" ] ;
+  graf:formsAsPrinted "und ابرسفارن (= προσφέρειν)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "προσφέρειν"@grc ] ] ; rdfs:comment "(= προσφέρειν)" ] ;
+  graf:note "Ḫūlāǧī, S. 312"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفارين/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,533,926,168> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسفارين/s0> a ontolex:LexicalSense ;
+  skos:definition "die Akklamation des Diakons bei Beginn der Anaphora: ⲠⲢⲞⲤⲪⲈⲢⲒⲚ ⲔⲀⲦⲀ ⲦⲢⲞⲚⲞⲚ ⲤⲦⲀⲐⲎⲦⲈ etc. (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة> a ontolex:LexicalEntry ;
+  rdfs:label "ابروسة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروسة"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابروسات"@ar ; lexinfo:number lexinfo:plural ] ;
+  graf:formsAsPrinted "Pl. ابروسات (< προσευχή)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "προσευχή"@grc ] ] ; rdfs:comment "(< προσευχή)" ] ;
+  graf:note "Z. B. ebd. S. 261-269"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة/s0> ;
+  graf:term <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة/t1> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,701,926,167> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة/s0> a ontolex:LexicalSense ;
+  skos:definition "die mit ⲠⲢⲞⲤⲈⲨⲜⲀⲤⲐⲈ («betet») beginnenden Akklamationen des Diakons."@de .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة/t1> a ontolex:MultiwordExpression ;
+  rdfs:label "كتاب الابروسات"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "كتاب الابروسات"@ar ] ;
+  graf:inArticle <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة> ;
+  graf:note "Ebd. S. 255"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة/t1/s0> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروسة/t1/s0> a ontolex:LexicalSense ;
+  skos:definition "das den Dienst des Diakons enthaltende Buch (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروشوريون> a ontolex:LexicalEntry ;
+  rdfs:label "ابروشوريون"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروشوريون"@ar ] ;
+  graf:formsAsPrinted "(< προχείριον)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "προχείριον"@grc ] ] ; rdfs:comment "(< προχείριον)" ] ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/graf/e/ابرشرون> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروشوريون/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,868,926,56> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروشوريون/s0> a ontolex:LexicalSense ;
+  skos:definition "dasselbe wie ابرشرون."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروشية> a ontolex:LexicalEntry ;
+  rdfs:label "ابروشية"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروشية"@ar ] ;
+  graf:formsAsPrinted "(< ἐπαρχία)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "ἐπαρχία"@grc ] ] ; rdfs:comment "(< ἐπαρχία)" ] ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/graf/e/ابرشية> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروشية/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,924,926,56> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروشية/s0> a ontolex:LexicalSense ;
+  skos:definition "dasselbe wie ابرشية (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروصوميا> a ontolex:LexicalEntry ;
+  rdfs:label "ابروصوميا"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروصوميا"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابروصوميات"@ar ; graf:label "variant" ] ;
+  graf:formsAsPrinted "ابروصوميات (= προσόμοια, Sg. προσόμοιον)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "προσόμοια"@grc ] , [ a ety:Etymon ; rdfs:label "Sg"@la ] , [ a ety:Etymon ; rdfs:label "προσόμοιον"@grc ] ] ; rdfs:comment "(= προσόμοια, Sg. προσόμοιον)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروصوميا/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,980,926,110> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروصوميا/s0> a ontolex:LexicalSense ;
+  skos:definition "Lieder mit entlehnter Melodie (Me.)."@de ;
+  graf:usedBy graf:Melchiten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروطس> a ontolex:LexicalEntry ;
+  rdfs:label "ابروطس"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابروطس"@ar ] ;
+  graf:formsAsPrinted "(= πρῶτος)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "πρῶτος"@grc ] ] ; rdfs:comment "(= πρῶτος)" ] ;
+  graf:note "Hs. Bairut 867 (Mélanges de l’Université Saint Joseph, XXIX 204)"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابروطس/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,1091,926,55> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابروطس/s0> a ontolex:LexicalSense ;
+  skos:definition "Kirchenvorsteher (Me.)."@de ;
+  graf:usedBy graf:Melchiten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابريامين> a ontolex:LexicalEntry ;
+  rdfs:label "ابريامين"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابريامين"@ar ] ;
+  graf:xref "بريامين"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابريامين/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,1146,926,59> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابريامين/s0> a ontolex:LexicalSense ;
+  skos:definition "siehe بريامين."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابريق> a ontolex:LexicalEntry ;
+  rdfs:label "ابريق"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابريق"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "اباريق"@ar ; lexinfo:number lexinfo:plural ] ;
+  graf:formsAsPrinted "(pers.), Pl. اباريق" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابريق/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,1205,926,56> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابريق/s0> a ontolex:LexicalSense ;
+  skos:definition "Messkännchen."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابريل> a ontolex:LexicalEntry ;
+  rdfs:label "ابريل"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابريل"@ar ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابريل/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,1261,926,55> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابريل/s0> a ontolex:LexicalSense ;
+  skos:definition "Monat April."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابستيخون> a ontolex:LexicalEntry ;
+  rdfs:label "ابستيخون"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابستيخون"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابستيخنات"@ar ; lexinfo:number lexinfo:plural ] ;
+  graf:formsAsPrinted "Pl. ابستيخنات (= ἀπόστιχον)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "ἀπόστιχον"@grc ] ] ; rdfs:comment "(= ἀπόστιχον)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابستيخون/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 2" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f002.webp#xywh=138,1316,926,97> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابستيخون/s0> a ontolex:LexicalSense ;
+  skos:definition "ein Troparion, das einen vorausgehenden Vers (στίχος) erläutert (Me.)."@de ;
+  graf:usedBy graf:Melchiten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابسطلس> a ontolex:LexicalEntry ;
+  rdfs:label "ابسطلس"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابسطلس"@ar ] ;
+  graf:formsAsPrinted "(= Ἀπόστολος)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "Ἀπόστολος"@grc ] ] ; rdfs:comment "(= Ἀπόστολος)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابسطلس/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,145,930,113> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابسطلس/s0> a ontolex:LexicalSense ;
+  skos:definition "perikopische Schriftlesung aus den Briefen des Apostels Paulus (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابسلط> a ontolex:LexicalEntry ;
+  rdfs:label "ابسلط"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابسلط"@ar ] ;
+  graf:formsAsPrinted "(< ψάλτης)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "ψάλτης"@grc ] ] ; rdfs:comment "(< ψάλτης)" ] ;
+  graf:note "Abū Qurra f. 197r. v."@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابسلط/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,258,930,54> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابسلط/s0> a ontolex:LexicalSense ;
+  skos:definition "Psalmista, Cantor."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصالى> a ontolex:LexicalEntry ;
+  rdfs:label "ابصالى"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابصالى"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابصالية"@ar ; graf:label "variant" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابصاليات"@ar ; lexinfo:number lexinfo:plural ] ;
+  graf:formsAsPrinted "und ابصالية (< ⲮⲀⲖⲒ ψάλλειν), Pl. ابصاليات" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "ⲮⲀⲖⲒ"@cop ] , [ a ety:Etymon ; rdfs:label "ψάλλειν"@grc ] ] ; rdfs:comment "(< ⲮⲀⲖⲒ ψάλλειν)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابصالى/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,312,930,163> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصالى/s0> a ontolex:LexicalSense ;
+  skos:definition "Lied, Hymnus mit kurzen Versen, oft mit alphabetischem Akrostichon und Refrain (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصطولين> a lexicog:Entry ;
+  rdfs:label "ابصطولين"@ar ;
+  graf:root "ابصطولين"@ar ;
+  lexicog:describes <https://kimserge.github.io/lexeikon/lod/graf/e/ابصطولين/t1> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,475,930,59> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصطولين/t1> a ontolex:MultiwordExpression ;
+  rdfs:label "اخبار الابصطولين"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "اخبار الابصطولين"@ar ] ;
+  graf:inArticle <https://kimserge.github.io/lexeikon/lod/graf/e/ابصطولين> ;
+  graf:note "Hs. Kopt. Patr. 569, 2"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابصطولين/t1/s0> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصطولين/t1/s0> a ontolex:LexicalSense ;
+  skos:definition "Constitutiones Apostolorum."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصلمدس> a ontolex:LexicalEntry ;
+  rdfs:label "ابصلمدس"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابصلمدس"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابصلمودس"@ar ; graf:label "variant" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابصلمودوس"@ar ; graf:label "variant" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابصلمودى"@ar ; graf:label "variant" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابصلمدسيون"@ar ; lexinfo:number lexinfo:plural ] ;
+  graf:formsAsPrinted "ابصلمودس, ابصلمودوس, selten ابصلمودى, Pl. ابصلمدسيون (= ψαλμῳδός)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "ψαλμῳδός"@grc ] ] ; rdfs:comment "(= ψαλμῳδός)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابصلمدس/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,534,930,113> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصلمدس/s0> a ontolex:LexicalSense ;
+  skos:definition "Cantor, Sänger (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصلمودية> a ontolex:LexicalEntry ;
+  rdfs:label "ابصلمودية"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابصلمودية"@ar ] ;
+  graf:formsAsPrinted "(< ψαλμῳδία)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "ψαλμῳδία"@grc ] ] ; rdfs:comment "(< ψαλμῳδία)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابصلمودية/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,647,930,161> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابصلمودية/s0> a ontolex:LexicalSense ;
+  skos:definition "die Gesamtheit der liturgischen Gesänge (Theotokien, Psali usw.) zu Ehren Marias im Monat Kyahk (الكيهكية) (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابقطى> a ontolex:LexicalEntry ;
+  rdfs:label "ابقطى"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابقطى"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابقطيات"@ar ; lexinfo:number lexinfo:plural ] ;
+  graf:formsAsPrinted "Pl. ابقطيات (= ἐπακτή)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "equivalent" ; ety:etySource [ a ety:Etymon ; rdfs:label "ἐπακτή"@grc ] ] ; rdfs:comment "(= ἐπακτή)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابقطى/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,808,930,56> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابقطى/s0> a ontolex:LexicalSense ;
+  skos:definition "Epakte."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابلوجيصن_دصبوطا> a ontolex:MultiwordExpression ;
+  rdfs:label "ابلوجيصن دصبوطا"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابلوجيصن دصبوطا"@ar ] ;
+  graf:note "Vat. ar. 454 passim"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابلوجيصن_دصبوطا/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,864,930,58> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابلوجيصن_دصبوطا/s0> a ontolex:LexicalSense ;
+  skos:definition "= εὐλόγησον, δέσποτα."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو> a ontolex:LexicalEntry ;
+  rdfs:label "ابو"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابو"@ar ] ;
+  graf:formsAsPrinted "(ⲀⲠⲀ)" ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/s0> ;
+  graf:term <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t1> ;
+  graf:term <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t2> ;
+  graf:term <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t3> ;
+  graf:term <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t4> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,922,930,278> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/s0> a ontolex:LexicalSense ;
+  skos:definition "Ehrentitel der Heiligen (K.). — ابونا Anrede und Titel der Geistlichen (allg.); Bezeichnung des Metropoliten von Abessinien."@de ;
+  graf:usedBy graf:Kopten .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t1> a ontolex:MultiwordExpression ;
+  rdfs:label "ابو الاعتراف"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابو الاعتراف"@ar ] ;
+  graf:inArticle <https://kimserge.github.io/lexeikon/lod/graf/e/ابو> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t1/s0> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t1/s0> a ontolex:LexicalSense ;
+  skos:definition "der Beichtvater."@de .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t2> a ontolex:LexicalEntry ;
+  rdfs:label "الأبَهَات"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "الأبَهَات"@ar ] ;
+  graf:inArticle <https://kimserge.github.io/lexeikon/lod/graf/e/ابو> ;
+  graf:label "Pl." ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t2/s0> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t2/s0> a ontolex:LexicalSense ;
+  skos:definition "die geistlichen Väter."@de .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t3> a ontolex:MultiwordExpression ;
+  rdfs:label "ابانا الذى"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابانا الذى"@ar ] ;
+  graf:inArticle <https://kimserge.github.io/lexeikon/lod/graf/e/ابو> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t3/s0> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t3/s0> a ontolex:LexicalSense ;
+  skos:definition "das Gebet «Vaterunser»."@de .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t4> a ontolex:LexicalEntry ;
+  rdfs:label "أبُوَّة"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "أبُوَّة"@ar ] ;
+  graf:inArticle <https://kimserge.github.io/lexeikon/lod/graf/e/ابو> ;
+  graf:asPrinted "أبُوَّة, أبِيَّة, أبَوِيَّة"@ar ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "أبِيَّة"@ar ; graf:label "variant" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "أبَوِيَّة"@ar ; graf:label "variant" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t4/s0> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابو/t4/s0> a ontolex:LexicalSense ;
+  skos:definition "Vaterschaft (in der Trinitätslehre)."@de .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابوتيجى> a ontolex:LexicalEntry ;
+  rdfs:label "ابوتيجى"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابوتيجى"@ar ] ;
+  graf:formsAsPrinted "(scil. مَدِيح)" ;
+  graf:note "Siehe GCAL IV 125"@de ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابوتيجى/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,1200,930,109> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابوتيجى/s0> a ontolex:LexicalSense ;
+  skos:definition "Kirchenlied, verfasst von Abu ’s-Saʿd von Abūtīǧ (K.)."@de ;
+  graf:usedBy graf:Kopten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابودياقن> a ontolex:LexicalEntry ;
+  rdfs:label "ابودياقن"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابودياقن"@ar ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابودياقون"@ar ; graf:label "variant" ] ;
+  ontolex:otherForm [ a ontolex:Form ; ontolex:writtenRep "ابودياقنيون"@ar ; lexinfo:number lexinfo:plural ] ;
+  graf:formsAsPrinted "ابودياقون, Pl. ابودياقنيون (< ὑποδιάκονος)" ;
+  ety:etymology [ a ety:Etymology ; ety:hasEtyLink [ a ety:EtyLink ; ety:etyLinkType "borrowing" ; ety:etySource [ a ety:Etymon ; rdfs:label "ὑποδιάκονος"@grc ] ] ; rdfs:comment "(< ὑποδιάκονος)" ] ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابودياقن/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,1309,930,112> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابودياقن/s0> a ontolex:LexicalSense ;
+  skos:definition "Subdiakon (K. Ma.)."@de ;
+  graf:usedBy graf:Kopten ;
+  graf:usedBy graf:Maroniten .
+
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابوستيخن> a ontolex:LexicalEntry ;
+  rdfs:label "ابوستيخن"@ar ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ابوستيخن"@ar ] ;
+  graf:xref "ابستيخن"@ar ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/graf/e/ابوستيخن/s0> ;
+  dct:bibliographicCitation "Graf 1954, S. 3" ;
+  graf:scan <https://kimserge.github.io/lexeikon/data/graf-scan/f003.webp#xywh=134,1421,930,49> .
+<https://kimserge.github.io/lexeikon/lod/graf/e/ابوستيخن/s0> a ontolex:LexicalSense ;
+  skos:definition "dasselbe wie ابستيخن."@de .
