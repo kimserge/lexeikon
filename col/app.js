@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.48';
+const VER='1.49';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -88,8 +88,11 @@ function wsSource(tok){
     async text(p){const r=await call('/col/raw'+q(p));if(r.status===404)return null;if(!r.ok)throw new Error(p+': '+r.status);return r.text()},
     async blob(p){const r=await call('/col/raw'+q(p));if(!r.ok)throw new Error(p+': '+r.status);return r.blob()},
     async list(p){const r=await call('/col/list'+q(p));if(!r.ok)throw new Error(p+': '+r.status);return r.json()},
-    async put(p,content,msg){const r=await call('/col/file'+q(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content,message:msg})});
-      if(!r.ok)throw new Error(p+': '+r.status+' '+((await r.json().catch(()=>({}))).detail||''))}};
+    // GitHub sometimes does not yet see the file just written (sha missing / does not match): wait and try again
+    async put(p,content,msg){for(let i=0;;i++){const r=await call('/col/file'+q(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content,message:msg})});
+      if(r.ok)return;const d=(await r.json().catch(()=>({}))).detail||'';
+      if(i<4&&(r.status===502||r.status===409||r.status===429)&&/sha|match|conflict|rate|^$/i.test(d)){await new Promise(z=>setTimeout(z,800*2**i));continue}
+      throw new Error(p+': '+r.status+' '+d)}}};
 }
 /* ---------- источник: папка с диска ---------- */
 function localSource(files){const M={};for(const f of files){const p=f.webkitRelativePath||f.name;M[p.split('/').slice(1).join('/')||p]=f}

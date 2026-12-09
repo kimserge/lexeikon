@@ -461,9 +461,13 @@ export default {
           const ct = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', tif: 'image/tiff', tiff: 'image/tiff', json: 'application/json; charset=utf-8', md: 'text/markdown; charset=utf-8' }[ext] || 'text/plain; charset=utf-8';
           return new Response(r.body, { status: 200, headers: { ...headers, 'Content-Type': ct, 'Cache-Control': 'private, max-age=60' } }); }
         if (request.method === 'PUT' && P[1] === 'file') { const b = await body(); if (typeof b.content !== 'string') return reply({ error: 'content' }, 400);
-          let sha; const g = await gh(); if (g.ok) sha = (await g.json()).sha;
+          // sha of the current file; right after a commit GitHub may briefly answer 404 or an old sha: retry
+          const getSha = async () => { for (let i = 0; i < 3; i++) { const g = await gh({ headers: { Accept: 'application/vnd.github.object+json' } });
+            if (g.ok) return (await g.json()).sha; if (g.status === 404 && i === 2) return undefined; await new Promise((z) => setTimeout(z, 500 * (i + 1))); } };
           const bytes = new TextEncoder().encode(b.content); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-          const r = await gh({ method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: clean(b.message || 'ColLexEikôn', 200) + ' [' + user.nick + ']', content: btoa(bin), sha }) });
+          let r; for (let i = 0; i < 3; i++) { const sha = await getSha();
+            r = await gh({ method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: clean(b.message || 'ColLexEikôn', 200) + ' [' + user.nick + ']', content: btoa(bin), sha }) });
+            if (r.ok || ![409, 422].includes(r.status)) break; await new Promise((z) => setTimeout(z, 700 * (i + 1))); }
           if (!r.ok) return reply({ error: 'github', status: r.status, detail: ((await r.json().catch(() => ({}))).message || '').slice(0, 200) }, 502);
           return reply({ ok: true }); }
         return reply({ error: 'not found' }, 404);
