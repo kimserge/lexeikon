@@ -15,7 +15,7 @@
   dct:creator "Carl Brockelmann" ;
   dct:publisher "Halle: Max Niemeyer, 1928 (editio secunda)" ;
   dct:source "OCR LexEikôn" ;
-  lime:lexicalEntries 5978 ;
+  lime:lexicalEntries 5991 ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܐܐܬܝܘܣ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܐܐܪ> ;
@@ -5845,6 +5845,19 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܡܐ⟨?⟩> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܐܬܚܡܚܡ⟨?⟩> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2-p239> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܬܐ⟨?⟩> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܐ⟨?⟩> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܢܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܨܐ⟨?⟩> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܘܡܠܐ⟨?⟩> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܫܡܫ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܫܬܡܫܢܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܫܡܫܬ> ;
@@ -16157,7 +16170,7 @@
   rdfs:label "ܐܡܠܐ"@syc ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܐܡܠܐ"@syc ] ;
   dct:bibliographicCitation "Brockelmann 1928, p. 24" ;
-  brk:xref "ܚܡܝܠܬܐ"@syc ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ> ;
   brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0024.webp#xywh=606,1337,478,166> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܐܡܠܐ/s0> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܐܡܠܐ/s-1> ;
@@ -103013,6 +103026,371 @@
   ety:etymology <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2/ety> .
 <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2/ety> a ety:Etymology ;
   rdfs:comment "I (md. חמא, ar. حمى fervuit) …" .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܐ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  skos:note "(cont. p. 238)"@la ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=170,106,433,155> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܐ/s-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܐ/s-2> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܐ/s-1> a ontolex:LexicalSense ;
+  skos:definition "perussit (frigus germina)"@la ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "MiS 452c₁₀" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܐ/s-2> a ontolex:LexicalSense ;
+  skos:definition "et ⟨?⟩"@la ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Nis 48₃₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Nis 102₄" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Sap 2₈" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Afr 493₁₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ES 2 45F" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ER 347₁₇" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Jul 21₁₂" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܝܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܝܐ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=190,256,414,188> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-Pa-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-Pa-2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-Af> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-1> a ontolex:LexicalSense ;
+  skos:definition "marcor"@la ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "am 2 68₁₄" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-2> a ontolex:LexicalSense ;
+  skos:definition "exsiccatio"@la ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BhEth 486₂" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-Pa-1> a ontolex:LexicalSense ;
+  skos:definition "calefecit"@la ;
+  brk:stem "Pa." ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Job 39₁₄" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-Pa-2> a ontolex:LexicalSense ;
+  skos:definition "arefecit"@la ;
+  brk:stem "Pa." ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ES 2 466F" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܐ/s-Af> a ontolex:LexicalSense ;
+  skos:definition "arefecit"@la ;
+  brk:stem "Af." ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ER 105₁₅" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "IA in MS 1 19₆₆₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "IAB 1 147₁₄" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239> a ontolex:LexicalEntry ;
+  rdfs:label " ܚܡܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep " ܚܡܐ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=158,448,445,306> ;
+  ety:etymology <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239/ety> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239/s-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239/s-2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239/s-3> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239/ety> a ety:Etymology ;
+  rdfs:comment "II (dial. jar. occ. neosyr. ⟨?⟩ tutatus est, h. חוֹמָה murus, ar. حمى, sab. חמי tutatus est, حمى abstinuit, acc. v. Meissner MVAG 9 230, cf. Lag Symm 110 6, Grundr 1 § 120a)" .
+<https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239/s-1> a ontolex:LexicalSense ;
+  skos:definition "vidit Versio Hom. et"@la ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Ant. in Merx 211₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BA 2 44₁₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BB 757₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BB 758₂₂" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239/s-2> a ontolex:LexicalSense ;
+  skos:definition "taeduit eum"@la ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "am 7 1007₁₁" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-1-p239/s-3> a ontolex:LexicalSense ;
+  skos:definition "s. ܡܢ omisit"@la ;
+  brk:senseNumber "3" ;
+  brk:construction "s. ܡܢ"@syc ;
+  brk:governs "ܡܢ"@syc ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ESL 2 667₂₅" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2-p239> a ontolex:LexicalEntry ;
+  rdfs:label " ܚܡܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep " ܚܡܐ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=157,757,446,64> ;
+  ety:etymology <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2-p239/ety> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2-p239/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2-p239/ety> a ety:Etymology ;
+  rdfs:comment "III (Schulth HW 31)" .
+<https://kimserge.github.io/lexeikon/lod/brk/e/_ܚܡܐ-2-p239/s0> a ontolex:LexicalSense ;
+  skos:definition "verrit"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BhNom 386₁₃" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܬܐ⟨?⟩> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܝܬܐ⟨?⟩"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܝܬܐ⟨?⟩"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=187,824,416,38> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܬܐ⟨?⟩/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܬܐ⟨?⟩/s0> a ontolex:LexicalSense ;
+  skos:definition "(s. l. Fr.) scopae"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BB 757₆" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܐ⟨?⟩> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܛܐ⟨?⟩"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܛܐ⟨?⟩"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=157,864,446,188> ;
+  ety:etymology <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܐ⟨?⟩/ety> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܐ⟨?⟩/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܐ⟨?⟩/ety> a ety:Etymology ;
+  rdfs:comment "(cf. ar. حاطة asperitas in gutture, acc. ḫimṭu Zimm)" .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܐ⟨?⟩/s0> a ontolex:LexicalSense ;
+  skos:definition "ἐξάνθησις pustula"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "HippAph 12₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Med 77₂₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "JSt 21₁₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "am 3 354₄" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Philox 390₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "IAB 1 307u" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ZDMG 30 353, 39 304₁₂" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܢܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܛܢܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܛܢܐ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=186,1055,418,98> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܢܐ/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܛܢܐ/s0> a ontolex:LexicalSense ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BB 758₉" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BA 3727, BB 727₁₈" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܨܐ⟨?⟩> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܨܐ⟨?⟩"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܨܐ⟨?⟩"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=157,1153,446,102> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܨܐ⟨?⟩/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܨܐ⟨?⟩/s0> a ontolex:LexicalSense ;
+  skos:definition "arborum genus, fructibus carens, Edessae frequens"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BA 3728, BB 727₂₄" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܠ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܠ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=151,1252,452,288> ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=606,106,442,305> ;
+  ety:etymology <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/ety> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-8> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/ety> a ety:Etymology ;
+  rdfs:comment "(ar. خمل recondidit dactylos, ut maturescerent, obscurus fuit Mfḍḍ 17(16)₁₂, Ag² 2 19₂₅)" .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-1> a ontolex:LexicalSense ;
+  skos:definition "condidit (in vagina) Cyrill ZDMG 27 588 v"@la ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "423, Sahd 456₁₁" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-2> a ontolex:LexicalSense ;
+  skos:definition "occultavit, servavit"@la ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "IA 2 86₁₃₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "asd 89₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Bhchr 421₅" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-3> a ontolex:LexicalSense ;
+  skos:definition "obruit"@la ;
+  brk:senseNumber "3" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "JSt 28₁₉" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-4> a ontolex:LexicalSense ;
+  skos:definition "collegit"@la ;
+  brk:senseNumber "4" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Gn 6₂₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Gn 41₃₅" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Ex 9₁₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Lc 12₁₇" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ES 1 210B" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Cyr 386₂" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-5> a ontolex:LexicalSense ;
+  skos:definition "recepit Ψ 27₁₀ (אָסַף)"@la ;
+  brk:senseNumber "5" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "dap 78₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ES 1 518B" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-6> a ontolex:LexicalSense ;
+  skos:definition "⟨?⟩ barbam ei invasit"@la ;
+  brk:senseNumber "6" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "JohTell 65₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Vc 80u" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-7> a ontolex:LexicalSense ;
+  skos:definition "retinuit Cyrill ZDMG 27 589 v 534, (verba)"@la ;
+  brk:senseNumber "7" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Bal 309₂₁" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠ/s-8> a ontolex:LexicalSense ;
+  skos:definition "congregatus est"@la ;
+  brk:senseNumber "8" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "JS in MS 1 92₇" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "JSB 2 55₁₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "JSB 3 102₁" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܠܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܠܐ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=606,415,442,217> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠܐ/s-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠܐ/s-2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠܐ/s-3> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠܐ/s-1> a ontolex:LexicalSense ;
+  skos:definition "collectio frugum"@la ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Ex 23₁₆" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Ming 1 50₁₆" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "EOE 22u" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠܐ/s-2> a ontolex:LexicalSense ;
+  skos:definition "thesaurus"@la ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "IAB 1 445₂₀" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Ez 28₁₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ES 2 188F" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "PsC 77₈" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Nest 397₁₄" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܠܐ/s-3> a ontolex:LexicalSense ;
+  skos:definition "dementia"@la ;
+  brk:senseNumber "3" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Spic 46₁₇" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܡܝܠܬܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܡܝܠܬܐ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=606,638,440,233> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ/s-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ/s-2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ/s-3> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ/s-1> a ontolex:LexicalSense ;
+  skos:definition "(> aeth. ḥamēlat Nöld. NBsS 39) tegumentum"@la ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Jud 4₁₈" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "2Rg 8₁₅" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ThMarg 1 135₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "am 4 337₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "GWH 3 22₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "EN 37₅₀" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BB 759₁" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ/s-2> a ontolex:LexicalSense ;
+  skos:definition "pl. κειμήλια res pretiosae"@la ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Card 58₂₀" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܡܝܠܬܐ/s-3> a ontolex:LexicalSense ;
+  skos:definition "⟨?⟩ ⟨?⟩ κολεόπτερα"@la ;
+  brk:senseNumber "3" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Nat 44₁₄" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܘܡܠܐ⟨?⟩> a ontolex:LexicalEntry ;
+  rdfs:label "ܚܘܡܠܐ⟨?⟩"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܚܘܡܠܐ⟨?⟩"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=606,860,439,104> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܘܡܠܐ⟨?⟩/s-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܘܡܠܐ⟨?⟩/s-2> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܘܡܠܐ⟨?⟩/s-1> a ontolex:LexicalSense ;
+  skos:definition "collectio (frugum)"@la ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Kays 140₁₆" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܚܘܡܠܐ⟨?⟩/s-2> a ontolex:LexicalSense ;
+  skos:definition "concisio (sermonis)"@la ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Bab 242₂₅" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩> a ontolex:LexicalEntry ;
+  rdfs:label "ܡܚܡܠܐ⟨?⟩"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܡܚܡܠܐ⟨?⟩"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 239" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0239.webp#xywh=606,970,437,571> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s0> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-5> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s0> a ontolex:LexicalSense ;
+  skos:definition "thesaurus?"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BhLSt 18₂" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-1> a ontolex:LexicalSense ;
+  skos:definition "conditus est (gladius in vagina)"@la ;
+  brk:stem "Etpe." ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Jer 47₆" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Jul 191₁₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "PallM 48₆" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-2> a ontolex:LexicalSense ;
+  skos:definition "repositum est"@la ;
+  brk:stem "Etpe." ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Ezr 6₅" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-3> a ontolex:LexicalSense ;
+  skos:definition "se recepit"@la ;
+  brk:stem "Etpe." ;
+  brk:senseNumber "3" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "DionT 4 51₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "PO 13 119₅" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-4> a ontolex:LexicalSense ;
+  skos:definition "coacervatus est"@la ;
+  brk:stem "Etpe." ;
+  brk:senseNumber "4" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "TB 137₂₁" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-5> a ontolex:LexicalSense ;
+  skos:definition "congregatus est (ad patres suos = בּוֹא)"@la ;
+  brk:stem "Etpe." ;
+  brk:senseNumber "5" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Gn 15₁₅" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ES 1 64E" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Ex 9₁₉" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "AM 2 112₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "SAL 1 205₄" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Cyrill ZDMG 27 582₄₁₈" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Etpe-6> a ontolex:LexicalSense ;
+  skos:definition "affixus est"@la ;
+  brk:stem "Etpe." ;
+  brk:senseNumber "6" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Cyrill ZDMG 27 579₁₆₅" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-1> a ontolex:LexicalSense ;
+  skos:definition "condidit, fasciis velavit (mortuum)"@la ;
+  brk:stem "Pa." ;
+  brk:senseNumber "1" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "PetIb 142₄" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-2> a ontolex:LexicalSense ;
+  skos:definition "occultavit"@la ;
+  brk:stem "Pa." ;
+  brk:senseNumber "2" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "MiS 131c₁₄" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-3> a ontolex:LexicalSense ;
+  skos:definition "s. ⟨?⟩ se recepit"@la ;
+  brk:stem "Pa." ;
+  brk:senseNumber "3" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Sahd 500pu" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Nat 8₃" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-4> a ontolex:LexicalSense ;
+  skos:definition "suppressit, abduxit (literas)"@la ;
+  brk:stem "Pa." ;
+  brk:senseNumber "4" ;
+  frac:attestation [ a frac:Attestation ; frac:locus "JohEph 122₂₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "JohEph 142₁₃" ] .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܡܚܡܠܐ⟨?⟩/s-Pa-5> a ontolex:LexicalSense ;
+  skos:definition "demovit Cyr² …"@la ;
+  brk:stem "Pa." ;
+  brk:senseNumber "5" .
 
 <https://kimserge.github.io/lexeikon/lod/brk/e/ܫܡܫ> a ontolex:LexicalEntry ;
   rdfs:label "ܫܡܫ"@syc ;
