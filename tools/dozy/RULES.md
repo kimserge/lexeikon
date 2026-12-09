@@ -17,3 +17,9 @@
   он не публикуется и не цитируется (в нём есть ошибки: آثوا вместо آتوا печати).
 - `python3 tools/dozy/heads.py T1 <pdfpage> L|R` → `bands/…json` + лист `/tmp/h_…png`;
   `python3 tools/dozy/build.py --scans T1.pdf` → `data/dozy.json`, `data/dozy-scan/d1NNNN.webp`.
+- RDF: `python3 tools/dozy/rdf.py` → `data/lod/dozy.ttl` (OntoLex-Lemon как у Шейхо и Графа): статья слова —
+  `ontolex:LexicalEntry`, статья корня — `lexicog:Entry` с `dozy:root` и `lexicog:describes` слов корня; значения
+  (по «—») — `ontolex:LexicalSense` со `skos:definition`@fr, породы — `dozy:stem`; ссылки — `dozy:source`
+  (`dozy:siglum src:…` + `dozy:locus`), сиглы — `dozy:Source` (потом связать со «Liste des auteurs cités»);
+  пометы (berb.), (esp.) … — lemonEty `borrowing`; `dozy:scan` — фрагменты скана. Ссылки на RDF в интерфейсе нет.
+- Ditto: тире вместо ابو в списке ابو … раскрыто («ابو بريص»), чтобы форма искалась.
