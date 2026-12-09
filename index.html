@@ -170,6 +170,8 @@ mark.hl{background:none;color:inherit;box-shadow:inset 0 -.5em 0 light-dark(#ffe
 .trb{margin-inline-start:auto;min-height:32px;padding:0 10px;background:none;border:1px solid var(--trg);border-radius:8px;color:var(--mut);font:400 13px 'Noto Sans',sans-serif;cursor:pointer}
 body[data-trm=la] .trb .a,body[data-trm=ru] .trb .b,body[data-trm=both] .trb .a,body[data-trm=both] .trb .b{color:var(--trg);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}body .trb.pp .a,body .trb.pp .b{color:inherit;font-weight:inherit;text-decoration:none}body[data-trp=la] .trb.pp .a,body[data-trp=ru] .trb.pp .b,body[data-trp=both] .trb.pp .a,body[data-trp=both] .trb.pp .b{color:var(--trg);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}body .trb.pp.pq .a,body .trb.pp.pq .b{color:inherit;font-weight:inherit;text-decoration:none}body:not([data-trq=hy]) .trb.pp.pq .a,body[data-trq=hy] .trb.pp.pq .b,body[data-trq=both] .trb.pp.pq .b{color:var(--trg);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}body .pp.pq .tv{display:none}body:not([data-trq=hy]):not([data-trq=both]) .pp.pq .tla,body[data-trq=hy] .pp.pq .tru,body[data-trq=both] .pp.pq .tbo{display:block}
 .trb+.cp{margin-inline-start:8px}
+/* Künzle «fr/ de» inside one text: kfa = language of the left label of the Fr/De switch */
+body:not([data-trp=ru]):not([data-trp=both]) .kfb,body[data-trp=ru] .kfa{display:none}body[data-trp=both] .kfb::before{content:'/ '}
 body:not([data-tl=en]) .tl-en,body:not([data-tl=fr]) .tl-fr,body:not([data-tl=de]) .tl-de{display:none}
 body[data-tl=en] .tlb .en,body[data-tl=fr] .tlb .fr,body[data-tl=de] .tlb .de{color:var(--trg);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .edb{background:none;border:0;color:var(--rub,#b0281f);cursor:pointer;width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}.edb:hover{background:color-mix(in srgb,var(--rub,#b0281f) 12%,transparent)}.edb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1247,7 +1249,7 @@ function more(){
 function gExpand(g){const y=scrollY,n=shown;gOpen.add(g);$('#res').innerHTML='';shown=0;inbHead=false;while(shown<n&&shown<results.length)more();scrollTo({top:y})}
 function hitHtml([s,_,d,i],kk){{const j=0,k0=kk;const e=d.entries[i],l=elang(d,i);
     let sep='';if(s===3&&!inbHead){inbHead=true;sep=`<li class="sep">${I.inbody} · ${results.filter(r=>r[0]===3).length.toLocaleString(UIL)}</li>`}
-    return sep+`<li class="${s===3?'inb':''}" data-k="${k0+j}"><article class="hit" data-d="${esc(d.id)}" data-i="${i}"><div class="hd"><div class="hlf"><span class="hw" dir="auto">${s<3?hlHead(e[0],s,l):esc(e[0])}</span>${l==='gez'&&GZM&&GZM.T0[gzk(e[0])]?`<span class="tr gzt" title="TraCES">${esc(GZM.T0[gzk(e[0])])}</span>`:trTag(l==='syr'?syrHead(d,i):d.id==='b-che'?arHead(d,i):e[0],l)}<span class="tag">${esc(e[3]&&e[3].tg==='mix'&&I.tag?I.tag.he+'/'+I.tag.arc:e[3]&&e[3].tg&&I.tag&&I.tag[e[3].tg]||(LANGS[l]?LANGS[l][1]:''))} · <abbr class="sgt" title="${esc(fullN(d))}">${esc(sgl(d))}</abbr></span></div><div class="hb">${trOf(e)?trBtn(e):''}${e[1].includes('\uE038')?'<button class="trb tkb" type="button" aria-label="Груз. / Рус."><span class="ka">Груз.</span>/<span class="ru">Рус.</span></button>':''}${e[1].includes('\uE030')?'<button class="trb tlb" type="button" aria-label="En / Fr / De"><span class="en">En</span>/<span class="fr">Fr</span>/<span class="de">De</span></button>':''}${edOk(d)?`<button class="edb" type="button" aria-label="${esc(I.ed_btn)}" title="${esc(I.ed_btn)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>`:''}<button class="cp" type="button" aria-label="${esc(I.copy)}" title="${esc(I.copy)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div><div class="def" dir="${l==='ar'&&!LATDEF.has(d.id)?ddir(e[1]):'ltr'}">${(h=>s===3?markHits(h):h)(defHtml(d,e,l))}</div></article></li>`}}
+    return sep+`<li class="${s===3?'inb':''}" data-k="${k0+j}"><article class="hit" data-d="${esc(d.id)}" data-i="${i}"><div class="hd"><div class="hlf"><span class="hw" dir="auto">${s<3?hlHead(e[0],s,l):esc(e[0])}</span>${l==='gez'&&GZM&&GZM.T0[gzk(e[0])]?`<span class="tr gzt" title="TraCES">${esc(GZM.T0[gzk(e[0])])}</span>`:trTag(l==='syr'?syrHead(d,i):d.id==='b-che'?arHead(d,i):e[0],l)}<span class="tag">${esc(e[3]&&e[3].tg==='mix'&&I.tag?I.tag.he+'/'+I.tag.arc:e[3]&&e[3].tg&&I.tag&&I.tag[e[3].tg]||(LANGS[l]?LANGS[l][1]:''))} · <abbr class="sgt" title="${esc(fullN(d))}">${esc(sgl(d))}</abbr></span></div><div class="hb">${trOf(e)?trBtn(e):''}${e[1].includes('\uE038')?'<button class="trb tkb" type="button" aria-label="Груз. / Рус."><span class="ka">Груз.</span>/<span class="ru">Рус.</span></button>':''}${d.id==='b-kun'&&!(e[3]&&e[3].pair)&&kunFD(e[1]).includes('\uE03A')?(UIL==='de'?'<button class="trb pp" type="button" aria-label="De / Fr"><span class="a">De</span>/<span class="b">Fr</span></button>':'<button class="trb pp" type="button" aria-label="Fr / De"><span class="a">Fr</span>/<span class="b">De</span></button>'):''}${e[1].includes('\uE030')?'<button class="trb tlb" type="button" aria-label="En / Fr / De"><span class="en">En</span>/<span class="fr">Fr</span>/<span class="de">De</span></button>':''}${edOk(d)?`<button class="edb" type="button" aria-label="${esc(I.ed_btn)}" title="${esc(I.ed_btn)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>`:''}<button class="cp" type="button" aria-label="${esc(I.copy)}" title="${esc(I.copy)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div><div class="def" dir="${l==='ar'&&!LATDEF.has(d.id)?ddir(e[1]):'ltr'}">${(h=>s===3?markHits(h):h)(defHtml(d,e,l))}</div></article></li>`}}
 function gzmHtml(hw){if(!GZM){if(gezOn())gzmLoad();return ''}const a=GZM.L[gzk(hw)];if(!a||!a.length)return '';return `<details class="gzm"><summary>${esc(I.gzm||'Attested forms (TraCES)')} · ${a.length}</summary><div class="gzl">${a.slice(0,120).map(([f,tr,an,c])=>`<span class="gzf"><b class="fm">${esc(f)}</b> <i>${esc(tr)}</i> <i class="gr">${esc(an)}</i>${c>1?` <span class="gzc">×${c}</span>`:''}</span>`).join('')}</div></details>`}
 
 /* ---------- entry formatting ---------- */
@@ -1268,7 +1270,7 @@ const seg=(s,first,l0)=>{const t=s.match(TK)||[];let i=0;const hd=[];while(i<t.l
  return out};
 const top=ln=>{const r=[];let d=0,c='';for(let k=0;k<ln.length;k++){const ch=ln[k];if(ch==='(')d++;else if(ch===')')d--;if(d<=0&&ln.startsWith('; ',k)){r.push(c);c='';k++;continue}c+=ch}r.push(c);return r};
 return String(raw).split('\n').map((ln,li)=>{if(/^\s*[\x04\x0b\x12]/.test(ln))return ln;const st=/^\x02(?:II|III|IV|V|VI|VII|VIII|IX|X)\x03/.test(ln);/* lines split off a stem line (VI … مُتَعَالٍ) are indented under it: \uE050 */return top(ln).map((x,k)=>seg(x,k===0,li===0)).map((x,k)=>k===0?x:(/^\s*(?:\x02[^\x03]*\x03\s*)*[\uE000\x04]/.test(x)?'\n'+x.replace(/^\s+/,''):'; '+x)).join('').split('\n').map((x,k)=>k&&st?'\uE050'+x:x).join('\n')}).join('\n')}
-function formatDef1(raw,L,hw,noRoot){if(L==='hy'||L==='cop')return pua(formatDef0(raw,L,hw,noRoot).replace(/\uE000/g,'<b class="fm">').replace(/\uE001/g,'</b>').replace(/[\uE030\uE032\uE034]/g,c=>`<span class="tl tl-${({'\uE030':'en','\uE032':'fr','\uE034':'de'})[c]}">`).replace(/[\uE031\uE033\uE035]/g,'</span>'));if(L!=='ar')return pua(formatDef0(raw,L,hw,noRoot));return formatDef0(raw&&(FMD==='b-che'?cheForms(raw):arForms(raw)),L,hw,noRoot).replace(//g,'<b class="fm">').replace(//g,'</b>')}
+function formatDef1(raw,L,hw,noRoot){if(L==='hy'||L==='cop')return pua(formatDef0(raw,L,hw,noRoot).replace(/\uE000/g,'<b class="fm">').replace(/\uE001/g,'</b>').replace(/\uE03A/g,UIL==='de'?'<span class="kfb">':'<span class="kfa">').replace(/\uE03C/g,UIL==='de'?'<span class="kfa">':'<span class="kfb">').replace(/[\uE03B\uE03D]/g,'</span>').replace(/[\uE030\uE032\uE034]/g,c=>`<span class="tl tl-${({'\uE030':'en','\uE032':'fr','\uE034':'de'})[c]}">`).replace(/[\uE031\uE033\uE035]/g,'</span>'));if(L!=='ar')return pua(formatDef0(raw,L,hw,noRoot));return formatDef0(raw&&(FMD==='b-che'?cheForms(raw):arForms(raw)),L,hw,noRoot).replace(//g,'<b class="fm">').replace(//g,'</b>')}
 const KSEC={ru:['Оттенки перевода','Конструкции','Другие греческие соответствия'],en:['Shades of meaning','Constructions','Other Greek equivalents'],de:['Bedeutungsnuancen','Konstruktionen','Weitere griechische Entsprechungen'],fr:['Nuances de sens','Constructions','Autres équivalents grecs'],it:['Sfumature di significato','Costruzioni','Altri equivalenti greci']};
 /* mirrors classify() in tools/kun/kunstruct.py */
 const KUN=(()=>{const B='(?:Mt|Mk|Lk|Jh)',V='\\d{1,2},[\\d,.\\-–a-dEMաբգդ]*',L1='(?:'+B+'\\.?\\s*)?'+V;
@@ -1350,12 +1352,43 @@ function jasCard(raw){
       out+=`<span class="l ${c==='\uE0C0'?'s':'s jmo'}">${num?`<b class="sn">${esc(num)}</b> `:''}${pre?`<span class="jpre">${lab(pre)}</span> `:''}${gl?`<span class="jgl">${lab(gl)}</span>`:''}${nt?`<span class="jnt">${gl||pre?' ':''}${lab(nt)}</span>`:''}</span>`;return}
     out+=`<span class="l">${lab(ln)}</span>`});
   fold();tcf();return out}
+/* Künzle: «fr/ de» glosses ->  fr   de , shown one at a time by the Fr / De switch */
+const KFW=/^(le|la|les|l|de|du|des|d|et|un|une|qui|que|ne|pas|au|aux|en|dans|sur|pour|par|avec|sans|mais|aussi|ou|il|elle|se|ce|est|à|côté|lieu|faute|rarement)$/i,
+  KDW=/^(der|die|das|den|dem|des|ein|eine|einen|und|sowie|nicht|sich|mit|ohne|von|zu|zur|zum|im|in|ist|wird|auch|aber|oder|neben|für|bzw|etwa|selten|nur|als|wie|auf|aus|bei|nach)$/i;
+function kfLang(x){let f=(x.match(/[éèêàçùâîôœ]/g)||[]).length,d=(x.match(/[äöüß]/g)||[]).length;
+  for(const w of x.split(/[^A-Za-zÀ-ÿŒœ]+/)){if(!w)continue;if(KFW.test(w))f++;if(KDW.test(w))d++;if(/^[A-ZÄÖÜ][a-zäöüß]{2,}$/.test(w)&&!KFW.test(w))d++}
+  return f>d?'fr':d>f?'de':'?'}
+function kunFD(s){
+  const LAT=/[A-Za-zÀ-ÿŒœ]/,STOP=/[\[\]:;=\x02-\x05\x0b\x0cͰ-Ͽἀ-῿Ա-և\n↗]/,
+    GR=/(^|[\s.(])(sg|pl|du|inf|prs|aor|ipf|coni|ind|imp|ptz|fut|pass|med|act|n|g|d|ac|ab|loc|istr|nom|gen|dat|acc|voc)\.?(\s|$|\.)/;
+  const apo=(t,i)=>t[i]==="'"||t[i]==='’'?!(LAT.test(t[i-1]||'')&&LAT.test(t[i+1]||'')):false;
+  let out='',pos=0;
+  for(let k=s.indexOf('/');k>=0;k=s.indexOf('/',k+1)){
+    if(k<pos)continue;
+    const L0=s[k-1]||'',R0=(s[k+1]===' '?s[k+2]:s[k+1])||'';
+    if(!(LAT.test(L0)||/[.)]/.test(L0))||!LAT.test(R0))continue;
+    let a=k,dep=0;while(a>pos){const c=s[a-1];if((STOP.test(c)&&!(dep&&/[:;]/.test(c)))||apo(s,a-1))break;if(c===')')dep++;else if(c==='('){if(!dep)break;dep--}a--}
+    let b=k+1;dep=0;while(b<s.length){const c=s[b];if((STOP.test(c)&&!(dep&&/[:;]/.test(c)))||apo(s,b)||c==='/')break;if(c==='(')dep++;else if(c===')'){if(!dep)break;dep--}b++}
+    let fr=s.slice(a,k),de=s.slice(k+1,b);
+    const lw=fr.match(/^[\s,.]*/)[0];fr=fr.slice(lw.length);
+    const tw=de.match(/[\s,.]*$/)[0];de=de.slice(0,de.length-tw.length);
+    const ld=de.match(/^\s*/)[0];de=de.slice(ld.length);
+    if(!/[a-zà-ÿ]{2}/.test(fr)||!/[a-zà-ÿäöüß]{2}/.test(de))continue;          // BLASS/DEBRUNNER, inf/M
+    if(GR.test(' '+fr+' ')||GR.test(' '+de+' ')||/\d/.test(fr+de.slice(0,3)))continue; // grammatical labels
+    let lf=kfLang(fr),lg=kfLang(de);
+    if(lf==='de'&&lg==='fr'){[fr,de]=[de,fr]}
+    else if(lf==='de'||lg==='fr')continue;                                    // both German / both French: not a pair
+    out+=s.slice(pos,a)+lw+''+fr+''+de+''+tw;pos=b;k=b-1;
+  }
+  return out+s.slice(pos);
+}
 const KUNIN={ru:'Отдельно в Евангелиях не встречается — только в составе слов:',en:'Not attested on its own in the Gospels — only as part of:',de:'In den Evangelien nicht selbständig belegt — nur als Bestandteil von:',fr:'Non attesté seul dans les Évangiles — seulement comme élément de :',it:'Non attestato da solo nei Vangeli — solo come elemento di:'};
 function formatDef0(raw,L,hw,noRoot){
   if(!raw)return '—';if(FMD==='b-jas')return jasCard(raw);
   const lines=[];let src=String(raw);
   /* Künzle: «[mot, dans/in: X ↗]» = the word is not attested alone in the Gospels, only inside X */
   if(FMD==='b-kun'&&/^\[[^\]]*?dans\/?\s*in\b/.test(src))src='\x02'+(KUNIN[UIL]||KUNIN.en)+'\x03\n'+src;
+  if(FMD==='b-kun')src=kunFD(src);
   if(L==='ka'&&hw){const nl=src.indexOf('\n'),f=(nl<0?src:src.slice(0,nl)).replace(/[\x02-\x07]/g,'').trim(),k=x=>x.replace(/[()\-\s]/g,'');if(k(f)===k(hw))src=nl<0?'':src.slice(nl+1)}
   if((L==='hy'||L==='la')&&hw){const nl=src.indexOf('\n'),f=nl<0?src:src.slice(0,nl),m=f.match(/^([\x02-\x07]*)([\s\S]*)$/);
     if(m[2]===hw||m[2].startsWith(hw+' ')||m[2].startsWith(hw+',')||m[2].startsWith(hw+':')||m[2].startsWith(hw+'\x05')){const r=m[2].slice(hw.length).replace(/^[\s,]+/,'');const nf=m[1]+r;
