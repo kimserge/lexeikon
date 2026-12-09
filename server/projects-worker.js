@@ -5,6 +5,7 @@
 //   ADMIN_EMAIL: administrator e-mail(s) and/or nickname(s), comma-separated (e.g. "kimserge" or "kimserge, me@unil.ch").
 // ColLexEikôn (/col/*): access = administrators, nicknames in COL_USERS (optional, comma-separated), or users approved by an administrator (table col_access);
 //   COL_GITHUB_TOKEN (optional) — token with Contents: read & write on kimserge/collexeikon; otherwise GITHUB_TOKEN must also cover kimserge/collexeikon.
+// /priv/* (any signed-in user): dictionaries kept out of the public repository (ՆԲՀԼ), read from kimserge/collexeikon with the same token.
 const ORIGINS = new Set(['https://kimserge.github.io']);
 const REPO = 'kimserge/lexeikon', BRANCH = 'contrib', COLREPO = 'kimserge/collexeikon';
 let ready = false;
@@ -219,6 +220,19 @@ export default {
       if (!user) return reply({ error: 'auth' }, 401);
       if (request.method === 'POST' && P[0] === 'logout') { await db.prepare('DELETE FROM sessions WHERE token=?1').bind(tok).run(); return reply({ ok: true }); }
       const admin = isAdmin(env, user);
+      // ---- dictionaries for signed-in users only (stored gzipped in the private repository kimserge/collexeikon, lexeikon/*) ----
+      //   GET /priv/nbhl.json  — ՆԲՀԼ for the app (tools/nbhl/build.py);  GET /priv/nbhl.ttl — the same as OntoLex RDF (tools/nbhl/rdf.py)
+      if (request.method === 'GET' && P[0] === 'priv') {
+        const PRIV = { 'nbhl.json': ['lexeikon/nbhl.json.gz', 'application/json; charset=utf-8'], 'nbhl.ttl': ['lexeikon/nbhl.ttl.gz', 'text/turtle; charset=utf-8'] };
+        const f = PRIV[P[1]];
+        if (!f) return reply({ error: 'not found' }, 404);
+        const r = await fetch('https://api.github.com/repos/' + COLREPO + '/contents/' + f[0], { headers: { Authorization: 'Bearer ' + (env.COL_GITHUB_TOKEN || env.GITHUB_TOKEN),
+          'User-Agent': 'lexeikon', 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github.raw' } });
+        if (!r.ok) return reply({ error: 'github', status: r.status }, 502);
+        const dl = P[1].endsWith('.ttl') ? { 'Content-Disposition': 'attachment; filename="' + P[1] + '"' } : {};
+        return new Response(r.body, { status: 200, encodeBody: 'manual',
+          headers: { ...headers, ...dl, 'Content-Type': f[1], 'Content-Encoding': 'gzip', 'Cache-Control': 'private, max-age=3600' } });
+      }
       if (request.method === 'GET' && P[0] === 'me') return reply({ nick: user.nick, email: user.email, sig: user.sig || '', admin });
       if (request.method === 'PUT' && P[0] === 'me') { const b = await body(), sig = clean(b.sig, 80);
         await db.prepare('UPDATE users SET sig=?1 WHERE id=?2').bind(sig, user.id).run(); return reply({ nick: user.nick, email: user.email, sig }); }

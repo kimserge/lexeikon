@@ -1,0 +1,19 @@
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix nbhl: <https://kimserge.github.io/lexeikon/lod/nbhl/vocab#> .
+
+<https://kimserge.github.io/lexeikon/lod/nbhl> a lime:Lexicon ;
+  lime:language "xcl" ;
+  dct:language <http://lexvo.org/id/iso639-3/xcl> ;
+  dct:title "Նոր բառգիրք հայկազեան լեզուի"@xcl , "Nor Baṙgirkʻ Haykazean Lezui (New Dictionary of the Armenian Language)"@en ;
+  dct:creator "Գաբրիէլ Աւետիքեան" , "Խաչատուր Սիւրմէլեան" , "Մկրտիչ Աւգերեան" ;
+  dct:publisher "Venice, S. Lazzaro, 1836 (vol. I), 1837 (vol. II)" ;
+  dct:source "ABBYY Lingvo DSL «Nor Bargirk (Hy-Hy)» v1.0, Promemo 2007" ;
+  lime:lexicalEntries 54694 ;
+  dct:accessRights "The entries (OntoLex: LexicalEntry, LexicalSense, lexicog:UsageExample) are available to signed-in LexEikôn users: https://lexeikon-projects.revsergeykim.workers.dev/priv/nbhl.ttl (Authorization: Bearer <token>)" .
