@@ -6,6 +6,7 @@ W = '/home/claude/graf_work'
 HAR = re.compile(r'[ً-ْٰ]')
 
 def inline(s):
+    s = re.sub(r'⟦([^⟧⇐]*)⇐([^⟧]*)⟧', '\ue060\\1\ue061 \ue062corr. Lê\ue066\\2\ue067\ue063', s)   # ⟦corrected⇐printed⟧
     s = re.sub(r'\{([^}]*)\}', '\x02\\1\x03', s)
     s = re.sub(r'\[\[(.*?)\]\]', lambda m: '\x0b(' + m.group(1).rstrip('.') + ')\x0c', s)
     return s
