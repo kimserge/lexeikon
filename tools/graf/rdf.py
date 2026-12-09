@@ -168,6 +168,7 @@ def notes(s):
 
 
 def clean(s):
+    s = re.sub(r'\ue060([^\ue061]*)\ue061\s*\ue062[^\ue063]*\ue063', r'\1', s)   # editorial corrections: corrected reading
     return re.sub(r'\s+', ' ', s.replace('\x02', '').replace('\x03', '')).strip()
 
 
