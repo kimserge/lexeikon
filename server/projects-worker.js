@@ -2,7 +2,6 @@
 // Bindings: D1 database as DB.
 // Secrets (Settings → Variables and Secrets): GITHUB_TOKEN (fine-grained, Contents: read & write on kimserge/lexeikon),
 //   e-mail: MAIL_SCRIPT_URL + MAIL_SECRET (Google Apps Script, see server/mail-apps-script.gs) or RESEND_API_KEY + MAIL_FROM,
-//   GRAF_KEY: key of the encrypted full Graf (base64 of 32 bytes; tools/graf/protect.py), given to signed-in users by GET /bkey/graf.
 //   ADMIN_EMAIL: administrator e-mail(s) and/or nickname(s), comma-separated (e.g. "kimserge" or "kimserge, me@unil.ch").
 // ColLexEikôn (/col/*): access = administrators, nicknames in COL_USERS (optional, comma-separated), or users approved by an administrator (table col_access);
 //   COL_GITHUB_TOKEN (optional) — token with Contents: read & write on kimserge/collexeikon; otherwise GITHUB_TOKEN must also cover kimserge/collexeikon.
@@ -224,18 +223,19 @@ export default {
       // ---- dictionaries for signed-in users only (stored gzipped in the private repository kimserge/collexeikon, lexeikon/*) ----
       //   GET /priv/nbhl.json  — ՆԲՀԼ for the app (tools/nbhl/build.py);  GET /priv/nbhl.ttl — the same as OntoLex RDF (tools/nbhl/rdf.py)
       if (request.method === 'GET' && P[0] === 'priv') {
-        const PRIV = { 'nbhl.json': ['lexeikon/nbhl.json.gz', 'application/json; charset=utf-8'], 'nbhl.ttl': ['lexeikon/nbhl.ttl.gz', 'text/turtle; charset=utf-8'] };
-        const f = PRIV[P[1]];
+        const PRIV = { 'nbhl.json': ['lexeikon/nbhl.json.gz', 'application/json; charset=utf-8'], 'nbhl.ttl': ['lexeikon/nbhl.ttl.gz', 'text/turtle; charset=utf-8'],
+          'graf.json': ['lexeikon/graf.json.gz', 'application/json; charset=utf-8'], 'graf.ttl': ['lexeikon/graf.ttl.gz', 'text/turtle; charset=utf-8'] };
+        //   GET /priv/graf.json, /priv/graf.ttl — Graf 1954 (© CSCO) in full; GET /priv/graf-scan/fNNN.webp — its page images pp. 4–120
+        const f = P[1] === 'graf-scan' && /^f\d{3}\.webp$/.test(P[2] || '') ? ['lexeikon/graf-scan/' + P[2], 'image/webp'] : PRIV[P[1]];
         if (!f) return reply({ error: 'not found' }, 404);
         const r = await fetch('https://api.github.com/repos/' + COLREPO + '/contents/' + f[0], { headers: { Authorization: 'Bearer ' + (env.COL_GITHUB_TOKEN || env.GITHUB_TOKEN),
           'User-Agent': 'lexeikon', 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github.raw' } });
         if (!r.ok) return reply({ error: 'github', status: r.status }, 502);
         const dl = P[1].endsWith('.ttl') ? { 'Content-Disposition': 'attachment; filename="' + P[1] + '"' } : {};
-        return new Response(r.body, { status: 200, encodeBody: 'manual',
-          headers: { ...headers, ...dl, 'Content-Type': f[1], 'Content-Encoding': 'gzip', 'Cache-Control': 'private, max-age=3600' } });
+        const gz = f[0].endsWith('.gz');
+        return new Response(r.body, { status: 200, ...(gz ? { encodeBody: 'manual' } : {}),
+          headers: { ...headers, ...dl, 'Content-Type': f[1], ...(gz ? { 'Content-Encoding': 'gzip' } : {}), 'Cache-Control': 'private, max-age=' + (gz ? 3600 : 86400) } });
       }
-      // key of the encrypted full Graf (data/graf-x/*.bin) for any signed-in user; secret GRAF_KEY (base64, 32 bytes)
-      if (request.method === 'GET' && P[0] === 'bkey' && P[1] === 'graf') return env.GRAF_KEY ? reply({ key: String(env.GRAF_KEY).trim() }) : reply({ error: 'nokey' }, 404);
       if (request.method === 'GET' && P[0] === 'me') return reply({ nick: user.nick, email: user.email, sig: user.sig || '', admin });
       if (request.method === 'PUT' && P[0] === 'me') { const b = await body(), sig = clean(b.sig, 80);
         await db.prepare('UPDATE users SET sig=?1 WHERE id=?2').bind(sig, user.id).run(); return reply({ nick: user.nick, email: user.email, sig }); }
