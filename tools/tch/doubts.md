@@ -1446,6 +1446,17 @@ Math. XXV, 22→32, Math. II, 3→Marc. II, 3; 101 განჯაფა n. r.�
 | 735–736 | Addenda et emendanda (author's errata) applied as ⟦read⇐printed⟧ or added text: pp. 2, 3, 4, 16, 25, 26, 90, 122, 131, 138, 167, 169, 176, 177, 187, 205, 213 (ზურგ-ტეხილი), 218 (თალია), 221, 223, 229, 231, 250 (კოტა), 257, 258 (1.ლამპარი → ლამა), 298, 302 (new entry მიძს), 341 (მოწდომა), 356, 396, 406, 407, 412, 432 (სამრეკლო), 436, 449, 450 (საწყვეტი), 460, 465, 477, 501, 509, 514 | Armenian/Persian forms from small print; 514 «pers. فام» uncertain; 257 «لدن ou لعدن» as read | |
 | 735–736 | Addenda rows already right in our text (fixed at transcription): 48, 66, 171, 211, 220, 244, 253, 254, 379, 413, 414, 419, 435, 475, 659, 660, 670, 679 | | |
 | 735–736 | Addenda rows not applied (illegible small Armenian or unclear target): 395 (ოხჭანი), 480, 487, 509 l.17, 615 (ციდა-მცაველა → მტკაველ-?), 619, 624 (arm. յոյզ, entry unclear) | to check on a better scan | |
-| 729–731 | Names (Список употребительнѣйшихъ именъ): pos «n. pr.» + gender as printed; misprinted genders fixed (ირინე, პელაგია f.; მალაქია m.); Ephremm → Ephrem | ადათია (Agathe: დ or ღ?); იაგორა; იუანე; ხვარეშან — Russian blotted, «Хварешанъ» from the headword | |
+| 729–731 | Names (Список употребительнѣйшихъ именъ): pos «n. pr.» + gender as printed; misprinted genders fixed (ირინე, პელაგია f.; მალაქია m.); Ephremm → Ephrem | იაგორა; იუანე; ხვარეშან — Russian blotted, «Хварешанъ» from the headword | |
 | 732–734 | Geographic dictionary: pos «géogr.», printed «p.»/«c.» kept; clashing headwords numbered 1. (main) / 2. (appendix): ადამი, ზანგი, ლეკი, რახსი, რომი, საბა, ქირმანი, ჭანი, ჭოროხი, ჯაზაირი | ჳუიკეთი / ჳუივი (Халдея/Халдей) — first letters unclear; ჰაბაში (Эѳіопія) — 3rd/5th letters unclear; ნოღა; ლეჰი; glosses like «Mingrélie» for მეგრელი, «Anglais» for ინგლისი kept as printed | |
 | 760 | Table des abréviations → tooltips (hover / tap) on grammar chips and source sigla in Tchoub cards (TCHAB in index.html); «n. pr.», «géogr.» are ours; sigla aliases as used in the cards (Vakh., Cod. Wakht., Chavth., …) | Bible sigla (Ps., Math., …) not in the book's table — no tooltip | |
+| 730 | იაგორა | იაგორა | Егоръ: чтение заголовка |
+| 730 | იუანე | იუანე | უ или უ̂ / ჳ |
+| 731 | ხვარეშან | Хварешанъ | русское слово залито; заголовок ხვარე-/ხვარა- |
+| 733 | ჳუიკეთი | ჳუიკეთი | Халдея: первые буквы неясны |
+| 733 | ჳუივი | ჳუივი | Халдей: первые буквы неясны |
+| 733 | ლეჰი | ლეჰი | ჰ или ხ |
+| 733 | ნოღა | ნოღა | ნოღა или ნოღაი |
+| 734 | ჰაბაში | ჰაბაში | Эѳіопія: 3-я и 5-я буквы неясны |
+| 395 | ოხჭანი | arm. վախճան | Addenda (754, 395/11/2): исправленное армянское слово не прочитано |
+| 615 | ციდა-მცაველა | ციდა-მცაველა | Addenda (754, 615/12/2): «ციდა მტკაველ-?» — как читать |
+| 624 | ძებნა | arm. խնդրել | Addenda (754, 624/28/1): arm. յէյք → յոյզ — к какой статье |
