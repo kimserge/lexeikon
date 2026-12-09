@@ -2,6 +2,7 @@
 // Bindings: D1 database as DB.
 // Secrets (Settings → Variables and Secrets): GITHUB_TOKEN (fine-grained, Contents: read & write on kimserge/lexeikon),
 //   e-mail: MAIL_SCRIPT_URL + MAIL_SECRET (Google Apps Script, see server/mail-apps-script.gs) or RESEND_API_KEY + MAIL_FROM,
+//   GRAF_KEY: key of the encrypted full Graf (base64 of 32 bytes; tools/graf/protect.py), given to signed-in users by GET /bkey/graf.
 //   ADMIN_EMAIL: administrator e-mail(s) and/or nickname(s), comma-separated (e.g. "kimserge" or "kimserge, me@unil.ch").
 // ColLexEikôn (/col/*): access = administrators, nicknames in COL_USERS (optional, comma-separated), or users approved by an administrator (table col_access);
 //   COL_GITHUB_TOKEN (optional) — token with Contents: read & write on kimserge/collexeikon; otherwise GITHUB_TOKEN must also cover kimserge/collexeikon.
@@ -233,6 +234,8 @@ export default {
         return new Response(r.body, { status: 200, encodeBody: 'manual',
           headers: { ...headers, ...dl, 'Content-Type': f[1], 'Content-Encoding': 'gzip', 'Cache-Control': 'private, max-age=3600' } });
       }
+      // key of the encrypted full Graf (data/graf-x/*.bin) for any signed-in user; secret GRAF_KEY (base64, 32 bytes)
+      if (request.method === 'GET' && P[0] === 'bkey' && P[1] === 'graf') return env.GRAF_KEY ? reply({ key: String(env.GRAF_KEY).trim() }) : reply({ error: 'nokey' }, 404);
       if (request.method === 'GET' && P[0] === 'me') return reply({ nick: user.nick, email: user.email, sig: user.sig || '', admin });
       if (request.method === 'PUT' && P[0] === 'me') { const b = await body(), sig = clean(b.sig, 80);
         await db.prepare('UPDATE users SET sig=?1 WHERE id=?2').bind(sig, user.id).run(); return reply({ nick: user.nick, email: user.email, sig }); }
