@@ -127,24 +127,25 @@ PREAMBLE = r"""% Künzle, Das altarmenische Evangelium I — Armenian transcript
 \definecolor{fol}{gray}{0.45}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-% Armenian letters (and combining accents) met in Latin text switch to \ARM
+% \ARM = Latin base for punctuation and digits; Armenian letters and combining accents switch to \ARMX
 \XeTeXinterchartokenstate=1
 \newXeTeXintercharclass\armclass
 \count255="0531 \loop\XeTeXcharclass\count255=\armclass\ifnum\count255<"058F\advance\count255 by 1\repeat
 \count255="0300 \loop\XeTeXcharclass\count255=\armclass\ifnum\count255<"036F\advance\count255 by 1\repeat
-\XeTeXcharclass"2197=\armclass
 \newXeTeXintercharclass\grclass
 \count255="0370 \loop\XeTeXcharclass\count255=\grclass\ifnum\count255<"03FF\advance\count255 by 1\repeat
 \count255="1F00 \loop\XeTeXcharclass\count255=\grclass\ifnum\count255<"1FFF\advance\count255 by 1\repeat
-\XeTeXcharclass"22A2=\grclass \XeTeXcharclass"01F0=\grclass \XeTeXcharclass"02BB=\grclass \XeTeXcharclass"2052=\grclass \XeTeXcharclass"2259=\grclass
+\XeTeXcharclass"22A2=\grclass \XeTeXcharclass"2197=\grclass \XeTeXcharclass"01F0=\grclass \XeTeXcharclass"02BB=\grclass \XeTeXcharclass"2052=\grclass \XeTeXcharclass"2259=\grclass
 \XeTeXinterchartoks 0 \grclass={\begingroup\SYM}
 \XeTeXinterchartoks 4095 \grclass={\begingroup\SYM}
 \XeTeXinterchartoks \grclass 0={\endgroup}
 \XeTeXinterchartoks \grclass 4095={\endgroup}
-\XeTeXinterchartoks 0 \armclass={\begingroup\ARM}
-\XeTeXinterchartoks 4095 \armclass={\begingroup\ARM}
+\XeTeXinterchartoks 0 \armclass={\begingroup\ARMX}
+\XeTeXinterchartoks 4095 \armclass={\begingroup\ARMX}
 \XeTeXinterchartoks \armclass 0={\endgroup}
 \XeTeXinterchartoks \armclass 4095={\endgroup}
+\XeTeXinterchartoks \armclass \grclass={\endgroup\begingroup\SYM}
+\XeTeXinterchartoks \grclass \armclass={\endgroup\begingroup\ARMX}
 \newcommand{\spaced}[1]{{\LAT\addfontfeature{LetterSpace=18}\MakeUppercase{#1}}}
 \newcommand{\spacedsc}[1]{{\LAT\addfontfeature{LetterSpace=14}\fontsize{8}{10}\selectfont\MakeUppercase{#1}}}
 \def\kunref{}\def\kunfol{}
@@ -195,10 +196,12 @@ TITLE = r"""\thispagestyle{empty}\vspace*{40mm}
 FONTS = {
     'preview': r"""\setmainfont{Crimson Text}
 \newfontfamily\LAT{Crimson Text}
-\newfontfamily\ARM{FreeSerif}[Script=Armenian]""",
+\newfontfamily\ARM{Crimson Text}
+\newfontfamily\ARMX{FreeSerif}[Script=Armenian]""",
     'real': r"""\setmainfont{Libertinus Serif}
 \newfontfamily\LAT{Libertinus Serif}
-\newfontfamily\ARM{Noto Serif Armenian}[Script=Armenian]""",
+\newfontfamily\ARM{Libertinus Serif}
+\newfontfamily\ARMX{Noto Serif Armenian}[Script=Armenian]""",
 }
 
 
