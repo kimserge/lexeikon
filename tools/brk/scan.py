@@ -49,7 +49,8 @@ def load(src, page):
 
 def render(pdf, page):
     d = tempfile.mkdtemp()
-    subprocess.run(['pdftoppm', '-r', '300', '-f', str(page + 18), '-l', str(page + 18), '-png', '-singlefile', pdf,
+    pp = page + 18 if page < 453 else page + 17     # the PDF lacks p. 453
+    subprocess.run(['pdftoppm', '-r', '300', '-f', str(pp), '-l', str(pp), '-png', '-singlefile', pdf,
                     os.path.join(d, 'p')], check=True)
     return Image.open(os.path.join(d, 'p.png')).convert('L')
 
