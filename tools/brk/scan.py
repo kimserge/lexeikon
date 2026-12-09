@@ -49,7 +49,7 @@ def load(src, page):
 
 def render(pdf, page):
     d = tempfile.mkdtemp()
-    pp = page + 18 if page < 453 else page + 17     # the PDF lacks p. 453
+    pp = page + 17 if page in (454, 455) else page + 18     # the PDF lacks p. 453 (its leaf holds p. 452 again, after 455)
     subprocess.run(['pdftoppm', '-r', '300', '-f', str(pp), '-l', str(pp), '-png', '-singlefile', pdf,
                     os.path.join(d, 'p')], check=True)
     return Image.open(os.path.join(d, 'p.png')).convert('L')
