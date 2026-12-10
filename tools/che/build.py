@@ -67,6 +67,20 @@ def split_top(s, sep):
     return [x for x in out if x.strip()]
 
 
+def paren_var(toks, i):
+    """toks[i] = '(' : ( qualifier… ARABIC ) -> (qualifier, arabic, index of the ')' token, text after ')') or None"""
+    w = [j for j in range(i + 1, min(len(toks), i + 9)) if not (toks[j][0] == 'txt' and not toks[j][1].strip())]
+    q = []
+    while w and toks[w[0]][0] in ('it', 'lab'):
+        q.append(toks[w.pop(0)][1])
+    if not q or len(w) < 2 or any(x in ('c.', 'cum') or x.startswith('c. ') for x in q):
+        return None
+    b, c = w[:2]
+    if toks[b][0] == 'ar' and toks[c][0] == 'txt' and toks[c][1].lstrip().startswith(')'):
+        return ' '.join(q), toks[b][1], c, toks[c][1].lstrip()[1:]
+    return None
+
+
 def head_and_gloss(toks):
     """leading run of Arabic words and form labels -> (items, gloss tokens)
     items: [{'ar', 'label'}] in order; a POST label goes to the preceding item."""
@@ -83,7 +97,8 @@ def head_and_gloss(toks):
                 if items:
                     items[-1]['vowel'] = v.strip('()').replace(' ', '')
             elif v in AND:
-                pend = (items[-1]['label'] if items else '') or 'et'
+                prev = [x for x in items if not x.get('paren')]
+                pend = (prev[-1]['label'] if prev else '') or 'et'
                 inh = pend != 'et'
                 if v == 'etc.':
                     pend = None
@@ -93,6 +108,14 @@ def head_and_gloss(toks):
             items[-1]['label'] = POST[v]
         elif k == 'txt' and not re.search(r'[^\s,]', v):
             pass
+        elif k == 'txt' and v.strip() == '(' and items and paren_var(toks, i):
+            # مَلِك (in poesi مَلْك) et مَلِيك: a variant spelling in parentheses, with its qualifier
+            q, ar, j, rest = paren_var(toks, i)
+            items.append({'ar': ar, 'label': 'sing.', 'paren': 1} if q in ('s.', 'sing.') else   # نِسَاء (s. اِمْرَأَة)
+                         {'ar': ar, 'label': 'var', 'note': q, 'paren': 1})
+            toks = toks[:j] + ([('txt', rest)] if rest.strip() else []) + toks[j + 1:]
+            i = j
+            continue
         elif k == 'lab' and v in ('it.', 'also'):   # item «also»: it. جَوْهَر n. unit. جَوْهَرَة margarita
             pass
         else:
@@ -258,7 +281,8 @@ def parse(text):
               if li == 0 and first_seg and not R['lemma']:
                   R['lemma'] = items[0]['ar']
                   for it in items[1:]:
-                      R['forms'].append({'ar': it['ar'], 'label': it['label'], 'of': 0, 'sense': 's0', 'gloss': ''})
+                      R['forms'].append({'ar': it['ar'], 'label': it['label'], 'of': 0, 'sense': 's0', 'gloss': '',
+                                         **({'note': it['note']} if it.get('note') else {})})
                   cur_sense = sense('')
                   if gloss:
                       cur_sense['def'].append(gloss)
@@ -268,7 +292,14 @@ def parse(text):
               last = base                  # last word of the segment that is not a form of another
               for j, it in enumerate(items):
                   f = {'ar': it['ar'], 'label': it['label'], 'gloss': ''}
-                  if j and it['label'] == 'et':
+                  if it.get('note'):
+                      f['note'] = it['note']
+                  if j and it['label'] in ('var', 'sing.') and it.get('paren'):
+                      k = max(x for x in range(j) if not items[x].get('paren'))
+                      f['of'] = base + k + 1     # مَلِك (in poesi مَلْك): of مَلِك; زُرُوع (per licent. زِرَاع): of زُرُوع
+                  elif j and it['label'] == 'et' and items[j - 1].get('note'):
+                      f['label'], f['of'] = 'var', base + 1        # مَلِك (in poesi مَلْك) et مَلِيك: 2nd spelling
+                  elif j and it['label'] == 'et':
                       if items[j - 1]['label'] not in ('', 'et'):
                           f['label'], f['of'] = 'var', base + 1    # وَاحِد f. وَاحِدَة et أَحَد: variant of وَاحِد
                       else:
