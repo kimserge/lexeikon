@@ -6546,6 +6546,20 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջատել> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեալ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւոր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւորութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեայք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեաւ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջընթաց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջընթեր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
@@ -121454,19 +121468,413 @@
   ciak:headLine "Առաջարկեալ, ելոյ"@xcl ;
   ciak:page 189 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0189.webp#xywh=2636,5167,1167,311> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեալ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեալ/s2> .
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=259,292,1201,220> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեալ/s1> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեալ/s1> a ontolex:LexicalSense ;
   skos:definition "առաջի եդեալ, այն՝ որ առաջի կայ, զոր խօսիմք կամ գործեմք"@xcl ;
   ciak:printedText "առաջի եդեալ, այն՝ որ առաջի կայ, զոր խօսիմք կմ̃ գործեմք" ;
-  skos:definition "Proposto, la cosa proposta, il sogget"@it ;
+  skos:definition "Proposto, la cosa proposta, il soggetto, il propósito, presente, presentato"@it ;
   ciak:collocation "իրք"@xcl ;
   ciak:collocation "բանք"@xcl ;
-  ciak:collocation "այր"@xcl .
+  ciak:collocation "այր"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջարկեալն ։ (թիւն իրն դիտեալ ։)"@xcl ; ciak:translation "intento"@it ] .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեալ/s2> a ontolex:LexicalSense ;
-  skos:definition "-"@xcl .
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջարկեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջարկեմ"@xcl ] ;
+  ciak:headLine "*Առաջարկեմ, եցի, կեալ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=259,512,1201,224> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջի արկանել կամ առնել"@xcl ;
+  skos:definition "Proporre"@it ;
+  ciak:collocation "զխնդիր ինչ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջարկութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջարկութիւն"@xcl ] ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=259,736,1201,3177> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s8> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "յառաջ արկանելն կամ դնելն կամ բերելն, առաջի կամ յանդիման առնելն"@xcl ;
+  ciak:printedText "յառաջ արկանելն կմ̃ դնելն կմ̃ բերելն, առաջի կմ̃ յանդիման առնելն" ;
+  skos:definition "Il méttere o il portare avanti, il proporre, il presentare"@it ;
+  ciak:printedText "Il méttere կմ̃ il portare avanti, il proporre, il presentare" ;
+  ciak:collocation "խաղաղութե բանից"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Ընտրութիւն կամ որոշումն իրաց ինչ կամ գործոյ, կարգումն, հաստատութիւն"@xcl ;
+  ciak:printedText "Ընտրութիւն կմ̃ որոշումն իրաց ինչ կմ̃ գործոյ, կարգումն, հաստատութիւն" ;
+  skos:definition "determinazióne, elezióne, risoluzióne, proposizióne"@it ;
+  ciak:collocation "չար կամացն"@xcl ;
+  ciak:collocation "կուսութե"@xcl ;
+  ciak:collocation "կաթողիկոսի"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կամ Առաջադրութիւն ։ դիտումն, նպատակ, եդեալն 'ի միտ ։ (թիւն զառաջարկութիւն գործով կատարել ։)"@xcl ; ciak:translation "proponimento, disegno, progetto, pensiére, divisamento, intento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Կատարումն գործոյ, գործով կատարելն, յառաջ տանելն զինչ, ձեռնարկելն 'ի գործ ։ — գործոյ, իրաց, կանոնին, անօրէնութեն"@xcl ; ciak:translation "Esecuzióne, eseguimento, adempimento, imprendimento, impresa, proseguimento, intraprendimento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առ 'ի յԱռաջարկութիւն գործոյն գալ"@xcl ; ciak:translation "eseguíre, mandare in esecuzióne l'impresa"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "Գործ, գործառնութիւն, իր՝ յոր պարապի ոք"@xcl ;
+  skos:definition "ópera, operazióne, affare, faccenda, impresa, fatto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջիկայ գործն"@xcl ; ciak:translation "cosa proposta"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s4> a ontolex:LexicalSense ;
+  skos:definition "Նախամեծար լինելն, գերազանցութիւն"@xcl ;
+  skos:definition "eccellenza"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ծածկոյթ՝ որ առաջի արկանի իրիք, որպէս վարագոյր, սփածանելի, արկանելիք"@xcl ; ciak:translation "Coperta, cintura"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s5> a ontolex:LexicalSense ;
+  skos:definition "Նախադասութիւն տրամաբանական յորմէ հետեւի եզրակացութիւնն"@xcl ;
+  skos:definition "premessa"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s6> a ontolex:LexicalSense ;
+  skos:definition "Խնդիր կամ առեղծուած, որ առաջի արկանի ումեք առ 'ի պատասխանել, կամ լուծանել"@xcl ;
+  ciak:printedText "Խնդիր կմ̃ առեղծուած, որ առաջի արկանի ումեք առ 'ի պատասխանել, կամ լուծանել" ;
+  skos:definition "quésito, dúbbio, questióne, probléma, proposta per sciógliere, obbiezióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s7> a ontolex:LexicalSense ;
+  skos:definition "Սկիզբն, առած"@xcl ;
+  skos:definition "princípio, mássima"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկութիւն/s8> a ontolex:LexicalSense ;
+  skos:definition "Արտաքսումն"@xcl ;
+  skos:definition "espulsióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկումն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջարկումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջարկումն"@xcl ] ;
+  ciak:headLine "Առաջարկումն, կման"@xcl ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=259,3913,1201,85> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկումն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջարկումն/s1> a ontolex:LexicalSense ;
+  skos:definition "Նոյն է"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւոր> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջաւոր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջաւոր"@xcl ] ;
+  ciak:headLine "Առաջաւոր, աց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=259,3998,1201,1486> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւոր/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւոր/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւոր/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին, նախկին"@xcl ;
+  skos:definition "Primo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յաւուրս հնձոց՝ յԱռաջաւոր"@xcl ; ciak:translation "nei primi giórni della messe"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ գ. ։ Առաջին բերք կամ պտուղք, երախայրիք"@xcl ; ciak:translation "primízia"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ ա. ։ Առաջի եդեալ, մատուցեալ, ընծայեալ, ոպ̃ հաց կամ այլ նուէր ընծայեալ առաջի Աստուծոյ"@xcl ; ciak:translation "offerta, obblazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջաւոր սեղան ։ (թիւն եդեալ առաջի Տեառն ։)"@xcl ; ciak:translation "Mensa della proposizióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Տես եւ Զառաջաւոր ։ — Առաջաւոր ։ որ յառաջէ քան զայլ, յառաջընթաց, ոպ̃ սուրհանդակ, առաջնորդ ճանապարհի"@xcl ; ciak:translation "Precursore, foriére, lacchè, guída, scorta"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւոր/s2> a ontolex:LexicalSense ;
+  skos:definition "Գլխաւոր, նախապատիւ"@xcl ;
+  skos:definition "primário, principale"@it ;
+  ciak:collocation "'ի դրան արքունի"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջաւոր պահք, պահք Առաջաւորաց, կամ պահք սուրբյն Սարգսի, եւ Նինուէացւոց"@xcl ; ciak:translation "Il digiúno degli Arméni nella settimana prima della Domenica Settuagésima"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւորութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջաւորութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջաւորութիւն"@xcl ] ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,499,1188,716> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւորութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւորութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւորութիւն/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւորութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջի առնելն, դրութիւն իրաց ինչ առաջի ուրուք"@xcl ;
+  skos:definition "Il proporre, il méttere avanti, proposizióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւորութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Ընծայումն, մատուցումն"@xcl ;
+  skos:definition "offerta, obblazióne, offerimento"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "հաց Առաջաւորութե"@xcl ; ciak:translation "pane della proposizióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջնորդութիւն, պետութիւն"@xcl ; ciak:translation "primato, império, domínio"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջաւորութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "Տես եւ Զառաջաւորութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեայք> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջեայք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջեայք"@xcl ] ;
+  ciak:headLine "Առաջեայք  Զառաջեայք, ջէից"@xcl ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,1215,1188,218> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեայք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեայք/s1> a ontolex:LexicalSense ;
+  skos:definition "Ասի՝ հաց Առաջէից կամ Զառաջէց"@xcl ;
+  ciak:printedText "Ասի՝ հաց Առաջէից կմ̃ Զառաջէց" ;
+  skos:definition "pane della proposizióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեաւ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջեաւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջեաւ"@xcl ] ;
+  ciak:headLine "Առաջեաւ, սովորաբար Զառաջեաւ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,1433,1188,397> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեաւ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեաւ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջի, յանդիման"@xcl ;
+  skos:definition "Avanti, innanzi"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զառաջեւսն ։ (թիւն զառաջակայսն կամ զԱռաջեաւ եղեալսն ։)"@xcl ; ciak:translation "le cose presenti, quelli che stanno dirimpetto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջեմ"@xcl ] ;
+  ciak:headLine "Առաջեմ, եալ"@xcl ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,1830,1188,76> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Յառաջեմ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջընթաց> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջընթաց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջընթաց"@xcl ] ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,1906,1188,81> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջընթաց/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջընթաց/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Յառաջընթաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջընթեր> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջընթեր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջընթեր"@xcl ] ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,1987,1188,155> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջընթեր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջընթեր/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջիկայ, ներկայ"@xcl ;
+  skos:definition "Presente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջի"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,2142,1188,384> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին, նախկին ։ ռ. առջի"@xcl ;
+  skos:definition "Primo"@it ;
+  ciak:collocation "կերակուր"@xcl ;
+  ciak:collocation "մեղք"@xcl ;
+  ciak:collocation "խոստումն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջակայ, ներկայ"@xcl ; ciak:translation "presente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի/s2> a ontolex:LexicalSense ;
+  skos:definition "Գերագոյն, մեծագոյն"@xcl ;
+  skos:definition "superióre, maggióre"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջի"@xcl ] ;
+  ciak:headLine "Առաջի, նախդիր"@xcl ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,2526,1188,2550> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s1> a ontolex:LexicalSense ;
+  skos:definition "խնդրէ զսեռական ։ հանդէպ, յանդիման աչաց, 'ի կողմն երեսաց ։ ռ. առջեւը, դիմացը"@xcl ;
+  skos:definition "Dinanzi, avanti, davanti, innanzi, in presenza, in fáccia, su gli occhi, sotto gli occhi"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մեռեալ Առաջիդ ։ (թիւն առաջի քո ։)"@xcl ; ciak:translation "morto in fáccia túa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջի քո, կամ քո Առաջի"@xcl ; ciak:translation "alla túa presenza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Յառաջոյ ուրուք, յառաջ քան զոք, թէ ընդ տեղւոյ իցէ, եւ թէ ընդ ժամի ։ ռ. առջեւէն, առաջ"@xcl ; ciak:translation "Innanzi, davanti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "գալ Առաջի նր̃"@xcl ; ciak:translation "precédere davanti a lúi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առաքեալ եմ Առաջի նր̃"@xcl ; ciak:translation "sono stato mandato a precéderlo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "երթայր Առաջի քան զնս̃"@xcl ; ciak:translation "precedévagli"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մեռան Առաջի իւր ։ (թիւն յառաջ քան զինքն ։)"@xcl ; ciak:translation "morírono prima di lúi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդդէմ, հակառակ ։ — ամենակալին ընդվզել"@xcl ; ciak:translation "Contra, contro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կալ Առաջի ուրուք ։ դէմ ունել"@xcl ; ciak:translation "far fronte, resístere"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Մերձ, հուպ, 'ի ձեռին"@xcl ;
+  skos:definition "presso, in potere"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s3> a ontolex:LexicalSense ;
+  skos:definition "Յառաջին կամ յարտաքին կողման իրիք, 'ի վերայ, 'ի ճակատն"@xcl ;
+  ciak:printedText "Յառաջին կամ յարտաքին կողման իրիք, 'ի վր̃, 'ի ճակատն" ;
+  skos:definition "in fronte, sopra, sulla"@it ;
+  ciak:collocation "համայսարանին մակագրել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բաղդատութե, կամ քան"@xcl ; ciak:translation "Rispetto, più che"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջի ուրուք ։ եւս՝ յաչս ուրուք, 'ի միտս, 'ի ճանաչման"@xcl ; ciak:translation "A, ad"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "խիստ թուեցաւ բանն Առաջի Աբրահամու"@xcl ; ciak:translation "duro parve ad Abramo quésto parlare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջի"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=1455,5076,1188,408> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s9> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s10> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s11> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s12> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s13> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s14> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s1> a ontolex:LexicalSense ;
+  skos:definition "յառաջոյ, յառջոյ կողմանէ ։ ռ. առջեւէն"@xcl ;
+  skos:definition "Avanti, innanzi, dinanzi, davanti"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջի երթալ քան զոք, գնալ Առաջի"@xcl ; ciak:translation "precédere, andare innanzi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եւ ժողովուրդքն՝ որ Առաջին եւ զկնի երթային"@xcl ; ciak:translation "e le turbe, che precedévano; e quelle, che andávangli diétro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Յառաջ քան, յառաջագոյն"@xcl ;
+  ciak:printedText "Յառաջ ք̃, յառաջագոյն" ;
+  skos:definition "prima"@it ;
+  ciak:collocation "արձակել"@xcl ;
+  ciak:collocation "գալ"@xcl ;
+  ciak:collocation "կատարել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s3> a ontolex:LexicalSense ;
+  skos:definition "Յանդիման"@xcl ;
+  skos:definition "in fáccia, in presenza, sul viso, avanti, innanzi"@it ;
+  ciak:collocation "ընծայել"@xcl ;
+  ciak:collocation "տարածել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s4> a ontolex:LexicalSense ;
+  skos:definition "Մերձ, հուպ"@xcl ;
+  skos:definition "presso, appresso"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջի առնել ։ յանդիման դնել, յայտնել, ցուցանել ։ — զհոգւոյ իմոյ պատգամս, զդիւանն արքունի"@xcl ; ciak:translation "Proporre, métter avanti o innanzi, presentare, mostrare, palesare"@it ; ciak:printedText "Proporre, métter avanti կմ̃ innanzi, presentare, mostrare, palesare" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s5> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ Ընծայել"@xcl ;
+  skos:definition "offerire"@it ;
+  ciak:collocation "պարգեւատուին զինչ"@xcl ;
+  ciak:collocation "նմ̃ արիւթ(?)"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջի ածել ։ ռ. առջեւը բերել"@xcl ; ciak:translation "Portar avanti, proporre"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s6> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ Զմտաւ ածել"@xcl ;
+  skos:definition "pensare, considerare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջի արկանել ։ յառաջ բերել կամ ձգել ։ — զանձս ոսկւոյ եւ արծաթոյ (թիւն խոստանալով ։)"@xcl ; ciak:translation "Proporre, gettar avanti, prométtere"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s7> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ 'Ի վերայ արկանել"@xcl ;
+  ciak:printedText "Եւս՝ 'Ի վր̃ արկանել" ;
+  skos:definition "apportare, arreccare, cagionare"@it ;
+  ciak:collocation "նց̃ արհաւիրս վհատութե"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s8> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ 'Ի գործ դնել, կամ բուռն հարկանել"@xcl ;
+  skos:definition "métter in ópera, eseguíre o intrapréndere"@it ;
+  ciak:printedText "métter in ópera, eseguíre կմ̃ intrapréndere" ;
+  ciak:collocation "զիւր արուեստն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջի արկեալ, կր. ։ դիտեալ ։ — գործք, իրք"@xcl ; ciak:translation "proposto, divisato, prefisso, risoluto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջի դնել ։ ռ. առջեւը դնել ։ — լոյսի"@xcl ; ciak:translation "Proporre, porr'avanti o innanzi, portar innanzi"@it ; ciak:printedText "Proporre, porr'avanti կմ̃ innanzi, portar innanzi" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զիս անցելոցն ամանակաց"@xcl ; ciak:translation "trasportare, trasferire"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s9> a ontolex:LexicalSense ;
+  skos:definition "Ընծայել, մատուցանել"@xcl ;
+  skos:definition "offerire, presentare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s10> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ Խորհել զինչ, ունել 'ի միտ, դիտել, կամ յանձն առնուլ"@xcl ;
+  ciak:printedText "Եւս՝ Խորհել զինչ, ունել 'ի միտ, դիտել, կմ̃ յանձն առնուլ" ;
+  skos:definition "pensare, divisare, stabilire, proporre, statuíre o accettare"@it ;
+  ciak:printedText "pensare, divisare, stabilire, proporre, statuíre կմ̃ accettare" ;
+  ciak:collocation "զուխտն"@xcl ;
+  ciak:collocation "զմեռանելն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջի եդեալ ինչ կէտ"@xcl ; ciak:translation "scopo, punto prefisso"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s11> a ontolex:LexicalSense ;
+  skos:definition "'Ի միտս բերել"@xcl ;
+  skos:definition "ricordarsi"@it ;
+  ciak:collocation "զանուն քաջութե"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s12> a ontolex:LexicalSense ;
+  skos:definition "'Ի գործ դնել, կատարել, կամ ձեռնարկել, պարապիլ իմիք"@xcl ;
+  ciak:printedText "'Ի գործ դնել, կատարել, կմ̃ ձեռնարկել, պարապիլ իմիք" ;
+  skos:definition "métter in ópere, eseguíre o intrapréndere, atténdere"@it ;
+  ciak:printedText "métter in ópere, eseguíre կամ intrapréndere, atténdere" ;
+  ciak:collocation "զաղօթս եւ զպաշտօնս"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջի կալ ։ յանդիման կալ, երեւիլ, եւն"@xcl ; ciak:translation "Star avanti, presentarsi, comparire"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s13> a ontolex:LexicalSense ;
+  skos:definition "Ընդդէմ կալ, զօրել, տոկալ"@xcl ;
+  skos:definition "Far fronte, resístere, durare, sostenere, bastare, tollerare"@it ;
+  ciak:collocation "վտանգի"@xcl ;
+  ciak:collocation "ումեք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1/s14> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ Հակառակ լինել"@xcl ;
+  skos:definition "esser contrário"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Տես եւ զկնի Առաջի կայ ։ — Առաջի կացեալ ։ այժմու, ներկայ ։ — թագաւորք"@xcl ; ciak:translation "Presente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջիկայ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջիկայ"@xcl ] ;
+  ciak:headLine "Առաջիկայ, ից"@xcl ;
+  ciak:page 190 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=2638,4694,1184,790> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s1> a ontolex:LexicalSense ;
+  skos:definition "այն որ առաջի կայ հանդէպ կամ յանդիման կացեալն"@xcl ;
+  skos:definition "Che sta innanzi o a dirimpetto o all'incontro"@it ;
+  ciak:printedText "Che sta innanzi կամ a dirimpetto կամ all'incontro" ;
+  ciak:collocation "ձոր"@xcl ;
+  ciak:collocation "իրք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s2> a ontolex:LexicalSense ;
+  skos:definition "Ընդառաջ ելեալ, առաջի պատահեալ"@xcl ;
+  skos:definition "incontrato, che s'incontra"@it ;
+  ciak:collocation "քաղաք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s3> a ontolex:LexicalSense ;
+  skos:definition "Այն որ 'ի ձեռին կայ, ներկայ, այն՝ զորմէ խորհիմք կամ խօսիմք կամ գործեմք, այժմու, այս"@xcl ;
+  ciak:printedText "Այն որ 'ի ձեռին կայ, ներկայ, այն՝ զորմէ խորհիմք կմ̃ խօսիմք կմ̃ գործեմք, այժմու, այս" ;
+  skos:definition "presente, proposto, quésto"@it ;
+  ciak:collocation "բանք"@xcl ;
+  ciak:collocation "անցք"@xcl ;
+  ciak:collocation "տեսութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s4> a ontolex:LexicalSense ;
+  skos:definition ","@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
   rdfs:label "Աւելի"@xcl ;
