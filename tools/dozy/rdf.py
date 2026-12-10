@@ -26,6 +26,7 @@ Model
   dozy:scan                                  <…/data/dozy-scan/d1NNNN.webp#xywh=x,y,w,h> (pixels of the 1200-px
                                              page image; one per column the article covers)
   dct:bibliographicCitation                  «Dozy 1881, I, p. N»
+  ontolex:otherForm [ dozy:variantSpelling ]  second spelling given with «ou»/«et» right after the form (مُوَرَّب ou مُوَرَّبِى)
   dozy:doubtfulReading true                  form marked ⟨?⟩ (to be checked against the scan in ColLexEikôn)
 """
 import json, re, sys, os, collections
@@ -58,6 +59,21 @@ LOC = re.compile(r'^((?:1001 N\.)?.*?)[\s,]*((?:\b[IVX]+,\s*)?(?:(?<![A-Za-z])p\
 def lit(s, lang=None):
     s = s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', ' ').strip()
     return f'"{s}"' + (f'@{lang}' if lang else '')
+
+
+VAR = re.compile(r'\s*,?\s*\x02(?:et|ou)\x03 \x06([^\x07]*)\x07')
+
+
+def take_vars(line, pos):
+    """مُوَرَّب ou مُوَرَّبِى: second spellings right after the form -> ([forms], position after them)"""
+    out = []
+    while (v := VAR.match(line, pos)):
+        out.append(v.group(1).replace('⟨?⟩', '')); pos = v.end()
+    return out, pos
+
+
+def other_forms(vs):
+    return ['  ontolex:otherForm ' + ', '.join(f'[ ontolex:writtenRep {lit(v, "ar")} ; dozy:variantSpelling true ]' for v in vs)] if vs else []
 
 
 def clean(s):
@@ -146,7 +162,8 @@ def main(a):
         m = re.match(r'^\x06([^\x07]*)\x07', main_l[0])
         form = m.group(1) if m else hw
         doubt = '⟨?⟩' in form; form = form.replace('⟨?⟩', '')
-        first_rest = clean(main_l[0][m.end():] if m else main_l[0])
+        mvars, mend = take_vars(main_l[0], m.end()) if m else ([], 0)
+        first_rest = clean(main_l[0][mend:] if m else main_l[0])
         is_root = not first_rest and len(main_l) == 1 and subs
         o = []
         scans = []
@@ -163,7 +180,8 @@ def main(a):
             p = [f'<{uri}> a ontolex:' + ('MultiwordExpression' if mw else 'LexicalEntry') + ', lexicog:Entry',
                  f'  ontolex:canonicalForm [ ontolex:writtenRep {lit(form, "ar")} ]', f'  rdfs:label {lit(form, "ar")}']
             if doubt: p.append('  dozy:doubtfulReading true')
-            ml = [main_l[0][m.end():] if m else main_l[0]] + main_l[1:]
+            p += other_forms(mvars)
+            ml = [main_l[0][mend:] if m else main_l[0]] + main_l[1:]
             k, so = sense_block(uri, ml)
             if k: p.append('  ontolex:sense ' + ', '.join(f'<{uri}/s{j + 1}>' for j in range(k)))
             o += so
@@ -175,10 +193,12 @@ def main(a):
             fm = re.match(r'^\x06([^\x07]*)\x07', sb[0]); f = fm.group(1); su = f'{uri}/f{i + 1}'
             fd = '⟨?⟩' in f; f = f.replace('⟨?⟩', '')
             n_ent += 1; desc.append(f'<{su}>')
-            sl = [sb[0][fm.end():]] + sb[1:]
+            svars, send = take_vars(sb[0], fm.end())
+            sl = [sb[0][send:]] + sb[1:]
             q = [f'<{su}> a ontolex:' + ('MultiwordExpression' if ' ' in f.strip() else 'LexicalEntry'),
                  f'  ontolex:canonicalForm [ ontolex:writtenRep {lit(f, "ar")} ]', f'  rdfs:label {lit(f, "ar")}',
-                 f'  dozy:inArticle <{uri}>', f'  dct:bibliographicCitation {lit(cite)}'] + (['  dozy:doubtfulReading true'] if fd else [])
+                 f'  dozy:inArticle <{uri}>', f'  dct:bibliographicCitation {lit(cite)}'] + (['  dozy:doubtfulReading true'] if fd else []) + \
+                other_forms(svars)
             k, so = sense_block(su, sl)
             if k: q.append('  ontolex:sense ' + ', '.join(f'<{su}/s{j + 1}>' for j in range(k)))
             links, eo = ety_block(su, sl)

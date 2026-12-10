@@ -24,3 +24,5 @@
   (`dozy:siglum src:…` + `dozy:locus`), сиглы — `dozy:Source` (потом связать со «Liste des auteurs cités»);
   пометы (berb.), (esp.) … — lemonEty `borrowing`; `dozy:scan` — фрагменты скана. Ссылки на RDF в интерфейсе нет.
 - Ditto: тире вместо ابو в списке ابو … раскрыто («ابو بريص»), чтобы форма искалась.
+
+- «X ou Y», «X et Y» сразу после заглавного слова или слова корня: Y — второй вариант написания; build.py выделяет его как форму (красным), rdf.py пишет ontolex:otherForm с dozy:variantSpelling.
