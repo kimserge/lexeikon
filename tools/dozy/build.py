@@ -22,6 +22,21 @@ def inl(s):
         return '\x0b'+a+loc+'\x0c'
     return re.sub(r'\{([^}]*)\}('+LOC+')',br,s)
 def senses(t): return [x for x in inl(t).split(' — ')]
+AR1=r'[\u0621-\u0652\u0670\u0671\u067e\u0686\u06a4\u06af]{2,}(?:⟨\?⟩)?'
+def variants(line):
+    """'\x06مُوَرَّب\x07 ou مُوَرَّبِى _…_' -> the second spelling after «ou»/«et» is a form too"""
+    m=re.match(r'^(\x06[^\x07]*\x07)((?:\s*,?\s*\x02(?:et|ou)\x03 \x06[^\x07]*\x07)*)',line)
+    pre=''
+    if line.startswith('\ue050'): pre,line='\ue050',line[1:]
+    m=re.match(r'^(\x06[^\x07]*\x07)((?:\s*,?\s*\x02(?:et|ou)\x03 \x06[^\x07]*\x07)*)',line)
+    if not m: return pre+line
+    head,rest=pre+line[:m.end()],line[m.end():]
+    while True:
+        v=re.match(r'^(\s*,?\s*)(et|ou) ('+AR1+r')(?=$|[\s,.;:(])',rest)
+        if not v: break
+        head+=v.group(1)+'\x02'+v.group(2)+'\x03 \x06'+v.group(3)+'\x07'; rest=rest[v.end():]
+    return head+rest
+
 def key(h): return H.sub('',h).replace('ّ','').replace('⟨?⟩','').strip()
 def bands(vol,pdfp,c):
     return json.load(open(os.path.join(ROOT,'bands','T%d_%d_%s.json'%(vol,pdfp,c))))
@@ -39,14 +54,14 @@ for f in sorted(glob.glob(os.path.join(ROOT,'src','p*.txt'))):
             E[-1]['lines']+=senses(l[2:]); continue
         if l.startswith('> '):
             a,b=l[2:].split(' | ',1); S=senses(b)
-            E[-1]['lines'].append('\x06'+a+'\x07'+('' if S[0].startswith(('.',',')) else ' ')+S[0])
+            E[-1]['lines'].append(variants('\x06'+a+'\x07'+('' if S[0].startswith(('.',',')) else ' ')+S[0]))
             E[-1]['lines']+=[''+x for x in S[1:]]
             continue
         m=re.match(r'@([LR])(\d+)(?:-(\d+))?(\^?) ',l)
         if not m: sys.exit('no band mark: '+l[:40])
         l=l[m.end():]; hw,t=(l.split('\t',1)+[''])[:2]
         S=senses(t) if t.strip() else ['']
-        first='\x06'+hw+'\x07'+('' if not S[0] or S[0].startswith(('.',',')) else ' ')+S[0]
+        first=variants('\x06'+hw+'\x07'+('' if not S[0] or S[0].startswith(('.',',')) else ' ')+S[0])
         E.append({'hw':key(hw),'pg':pg,'vol':vol,'start':(vol,pg,m.group(1),int(m.group(2))),'end':int(m.group(3)) if m.group(3) else None,'up':bool(m.group(4)),'lines':[first]+S[1:]})
 # scan fragments: from an entry's first band to the band before the next entry
 def order(vol,pg,c,i): return (vol,pg,0 if c=='L' else 1,i)
