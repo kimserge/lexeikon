@@ -6435,6 +6435,28 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առածութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակ_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբանութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակագրութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօսեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակակերպիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակահարցուած> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակայք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապատում> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակասաց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակարկու> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակարկութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաւոր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաւորեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
@@ -119256,7 +119278,9 @@
   ciak:headLine "— Առակ արկանել"@xcl ;
   ciak:page 185 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0185.webp#xywh=2644,3846,1182,1682> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակ_1/s1> .
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=267,268,1192,3187> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակ_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակ_1/s2> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակ_1/s1> a ontolex:LexicalSense ;
   skos:definition "ասել զառակ"@xcl ;
@@ -119269,7 +119293,404 @@
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առած ։ (թիւն համառօտ եւ իմաստուն բան ինչ՝ որ շրջի 'ի բերան հասարակաց ։)"@xcl ; ciak:translation "provérbio, sentenza, detto, detto proverbiále o sentenzióso, motto"@it ; ciak:printedText "provérbio, sentenza, detto, detto proverbiále կմ̃ sentenzióso, motto" ] ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակաւ"@xcl ; ciak:translation "proverbialmente"@it ] ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "լինել յԱռակս"@xcl ; ciak:translation "passare in provérbio"@it ] ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առակ ։ տեսիլ կամ իր ինչ եղեալ հրապարակաւ 'ի տես ամենեցուն, ոպ̃ ճարտա-"@xcl ] .
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առակ ։ տեսիլ կամ իր ինչ եղեալ հրապարակաւ 'ի տես ամենեցուն, ոպ̃ ճարտարագործ արձանք, նկարք կամ այլ նորատեսիլ իրք"@xcl ; ciak:translation "Esposizióne, sággio o un sággio, mostra"@it ; ciak:printedText "Esposizióne, sággio կմ̃ un sággio, mostra" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առակ ։ նշաւակն խայտառակութե ։ փ. ըէզիլ, ետրէթ(?), ճառխ"@xcl ; ciak:translation "Obbróbrio, scorno, scherno, infámia, ignomínia, dileggiamento, ludíbrio, esémpio di obbróbrio, fávola"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակ խայտառակութե կամ նախատանաց ։ Նոյն է ։ լինել յԱռակ"@xcl ; ciak:translation "divenire la fávola di tutti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "տալ զոք յԱռակ եւ 'ի պատմութիւն յամենայն ազգս"@xcl ; ciak:translation "far divenire fávola ed esempio a tutte le genti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առնել զմեզ յԱռակս հեթանոսաց"@xcl ; ciak:translation "far che siámo proverbiáti dalle nazióni, far il ludíbrio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակ նշաւակի լինել ամենայն աշխարհի"@xcl ; ciak:translation "divenír ludíbrio a tutti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակ լինել ամենայն երկրի"@xcl ; ciak:translation "esser fávola al pópolo, éssersi reso fávola del pópolo o della città"@it ; ciak:printedText "esser fávola al pópolo, éssersi reso fávola del pópolo կամ della città" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ընդ հրապարակն առ Առակէ շրջեցուցանել զոք ։ (վերայ խայտառակելոյ ։)"@xcl ; ciak:translation "condurr'alcuno in púbblica mostra per la città"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակ խայտառակութե"@xcl ; ciak:translation "esémpio di obbróbrio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առակ ։ խորհրդաւոր կամ գաղտնի բան"@xcl ; ciak:translation "Enimma, enigma, detto oscuro o misterióso, allegoría, arcano"@it ; ciak:printedText "Enimma, enigma, detto oscuro կամ misterióso, allegoría, arcano" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ամբարձեալ զԱռակս իւր ասէ"@xcl ; ciak:translation "e profetando disse"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակօք խօսիլ"@xcl ; ciak:translation "dir per vía di proverbj"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակ_1/s2> a ontolex:LexicalSense ;
+  skos:definition "ռ. հանելուք"@xcl ;
+  skos:definition "Indovinello"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առակ արկանել ։ ռ. հանելուք ըսել"@xcl ; ciak:translation "Proporre una probléma o enimma o indovinello"@it ; ciak:printedText "Proporre una probléma կմ̃ enimma կմ̃ indovinello" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւս՝ Ասել զԱռակ"@xcl ; ciak:translation "dire o proporre una parábola"@it ; ciak:printedText "dire կմ̃ proporre una parábola" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակք, կամ Առակք Սողոմոնի, գիրք Առակաց"@xcl ; ciak:translation "I proverbj di Salomone"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առակ, ա. ։ խայտառակ, ծանակելի"@xcl ; ciak:translation "Schernito, scornato"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբան> a ontolex:LexicalEntry ;
+  rdfs:label "Առակաբան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակաբան"@xcl ] ;
+  ciak:headLine "Առակաբան, ից"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=267,3455,1192,764> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբան/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբան/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբան/s1> a ontolex:LexicalSense ;
+  skos:definition "խօսօղ զառակս կամ առակաւ, յօրինօղ առակաց, ոպ̃ էր Սողոմոն"@xcl ;
+  ciak:printedText "խօսօղ զառակս կմ̃ առակաւ, յօրինօղ առակաց, ոպ̃ էր Սողոմոն" ;
+  skos:definition "Che parla o scrive parabole o proverbj, che parla allegoricamente o proverbialmente"@it ;
+  ciak:printedText "Che parla կմ̃ scrive parabole կմ̃ proverbj, che parla allegoricamente կմ̃ proverbialmente" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբան/s2> a ontolex:LexicalSense ;
+  skos:definition "Որ յօրինէ առասպելս, ոպ̃ Եսովպոս"@xcl ;
+  skos:definition "che parla o compone fávole o apologi, favoleggiánte, favoleggiatore"@it ;
+  ciak:printedText "che parla կմ̃ compone fávole կամ apologi, favoleggiánte, favoleggiatore" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ գ. ։ Առակաւոր բան"@xcl ; ciak:translation "Detto o discorso allegórico, parábola"@it ; ciak:printedText "Detto կմ̃ discorso allegórico, parábola" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առակաբանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակաբանեմ"@xcl ] ;
+  ciak:headLine "Առակաբանեմ, եցի"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=267,4219,1192,451> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "առակաւ խօսել, նմանութեամբ կամ օրինակօք վարդապետել"@xcl ;
+  ciak:printedText "առակաւ խօսել, նմանութբ̃ կմ̃ օրինակօք վարդապետել" ;
+  skos:definition "Parlare con parábole o con proverbj, insegnare o istruíre con similitúdini o cogli esempj, allegorizzare"@it ;
+  ciak:printedText "Parlare con parábole կամ con proverbj, insegnare կմ̃ istruíre con similitúdini կմ̃ cogli esempj, allegorizzare" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբանութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առակաբանութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակաբանութիւն"@xcl ] ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=267,4670,1192,225> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբանութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաբանութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "խօսիլն զառակս"@xcl ;
+  skos:definition "Il parlare con parábole"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակաւոր բան"@xcl ; ciak:translation "parábola"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակագրութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առակագրութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակագրութիւն"@xcl ] ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=267,4895,1192,337> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակագրութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակագրութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "գրութիւն առակաց, յօրինումն խորհրդաւոր բանից"@xcl ;
+  skos:definition "Lo scríver parábole o proverbj"@it ;
+  ciak:printedText "Lo scríver parábole կամ proverbj" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակ գրեալ"@xcl ; ciak:translation "parábola scritta"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօս> a ontolex:LexicalEntry ;
+  rdfs:label "Առակախօս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակախօս"@xcl ] ;
+  ciak:headLine "Առակախօս, աց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:grammar "Գոյական"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=267,5232,1192,336> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօս/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօս/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօս/s1> a ontolex:LexicalSense ;
+  skos:definition "խօսօղ զառակս, ոպ̃ Սողոմոն"@xcl ;
+  skos:definition "Proverbista, che parla proverbj o parábole o enigmi"@it ;
+  ciak:printedText "Proverbista, che parla proverbj կմ̃ parábole կմ̃ enigmi" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօս/s2> a ontolex:LexicalSense ;
+  skos:definition "*Խօսօղ առասպելեաց, ոպ̃ Եսովպոս"@xcl ;
+  skos:definition "Favoleggiánte"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ ա. ։ Առակաւ խօսեցեալ, առակաւոր, խորհրդաւոր ։ — բանք"@xcl ; ciak:translation "detto o parlato con parábole, proverbiále, allegórico, enimmático"@it ; ciak:printedText "detto կմ̃ parlato con parábole, proverbiále, allegórico, enimmático" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօսեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առակախօսեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակախօսեմ"@xcl ] ;
+  ciak:headLine "Առակախօսեմ, եցի"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,739,1183,395> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօսեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակախօսեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "առակաւ կամ օրինակաւ խօսել ։ Տ. Առակաբանեմ ։ Բացայայտել զխորհրդաւոր բան"@xcl ;
+  ciak:printedText "առակաւ կմ̃ օրինակաւ խօսել ։ Տ. Առակաբանեմ ։ Բացայայտել զխորհրդաւոր բան" ;
+  skos:definition "spiegar la parábola o l'allegoría"@it ;
+  ciak:printedText "spiegar la parábola կամ l'allegoría" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակական> a ontolex:LexicalEntry ;
+  rdfs:label "Առակական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակական"@xcl ] ;
+  ciak:headLine "Առակական, աց"@xcl ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,1134,1183,459> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակական/s1> a ontolex:LexicalSense ;
+  skos:definition "առակաւոր, օրինակաւ խօսեցեալ կամ արարեալ"@xcl ;
+  skos:definition "Detto o fatto con parábole, allegórico"@it ;
+  ciak:printedText "Detto կմ̃ fatto con parábole, allegórico" ;
+  ciak:collocation "բարբառ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակականք, գ. ։ առակաւոր զրոյցք"@xcl ; ciak:translation "detti proverbiáli, proverbj"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակակերպիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առակակերպիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակակերպիմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,1593,1183,153> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակակերպիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակակերպիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "օրինակիլ, նմանիլ, յարմարիլ"@xcl ;
+  skos:definition "Esser símile"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակահարցուած> a ontolex:LexicalEntry ;
+  rdfs:label "Առակահարցուած"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակահարցուած"@xcl ] ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,1746,1183,242> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակահարցուած/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակահարցուած/s1> a ontolex:LexicalSense ;
+  skos:definition "առակաւոր հարցումն, առակ, առեղծուած ։ ռ. հանելուք"@xcl ;
+  skos:definition "Enimma, enigma"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակայք> a ontolex:LexicalEntry ;
+  rdfs:label "Առակայք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակայք"@xcl ] ;
+  ciak:headLine "Առակայք, յից"@xcl ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,1988,1183,232> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակայք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակայք/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջիկայ իրք, կամ որ 'ի մօտոյ լինելոց են, հանդերձեալք"@xcl ;
+  ciak:printedText "առաջիկայ իրք, կմ̃ որ 'ի մօտոյ լինելոց են, հանդերձեալք" ;
+  skos:definition "Le cose presenti, le cose già future"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առականեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առականեմ"@xcl ] ;
+  ciak:headLine "Առականեմ, եցի"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,2220,1183,536> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականեմ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "յակն տեղւոյ արկանել զինչ ։ (թիւն փակել զանցս, արգելուլ զմուտ եւ զել ։)"@xcl ;
+  ciak:printedText "յակն տեղւոյ արկանել զինչ ։ (ի̃ փակել զանցս, արգելուլ զմուտ եւ զել ։)" ;
+  skos:definition "Serrare, chiúdere il passo"@it ;
+  ciak:collocation "զճանապարհս"@xcl ;
+  ciak:collocation "զամուրս"@xcl ;
+  ciak:collocation "զդրունսն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականեմ/s2> a ontolex:LexicalSense ;
+  skos:definition "կր. կամ յ. ։ Փակիլ"@xcl ;
+  skos:definition "Serrarsi, chiúdersi, rinchiúdersi"@it ;
+  ciak:collocation "աղբերաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականի> a ontolex:LexicalEntry ;
+  rdfs:label "Առականի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առականի"@xcl ] ;
+  ciak:headLine "Առականի, նոյ, յոգն"@xcl ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,2756,1183,159> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականի/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականի/s1> a ontolex:LexicalSense ;
+  skos:definition "առակք"@xcl ;
+  skos:definition "Proverbj, parábole"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք> a ontolex:LexicalEntry ;
+  rdfs:label "Առականք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առականք"@xcl ] ;
+  ciak:headLine "Առականք, նաց"@xcl ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,2915,1183,1155> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք/s1> a ontolex:LexicalSense ;
+  skos:definition "խայտառակութիւն, ամօթալից լինելն կամ առնելն"@xcl ;
+  ciak:printedText "խայտառակութիւն, ամօթալից լինելն կմ̃ առնելն" ;
+  skos:definition "L'esporr'alcuno all'infámia, vergogna, disonore, scorno, obbróbrio"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— կանանց, կուսից"@xcl ; ciak:translation "stupro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "այնպիսի մահ որ քան զամենայն մահս՝ Առականաց է"@xcl ; ciak:translation "una morte ch'è la più ignominiósa"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք/s2> a ontolex:LexicalSense ;
+  skos:definition "Ամօթալի գործք"@xcl ;
+  skos:definition "turpitúdine"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք/s3> a ontolex:LexicalSense ;
+  skos:definition "Ծածուկ անդամք կենդանեաց"@xcl ;
+  skos:definition "vergogne, le parti vergognose, nudità"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յայտնել զԱռականս առն կամ կնոջ ։ խառնակիլ ընդ նմ̃, եւն"@xcl ; ciak:translation "congiúngersi con un uómo o con una donna, aver che fare con esso o con essa, aver commércio con"@it ; ciak:printedText "congiúngersi con un uómo կմ̃ con una donna, aver che fare con esso կմ̃ con essa, aver commércio con" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առականք/s4> a ontolex:LexicalSense ;
+  skos:definition "…"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապատում> a ontolex:LexicalEntry ;
+  rdfs:label "Առակապատում"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակապատում"@xcl ] ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,4070,1183,295> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապատում/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապատում/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապատում/s1> a ontolex:LexicalSense ;
+  skos:definition "պատմօղ զառակս, որ խօսի առակօք"@xcl ;
+  skos:definition "Proverbista"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապատում/s2> a ontolex:LexicalSense ;
+  skos:definition "Պատմեալն առակօք"@xcl ;
+  skos:definition "detto con proverbj, enigmático"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Առակապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակապէս"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,4365,1183,311> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապէս/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "իբրեւ առակաւ, օրինակաւ"@xcl ;
+  skos:definition "In modo di parábola, con esémpio, proverbialmente, con parábole"@it ;
+  ciak:collocation "ասել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակասաց> a ontolex:LexicalEntry ;
+  rdfs:label "Առակասաց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակասաց"@xcl ] ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,4676,1183,320> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակասաց/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակասաց/s1> a ontolex:LexicalSense ;
+  skos:definition "առակաւ կամ օրինակաւ ասացեալ, խրթնածածուկ ։ Տես 'ի Առակախօս ։ *Խօսօղ առակաց ։ Տես անդ"@xcl ;
+  ciak:printedText "առակաւ կմ̃ օրինակաւ ասացեալ, խրթնածածուկ ։ Տես 'ի Առակախօս ։ *Խօսօղ առակաց ։ Տես անդ" ;
+  ciak:collocation "իմաստք մարգարէից"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակարկու> a ontolex:LexicalEntry ;
+  rdfs:label "Առակարկու"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակարկու"@xcl ] ;
+  ciak:headLine "Առակարկու, ի, աց"@xcl ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=1454,4996,1183,572> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակարկու/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակարկու/s1> a ontolex:LexicalSense ;
+  skos:definition "արկօղ կամ 'ի մէջ բերօղ զառակս ։ (թիւն յօրինօղ կամ խօսօղ առակաց կամ առակաւոր խօսից եւ երգոց, ոպ̃ էր Սողոմոն, կամ երգիչքն ։)"@xcl ;
+  ciak:printedText "արկօղ կմ̃ 'ի մէջ բերօղ զառակս ։ (ի̃ յօրինօղ կմ̃ խօսօղ առակաց կմ̃ առակաւոր խօսից եւ երգոց, ոպ̃ էր Սողոմոն, կամ երգիչքն ։)" ;
+  skos:definition "Che compone o parla proverbj o parábole o enimmi, allegorista, proverbista"@it ;
+  ciak:printedText "Che compone կամ parla proverbj կմ̃ parábole կմ̃ enimmi, allegorista, proverbista" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակաւոր կամ խրթին բանս ընդդէմ բերօղ, դժուարին իրաց քննօղ"@xcl ; ciak:translation "che obbietta cose difficili o propone enimmi"@it ; ciak:printedText "che obbietta cose difficili կմ̃ propone enimmi" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակարկութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առակարկութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակարկութիւն"@xcl ] ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=2632,581,1200,628> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակարկութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակարկութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "*արկանելն կամ խօսելն զառակս"@xcl ;
+  ciak:printedText "*արկանելն կմ̃ խօսելն զառակս" ;
+  skos:definition "Il proporre enimmi, il parlare proverbj o parábole"@it ;
+  ciak:printedText "Il proporre enimmi, il parlare proverbj կամ parábole" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակարկութիւն ամենայնցն առաջի կացուցանել զոք ։ (թիւն նիւթ հասարակաց խօսից 'ի ծաղր եւ յամօթ ։)"@xcl ; ciak:translation "far alcuno ludíbrio o obbróbrio, render alcuno fávola a tutti"@it ; ciak:printedText "far alcuno ludíbrio կմ̃ obbróbrio, render alcuno fávola a tutti" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաւոր> a ontolex:LexicalEntry ;
+  rdfs:label "Առակաւոր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակաւոր"@xcl ] ;
+  ciak:headLine "Առակաւոր, աց"@xcl ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=2632,1209,1200,781> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաւոր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաւոր/s1> a ontolex:LexicalSense ;
+  skos:definition "յորում գոյ առակ ինչ կամ խորհուրդ, որ ունի զգաղտնի նշանակութիւն, խորհրդաւոր"@xcl ;
+  ciak:printedText "յորում գոյ առակ ինչ կմ̃ խորհուրդ, որ ունի զգաղտնի նշանակութիւն, խորհրդաւոր" ;
+  skos:definition "Allegórico, enigmático, simbólico, misterióso"@it ;
+  ciak:collocation "բան"@xcl ;
+  ciak:collocation "բանաստեղծութիւն"@xcl ;
+  ciak:collocation "նշան"@xcl ;
+  ciak:collocation "զոհ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակաւ կամ պատրուակաւ ինչ եղեալ եւ ոչ ճշմարտութեամբ ։ — նզովք"@xcl ; ciak:translation "apparentemente o sotto pretesto"@it ; ciak:printedText "apparentemente կմ̃ sotto pretesto" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակաւոր բան ։ (թիւն առակ ։)"@xcl ; ciak:translation "provérbio"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաւորեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առակաւորեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակաւորեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=2632,1990,1200,309> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաւորեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակաւորեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "առակաւ եւ օրինակաւ նշանակել կամ ակնարկել"@xcl ;
+  ciak:printedText "առակաւ եւ օրինակաւ նշանակել կմ̃ ակնարկել" ;
+  skos:definition "Significare per parábola, accennare"@it ;
+  ciak:collocation "օրէնս բարձրագոյն խորհուրդս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առակեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=2632,2299,1200,1997> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "առակ խօսիլ, առակաբանել, առակս 'ի մէջ առնուլ"@xcl ;
+  skos:definition "Dire una maniéra d'allegoría, parlare con parábola, dir parábola o proverbj, dir quálche cosa per proverbj, allegorizzare"@it ;
+  ciak:printedText "Dire una maniéra d'allegoría, parlare con parábola, dir parábola կմ̃ proverbj, dir quálche cosa per proverbj, allegorizzare" ;
+  ciak:collocation "ումեք զառակ"@xcl ;
+  ciak:collocation "առակ զումեքէ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակաւ կամ օրինակաւ ցուցանել զինչ, նմանութեամբ բացայայտել ։ — առակաւ զարքայութիւն Աստուծոյ, զգենելոցն իրս, զփոփոխումն էիցս"@xcl ; ciak:translation "mostrare o spiegare con parabola o con una similitúdine, allúdere"@it ; ciak:printedText "mostrare կամ spiegare con parabola կմ̃ con una similitúdine, allúdere" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ/s2> a ontolex:LexicalSense ;
+  skos:definition "Յայտ առնել, նշանակել, ծանուցանել"@xcl ;
+  skos:definition "mostrare, significare, far sapere, dimostrare, accennare"@it ;
+  ciak:collocation "զկեանս աշխարհի"@xcl ;
+  ciak:collocation "կաթն զվարդապետութիւն առակէ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ/s3> a ontolex:LexicalSense ;
+  skos:definition "Յօրինակ ինչ կամ 'ի նմանութե մերձեցուցանել, յարմարել, պատշաճեցուցանել"@xcl ;
+  skos:definition "assomigliáre, comparare, paragonare, applicare, allúdere, quadrare"@it ;
+  ciak:collocation "'ի սատանայ զկիշտակն(?)"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զայս եղբարք Առակեցի յանձն իմ եւ յԱպողոս"@xcl ; ciak:translation "quéste cose, o fratelli, le ho in figura trasportate sopra di me, e di Apollo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ_1> a ontolex:LexicalEntry ;
+  rdfs:label "Առակեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առակեմ"@xcl ] ;
+  ciak:headLine "— Առակիլ"@xcl ;
+  ciak:grammar "Կրաւորական"@hy ;
+  ciak:page 186 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0186.webp#xywh=2632,4296,1200,1272> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առակեմ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "օրինակիլ, յարմարիլ"@xcl ;
+  skos:definition "Assomigliársi, quadrarsi"@it ;
+  ciak:collocation "'ի գարեղէն նկանակ"@xcl ;
+  ciak:collocation "'ի ձեթ"@xcl ;
+  ciak:collocation "իմիք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առակել զմիտս իւր 'ի հանճար ։ (թիւն մերձեցուցանել, յարել, կամ յօժարեցուցանել ։)"@xcl ; ciak:translation "Rivólgere il súo cuóre alla prudenza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առակել զոք ։ յայտնապէս խայտառակել, առնել 'ի ցոյց եւ 'ի զրոյց առաջի այլոց ։ ռ. խախք(?) ու խայտառակ ընել"@xcl ; ciak:translation "Esporre all'ignomínia, o al ludíbrio, svergognáre, smaccare, scornare, schernire, infamare"@it ; ciak:printedText "Esporre all'ignomínia, կամ al ludíbrio, svergognáre, smaccare, scornare, schernire, infamare" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակել զամօթ իւր"@xcl ; ciak:translation "disvelare la súa ignomínia"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առակիլ, կ. ։ խայ-"@xcl ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
   rdfs:label "Աւելի"@xcl ;
