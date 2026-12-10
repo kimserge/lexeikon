@@ -2548,7 +2548,8 @@
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c419.webp#xywh=562,253,425,101> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/أجر/s0> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أجر/f1> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أجر/f2> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أجر/f2> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/أجر/f3> .
 <https://kimserge.github.io/lexeikon/lod/che/e/أجر/s0> a ontolex:LexicalSense ;
   skos:definition "remuneravit"@la , "to reward"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/أجر/f1> a ontolex:Form ;
@@ -2556,7 +2557,12 @@
   che:gloss "præmium præsertim cœleste"@la , "reward especially heavenly"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/أجر/f2> a ontolex:Form ;
   ontolex:writtenRep "أُجْرَة"@ar ;
-  che:gloss "(vulg. إِجْرَة) merces laboris"@la , "(vulg. إِجْرَة) wages for labor"@en .
+  che:gloss "merces laboris"@la , "wages for labor"@en .
+<https://kimserge.github.io/lexeikon/lod/che/e/أجر/f3> a ontolex:Form ;
+  ontolex:writtenRep "إِجْرَة"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/أجر/f2> ;
+  che:usageNote "vulg."@la .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/أجل> a ontolex:LexicalEntry ;
   rdfs:label "أجل"@ar ;
@@ -6440,7 +6446,8 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f4> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f5> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f6> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f7> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f7> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f8> .
 <https://kimserge.github.io/lexeikon/lod/che/e/بنا/mwe1> a ontolex:LexicalEntry ;
   rdfs:label "بَنِيّ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "بَنِيّ"@ar ] ;
@@ -6466,39 +6473,47 @@
 <https://kimserge.github.io/lexeikon/lod/che/e/بنا/mwe3/s1> a ontolex:LexicalSense ;
   skos:definition "tribus Taglib; Gr. 8 B, not. β"@la , "the tribe of Taghlib; Gr. 8 B, not. β"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/بنا/s0> a ontolex:LexicalSense ;
-  skos:definition "(pro بَنُو)"@la , "(for بَنُو)"@en ;
+  skos:definition "filius"@la , "son"@en ;
   lexicog:usageExample [ rdf:value "بَنِيّ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/بنا/mwe1> ] .
 <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f1> a ontolex:Form ;
+  ontolex:writtenRep "بَنُو"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/بنا> ;
+  che:usageNote "pro"@la ;
+  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/بنا/s0> .
+<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f2> a ontolex:Form ;
   ontolex:writtenRep "أَبْنَاء"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:gloss "filius"@la , "son"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f2> a ontolex:Form ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/بنا> ;
+  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/بنا/s0> .
+<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f3> a ontolex:Form ;
   ontolex:writtenRep "بَنُون"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f1> .
-<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f3> a ontolex:Form ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/بنا> ;
+  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/بنا/s0> .
+<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f4> a ontolex:Form ;
   ontolex:writtenRep "بِنْت"@ar ;
   che:label "f." ;
   lexinfo:gender lexinfo:feminine ;
   che:gloss "filia"@la , "daughter"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f4> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f5> a ontolex:Form ;
   ontolex:writtenRep "اِبْنَة"@ar ;
   che:label "f." ;
   lexinfo:gender lexinfo:feminine ;
-  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f3> .
-<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f5> a ontolex:Form ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f4> .
+<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f6> a ontolex:Form ;
   ontolex:writtenRep "بَنَات"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f3> .
-<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f6> a ontolex:Form ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/بنا/f4> .
+<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f7> a ontolex:Form ;
   ontolex:writtenRep "بُنَيّ"@ar ;
   che:gloss "dim"@la , "dim"@en ;
   che:usageExample [ rdf:value "اِبْن سَاعَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/بنا/mwe2> ] ;
   che:usageExample [ rdf:value "بَنُو تَغْلِب"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/بنا/mwe3> ] .
-<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f7> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/بنا/f8> a ontolex:Form ;
   ontolex:writtenRep "بُنَيَّة"@ar ;
   che:label "et" ;
   che:gloss "dim"@la , "dim"@en .
@@ -14575,7 +14590,8 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f4> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f5> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f6> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f7> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f7> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f8> .
 <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/s-V> a ontolex:LexicalSense ;
   skos:definition "cibum ad merendæ modum sumpsit"@la , "to take food as a light meal"@en ;
   che:stem "V" .
@@ -14599,13 +14615,18 @@
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f3> .
 <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f5> a ontolex:Form ;
   ontolex:writtenRep "خَلَّة"@ar ;
-  che:gloss "(et in Ch. خِلَل) proprietas, qualitas"@la , "(and in Ch. خِلَل) property, quality"@en .
+  che:gloss "proprietas, qualitas"@la , "property, quality"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f6> a ontolex:Form ;
   ontolex:writtenRep "خِلَال"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f5> .
 <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f7> a ontolex:Form ;
+  ontolex:writtenRep "خِلَل"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f6> ;
+  che:usageNote "et in Ch."@la .
+<https://kimserge.github.io/lexeikon/lod/che/e/خلّ/f8> a ontolex:Form ;
   ontolex:writtenRep "خِلَال"@ar ;
   che:gloss "interstitium"@la , "interval"@en .
 
@@ -19530,14 +19551,21 @@
   dct:bibliographicCitation "Durand – Cheikho 1897, p. 439" ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c439.webp#xywh=511,1451,421,71> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/ركز/s0> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ركز/f1> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ركز/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ركز/f2> .
 <https://kimserge.github.io/lexeikon/lod/che/e/ركز/s0> a ontolex:LexicalSense ;
-  skos:definition "(et per licentiam مَرَاكِيز) munus, dignitas"@la , "(and by poetic licence مَرَاكِيز) office, dignity"@en .
+  skos:definition "munus, dignitas"@la , "office, dignity"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/ركز/f1> a ontolex:Form ;
   ontolex:writtenRep "مَرَاكِز"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/ركز> ;
+  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/ركز/s0> .
+<https://kimserge.github.io/lexeikon/lod/che/e/ركز/f2> a ontolex:Form ;
+  ontolex:writtenRep "مَرَاكِيز"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/ركز> ;
+  che:usageNote "et per licentiam"@la ;
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/ركز/s0> .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/ركض> a ontolex:LexicalEntry ;
@@ -20463,7 +20491,8 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f5> .
 <https://kimserge.github.io/lexeikon/lod/che/e/زرع/s0> a ontolex:LexicalSense ;
   skos:definition "seminavit"@la , "to sow"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f1> a ontolex:Form ;
@@ -20472,13 +20501,18 @@
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/زرع/s0> .
 <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f2> a ontolex:Form ;
   ontolex:writtenRep "زَرْع"@ar ;
-  che:gloss "(per licent. زِرَاع) semen; seges"@la , "(by poetic licence زِرَاع) seed; crop"@en .
+  che:gloss "semen; seges"@la , "seed; crop"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f3> a ontolex:Form ;
   ontolex:writtenRep "زُرُوع"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f2> .
 <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f4> a ontolex:Form ;
+  ontolex:writtenRep "زِرَاع"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/زرع/f3> ;
+  che:usageNote "per licent."@la .
+<https://kimserge.github.io/lexeikon/lod/che/e/زرع/f5> a ontolex:Form ;
   ontolex:writtenRep "زِرَاعَة"@ar ;
   che:gloss "agricultura"@la , "agriculture"@en .
 
@@ -38475,7 +38509,9 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f1> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f3> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f4> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f4> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f5> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f6> .
 <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/s0> a ontolex:LexicalSense ;
   skos:definition "legit, recitavit; salutem alicui dixit (c. acc. r. et على p.)"@la , "to read, to recite; to give greetings to someone (c. acc. r. and على p.)"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/s-IV> a ontolex:LexicalSense ;
@@ -38487,13 +38523,23 @@
   che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/s0> .
 <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f2> a ontolex:Form ;
   ontolex:writtenRep "قَارِئ"@ar ;
-  che:gloss "(per licent. قَارُون) et قُرَّاء lector"@la , "(by poetic licence قَارُون) and قُرَّاء reader"@en .
+  che:gloss "lector"@la , "reader"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f3> a ontolex:Form ;
   ontolex:writtenRep "قَارِئُون"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f2> .
 <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f4> a ontolex:Form ;
+  ontolex:writtenRep "قَارُون"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f3> ;
+  che:usageNote "per licent."@la .
+<https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f5> a ontolex:Form ;
+  ontolex:writtenRep "قُرَّاء"@ar ;
+  che:label "pl." ;
+  lexinfo:number lexinfo:plural ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f2> .
+<https://kimserge.github.io/lexeikon/lod/che/e/قرأ/f6> a ontolex:Form ;
   ontolex:writtenRep "قُرْآن"@ar ;
   che:gloss "liber, Coranus"@la , "book, the Qur'an"@en .
 
@@ -39226,7 +39272,9 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f2> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f3> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f4> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f5> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f5> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f6> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f7> .
 <https://kimserge.github.io/lexeikon/lod/che/e/قضى/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "قَضَى حَاجَتَهُ"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "قَضَى حَاجَتَهُ"@ar ] ;
@@ -39248,13 +39296,6 @@
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/قضى/mwe3/s1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/قضى/mwe3/s1> a ontolex:LexicalSense ;
   skos:definition "quam recte judicasti!"@la , "how rightly you judged!"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/قضى/mwe4> a ontolex:MultiwordExpression ;
-  rdfs:label "الوَسَائِط المُقْتَضِيَة"@ar ;
-  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "الوَسَائِط المُقْتَضِيَة"@ar ] ;
-  decomp:subterm <https://kimserge.github.io/lexeikon/lod/che/e/قضى> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/قضى/mwe4/s1> .
-<https://kimserge.github.io/lexeikon/lod/che/e/قضى/mwe4/s1> a ontolex:LexicalSense ;
-  skos:definition "(pro المُقْتَضَاة) media necessaria"@la , "(for المُقْتَضَاة) necessary means"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/قضى/s0> a ontolex:LexicalSense ;
   skos:definition "judicavit, decrevit; finem fecit"@la , "to judge, to decree; to make an end"@en ;
   lexicog:usageExample [ rdf:value "قَضَى حَاجَتَهُ"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/قضى/mwe1> ] ;
@@ -39264,8 +39305,7 @@
   che:stem "VII" .
 <https://kimserge.github.io/lexeikon/lod/che/e/قضى/s-VIII> a ontolex:LexicalSense ;
   skos:definition "jus exegit, rem efflagitavit"@la , "to demand one's right, to require a thing"@en ;
-  che:stem "VIII" ;
-  lexicog:usageExample [ rdf:value "الوَسَائِط المُقْتَضِيَة"@ar ; che:phrase <https://kimserge.github.io/lexeikon/lod/che/e/قضى/mwe4> ] .
+  che:stem "VIII" .
 <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f1> a ontolex:Form ;
   ontolex:writtenRep "قَاضٍ"@ar ;
   che:gloss "judex"@la , "judge"@en ;
@@ -39276,16 +39316,26 @@
   lexinfo:number lexinfo:plural ;
   che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f3> a ontolex:Form ;
+  ontolex:writtenRep "الوَسَائِط المُقْتَضِيَة"@ar ;
+  che:gloss "media necessaria"@la , "necessary means"@en ;
+  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/قضى/s-VIII> .
+<https://kimserge.github.io/lexeikon/lod/che/e/قضى/f4> a ontolex:Form ;
+  ontolex:writtenRep "المُقْتَضَاة"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f3> ;
+  che:usageNote "pro"@la ;
+  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/قضى/s-VIII> .
+<https://kimserge.github.io/lexeikon/lod/che/e/قضى/f5> a ontolex:Form ;
   ontolex:writtenRep "قَضَاء"@ar ;
   che:gloss "judicium; judicis munus"@la , "judgement; office of judge"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/قضى/f4> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/قضى/f6> a ontolex:Form ;
   ontolex:writtenRep "قَضِيَّة"@ar ;
   che:gloss "judicium; thesis, propositio; negotium, lis"@la , "judgement; thesis, proposition; matter, lawsuit"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/قضى/f5> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/قضى/f7> a ontolex:Form ;
   ontolex:writtenRep "قَضَايَا"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f4> .
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/قضى/f6> .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/قطّ> a ontolex:LexicalEntry ;
   rdfs:label "قَطَّ"@ar ;
@@ -45042,7 +45092,9 @@
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f9> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f10> ;
   ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f11> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f12> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f12> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f13> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f14> .
 <https://kimserge.github.io/lexeikon/lod/che/e/ملك/mwe1> a ontolex:MultiwordExpression ;
   rdfs:label "مَالِك كُلِّ شَيْء"@ar ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "مَالِك كُلِّ شَيْء"@ar ] ;
@@ -45093,25 +45145,34 @@
   che:gloss "possessio, res possessa"@la , "property, thing owned"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f6> a ontolex:Form ;
   ontolex:writtenRep "مَلِك"@ar ;
-  che:gloss "(in poesi مَلْك) et مَلِيك"@la , "(in poetry مَلْك) and مَلِيك"@en .
+  che:gloss "rex"@la , "king"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f7> a ontolex:Form ;
+  ontolex:writtenRep "مَلْك"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f6> ;
+  che:usageNote "in poesi"@la .
+<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f8> a ontolex:Form ;
+  ontolex:writtenRep "مَلِيك"@ar ;
+  che:label "var" ;
+  che:variantOf <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f6> .
+<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f9> a ontolex:Form ;
   ontolex:writtenRep "مُلُوك"@ar ;
   che:label "pl." ;
   lexinfo:number lexinfo:plural ;
-  che:gloss "rex"@la , "king"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f8> a ontolex:Form ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/ملك/f6> .
+<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f10> a ontolex:Form ;
   ontolex:writtenRep "مَلِكَة"@ar ;
   che:gloss "regina"@la , "queen"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f9> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f11> a ontolex:Form ;
   ontolex:writtenRep "مِلَاك"@ar ;
   che:gloss "sustentaculum"@la , "support"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f10> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f12> a ontolex:Form ;
   ontolex:writtenRep "مَلَكَة"@ar ;
   che:gloss "regnum, dominatio; mos, habitus"@la , "kingdom, rule; habit, disposition"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f11> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f13> a ontolex:Form ;
   ontolex:writtenRep "مَلَكُوت"@ar ;
   che:gloss "regnum spec. cœleste"@la , "kingdom esp. the heavenly one"@en .
-<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f12> a ontolex:Form ;
+<https://kimserge.github.io/lexeikon/lod/che/e/ملك/f14> a ontolex:Form ;
   ontolex:writtenRep "مَمْلَكَة"@ar ;
   che:gloss "regnum"@la , "kingdom"@en .
 
@@ -46678,7 +46739,8 @@
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c476.webp#xywh=601,1235,532,100> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/نسي/s0> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/نسي/s-VI> ;
-  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/نسي/f1> .
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/نسي/f1> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/نسي/f2> .
 <https://kimserge.github.io/lexeikon/lod/che/e/نسي/s0> a ontolex:LexicalSense ;
   skos:definition "oblitus est"@la , "to forget"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/نسي/s-VI> a ontolex:LexicalSense ;
@@ -46687,7 +46749,11 @@
 <https://kimserge.github.io/lexeikon/lod/che/e/نسي/f1> a ontolex:Form ;
   ontolex:writtenRep "نِسَاء"@ar ;
   che:label "n. coll." ;
-  che:gloss "(s. اِمْرَأَة) mulieres"@la , "coll. n. (sing. اِمْرَأَة) women"@en .
+  che:gloss "mulieres"@la , "coll. n. (sing. اِمْرَأَة) women"@en .
+<https://kimserge.github.io/lexeikon/lod/che/e/نسي/f2> a ontolex:Form ;
+  ontolex:writtenRep "اِمْرَأَة"@ar ;
+  che:label "sing." ;
+  che:formOf <https://kimserge.github.io/lexeikon/lod/che/e/نسي/f1> .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/نشأ> a ontolex:LexicalEntry ;
   rdfs:label "نَشَأَ"@ar ;
@@ -50976,12 +51042,17 @@
   che:imperfectVowel "a" ;
   che:scan <https://kimserge.github.io/lexeikon/data/che-scan/c482.webp#xywh=664,1584,473,227> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/وطئ/s0> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/وطئ/s-X> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/che/e/وطئ/s-X> ;
+  ontolex:otherForm <https://kimserge.github.io/lexeikon/lod/che/e/وطئ/f1> .
 <https://kimserge.github.io/lexeikon/lod/che/e/وطئ/s0> a ontolex:LexicalSense ;
-  skos:definition "(et per licent. وَطِي) pede calcavit"@la , "(and by poetic licence وَطِي) to tread underfoot"@en .
+  skos:definition "pede calcavit"@la , "to tread underfoot"@en .
 <https://kimserge.github.io/lexeikon/lod/che/e/وطئ/s-X> a ontolex:LexicalSense ;
   skos:definition "mollem et lenem judicavit"@la , "to judge soft and gentle"@en ;
   che:stem "X" .
+<https://kimserge.github.io/lexeikon/lod/che/e/وطئ/f1> a ontolex:Form ;
+  ontolex:writtenRep "وَطِي"@ar ;
+  che:label "var" ;
+  che:inSense <https://kimserge.github.io/lexeikon/lod/che/e/وطئ/s0> .
 
 <https://kimserge.github.io/lexeikon/lod/che/e/وطن> a ontolex:LexicalEntry ;
   rdfs:label "وطن"@ar ;

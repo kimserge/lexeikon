@@ -19,7 +19,7 @@ Model
                                               nomina unitatis; che:label (label of the book: pl., f., comp. …,
                                               «masdar», «et» = co-ordinated word, «var» = variant),
                                               lexinfo:number / gender / degree / verbFormMood,
-                                              che:formOf (the word whose plural etc. it is), che:variantOf,
+                                              che:formOf (the word whose plural etc. it is), che:variantOf, che:usageNote (qualifier of a variant in parentheses: in poesi, per licent., vulg.),
                                               che:gloss @la/@en, che:inSense (the verbal stem it derives from)
   ontolex:MultiwordExpression <…/mwe{j}>      phrases (هِمَّة عَلْيَاء) and examples of the book: decomp:subterm the
                                               entry, own sense with skos:definition @la/@en;
@@ -164,6 +164,8 @@ def entry_ttl(e, index):
         if 'of' in f:
             rel = 'che:variantOf' if f['label'] == 'var' else 'che:formOf'
             ft.append(f'  {rel} {F[f["of"] - 1] if f["of"] else E} ;')
+        if f.get('note'):   # مَلِك (in poesi مَلْك): qualifier of a variant given in parentheses
+            ft.append(f'  che:usageNote {lit(f["note"], "la")} ;')
         if defs(f['gloss']):
             ft.append(f'  che:gloss {" , ".join(defs(f["gloss"]))} ;')
         for r in f.get('refs', []):
