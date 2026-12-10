@@ -6410,6 +6410,9 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
@@ -118593,7 +118596,13 @@
   ciak:headLine "Առ, նախադրութիւն հոլովառու"@xcl ;
   ciak:page 183 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0183.webp#xywh=2646,3498,1183,2168> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s1> .
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0184.webp#xywh=238,268,1247,5164> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s6> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s1> a ontolex:LexicalSense ;
   skos:definition "Ընդ ուղղականի՝ նախդիր կարծեցեալ, նշանակէ զվասն, կամ թէ զօրութիւն բացառականի եւ գործիականի"@xcl ;
@@ -118608,7 +118617,170 @@
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ սեռականի ։ Վասն, յաղագս"@xcl ; ciak:translation "Per, per cagióne, a cagióne, per conto"@it ] ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ ամօթոյ"@xcl ; ciak:translation "per vergogna"@it ] ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ ահին"@xcl ; ciak:translation "per timore"@it ] ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ չարութե"@xcl ; ciak:translation "per"@it ] .
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ չարութե"@xcl ; ciak:translation "per malízia"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ խմոյ յիշատակի"@xcl ; ciak:translation "in memória di me"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւս՝ Առաջի ։ — արքային, դատողին"@xcl ; ciak:translation "Dinanzi, innanzi, alla presenza, davanti, avanti, in fáccia, in presenza"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ Յաչս կամ 'ի միտս կամ առաջի"@xcl ;
+  ciak:printedText "Եւս՝ Յաչս կմ̃ 'ի միտս կմ̃ առաջի" ;
+  skos:definition "Appo, appresso, nella mente, nel concetto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մեծագին Առ մարդկան"@xcl ; ciak:translation "prezióso appo gli uómini, o appresso degli uómini"@it ; ciak:printedText "prezióso appo gli uómini, կմ̃ appresso degli uómini" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ունէին շնորհս Առ ամենայն ժողովուրդն"@xcl ; ciak:translation "érano ben veduti da tutto il pópolo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ վերջահոլով տրականի ։ Առընթեր, մերձ, հուպ ։ ռ. քովը"@xcl ; ciak:translation "Appresso, presso"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ ում գտցես"@xcl ; ciak:translation "presso del quále ritroverái"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւս՝ 'Ի վերայ, 'ի (ներգոյական ։) ոպ̃ (նոյն խորհուրդ Առ նմ̃ եւ Առ մեզ մատակարարի ։)"@xcl ; ciak:translation "Sopra, in"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ ուղղականավերջ տրականի ։ ռ. քովը"@xcl ; ciak:translation "A, ad, presso, appresso, vicino, accanto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ած զնս̃ Առ Ադամ"@xcl ; ciak:translation "li condusse ad Adámo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կալ Առ խաչին, կամ կալ Առ ումեք"@xcl ; ciak:translation "stare vicino alla Croce o a lúi"@it ; ciak:printedText "stare vicino alla Croce կմ̃ a lúi" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ագանել Առ նմա ։ (թիւն 'ի տան նր̃ ։)"@xcl ; ciak:translation "alloggiáre in casa di lúi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ մեզ ագի՛ր"@xcl ; ciak:translation "réstati con nói"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մտին Առ Նոյ 'ի տապանն ամէքը(?)"@xcl ; ciak:translation "entrárono da Noe nell'arca"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "նա մտեալ է Առ Սիմոնի ումեմն"@xcl ; ciak:translation "quésti è óspite di un certo Simone"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եմուտ Առ արս անթլփատս"@xcl ; ciak:translation "andò da uómini non circoncísi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մտանել Առ կին ։ (թիւն մերձենալ առ ամուսինն ։)"@xcl ; ciak:translation "conóscere la súa móglie"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ նմին"@xcl ; ciak:translation "vicino o accanto a lúi"@it ; ciak:printedText "vicino կմ̃ accanto a lúi" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "դնել զնս Առ որմ"@xcl ; ciak:translation "collocárlo alla muráglia"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s3> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ Ընդ"@xcl ;
+  skos:definition "Con"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ մերում թագաւորին"@xcl ; ciak:translation "col nostro re"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Ըստ"@xcl ; ciak:translation "Secondo, giústa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ ճառն ։ ռ. ըստ պատմութե կէօրէ(?)"@xcl ; ciak:translation "letteralmente, litteralmente, secondo la léttera, in senso letterale"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ միտս ։ ռ. ներքի մոքին(?) կէօրէ"@xcl ; ciak:translation "in senso figurato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Ընդդէմ ։ (թիւն մեղանչել Առ մարդ, կամ Առ Աստուած ։ պատերազմել Առ անդրգամս ։ յաղթութիւն Առ ամենայն փառասիրութեն ։)"@xcl ; ciak:translation "Contro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ճակատիլ ճակատ Առ ճակատ"@xcl ; ciak:translation "stare affrontato o a fronte, schierarsi dirimpetto"@it ; ciak:printedText "stare affrontato կամ a fronte, schierarsi dirimpetto" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s4> a ontolex:LexicalSense ;
+  skos:definition "Տես եւ Բազուկ առ բազուկ"@xcl ;
+  skos:definition "Come"@it ;
+  ciak:collocation "Եւս՝ Իբրեւ"@xcl ;
+  ciak:collocation "'ի տեղի"@xcl ;
+  ciak:collocation "'ի նախկի"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զանձինս Առ իմաստունս ունել"@xcl ; ciak:translation "crédersi sávio o d'ésser sággio, esser sággio negli occhi suói"@it ; ciak:printedText "crédersi sávio կմ̃ d'ésser sággio, esser sággio negli occhi suói" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կեղծաւորէր զանձինս Առ արդարս ունել"@xcl ; ciak:translation "i quáli si fingévano uómini religiósi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զայնպիսին Առ պատուականս ունել"@xcl ; ciak:translation "tenere in onore tali persone"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Համեմատութեամբ, բաղդատութեամբ կամ առաջի ։ (ոպ̃ փոքր է մարմնոյ մեծութիւն Առ հոգեւոր փարթամութեն ։ Առ իմում թերութե ։)"@xcl ; ciak:translation "A paragone, in confronto, rispetto, a o in o per rispetto, a comparazióne, a proporzióne"@it ; ciak:printedText "A paragone, in confronto, rispetto, a կմ̃ in կամ per rispetto, a comparazióne, a proporzióne" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Հանդէպ դէմ յանդիման ։ ռ. դիմաց"@xcl ; ciak:translation "Di rimpetto, rincontro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "երկայնութիւն սրահին հարիւր Առ հարիւր ։ (թիւն երկուստեք հաւասարաչափ հարիւր կանգուն ։)"@xcl ; ciak:translation "l'átrio conterrà cento cúbiti di lunghezza d'ambe le parti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բան Առ բան ։ ռ. խօսք խօսքի դէմ"@xcl ; ciak:translation "a parola per parola"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Վասն"@xcl ; ciak:translation "Per, a cagióne, per cagióne, per amore, per rispetto, per riguárdo, risguárdo, a risguardo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ սէր ընչիցն"@xcl ; ciak:translation "per l'amore delle ricchezze"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ ցաւս իւր ճչել"@xcl ; ciak:translation "gridare pel dolore"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s5> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ Իւրաքանչիւր"@xcl ;
+  skos:definition "Ciascuno, ciascheduno, ognuno, ogni, ognuna cosa"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ օր ։ (թիւն յիւրաքանչիւր աւուր ։)"@xcl ; ciak:translation "Ogni giórno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առ այր, Առ այր մի, Առ մի մի ։ ռ. մարդ գլուխ ։ — ժողովել զդէտս, տալ"@xcl ; ciak:translation "Per testa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "երկու խարիսխք Առ մի մի սիւն"@xcl ; ciak:translation "due basi a ciascuna colonna"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ փիղ փիղ"@xcl ; ciak:translation "a ciascuno degli elefanti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ անհոլով բառից ։ Վասն, յաղագս"@xcl ; ciak:translation "Per"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ընդ հրապարակն Առ առակէ շրջեցուցանել ։ (թիւն վերայ խայտառակելոյ ։)"@xcl ; ciak:translation "condurre in púbblica mostra per la città"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ օրինակէ"@xcl ; ciak:translation "per dar esémpio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ պատճառէ ։ ռ. պատճառի կամ մահանայի համար"@xcl ; ciak:translation "per iscusa, per pretesto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ գործիականի ։ Յաւուրս, կամ 'ի ժամս"@xcl ; ciak:translation "Al tempo, ne'tempi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ Եղիսէիւ մարգարէիւ"@xcl ; ciak:translation "al tempo di Eliséo profeta"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ Աբիաթարաւ քահանայապետիւ"@xcl ; ciak:translation "essendo sommo sacerdote Abiatar"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ կղօդեաւ"@xcl ; ciak:translation "sotto Cláudio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ մեօք"@xcl ; ciak:translation "ai nostri giórni"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ այնու ժամաւ"@xcl ; ciak:translation "nell'istesso tempo, in sull'istesso tempo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ կենդանութե առն իւրոյ"@xcl ; ciak:translation "vivente il suo marito"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Բաղդատութե, առաջի ։ — նովաւ"@xcl ; ciak:translation "Appetto, in comparazióne, a paragone"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ այլովք վատթարօքն"@xcl ; ciak:translation "in confronto degli altri peggióri"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զինչ է յարդ Առ ցորենով"@xcl ; ciak:translation "che han da fare col grano le páglie?"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s6> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ 'Ի վերայ, կամ բաց 'ի"@xcl ;
+  ciak:printedText "Եւս՝ 'Ի վր̃, կմ̃ բաց 'ի" ;
+  skos:definition "Oltre"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եթէ առցես այլ կանայս Առ դստերօք իմովք"@xcl ; ciak:translation "se oltre delle mie figliuóle prenderái altre mogli"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ապա թէ Առ նովաւ այլ առնուցու"@xcl ; ciak:translation "ma se egli dà a lúi un'altra sposa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ ճանապարհաւ"@xcl ; ciak:translation "per la strada, sulla strada"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ութ Առ քառասնիւք ։ (թիւն քառասուն եւ ութ ։)"@xcl ; ciak:translation "quarantotto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Առընթեր, հուպ, մերձ, 'ի մօտոյ, շուրջ"@xcl ; ciak:translation "Attorno, vicino, accanto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "նստել Առ նովաւ"@xcl ; ciak:translation "sedere vicino a lúi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ լերամբ"@xcl ; ciak:translation "intorno al monte"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եկն Առ նովաւ"@xcl ; ciak:translation "giúnse presso a lúi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ անկեամբ"@xcl ; ciak:translation "vicino all'ángolo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ եզերբ, Առ ափամբ"@xcl ; ciak:translation "sulla spiággia, sulla riva"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Բաց 'ի, բաց յ"@xcl ; ciak:translation "Oltre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ որով"@xcl ; ciak:translation "oltre a quéllo, oltre a ciò, oltr'a ciò"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ այսորիւք, Առ սոքօք, Առ սոքիմբք"@xcl ; ciak:translation "Oltre a quésti, oltre a ciò"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ այսու ամենիւ ։ Նոյն է ։ — Եւս՝ Վասն"@xcl ; ciak:translation "Per"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ խորամանկ բարոյիւք նց̃"@xcl ; ciak:translation "per la loro astúzia"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւս՝ Ըստ յունական ոճոյ առ՝ Ոմանք Առ Արիստարքոսիւ, եւն ։ (թիւն ընդ Արիստարքոսի, կամ Արիստարքոս եւ նմանք նր̃ ։)"@xcl ; ciak:translation "Alcuni con Aristarco, o Aristarco e gli altri"@it ; ciak:printedText "Alcuni con Aristarco, կմ̃ Aristarco e gli altri" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ աներեւոյթ եղանակի բայից ։ Վասն"@xcl ; ciak:translation "Per"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ քինուլ հարկանիցէ ։ (թիւն վերայ ունելոյն զքէն, կամ առ 'ի խնդրել զվրէժ ։)"@xcl ; ciak:translation "per ódio o per vendetta báttere, o per vendicarsi"@it ; ciak:printedText "per ódio կամ per vendetta báttere, կմ̃ per vendicarsi" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առ ատել (առնել ինչ ։)"@xcl ; ciak:translation "Per ódio, per aver in ódio"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1> a ontolex:LexicalEntry ;
+  rdfs:label "Առ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առ"@xcl ] ;
+  ciak:headLine "— Առ"@xcl ;
+  ciak:page 184 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0184.webp#xywh=2644,1264,1184,944> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "երբեմն է յօդ բաղադրիչ, կամ բառ բարդիչ ։ ոպ̃ Առադրել, Առասել, Առարկութիւն ։ եւն ։ եւ նշանակէ՝ մերձ, առաջի, ընդդէմ, եւն ։ Տես 'ի կարգին ։ Եւս՝ Դնի առ 'ի զարդ ։ ոպ̃ Առլցեալ, Առձայնել, եւն ։ Տես 'ի կարգին ։ ոպ̃ Առ սակաւ սակաւ, Առ ժամ մի, Առ փոքր ինչ, եւն ։ Տես 'ի կարգին ։ Իսկ առեալ Առ մատոյց, Առ ընկալաւ, Առ տարաւ, եւն ։ է բայ ։ թիւն եկաւ մատոյց, եւն"@xcl ;
+  ciak:printedText "երբեմն է յօդ բաղադրիչ, կամ բառ բարդիչ ։ ոպ̃ Առադրել, Առասել, Առարկութիւն ։ եւն ։ եւ նշանակէ՝ մերձ, առաջի, ընդդէմ, եւն ։ Տես 'ի կարգին ։ Եւս՝ Դնի առ 'ի զարդ ։ ոպ̃ Առլցեալ, Առձայնել, եւն ։ Տես 'ի կարգին ։ ոպ̃ Առ սակաւ սակաւ, Առ ժամ մի, Առ փոքր ինչ, եւն ։ Տես 'ի կարգին ։ Իսկ առեալ Առ մատոյց, Առ ընկալաւ, Առ տարաւ, եւն ։ է բայ ։ ի̃ եկաւ մատոյց, եւն" ;
+  ciak:collocation "Եւս՝ 'Ի յարին 'ի բառս ինչ"@xcl ;
+  ciak:collocation "առնէ զնս̃ մակբայ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ> a ontolex:LexicalEntry ;
+  rdfs:label "Առագաստ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առագաստ"@xcl ] ;
+  ciak:headLine "Առագաստ, իւ, ից, իւք"@xcl ;
+  ciak:page 184 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0184.webp#xywh=2644,2208,1184,980> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ/s1> a ontolex:LexicalSense ;
+  skos:definition "կամ աւ, աց, օք ։ կազմած պարզեալ կառաւք՝ առ 'ի ծածկել իրիք 'ի նմ̃, կամ սակս առանձնանալոյ 'ի նմա ։ փ. ճիպինլիկ"@xcl ;
+  ciak:printedText "կմ̃ աւ, աց, օք ։ կազմած պարզեալ կառաւք՝ առ 'ի ծածկել իրիք 'ի նմ̃, կամ սակս առանձնանալոյ 'ի նմա ։ փ. ճիպինլիկ" ;
+  skos:definition "Zanzariére, zenzariére, cortina, cortinággio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ/s2> a ontolex:LexicalSense ;
+  skos:definition "Տեղին որ պատեալ է պարզել կառօք առ 'ի ննջել 'ի նմ̃ կամ գործել ինչ առանձինն ։ սենեակք հարսանց, մահիճք ամուսնացելոց"@xcl ;
+  ciak:printedText "Տեղին որ պատեալ է պարզել կառօք առ 'ի ննջել 'ի նմ̃ կմ̃ գործել ինչ առանձինն ։ սենեակք հարսանց, մահիճք ամուսնացելոց" ;
+  skos:definition "Tálamo, letto nuziále, letto o toro geniále"@it ;
+  ciak:printedText "Tálamo, letto nuziále, letto կմ̃ toro geniále" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առագաստ կամ սենեակ Առագաստի"@xcl ; ciak:translation "cámera degli sposi, tálamo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ_1> a ontolex:LexicalEntry ;
+  rdfs:label "Առագաստ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առագաստ"@xcl ] ;
+  ciak:headLine "— մանկունք  որդիք Առագաստի"@xcl ;
+  ciak:page 184 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0184.webp#xywh=2644,3188,1184,2244> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ_1/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "մերձաւոր պաշտօնեայք փեսային, որք 'ի հարսանիս անդ համարձակութեամբ մտանեն եւ ելանեն խնճնեակ(?) փեսային ։ կամ ընտանիք փեսային"@xcl ;
+  ciak:printedText "մերձաւոր պաշտօնեայք փեսային, որք 'ի հարսանիս անդ համարձակութբ̃ մտանեն եւ ելանեն խնճնեակ(?) փեսային ։ կմ̃ ընտանիք փեսային" ;
+  skos:definition "i compagni, o i famigliári o confidenti dello sposo"@it ;
+  ciak:printedText "i compagni, կմ̃ i famigliári կմ̃ confidenti dello sposo" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ_1/s2> a ontolex:LexicalSense ;
+  skos:definition "առանձին բնակարան կանանց՝ զատ յարանց ։ փ. հարէմ"@xcl ;
+  skos:definition "appartamento delle donne, ginecéo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— երկնային կամ վերին Առագաստ ։ արքայութիւն երկնից"@xcl ; ciak:translation "il Paradiso del ciélo, il Ciélo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առագաստ սրբութե ։ սուրբ եկեղեցին"@xcl ; ciak:translation "la S. Chiésa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առագաստ փրկչին Քրիստոսի կամ անմահ փեսային ։ սուրբ կոյսն"@xcl ; ciak:translation "la SS. Vérgine"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առագաստ ։ տեղին կամ իրն՝ յորում առանձին գործ ինչ սիրոյ կամ քաջութե կատարի ։ ոպ̃ ասպարէզն նահատակութե, կամ սուրբ խաչն, եւն ։ — արեան"@xcl ; ciak:translation "Palestra dei Mártiri, o la S. Croce"@it ; ciak:printedText "Palestra dei Mártiri, կմ̃ la S. Croce" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առագաստ_1/s3> a ontolex:LexicalSense ;
+  skos:definition "Զինչ եւ իցէ ներքին տեղի, գաղտնի կամ ներքագոյն կողմն իրիք"@xcl ;
+  ciak:printedText "Զինչ եւ իցէ ներքին տեղի, գաղտնի կմ̃ ներքագոյն կողմն իրիք" ;
+  skos:definition "gabinetto, cámera"@it ;
+  ciak:collocation "տան"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առագաստ սրտի"@xcl ; ciak:translation "Il fondo del cuóre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւս՝ Մաշկն կամ պարկն պատեալ զսրտիւ, որ 'ի յետնոց կոչի Սրտապարկ ։ (թիւն պատատել զԱռագաստ սրտի ։)"@xcl ; ciak:translation "pericárdi"@it ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
   rdfs:label "Աւելի"@xcl ;
