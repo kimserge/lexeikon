@@ -6560,6 +6560,27 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_կայ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_հեղուկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջճանապարհ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջմէ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնագոյն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնագուշակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնածին> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնաճաշակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնային> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապատում> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապարգեւ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապտուղ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնաստեղծ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատես> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատիպ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
@@ -121848,10 +121869,10 @@
   ciak:headLine "Առաջիկայ, ից"@xcl ;
   ciak:page 190 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0190.webp#xywh=2638,4694,1184,790> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=267,299,1185,69> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s3> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s4> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s3> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s1> a ontolex:LexicalSense ;
   skos:definition "այն որ առաջի կայ հանդէպ կամ յանդիման կացեալն"@xcl ;
@@ -121868,13 +121889,439 @@
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s3> a ontolex:LexicalSense ;
   skos:definition "Այն որ 'ի ձեռին կայ, ներկայ, այն՝ զորմէ խորհիմք կամ խօսիմք կամ գործեմք, այժմու, այս"@xcl ;
   ciak:printedText "Այն որ 'ի ձեռին կայ, ներկայ, այն՝ զորմէ խորհիմք կմ̃ խօսիմք կմ̃ գործեմք, այժմու, այս" ;
-  skos:definition "presente, proposto, quésto"@it ;
+  skos:definition "presente, proposto, quésto, corrente"@it ;
   ciak:collocation "բանք"@xcl ;
   ciak:collocation "անցք"@xcl ;
   ciak:collocation "տեսութիւն"@xcl .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ/s4> a ontolex:LexicalSense ;
-  skos:definition ","@xcl .
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ_1> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջիկայ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջիկայ"@xcl ] ;
+  ciak:headLine "— Առաջիկայ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:grammar "Գոյական"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=267,368,1185,1089> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջիկայ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "Այն՝ որ 'ի մօտոյ լինելոց է կամ հանդերձեալ է, զինչ եւ իցէ ապագայ՝ մերձաւոր կամ հեռաւոր"@xcl ;
+  ciak:printedText "Այն՝ որ 'ի մօտոյ լինելոց է կմ̃ հանդերձեալ է, զինչ եւ իցէ ապագայ՝ մերձաւոր կմ̃ հեռաւոր" ;
+  skos:definition "Futuro, avvenire, venturo"@it ;
+  ciak:collocation "իրք"@xcl ;
+  ciak:collocation "դիպմունք"@xcl ;
+  ciak:collocation "խոստմունք"@xcl ;
+  ciak:collocation "մեղք"@xcl ;
+  ciak:collocation "շահք"@xcl ;
+  ciak:collocation "առաջիկայիցն յայտնութիւն"@xcl ;
+  ciak:collocation "յաղագս առաջիկայիցն հոգալ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յԱռաջիկայսն, կամ յԱռաջիկայն, կամ յԱռաջիկայդ, կամ առ 'ի յԱռաջիկայսն, մ. ։ յապագայ ժամս կամ յիրս, յետոյ, յայնմ հետէ, այսուհետեւ, եւն ։ — կասկածել, հատուցանել, եւն"@xcl ; ciak:translation "Nell'avvenire, dipói, póscia, dopo, per l'avvenire"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_կայ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջի կայ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջի կայ"@xcl ] ;
+  ciak:headLine "Առաջի կայ, դիմաց"@xcl ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=267,1457,1185,1773> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_կայ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_կայ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_կայ/s1> a ontolex:LexicalSense ;
+  skos:definition "հանդէպ կայ, կայ յանդիման"@xcl ;
+  skos:definition "Sta o è o stanno innanzi, è o sta all'incontro, proposto"@it ;
+  ciak:printedText "Sta կմ̃ è կմ̃ stanno innanzi, è կմ̃ sta all'incontro, proposto" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կան Առաջի օրինակ"@xcl ; ciak:translation "furon fatte esémpio"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_կայ/s2> a ontolex:LexicalSense ;
+  skos:definition "Մերձ կայ, ներկայ է, 'ի ձեռին կայ, առընթեր եւ պատրաստ կայ"@xcl ;
+  skos:definition "ch'è presente, presente"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "որ Առաջի կայ խրատ"@xcl ; ciak:translation "la presente mássima"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կամքն Առաջի կան ինձ"@xcl ; ciak:translation "il volere l'ho dappresso"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ինձ չարն Առաջի կայ"@xcl ; ciak:translation "il male mi sta dappresso"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի վերայ կայ ։ (թիւն 'ի մօտոյ հանդերձեալ է, լինելոց է, գալոց է ։) ապագայ ։ ռ. ըլլալու է, պէտք ըլլայ, գալու է"@xcl ; ciak:translation "E'per éssere, è per venire, bisogna, fa bisogno, è d'uópo, o è necessário, futuro"@it ; ciak:printedText "E'per éssere, è per venire, bisogna, fa bisogno, è d'uópo, կմ̃ è necessário, futuro" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ամենայնցն մեզ յանդիման լինել կայ Առաջի"@xcl ; ciak:translation "è necessário per tutti noi di comparire davanti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զոր ասել կայ մեզ Առաջի ։ (թիւն հանդերձեալ եմք ասել ։)"@xcl ; ciak:translation "che abbiámo da dire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ժամկք որ Առաջի կայ"@xcl ; ciak:translation "i tempi che siéguono"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_հեղուկ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջի հեղուկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջի հեղուկ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=267,3230,1185,233> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_հեղուկ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջի_հեղուկ/s1> a ontolex:LexicalSense ;
+  skos:definition "հոսանուտ, անցաւոր"@xcl ;
+  skos:definition "Trascorrente, che dura poco, transitório"@it ;
+  ciak:collocation "կերակուր"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջին"@xcl ] ;
+  ciak:headLine "Առաջին, առաջնոյ, յառաջնոյ  յառաջնմէ, նով"@xcl ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=267,3463,1185,2023> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s9> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s1> a ontolex:LexicalSense ;
+  skos:definition "ոց, ովք, ա. ։ ռ. էն առջինը"@xcl ;
+  skos:definition "Primo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s2> a ontolex:LexicalSense ;
+  skos:definition "Անդրանիկ"@xcl ;
+  skos:definition "primogénito"@it ;
+  ciak:collocation "որդի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s3> a ontolex:LexicalSense ;
+  skos:definition "ա., եւ գ. ։ Նախ արտադրեալ, երախայրիք"@xcl ;
+  skos:definition "Primízie, frutti primatícci"@it ;
+  ciak:collocation "արմտիք"@xcl ;
+  ciak:collocation "արդիւնք"@xcl ;
+  ciak:collocation "առաջինք արմտեաց"@xcl ;
+  ciak:collocation "առաջինք պտղոց"@xcl ;
+  ciak:collocation "առաջին արդեանց երկրին"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առջիք հաց(?) 'ի նուէր Տեառն զԱռաջին զանգուածոյ ձերոյ ։ (թիւն զառաջին հացն արարեալ 'ի նորահաս ցորենոյ ։)"@xcl ; ciak:translation "offerirete al Signore le primízie di quélla pasta di gran nuóvo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջին ։ հին, անցեալ, վաղեմի ։ — աւուրք, ժամք, ազգք, նախնիք, թագաւորք, կարգք, պատուիրանք, հայրապետք, օրէն, մատենագիրք"@xcl ; ciak:translation "Antico, prisco, vécchio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'Ի ժամն Առաջինս"@xcl ; ciak:translation "anticamente, a'tempi andati, per lo passato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջինք ։ նահապետք ազգի, նախնիք, հարք, ծերք, հինաւուրց"@xcl ; ciak:translation "Gli avi, i maggióri, gli antichi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s4> a ontolex:LexicalSense ;
+  skos:definition "յառաջագոյն ստացեալ, նախնական, այն՝ զոր ունէր ոք կանխաւ"@xcl ;
+  skos:definition "primiéro, primo, primitivo"@it ;
+  ciak:collocation "պատիւ"@xcl ;
+  ciak:collocation "տերութիւն"@xcl ;
+  ciak:collocation "պայծառութիւն"@xcl ;
+  ciak:collocation "միաբանութիւն"@xcl ;
+  ciak:collocation "կամք"@xcl ;
+  ciak:collocation "ճանապարհք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջներորդ, նախկին 'ի մէջ բազմաց ։ — ամիս, կարգ"@xcl ; ciak:translation "il primo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յամին հարիւրորդի յիսներորդի յԱռաջնում ։ (թիւն առաջներորդի ։)"@xcl ; ciak:translation "l'anno cento cínquant'uno"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s5> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ Մի"@xcl ;
+  skos:definition "uno"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջին, եւ միւս ։ (թիւն մին եւ միւսն ։)"@xcl ; ciak:translation "uno"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s6> a ontolex:LexicalSense ;
+  skos:definition "…"@xcl ;
+  skos:definition "e l'altro"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջին ։ այն՝ որ առաջոյ կողմն է, կամ յառաջ կոյս"@xcl ; ciak:translation "Ch'è in fáccia, anterióre, della parte d'avanti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջին կողմն նաւին"@xcl ; ciak:translation "prora"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s7> a ontolex:LexicalSense ;
+  skos:definition "Արտաքին, այն որ մերձ է մտոյն"@xcl ;
+  skos:definition "precedente, antecedente, primo, davanti, anterióre"@it ;
+  ciak:collocation "խորան"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջին, ա. եւ գ. ։ Վսեմ, գերագոյն քան զայլս, նախագահ, գլխաւոր ։ — բարեկամ, իշխանք, քահանայ, սիրելի, իւրոյ կանանցն, քան զամենայն նախարարութիւնս, ընդ աստիճանի"@xcl ; ciak:translation "Primário, principale, capo, príncipe"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջինք գ. ։ իշխանք"@xcl ; ciak:translation "I princípi, gli anziáni"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջին, ա. ։ Յոյժ ազնիւ, ընտիր, պատուական, մեծարգի, ընտրելագոյն ։ — իւղք, իւրոյ գանձուն համարել, յամենայն գործ հանճարոյ"@xcl ; ciak:translation "eccellente, esímio, prezióso, óttimo, squisito, valente, illustre, ínclito"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջին դասել ։ ընտրելագոյն համարել ։ — զմարդասիրութիւն"@xcl ; ciak:translation "Anteporre, preporre, preferíre, amar méglio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջին, գ. ։ մատենագիր"@xcl ; ciak:translation "Autore"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յԱռաջնմէ օրէ, յօրէ յԱռաջնմէ"@xcl ; ciak:translation "Dal primo giórno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յԱռաջնմէ, կամ յԱռաջմէ, մ. ։ Տես 'ի Յ ։ — Յօդական սեռականն դնի ուրեք եւ Առաջնոյն՝ փոխանակ առաջնոյն, բայց այս օտար 'ի սովորութէ է ։ — յԱռաջնում, յԱռաջնումն, յԱռաջինսն, մ. ։ յառաջագոյն, յառաջն, յառաջ քան զայն ։ — տալ, պահել"@xcl ; ciak:translation "Per lo avanti, pel tempo passato, per lo passato, già, innanzi, prima"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s8> a ontolex:LexicalSense ;
+  skos:definition "Եւս՝ 'Ի սկզբան անդ, յառաջին նուագին կամ ժամու"@xcl ;
+  ciak:printedText "Եւս՝ 'Ի սկզբան անդ, յառաջին նուագին կմ̃ ժամու" ;
+  skos:definition "nel o al princípio, a prima fronte, a prima giúnta, alla prima giúnta, alla prima, alla bella prima"@it ;
+  ciak:printedText "nel կմ̃ al princípio, a prima fronte, a prima giúnta, alla prima giúnta, alla prima, alla bella prima" ;
+  ciak:collocation "յաղթել"@xcl ;
+  ciak:collocation "ջնջել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ Առաջինս, մ. ։ յառաջ քան զայլս, կամ նախ ։ — պսակել"@xcl ; ciak:translation "Primo di tutti, da o alla prima, primamente"@it ; ciak:printedText "Primo di tutti, da կմ̃ alla prima, primamente" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընդ Առաջինսն … եւ յետոյ ։ (թիւն նախ … եւ ապա ։)"@xcl ; ciak:translation "Al princípio, a o alla prima giúnta, primo"@it ; ciak:printedText "Al princípio, a կմ̃ alla prima giúnta, primo" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին/s9> a ontolex:LexicalSense ;
+  skos:definition "…"@xcl ;
+  skos:definition "e dopo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ Առաջինս ։ Եւս՝ յերեւելիս, 'ի գլխաւորս"@xcl ; ciak:translation "Tra i primarj, uno dei primi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդ Առաջինսն դնել ։ նախամեծար համարել ։ — զորովայն եւ զհանգստութեամբ"@xcl ; ciak:translation "Preferire, anteporre, preporre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զԱռաջինն, կամ զԱռաջին, մ. ։ Տես 'ի Զ ։ — միթէ Առաջի՞ն քան զմարդիկ ծնեալ իցես, ներք ։ (թիւն յառաջ քան զմարդիկ ։)"@xcl ; ciak:translation "Se'tu forse il primo uómo, che nascesse?"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին_1> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջին"@xcl ] ;
+  ciak:headLine "Առաջին, դասական"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,271,1162,865> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջին_1/s1> a ontolex:LexicalSense ;
+  skos:definition "Նախ, յառաջում տեղւոջ կամ կարգի"@xcl ;
+  ciak:printedText "Նախ, յառաջում տեղւոջ կմ̃ կարգի" ;
+  skos:definition "Primo, primamente, primieramente, in primo luógo"@it ;
+  ciak:collocation "նշանագրել"@xcl ;
+  ciak:collocation "խօսիլ"@xcl ;
+  ciak:collocation "մտանել"@xcl ;
+  ciak:collocation "մարտնչիլ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Նախ Առաջին, կամ Նախ եւ Առաջին ։ Նոյն են ։ — Առաջին, կամ Նախ Առաջին, մ. ժամանակական ։ յառաջնում նուագի, 'ի սկզբան, կամ յառաջագոյն ։ — դծօղ(?) տեսեալ"@xcl ; ciak:translation "La prima volta, a prima fronte"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջճանապարհ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջճանապարհ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջճանապարհ"@xcl ] ;
+  ciak:headLine "Առաջճանապարհ(?)"@xcl ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,1136,1162,232> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջճանապարհ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջճանապարհ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջճանապարհ/s1> a ontolex:LexicalSense ;
+  skos:definition "ելեալ կամ բղխեալ, առաջ զհոգւոյն սուրբ"@xcl ;
+  ciak:printedText "ելեալ կմ̃ բղխեալ, առաջ զհոգւոյն սբ̃" ;
+  skos:definition "Che procede"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջճանապարհ/s2> a ontolex:LexicalSense ;
+  skos:definition "տես եւ Յառաջճանապարհ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջմէ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջմէ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջմէ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,1368,1162,79> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջմէ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջմէ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Յառաջմէ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնագոյն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնագոյն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնագոյն"@xcl ] ;
+  ciak:headLine "Առաջնագոյն, գունից"@xcl ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,1447,1162,229> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնագոյն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնագոյն/s1> a ontolex:LexicalSense ;
+  skos:definition "գլխաւորագոյն"@xcl ;
+  skos:definition "Più principale"@it ;
+  ciak:collocation "կենդանի"@xcl ;
+  ciak:collocation "առաքինութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնագուշակ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնագուշակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնագուշակ"@xcl ] ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,1676,1162,90> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնագուշակ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնագուշակ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Նախագուշակ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնածին> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնածին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնածին"@xcl ] ;
+  ciak:headLine "Առաջնածին, ծնի"@xcl ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,1766,1162,452> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնածին/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնածին/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնածին/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնածին/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին որդւոյ ծնօղ, անդրանկածին"@xcl ;
+  skos:definition "Che partorisce o fa il primo figliuólo"@it ;
+  ciak:printedText "Che partorisce կմ̃ fa il primo figliuólo" ;
+  ciak:collocation "կին"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնածին/s2> a ontolex:LexicalSense ;
+  skos:definition "Սկզբնաբար ծնօղ (թիւն հայրն ։)"@xcl ;
+  ciak:printedText "Սկզբնաբար ծնօղ (ի̃ հայրն ։)" ;
+  skos:definition "procreatore"@it ;
+  ciak:collocation "արուն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնածին/s3> a ontolex:LexicalSense ;
+  skos:definition "Անդրանիկ"@xcl ;
+  skos:definition "primogénito"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնակ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնակ"@xcl ] ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,2218,1162,324> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնակ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնակ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին, նախկին"@xcl ;
+  skos:definition "Primo, prisco"@it ;
+  ciak:collocation "օրհնութիւն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջնորդ կամ գլխոյ"@xcl ; ciak:translation "conduttore, condottiére, guída, o regina"@it ; ciak:printedText "conduttore, condottiére, guída, կմ̃ regina" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնական> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնական"@xcl ] ;
+  ciak:headLine "Առաջնական, աց"@xcl ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,2542,1162,441> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնական/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնական/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնական/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին, գլխաւոր"@xcl ;
+  skos:definition "Primário, principale"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնական/s2> a ontolex:LexicalSense ;
+  skos:definition "Իշխանական կամ առաջնորդական"@xcl ;
+  ciak:printedText "Իշխանական կմ̃ առաջնորդական" ;
+  skos:definition "che dirige, governativo"@it ;
+  ciak:collocation "առաքինութիւն"@xcl ;
+  ciak:collocation "սկզբունք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կամ Առաջնորդ, իշխան, իշխանուհի"@xcl ; ciak:translation "condottiére, guída, regina"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնաճաշակ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնաճաշակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնաճաշակ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,2983,1162,451> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնաճաշակ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնաճաշակ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին կամ յառաջնում ճաշակեալ"@xcl ;
+  ciak:printedText "առաջին կմ̃ յառաջնում ճաշակեալ" ;
+  skos:definition "Pregustato, gustato la prima volta, avanti assaggiáto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ գ. ։ Առաջին կամ նախկին ճաշակ"@xcl ; ciak:translation "il primo gusto, la cosa gustata la prima volta"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնային> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնային"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնային"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,3434,1162,76> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնային/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնային/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին"@xcl ;
+  skos:definition "Primo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապատում> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնապատում"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնապատում"@xcl ] ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,3510,1162,244> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապատում/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապատում/s1> a ontolex:LexicalSense ;
+  skos:definition "կանխաւ պատմեալ"@xcl ;
+  skos:definition "Anzidetto, predetto, già raccontato"@it ;
+  ciak:collocation "պատգամք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապարգեւ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնապարգեւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնապարգեւ"@xcl ] ;
+  ciak:headLine "Առաջնապարգեւ, ի"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,3754,1162,400> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապարգեւ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապարգեւ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապարգեւ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին պարգեւեալ կամ պարգեւելի"@xcl ;
+  ciak:printedText "առաջին պարգեւեալ կմ̃ պարգեւելի" ;
+  skos:definition "Prima donato, ch'è da donarsi prima"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապարգեւ/s2> a ontolex:LexicalSense ;
+  skos:definition "Եւ գ. ։ Պարգեւ նախընծայ, շնորհ պարգեւելի նախ այսմ, քան այլում"@xcl ;
+  skos:definition "il primo dono"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնապէս"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,4154,1162,229> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապէս/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "նախկինաբար"@xcl ;
+  skos:definition "Primieramente, prima, prima di tutti"@it ;
+  ciak:collocation "լինել"@xcl ;
+  ciak:collocation "զգալ"@xcl ;
+  ciak:collocation "հաղորդել քան զայլ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապտուղ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնապտուղ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնապտուղ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,4383,1162,232> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապտուղ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապտուղ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապտուղ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջին պտղաբերեալ"@xcl ;
+  skos:definition "Primatíccio, primízie"@it ;
+  ciak:collocation "գինի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնապտուղ/s2> a ontolex:LexicalSense ;
+  skos:definition "*Եւ գ. ։ Տ. Երախայրիք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնաստեղծ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնաստեղծ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնաստեղծ"@xcl ] ;
+  ciak:headLine "Առաջնաստեղծ, ից"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,4615,1162,392> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնաստեղծ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնաստեղծ/s1> a ontolex:LexicalSense ;
+  skos:definition "նախ կամ յառաջ քան զամենայն ստեղծեալ, 'ի սկզբան արարեալ"@xcl ;
+  ciak:printedText "նախ կմ̃ յառաջ քան զամ̃ ստեղծեալ, 'ի սկզբան արարեալ" ;
+  skos:definition "Creáto prima di tutte le cose, fatto nel princípio"@it ;
+  ciak:collocation "լինելութիւն"@xcl ;
+  ciak:collocation "հարստութիւն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջնաստեղծ մարդ"@xcl ; ciak:translation "il primo uómo, protoplasto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատես> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնատես"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնատես"@xcl ] ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,5007,1162,301> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատես/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատես/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատես/s1> a ontolex:LexicalSense ;
+  skos:definition "յառաջագոյն տեսեալ, կանխաւ երեւեալ կամ գուշակեալ"@xcl ;
+  ciak:printedText "յառաջագոյն տեսեալ, կանխաւ երեւեալ կմ̃ գուշակեալ" ;
+  skos:definition "Preveduto, presentito"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատես/s2> a ontolex:LexicalSense ;
+  skos:definition "*Տես եւ Կանխագէտ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատիպ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաջնատիպ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաջնատիպ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 191 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0191.webp#xywh=2687,5308,1162,178> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատիպ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաջնատիպ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Նախատիպ"@xcl ;
+  ciak:collocation "գեղեցկութիւն"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
   rdfs:label "Աւելի"@xcl ;
