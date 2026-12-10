@@ -6685,6 +6685,33 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկու> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկուած> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաբանութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագոյն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագործ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագործեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանցութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազեղում> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելակատար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելահրաշ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապահ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանամ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաշնորհ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապատիկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստաց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացեալ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելասքանչ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելացուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելեմ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
@@ -124186,9 +124213,13 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առարկումն"@xcl ] ;
   ciak:page 194 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0194.webp#xywh=2671,4894,1145,552> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=300,284,1168,1546> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s3> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s6> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s1> a ontolex:LexicalSense ;
   skos:definition "'ի մէջ կամ 'ի ներքս արկումն ։ (որ իր եկամուտ կամ օտար, որ չէ 'ի բնութէ իւրեան ։) կամ պատահումն"@xcl ;
@@ -124200,10 +124231,518 @@
   skos:definition "Եւ կամ"@xcl ;
   ciak:printedText "Եւ կմ̃" ;
   skos:definition "accidente"@it ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ունել ինչ բնութեամբ եւ ոչ Առարկութեամբ"@xcl ; ciak:translation "aver quálche cosa di súa na"@it ] .
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ունել ինչ բնութեամբ եւ ոչ Առարկութեամբ"@xcl ; ciak:translation "aver quálche cosa di súa natura, e non come una cosa avventízia"@it ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s3> a ontolex:LexicalSense ;
-  skos:definition "-"@xcl .
+  skos:definition "Պատահար, դիպուած ձախողակ, պատահումն վշտաց"@xcl ;
+  skos:definition "disgrázia, guái, disastro"@it ;
+  ciak:collocation "չարչարանաց եւ կապանաց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջի արկումն բանից ։ (որ յօրինուած պատմութէ կամ ճառի, խօսք, զրոյց, բանախօսութիւն ։) — ճառից"@xcl ; ciak:translation "discorso"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s4> a ontolex:LexicalSense ;
+  skos:definition "Դիմամարտութիւն, պատերազմ"@xcl ;
+  skos:definition "combattimento, guérra"@it ;
+  ciak:collocation "Նեբրովթեայ(?)"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առարկումն թուոց ։ գումարումն, հաշիւ"@xcl ; ciak:translation "somma, cómputo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ըստ փիլիսոփայից՝ Առաջարկութիւն կամ նախադասութիւն"@xcl ; ciak:translation "proposizióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s5> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Խնդիր կամ ձեռնարկութիւն առաջարկեալ 'ի լուծանել"@xcl ;
+  ciak:printedText "Եւ՝ Խնդիր կմ̃ ձեռնարկութիւն առաջարկեալ 'ի լուծանել" ;
+  skos:definition "questióne, dúbbio"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաջի առնելն զառակ ինչ, կամ առակ ։ ռ. հանելուք"@xcl ; ciak:translation "enimma, probléma"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առարկումն/s6> a ontolex:LexicalSense ;
+  skos:definition "*Դժուարութիւն առաջարկեալ առ նախադասութիւն ինչ"@xcl ;
+  skos:definition "Obiezióne, obbjezióne, opposizióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւել"@xcl ] ;
+  ciak:headLine "Առաւել, ի, օք,  ովք"@xcl ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=300,1830,1168,2831> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s6> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s1> a ontolex:LexicalSense ;
+  skos:definition "անուն ածական(?) ։ առաւելեալ, աճեցեալ, լցեալ, յաճախեալ"@xcl ;
+  skos:definition "Soprabbondante, abbondante, abbondévole, piéno"@it ;
+  ciak:collocation "գտանիլ 'ի մեղս կամ յորդարութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s2> a ontolex:LexicalSense ;
+  skos:definition "Աւելի, բազում, շատ, յոլովագոյն"@xcl ;
+  skos:definition "più, molto, assái"@it ;
+  ciak:collocation "փարթամութիւն"@xcl ;
+  ciak:collocation "մեծութիւն շնորհաց"@xcl ;
+  ciak:collocation "շնորհք"@xcl ;
+  ciak:collocation "պարտք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s3> a ontolex:LexicalSense ;
+  skos:definition "ոչ ինչ առաւել"@xcl ;
+  skos:definition "niénte di più"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւել, կամ Առաւել եւս ։ լաւագոյն, կատարելագոյն, ազնուագոյն ։ — պարկեշտութիւն, պատիւ, պատարագք, փառք, աւետիք, կեանք"@xcl ; ciak:translation "miglióre, più perfetto, più nóbile"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s4> a ontolex:LexicalSense ;
+  skos:definition "Գերազանց, գերագոյն, մեծ, վերագոյն"@xcl ;
+  skos:definition "eccellente, sublime, superióre, grande, da più, più che, sopra di tutti"@it ;
+  ciak:collocation "ոք"@xcl ;
+  ciak:collocation "քան զվարդապետ"@xcl ;
+  ciak:collocation "քան զբանաւոր"@xcl ;
+  ciak:collocation "քան զծառայ"@xcl ;
+  ciak:collocation "քան զյոգունս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s5> a ontolex:LexicalSense ;
+  skos:definition "Աստիկ, յոյժ, կարի, ծայրագոյն"@xcl ;
+  skos:definition "troppo, sommo, eccessivo"@it ;
+  ciak:collocation "արտմութիւն"@xcl ;
+  ciak:collocation "սէր"@xcl ;
+  ciak:collocation "գեղեցկութիւն"@xcl ;
+  ciak:collocation "գիտութիւն"@xcl ;
+  ciak:collocation "չարութիւն"@xcl ;
+  ciak:collocation "ստակութիւն(?)"@xcl ;
+  ciak:collocation "հպարտութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել/s6> a ontolex:LexicalSense ;
+  skos:definition "Աւելի քան զչափ, որտաքոյ քան զպատշաճն"@xcl ;
+  ciak:printedText "Աւելի ք̃ զչափ, որտաքոյ ք̃ զպատշաճն" ;
+  skos:definition "supérfluo, soverchio, oltre misura, smisurato"@it ;
+  ciak:collocation "քան զարժանն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաւել առնել ։ առաւելուլ, բազմապատկել"@xcl ; ciak:translation "Accréscere, aumentare, moltiplicare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւել լինել ։ առաւելուլ, յաճախել"@xcl ; ciak:translation "Abbondare, ridondare, accréscere, moltiplicarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւել լինել կամ գտանիլ ։ գերազանցել քան զայլ"@xcl ; ciak:translation "superare alcuno, avanzare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւել քան զնա"@xcl ; ciak:translation "più di lui, più che quello"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւելոքն պակասագոյն ։ (որ բազմօք ։)"@xcl ; ciak:translation "per la più parte manchévole"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել_1> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւել"@xcl ] ;
+  ciak:headLine "Առաւել,  Առաւել եւս"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=300,4661,1168,777> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել_1/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել_1/s1> a ontolex:LexicalSense ;
+  skos:definition "կարի, յոյժ, առաւելութեամբ, լիով"@xcl ;
+  skos:definition "Molto, più, assái, troppo, sommamente, maggiormente, di vantággio, fuór di misura, eccessivamente, più abbondantemente"@it ;
+  ciak:collocation "ունել"@xcl ;
+  ciak:collocation "փութալ"@xcl ;
+  ciak:collocation "բարձրացուցանել"@xcl ;
+  ciak:collocation "զուարթացուցանել"@xcl ;
+  ciak:collocation "լուսաւորել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Աւելի քան զչափ ։ — ճարտարել, զգուշանալ"@xcl ; ciak:translation "Oltre modo, fuór di misura, soverchiamente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւելքան, Առաւել քան թէ, կամ սոյնք՝ Առաւել, Առաւել եւս, Առաւելքան թէ ։ (որ մանաւանդ ։)"@xcl ; ciak:translation "Anzi, anzichè, più tosto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մանաւանդ Առաւել"@xcl ; ciak:translation "molto più"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաւել եւս, կամ Եւս Առաւել"@xcl ; ciak:translation "Più, molto più"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւել_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Ընտրել զմահ քան զկեանս ։ (որ առաւել քան զկեանս ։)"@xcl ;
+  ciak:printedText "Ընտրել զմահ ք̃ զկեանս ։ (որ առաւել ք̃ զկեանս ։)" ;
+  skos:definition "sciéglere la morte più che la vita"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւել թէ, Առաւել զի, շղ. ։ մանաւանդ թէ"@xcl ; ciak:translation "Anzi, anzi che"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւել քան զառաւել, մ. ։ Յոյժ յոյժ, կարի առաւելութեամբ, եւս քան զեւս, հետ զհետէ աճելով ։ — խնդրել, ջգնել, աճեցուցանել"@xcl ; ciak:translation "Sempre più, vieppiù, maggiormente, di gran lunga"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զարմանալիք Առաւել քան զառաւել"@xcl ; ciak:translation "maravigliosissimi, oltremirábili"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաբանութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելաբանութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելաբանութիւն"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,1672,1169,166> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաբանութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաբանութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "ռ. բանք մեծցընելը"@xcl ;
+  skos:definition "Esagerazióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագոյն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելագոյն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելագոյն"@xcl ] ;
+  ciak:headLine "Առաւելագոյն, գունից, կամ նաց, ինք"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,1838,1169,830> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագոյն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագոյն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագոյն/s1> a ontolex:LexicalSense ;
+  skos:definition "բազմագոյն, յոլովագոյն"@xcl ;
+  skos:definition "Più, molto più"@it ;
+  ciak:collocation "հարկք"@xcl ;
+  ciak:collocation "աւուրք"@xcl ;
+  ciak:collocation "տալ քան զայն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագոյն/s2> a ontolex:LexicalSense ;
+  skos:definition "Լաւագոյն, կատարելագոյն, եւս գերազանց, գերագոյն"@xcl ;
+  skos:definition "maggióre, miglióre, più perfetto, più eccellente, superióre"@it ;
+  ciak:collocation "պատիւ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւելագոյն, Առաւելագոյնս, Առաւելագոյն եւս, մ. ։ առաւելապէս, յոյժ ։ — հնազանդիլ, յորդորել"@xcl ; ciak:translation "Più, vieppiù, maggiormente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագործ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելագործ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելագործ"@xcl ] ;
+  ciak:headLine "Առաւելագործ,  Աւելագործ"@xcl ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,2668,1169,370> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագործ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագործ/s1> a ontolex:LexicalSense ;
+  skos:definition "գործող կամ գործեալ յաւելորդս"@xcl ;
+  ciak:printedText "գործող կմ̃ գործեալ յաւելորդս" ;
+  skos:definition "Che ópera o operato più del dovere, che passa i términi del dovere, di sopérchio, curióso"@it ;
+  ciak:printedText "Che ópera կմ̃ operato più del dovere, che passa i términi del dovere, di sopérchio, curióso" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագործեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելագործեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելագործեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,3038,1169,240> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագործեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելագործեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "աւելի ինչ կամ մեծ ինչ գործել"@xcl ;
+  ciak:printedText "աւելի ինչ կմ̃ մեծ ինչ գործել" ;
+  skos:definition "Far quálche cosa di più"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելադրեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելադրեմ"@xcl ] ;
+  ciak:headLine "Առաւելադրեմ, դրեալ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,3278,1169,320> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւել ինչ 'ի վերայ դնել, յաւելուլ, 'ի վեր ածել"@xcl ;
+  skos:definition "Aggiúngere di soprappiù, sopraggiúngere"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելադրութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելադրութիւն"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,3598,1169,310> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրութիւն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "դնելն աւելի ինչ"@xcl ;
+  skos:definition "L'aggiúngere di più"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելադրութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Յաւելուած, նորոգ տուացեալ իր"@xcl ;
+  skos:definition "cosa aggiúnta di nuóvo, aggiúnta, aumento"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանց> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելազանց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելազանց"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,3908,1169,458> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանց/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանց/s1> a ontolex:LexicalSense ;
+  skos:definition "որ անցանէ յառաւելն կամ յաւելին քան զչափն, առաւելեալ քան զպատշաճն"@xcl ;
+  skos:definition "Eccessivo, eccedente, troppo, sovérchio, esorbitante, smoderato, smisurato"@it ;
+  ciak:collocation "հրամայեցելոյն"@xcl ;
+  ciak:collocation "չար"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանցութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելազանցութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելազանցութիւն"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,4366,1169,612> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանցութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանցութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանցութիւն/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանցութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "անցանելն առաւել քան զչափն կամ զպատշաճն, որ մինչ 'ի կայմն բարւոյն առաւել քան զպարտն"@xcl ;
+  ciak:printedText "անցանելն առաւել ք̃ զչափն կմ̃ զպատշաճն, որ մինչ 'ի կայմն բարւոյն առաւել քան զպարտն" ;
+  skos:definition "Eccesso, troppo, sovérchio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանցութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Յոյժ առատութիւն, լիութիւն"@xcl ;
+  skos:definition "soprabbondanza"@it ;
+  ciak:collocation "շնորհաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազանցութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "Գերազանցութիւն"@xcl ;
+  skos:definition "eccellenza"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ընդ Առաւելազանցութէ"@xcl ; ciak:translation "per eccellenza"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազեղում> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելազեղում"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելազեղում"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,4978,1169,233> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազեղում/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելազեղում/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւելապէս զեղանիլ"@xcl ;
+  skos:definition "Spándersi maggiormente"@it ;
+  ciak:collocation "օդոյն զերկրաւ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելական> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելական"@xcl ] ;
+  ciak:headLine "Առաւելական, աց"@xcl ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=1463,5211,1169,227> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելական/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւելեալ, գերազանց, զօրագոյն"@xcl ;
+  skos:definition "Abbondante, eccellente, superióre, sommo"@it ;
+  ciak:collocation "պտուղ"@xcl ;
+  ciak:collocation "զօրութիւն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւելական մակբայ կամ շաղկապ"@xcl ; ciak:translation "avvérbio o congiunzióne elettiva"@it ; ciak:printedText "avvérbio կմ̃ congiunzióne elettiva" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելակատար> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելակատար"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելակատար"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,514,1166,172> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելակատար/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելակատար/s1> a ontolex:LexicalSense ;
+  skos:definition "գերակատար ժամն բայից"@xcl ;
+  skos:definition "Più che perfetto, trapassato"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելահրաշ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելահրաշ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելահրաշ"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,686,1166,307> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելահրաշ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելահրաշ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելահրաշ/s1> a ontolex:LexicalSense ;
+  skos:definition "յոյժ հրաշալի"@xcl ;
+  skos:definition "Stupendo, ammirábile"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելահրաշ/s2> a ontolex:LexicalSense ;
+  skos:definition "Արտաքոյ կարծեաց հասարակաց, նորապանչ(?)"@xcl ;
+  skos:definition "paradosso"@it ;
+  ciak:collocation "իր"@xcl ;
+  ciak:collocation "խօսք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապահ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելապահ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելապահ"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,993,1166,151> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապահ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապահ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւել պահեալ կամ մնացեալ"@xcl ;
+  ciak:printedText "առաւել պահեալ կմ̃ մնացեալ" ;
+  skos:definition "conservato o rimasto più"@it ;
+  ciak:printedText "conservato կմ̃ rimasto più" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանամ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելանամ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելանամ"@xcl ] ;
+  ciak:headLine "Առաւելանամ, ացայ, ացի"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,1144,1166,378> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանամ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանամ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանամ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւելուլ, աճել"@xcl ;
+  skos:definition "Créscere, accréscere, abbondare, aumentare, moltiplicarsi"@it ;
+  ciak:collocation "կսկծանաց"@xcl ;
+  ciak:collocation "սգոյ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանամ/s2> a ontolex:LexicalSense ;
+  skos:definition "Զանցանել"@xcl ;
+  skos:definition "superare, sorpassare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելանիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելանիմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,1522,1166,218> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "սակաւ կամ փոքր գտանիլ քան զայլ"@xcl ;
+  ciak:printedText "սակաւ կամ փոքր գտանիլ ք̃ զայլ" ;
+  skos:definition "Esser meno o superato"@it ;
+  ciak:printedText "Esser meno կամ superato" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանք> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելանք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելանք"@xcl ] ;
+  ciak:headLine "Առաւելանք, նաց"@xcl ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,1740,1166,95> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելանք/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Առաւելութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաշնորհ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելաշնորհ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելաշնորհ"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,1835,1166,148> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաշնորհ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաշնորհ/s1> a ontolex:LexicalSense ;
+  skos:definition "շնորհալից, մեծիմաստ, եւն"@xcl ;
+  skos:definition "Grazióso"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապատիկ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելապատիկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելապատիկ"@xcl ] ;
+  ciak:headLine "Առաւելապատիկ, եւ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,1983,1166,383> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապատիկ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապատիկ/s1> a ontolex:LexicalSense ;
+  skos:definition "բազմապատիկ, յոլովագոյն"@xcl ;
+  skos:definition "Più, copióso, appiéno, copiosamente, abbondevolmente, moltíplice, multíplice"@it ;
+  ciak:collocation "հեղումն"@xcl ;
+  ciak:collocation "հատուցանել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելապէս"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,2366,1166,1144> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապէս/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապէս/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "յոյժ առաւել, կարի, առատապէս"@xcl ;
+  skos:definition "Molto, assái, vieppiù, maggiormente, sommamente, troppo"@it ;
+  ciak:collocation "ուրախ լինել"@xcl ;
+  ciak:collocation "զայրացեալ"@xcl ;
+  ciak:collocation "երկեցուցանել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելապէս/s2> a ontolex:LexicalSense ;
+  skos:definition "Մանաւանդ, կամ առաւել քան զայլ"@xcl ;
+  ciak:printedText "Մանաւանդ, կմ̃ առաւել ք̃ զայլ" ;
+  skos:definition "più, più che o principalmente, segnalatamente, soprattutto, piuttosto"@it ;
+  ciak:printedText "più, più che կամ principalmente, segnalatamente, soprattutto, piuttosto" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Առաւելապէս քան զ… կամ Առաւելապէս քան թէ ։ Նոյն են ։ Յաճախակի, յոլովագոյնս ։ — ժողովել զբանս"@xcl ; ciak:translation "molto, in quantità, in abbondanza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ ա. ։ Առաւել, գերազանց, ստատիկ, բազում, եւն. ։ — գիտութիւն, բազմութիւն, պատիւ"@xcl ; ciak:translation "molto, grande, assái, eccellente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստաց> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելաստաց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելաստաց"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,3510,1166,314> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստաց/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստաց/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստաց/s1> a ontolex:LexicalSense ;
+  skos:definition "յօժարեալ յաւելորդ ստացուածս"@xcl ;
+  skos:definition "Che ammassa ricchezze, cúpido, ávido"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստաց/s2> a ontolex:LexicalSense ;
+  skos:definition "Մեծատուն"@xcl ;
+  skos:definition "ricco, opulento"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացեալ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելաստացեալ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելաստացեալ"@xcl ] ;
+  ciak:headLine "Առաւելաստացեալ լինել"@xcl ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,3824,1166,218> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացեալ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացեալ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւել ստանալ կամ շահել, փարթամանալ"@xcl ;
+  ciak:printedText "առաւել ստանալ կմ̃ շահել, փարթամանալ" ;
+  skos:definition "Arricchirsi di più"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելաստացութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելաստացութիւն"@xcl ] ;
+  ciak:headLine "Առաւելաստացուածութիւն, Առաւելաստացութիւն"@xcl ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,4042,1166,474> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացութիւն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "ցանկութիւն բազում ստացուածոց, դիզելն զաւելորդ ինչս"@xcl ;
+  skos:definition "Ammassamento delle ricchezze, cupidígia di cose sovérchie, avidità, avarízia"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելաստացութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Մեծութիւն"@xcl ;
+  skos:definition "ricchezza"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելասքանչ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելասքանչ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելասքանչ"@xcl ] ;
+  ciak:headLine "Առաւելասքանչ, ի"@xcl ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,4516,1166,238> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելասքանչ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելասքանչ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւել սքանչելի"@xcl ;
+  skos:definition "Ammirabilíssimo, stupendo"@it ;
+  ciak:collocation "նախամարգարէն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելացուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելացուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելացուցանեմ"@xcl ] ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,4754,1166,154> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելացուցանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելացուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Առաւելում, ն."@xcl ;
+  ciak:collocation "զատնջանս"@xcl ;
+  ciak:collocation "զաղխսն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Առաւելեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Առաւելեմ"@xcl ] ;
+  ciak:headLine "Առաւելեմ, եցի, եալ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 195 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0195.webp#xywh=2627,4908,1166,530> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելեմ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւել լինել, աճել, գերազանցել"@xcl ;
+  skos:definition "Créscere, accréscersi, moltiplicarsi, ridondare, superare, sopravanzare"@it ;
+  ciak:collocation "պատուոյ"@xcl ;
+  ciak:collocation "յառաքինութէ քան զհարսն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ն. ։ Առաւելուլ, աճեցուցանել ։ — զոք, զբարեգործութիւն"@xcl ; ciak:translation "far créscere"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Առաւելեմ/s2> a ontolex:LexicalSense ;
+  skos:definition ","@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
   rdfs:label "Աւելի"@xcl ;
