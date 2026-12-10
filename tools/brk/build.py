@@ -213,7 +213,7 @@ def struct(b):
         if tag.startswith('G') or tag in ('N', 'E'):
             e.setdefault('xrefs', []).extend(re.findall(r'↗\s*(' + SYW + ')', rest))
         elif tag == 'S':
-            e['scan'] = [x for x in rest.split(';') if x]
+            e['scan'] += [x for x in rest.split(';') if x]
     if not e['pos'] and e['gender']:
         e['pos'] = ['noun']
     return e
@@ -270,13 +270,43 @@ def xrefs(blocks):
         b['lines'] = L
 
 
+def pnum(f):
+    return int(re.findall(r'\d+', os.path.basename(f))[0])
+
+
+CONT = re.compile(r'^\(cont\. p\. (\d+)\)')
+
+
+def merge(blocks):
+    """an article running over a page break is one card: the block «N (cont. p. X)» opening a page is
+    joined to the last block of page X (its lines appended, the note dropped, the page range widened)"""
+    out, last = [], {}
+    for b in blocks:
+        m = next((CONT.match(r) for t, r in b['lines'] if t == 'N' and CONT.match(r)), None)
+        prev = last.get(int(m.group(1))) if m else None
+        if prev is not None and prev['page'][1] == int(m.group(1)):
+            add = [(t, r) for t, r in b['lines'] if not (t == 'N' and CONT.match(r))]
+            G = [i for i, (t, _) in enumerate(prev['lines']) if t.startswith('G')]
+            if add and add[0][0] == 'G' and not re.match(r'\d+\.', add[0][1]) and G and G[-1] == len(prev['lines']) - 1:
+                t, r = prev['lines'][-1]                # the sense broken by the page: one line again
+                prev['lines'][-1] = (t, r.rstrip() + ' ' + add.pop(0)[1].strip())
+            prev['lines'] += add
+            prev['page'] = [prev['page'][0], b['page'][1]]
+            last[b['page'][1]] = prev
+            continue
+        out.append(b)
+        last[b['page'][1]] = b
+    return out
+
+
 def main(argv):
     dry = '-n' in argv
-    files = [a for a in argv if a != '-n'] or sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt')))
-    allb = [b for f in sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt'))) for b in parse(f)]
+    allf = sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt')), key=pnum)
+    files = [a for a in argv if a != '-n'] or allf
+    want = {pnum(f) for f in files}
+    allb = merge([b for f in allf for b in parse(f)])
     xrefs(allb)
-    keep = {(b['hw'], tuple(b['page'])) for f in files for b in parse(f)}
-    blocks = [b for b in allb if (b['hw'], tuple(b['page'])) in keep]
+    blocks = [b for b in allb if any(p in want for p in range(b['page'][0], b['page'][1] + 1))]
     entries = [[re.sub(r'^\d+\.', '', b['hw']), card(b)] for b in blocks]
     model = [struct(b) for b in blocks]
     if dry:
@@ -286,9 +316,10 @@ def main(argv):
     jp, sp = os.path.join(DATA, 'brk.json'), os.path.join(DATA, 'brk-struct.json')
     D = json.load(open(jp, encoding='utf-8'))
     S = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else []
-    new = {(e['hw'], tuple(e['page'])) for e in model}
-    if S and len(files) < len(glob.glob(os.path.join(HERE, 'src', 'p*.txt'))):
-        keep = [i for i, s in enumerate(S) if (s['hw'], tuple(s['page'])) not in new]
+    spans = [tuple(e['page']) for e in model]
+    hit = lambda p: any(p[0] <= b and a <= p[1] for a, b in spans)
+    if S and len(files) < len(allf):
+        keep = [i for i, s in enumerate(S) if not hit(s['page'])]
         D['entries'] = [D['entries'][i] for i in keep] + entries
         S = [S[i] for i in keep] + model
     else:
