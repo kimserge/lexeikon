@@ -1,1 +1,1 @@
-See /tmp/worker_create.js - full content with create endpoint
+PLACEHOLDER_FULL_CONTENT
