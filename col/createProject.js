@@ -20,9 +20,13 @@ async function createProject() {
     photos.push({ name: f.name, data: b64 });
   }
   try {
-    const r = await SRC.call('/col/create', {
+    const tok = ls.get('cl_sess');
+    const r = await fetch('https://lexeikon-projects.revsergeykim.workers.dev/col/create', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + tok
+      },
       body: JSON.stringify({ name, photos })
     });
     const j = await r.json().catch(() => ({}));
@@ -34,7 +38,7 @@ async function createProject() {
     m.textContent = 'Проект создан: ' + (j.project || name);
     $('#npName').value = '';
     $('#npPhotos').value = '';
-    projects();
+    setTimeout(() => location.reload(), 800);
   } catch (e) {
     m.className = 'msg err';
     m.textContent = e.message;
