@@ -1,0 +1,41 @@
+name: Kraken layout
+
+on:
+  push:
+    paths:
+      - 'projects/**/photos/**'
+  workflow_dispatch:
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Kraken
+        run: |
+          pip install kraken pillow
+
+      - name: Run layout analysis
+        run: |
+          for dir in projects/*/; do
+            photos=$(find "$dir/photos" -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.webp" \) 2>/dev/null || true)
+            if [ -n "$photos" ]; then
+              echo "Processing $dir"
+              python3 tools/kraken_layout.py $photos -o "$dir/autolayout.json" --update || true
+            fi
+          done
+
+      - name: Commit autolayout
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add projects/**/autolayout.json || true
+          git diff --staged --quiet || git commit -m "Add Kraken autolayout" && git push || true
