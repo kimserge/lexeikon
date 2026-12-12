@@ -64,6 +64,15 @@
     <ul id="plItems" class="plist"></ul>
     <div id="adm" hidden><h2 data-i18n="users"></h2><ul id="admList" class="plist adm"></ul></div>
     <p id="plMsg" class="msg"></p>
+        <!-- создать проект -->
+    <div id="newProj" style="margin-top:1.5em;padding:1em;border:1px solid #ddd;border-radius:8px;background:#fafafa">
+      <h2 style="margin:0 0 .6em">Новый проект</h2>
+      <label style="display:block;margin:.4em 0">Имя проекта <input id="npName" spellcheck="false" style="width:18em"></label>
+      <label style="display:block;margin:.4em 0">Фото страниц <input id="npPhotos" type="file" accept="image/*" multiple></label>
+      <button id="npCreate" class="pri" style="margin-top:.6em">Создать и загрузить фото</button>
+      <p id="npMsg" class="msg" style="margin-top:.5em"></p>
+      <p class="mut small">После создания запусти <code>tools/kraken_layout.py</code> для разбивки на строки.</p>
+    </div>
   </div>
 </section>
 
@@ -231,5 +240,6 @@
 <script src="app.js?v=1.49"></script>
 <script src="ekb.js?v=1.38"></script>
 <script>appStart()</script>
+<script src="createProject.js"></script>
 </body>
 </html>
