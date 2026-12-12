@@ -68,6 +68,25 @@
     <div id="newProj" style="margin-top:1.5em;padding:1em;border:1px solid #ddd;border-radius:8px;background:#fafafa">
       <h2 style="margin:0 0 .6em">Новый проект</h2>
       <label style="display:block;margin:.4em 0">Имя проекта <input id="npName" spellcheck="false" style="width:18em"></label>
+      <label style="display:block;margin:.4em 0">Язык
+  <select id="npLang" style="width:18em">
+    <option value="syr">сирийский</option>
+    <option value="gez" selected>геэз</option>
+    <option value="ka">грузинский</option>
+    <option value="grc">древнегреческий</option>
+    <option value="hy">армянский</option>
+    <option value="cop">коптский</option>
+    <option value="ar">арабский</option>
+    <option value="he">иврит</option>
+    <option value="la">латинский</option>
+    <option value="cu">церковнославянский</option>
+    <option value="en">английский</option>
+    <option value="fr">французский</option>
+    <option value="de">немецкий</option>
+    <option value="it">итальянский</option>
+    <option value="ru">русский</option>
+  </select>
+</label>
       <label style="display:block;margin:.4em 0">Фото страниц <input id="npPhotos" type="file" accept="image/*" multiple></label>
       <button id="npCreate" class="pri" style="margin-top:.6em">Создать и загрузить фото</button>
       <p id="npMsg" class="msg" style="margin-top:.5em"></p>
