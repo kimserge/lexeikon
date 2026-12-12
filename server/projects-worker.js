@@ -470,6 +470,31 @@ export default {
             if (r.ok || ![409, 422].includes(r.status)) break; await new Promise((z) => setTimeout(z, 700 * (i + 1))); }
           if (!r.ok) return reply({ error: 'github', status: r.status, detail: ((await r.json().catch(() => ({}))).message || '').slice(0, 200) }, 502);
           return reply({ ok: true }); }
+                // create new ColLexEikôn project with uploaded photos
+        if (request.method === 'POST' && P[1] === 'create') {
+          const b = await body();
+          const name = clean(b.name, 80);
+          if (!name || !/^[\w\s.-]{1,80}$/.test(name)) return reply({ error: 'name' }, 400);
+          const photos = Array.isArray(b.photos) ? b.photos : [];
+          if (!photos.length) return reply({ error: 'photos' }, 400);
+          const slug = name.replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 60) || 'proj';
+          const base = 'projects/' + slug + '/';
+          let txt = '@title ' + name + '\n@lang gez\n';
+          for (let i = 0; i < photos.length; i++) {
+            const ph = photos[i];
+            const fname = (ph.name || ('page' + (i + 1) + '.jpg')).replace(/[^a-zA-Z0-9._-]/g, '_');
+            const b64 = String(ph.data || '').replace(/\s/g, '');
+            if (!b64) continue;
+            const getSha = async () => { for (let k = 0; k < 3; k++) { const g = await gh({ headers: { Accept: 'application/vnd.github.object+json' } }); if (g.ok) return (await g.json()).sha; if (g.status === 404 && k === 2) return undefined; await new Promise(z => setTimeout(z, 400)); } };
+            let r; for (let k = 0; k < 3; k++) { const sha = await getSha(); r = await gh({ method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'photo ' + fname + ' [' + user.nick + ']', content: b64, sha }) }); if (r.ok || ![409, 422].includes(r.status)) break; await new Promise(z => setTimeout(z, 500)); }
+            if (!r.ok) return reply({ error: 'upload', detail: fname }, 502);
+            txt += '@page photos/' + fname + '\n(строка 1)\n(строка 2)\n\n';
+          }
+          const bytes = new TextEncoder().encode(txt); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+          const r2 = await gh({ method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'create project ' + name + ' [' + user.nick + ']', content: btoa(bin) }) });
+          if (!r2.ok) return reply({ error: 'text.txt' }, 502);
+          return reply({ ok: true, project: slug, pages: photos.length });
+        }
         return reply({ error: 'not found' }, 404);
       }
       // all own dictionaries (for the main app)
