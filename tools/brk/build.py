@@ -112,7 +112,7 @@ def sig_like(t):
     t = t.rstrip(',;')
     if t in GLOSSW:             # a capitalised Latin word of the gloss (mensis Augustus), not a siglum
         return False
-    return (t in LOW or bool(NUM.match(t)) or bool(re.match(r'^[A-ZÄÖÜŠψ][A-Za-zÄÖÜäöüŠšŞŞ²³.ʿʾ]*$', t))
+    return (t in LOW or t.rstrip('.') in LOW or bool(NUM.match(t)) or bool(re.match(r'^[A-ZÄÖÜŠψΨ][A-Za-zÄÖÜäöüŠšŞŞ²³.ʿʾ]*$', t))
             or bool(re.match(r'^\d+[A-Za-z]+$', t)))          # 2Mcc, 1Sm
 
 
@@ -127,7 +127,7 @@ def split_loci(t):
     for k, x in enumerate(w):
         if is_place(x):
             j = k
-            while j > 0 and dep[j - 1] == 0 and sig_like(w[j - 1]) and (w[j - 1] == 'ψ' or not re.search(r'[ܐ-ݏ\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]', w[j - 1])):
+            while j > 0 and dep[j - 1] == 0 and sig_like(w[j - 1]) and (w[j - 1] in ('ψ', 'Ψ') or not re.search(r'[ܐ-ݏ\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]', w[j - 1])):
                 j -= 1
             if j == k or dep[j] > 0:    # a bare number, or a locus inside brackets: part of the text
                 continue
@@ -299,12 +299,50 @@ def merge(blocks):
     return out
 
 
+WEAK = set('ܐܘܝ')
+def _root(hw):
+    h = re.sub(r'^\d+\.\s*', '', hw)
+    ok = (' ' not in h and '⟨' not in h and 2 <= len(h) <= 4 and h[-1] != 'ܐ' and not h.endswith('ܐܝܬ')
+          and not (len(h) == 4 and h[2] in 'ܘܝ'))       # ܐܒܝܕ, ܕܪܝܟ: adjectives, not roots
+    return h if ok else None
+def _sub(root, w):
+    i = 0
+    for k, c in enumerate(root):
+        j = w.find(c, i)
+        if j < 0:
+            if c in WEAK: continue
+            if k and c == root[k - 1]: continue         # geminate ܪܟܟ in ܪܘܟܟܐ / ܪܟܝܟܐ
+            return False
+        i = j + 1
+    return True
+def stems(blocks):
+    """Brockelmann prints the derived stems (Etpe., Pa., Af. …) after the last noun of the root; on the
+    card they belong to the verb: the lines from the first «G#Stem.» on move to the nearest preceding
+    root (bare consonants, within 3 pages) whose consonants the noun contains in order"""
+    for k, b in enumerate(blocks):
+        if _root(b['hw']):
+            continue
+        i = next((i for i, (t, _) in enumerate(b['lines']) if t.startswith('G#')), None)
+        if i is None:
+            continue
+        for r in reversed(blocks[max(0, k - 30):k]):
+            h = _root(r['hw'])
+            if h and b['page'][0] - r['page'][1] <= 3 and _sub(h, re.sub(r'^\d+\.\s*', '', b['hw'])):
+                mv = [x for x in b['lines'][i:] if x[0] != 'S']
+                b['lines'] = b['lines'][:i] + [x for x in b['lines'][i:] if x[0] == 'S']
+                j = max([n for n, (t, _) in enumerate(r['lines']) if t != 'S'] + [-1]) + 1
+                r['lines'][j:j] = mv
+                r['page'] = [r['page'][0], max(r['page'][1], b['page'][1])]
+                break
+    return blocks
+
+
 def main(argv):
     dry = '-n' in argv
     allf = sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt')), key=pnum)
     files = [a for a in argv if a != '-n'] or allf
     want = {pnum(f) for f in files}
-    allb = merge([b for f in allf for b in parse(f)])
+    allb = stems(merge([b for f in allf for b in parse(f)]))
     xrefs(allb)
     blocks = [b for b in allb if any(p in want for p in range(b['page'][0], b['page'][1] + 1))]
     entries = [[re.sub(r'^\d+\.', '', b['hw']), card(b)] for b in blocks]
