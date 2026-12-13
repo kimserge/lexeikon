@@ -8292,6 +8292,19 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակաքաղաք> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակաքայլ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասանակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեցուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակիչ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակուրդ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագիր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագրեմ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
@@ -153108,8 +153121,11 @@
   ciak:grammar "Ներգործական"@hy ;
   ciak:page 243 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0243.webp#xywh=2686,265,1127,5154> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=290,261,1188,5141> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ/s2> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ/s4> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ/s1> a ontolex:LexicalSense ;
   skos:definition "լուծանել 'ի կապանաց կամ զկապեալն, քակել զկապ կամ արգելս"@xcl ;
@@ -153144,7 +153160,343 @@
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակել ։ 'ի բաց առաքել, կամ մերժել ։ — զնա 'ի դրախտէն"@xcl ; ciak:translation "Discacciáre, mandar vía"@it ] ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զոք ունայն"@xcl ; ciak:translation "rimandarlo in diétro"@it ] ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակել ։ արկանել, ձգել ։ — քարինս, գիլս, նետս, աշտէս"@xcl ; ciak:translation "Gettare, lanciáre, slanciáre, tirare, avventare, scagliáre"@it ] ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զոտս Արձակել ։ (որ ամբառնալ"@xcl ] .
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զոտս Արձակել ։ (որ ամբառնալ զոտս 'ի հարկանել ։) ռ. ոտք վերցնել"@xcl ; ciak:translation "Alzare il piéde per dar de'calci"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "աչս Արձակել ։ Տես 'ի Աչք ։ — Արձակել զոգին ։ հանել զոգին, մեռանիլ"@xcl ; ciak:translation "Spirare, réndere lo spírito"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձակել զանձն իւր ։ (որ լքանել, կորուսանել ։)"@xcl ; ciak:translation "abbandonare, lasciáre pérder o uccider l'ánima súa"@it ; ciak:printedText "abbandonare, lasciáre pérder կմ̃ uccider l'ánima súa" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակել ։ վերացուցանել, ամբառնալ, 'ի վեր հանել"@xcl ; ciak:translation "Alzare, innalzare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "նշանս Արձակել ։ դրօշս պարզել"@xcl ; ciak:translation "spiegar lo stendardo, inalberare l'insegna"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "թռիչս Արձակել ։ թռչիլ"@xcl ; ciak:translation "volare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ծայր Արձակել"@xcl ; ciak:translation "spuntare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակել ։ բողբոջել բուսոյ, բուսուցանել ։ — զբողբոջ"@xcl ; ciak:translation "Germogliáre, germinare, produrre, pullulare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձակել զսաղարթ"@xcl ; ciak:translation "far o produrre fronde, frondire, fronzire, métter fóglie"@it ; ciak:printedText "far կմ̃ produrre fronde, frondire, fronzire, métter fóglie" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձակել արմատս"@xcl ; ciak:translation "radicare, far le radici, abbarbicare, barbare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "գեղս Արձակել մարմնոյ"@xcl ; ciak:translation "far pelo, náscer pelo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակել ։ երկայնել, ձգտել ։ — զարմատս 'ի խորս, զշառաւիղս, զբարունակս, ստեղն"@xcl ; ciak:translation "Sténdere, allungare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակել ։ տարածանել, սփռել, հեղուլ, լնուլ ։ — ջրոց, հեղեղաց"@xcl ; ciak:translation "Diffóndere, effóndere, versare, spándere, sgorgare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ/s3> a ontolex:LexicalSense ;
+  skos:definition "Ծաւալել"@xcl ;
+  skos:definition "spárgere, mandar fuóri, propagare"@it ;
+  ciak:collocation "լուսոյ"@xcl ;
+  ciak:collocation "ճառագայթից"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Հոտ Արձակել ։ բուրել"@xcl ; ciak:translation "gettar odore, mandar fuóri odore"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "փայլատակունս Արձակել"@xcl ; ciak:translation "lampeggiáre, risplendere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զամ շնորհս Արձակել ձեզ ։ սփռել, տալ"@xcl ; ciak:translation "darvi largamente tutte le grázie"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ձայն Արձակել ։ գոչել, ձայնել"@xcl ; ciak:translation "Mandar voce, gridare, alzar la voce"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "բարբառ Արձակել ։ բարբառիլ"@xcl ; ciak:translation "favellare, parlare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձակել զլեզուն առ ոք ։ ռ. մարդու վրայ բերան բանալ"@xcl ; ciak:translation "sciórre la língua contro alcuno, insultarlo con parole, inveire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակիմ, կեցայ, եւն. ։ կ. ։ լինել արձակ 'ի կապանաց ։ — ոտանց, 'ի կապոյ"@xcl ; ciak:translation "Esser sciólto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", եւն. ։ Արձակիլ 'ի կնոջէ ։ լինել անկին"@xcl ; ciak:translation "esser sciólto dalla móglie, éssere scapolato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակիլ ։ ազատիլ"@xcl ; ciak:translation "Esser liberato, líbero, sbrigato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "նոխազ Արձակեալ"@xcl ; ciak:translation "il capro emissário o messo in libertà"@it ; ciak:printedText "il capro emissário կմ̃ messo in libertà" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակիլ ։ նորոգ սկսանել ծննդոց, ծնանիլ ։ (որ ծնունդ արձակեալ յերկիր՝ սկսան 'ի բազմանալ ։)"@xcl ; ciak:translation "Generare, figliuólare, far figliuóli, propagarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ոչխարք եւ արջառոյ ծնունդ Արձակեալ է ։ (որ յղի են, նորոգ սկսեալ են ծնանել ։)"@xcl ; ciak:translation "le pécore, e le vacche son pregne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակիլ, կ. չ. ։ յառաջ գալ, բուսանիլ ։ — բուսոց"@xcl ; ciak:translation "Prodursi, créscere, spuntare, germogliársi, méttere, pullulare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակիլ, չ. ։ ելանել, բարձրանալ, ծագել"@xcl ; ciak:translation "Uscire, sórgere, innalzarsi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեմ/s4> a ontolex:LexicalSense ;
+  skos:definition "վեց ստեղունք արձակեալք 'ի կողմանց նր (որ աշտանակին ։)"@xcl ;
+  skos:definition "séi bráccia usciranno da'due lati"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասան> a ontolex:LexicalEntry ;
+  rdfs:label "Արձակերասան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձակերասան"@xcl ] ;
+  ciak:headLine "Արձակերասան, աց"@xcl ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,640,1185,621> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասան/s1> a ontolex:LexicalSense ;
+  skos:definition "առանց սանձի թողեալ, կամ անզուսպ"@xcl ;
+  skos:definition "Sfrenato, scapestrato, feroce"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձակերասան զերիվարն առնել ։ թուլացուցանել զերասանակն"@xcl ; ciak:translation "tener la bríglia lenta al cavallo o dar la bríglia al cavallo, córrere a tutta bríglia, allargare le rédini"@it ; ciak:printedText "tener la bríglia lenta al cavallo կամ dar la bríglia al cavallo, córrere a tutta bríglia, allargare le rédini" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասանակ> a ontolex:LexicalEntry ;
+  rdfs:label "Արձակերասանակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձակերասանակ"@xcl ] ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,1261,1185,230> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասանակ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասանակ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասանակ/s1> a ontolex:LexicalSense ;
+  skos:definition "Նոյն է ։ Արձակերասանակ լեզու"@xcl ;
+  skos:definition "Língua sfrenata"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակերասանակ/s2> a ontolex:LexicalSense ;
+  skos:definition "Եւ մ."@xcl ;
+  skos:definition "Sfrenatamente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեցուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Արձակեցուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձակեցուցանեմ"@xcl ] ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,1491,1185,147> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեցուցանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակեցուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Արձակեմ"@xcl ;
+  ciak:collocation "զճառագայթս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակիչ> a ontolex:LexicalEntry ;
+  rdfs:label "Արձակիչ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձակիչ"@xcl ] ;
+  ciak:headLine "Արձակիչ, կչի"@xcl ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,1638,1185,378> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակիչ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակիչ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակիչ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակիչ/s1> a ontolex:LexicalSense ;
+  skos:definition "լուծիչ"@xcl ;
+  skos:definition "Che sciógle, che assolve"@it ;
+  ciak:collocation "կապանաց"@xcl ;
+  ciak:collocation "կապելոց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակիչ/s2> a ontolex:LexicalSense ;
+  skos:definition "Ազատիչ"@xcl ;
+  skos:definition "liberatore"@it ;
+  ciak:collocation "'ի փորձութեց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակիչ/s3> a ontolex:LexicalSense ;
+  skos:definition "Բղխիչ, ծաւալող"@xcl ;
+  skos:definition "che fa scórrere, che diffonde"@it ;
+  ciak:collocation "վտակաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Արձակութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձակութիւն"@xcl ] ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,2016,1185,311> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "արձակումն"@xcl ;
+  skos:definition "Scioglimento"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Ազատութիւն, անկապութիւն"@xcl ;
+  skos:definition "libertà"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "Ընդարձակութիւն"@xcl ;
+  skos:definition "larghezza, spaziosità"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակութիւն/s4> a ontolex:LexicalSense ;
+  skos:definition "Առատութիւն"@xcl ;
+  skos:definition "abbondanza"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում> a ontolex:LexicalEntry ;
+  rdfs:label "Արձակում"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձակում"@xcl ] ;
+  ciak:headLine "Արձակում, ու, ուի, արձակ, ոյր, արձակ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,2327,1185,536> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում/s1> a ontolex:LexicalSense ;
+  skos:definition "արձակել"@xcl ;
+  skos:definition "sciógliere"@it ;
+  ciak:collocation "զկապանս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում/s2> a ontolex:LexicalSense ;
+  skos:definition "Առաքել"@xcl ;
+  skos:definition "mandare, spedire"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում/s3> a ontolex:LexicalSense ;
+  skos:definition "Թողուլ"@xcl ;
+  skos:definition "lasciáre, lasciár andare"@it ;
+  ciak:collocation "զոք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակում/s4> a ontolex:LexicalSense ;
+  skos:definition "Թոյլ տալ"@xcl ;
+  skos:definition "perméttere"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ձայն Արձակ ասելով"@xcl ; ciak:translation "alzando la voce, disse: esclamò dicendo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակումն> a ontolex:LexicalEntry ;
+  rdfs:label "Արձակումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձակումն"@xcl ] ;
+  ciak:headLine "Արձակումն, կման"@xcl ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,2863,1185,1596> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակումն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակումն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակումն/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակումն/s1> a ontolex:LexicalSense ;
+  skos:definition "արձակելն կամ իլն, լուծումն"@xcl ;
+  skos:definition "Scioglimento, lo sciógliersi, scarcerazióne"@it ;
+  ciak:collocation "'ի կապանաց կամ 'ի բանտէ"@xcl ;
+  ciak:collocation "ուրուք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակումն/s2> a ontolex:LexicalSense ;
+  skos:definition "Ազատութիւն 'ի պարտեաց, 'ի ծառայութէ, 'ի մեղաց, 'ի դաշանց, եւն. ։ Թողացումն"@xcl ;
+  skos:definition "liberamento, liberazióne, permissióne"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակումն 'ի մեղաց"@xcl ; ciak:translation "Assoluzióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "տացէ նմա զԱրձակմանն ։ (որ զթուղթ ապահարզանի կնոջն ։)"@xcl ; ciak:translation "le dia il libello del repúdio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակումն շնչոյս ։ ելումն կամ հանումն շնչոյն"@xcl ; ciak:translation "Lo spirare, il render l'último fiáto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձակմունք շնչոց ։ (որ գոլորշեաց ։)"@xcl ; ciak:translation "Esalazióni, svaporamenti"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակումն/s3> a ontolex:LexicalSense ;
+  skos:definition "Ծաւալումն, տարածումն"@xcl ;
+  skos:definition "spargimento"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձակումն բարբառոյ"@xcl ; ciak:translation "suóno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձակումն արեան"@xcl ; ciak:translation "effusióne di sángue, emissióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակուրդ> a ontolex:LexicalEntry ;
+  rdfs:label "Արձակուրդ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձակուրդ"@xcl ] ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,4459,1185,381> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակուրդ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակուրդ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակուրդ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակուրդ/s1> a ontolex:LexicalSense ;
+  skos:definition "արձակումն կապոյ"@xcl ;
+  skos:definition "Scioglimento"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակուրդ/s2> a ontolex:LexicalSense ;
+  skos:definition "Թողութիւն"@xcl ;
+  skos:definition "perdono, licenza, remissióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձակուրդ/s3> a ontolex:LexicalSense ;
+  skos:definition "Ազատութիւն"@xcl ;
+  skos:definition "libertà"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձակուրդ առնել"@xcl ; ciak:translation "liberare, dar libertà"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ> a ontolex:LexicalEntry ;
+  rdfs:label "ԱՐՁԱՆ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱՐՁԱՆ"@xcl ] ;
+  ciak:headLine "ԱՐՁԱՆ, աց"@xcl ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=1473,4840,1185,562> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s6> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s1> a ontolex:LexicalSense ;
+  skos:definition "քար կարծր, հաստր վիմաց"@xcl ;
+  skos:definition "Macigno, masso"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s2> a ontolex:LexicalSense ;
+  skos:definition "Քար, վէմ ։ (որ վիմօք արձանաց քարկոծել ։)"@xcl ;
+  skos:definition "piétra, sasso"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձան աղի ։ հաստր աղի, շաղաշիղ"@xcl ; ciak:translation "masso di sale"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձան ։ կոթող ։ (որ քար կամ վէմ հաստատեալ ուրեք առ 'ի նշանակ սահմանաց կամ ճանապարհի, կամ 'ի յիշատակ յաղթութէ կամ գործոյ եղելոյ անդ, կամ 'ի յիշատակ մեռելոյ ։ յորում բազում անգամ եւ գիր քանդակի՝ նշանակել համառօտ ըղպատմութիւն ։ ռ. անկած քար ։ փ. տիքիլի թաշ ։ — անշնջական, աներծանելի, քարեղէն, արձան շիրմի"@xcl ; ciak:translation "Lápide, colonna, pilastro, colonna sepolcrale, agúglia, gúglia, monumento, troféo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s3> a ontolex:LexicalSense ;
+  skos:definition "Տախտակ քարեղէն"@xcl ;
+  skos:definition "távola di marmo o di piétra, lápide"@it ;
+  ciak:printedText "távola di marmo կմ̃ di piétra, lápide" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s4> a ontolex:LexicalSense ;
+  skos:definition "Տախտակ պղնձի"@xcl ;
+  skos:definition "távola di bronzo, lámina di rame"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձան պատմաբանական"@xcl ; ciak:translation "monumento di stória"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s5> a ontolex:LexicalSense ;
+  skos:definition "*կամ"@xcl ;
+  ciak:printedText "*կմ̃" ;
+  skos:definition "colonna istoriáta"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձան ։ պատկեր մարդոյ 'ի քարէ 'ի պղնձոյ կամ 'ի փայտէ ։ — կանգնել ումեք, կանգնել յանուն ուրուք"@xcl ; ciak:translation "Státua"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՐՁԱՆ/s6> a ontolex:LexicalSense ;
+  skos:definition "Պատկեր կռոց ։ (որ արձան Գինանեայ կամ Փաղովրայ, եւն. ։)"@xcl ;
+  ciak:printedText "Պատկեր կռոց ։ (որ արձան Գինանեայ կմ̃ Փաղովրայ, եւն. ։)" ;
+  skos:definition "I'dolo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձան ։ գիր հաստատութէ վճռոց, օրինաց, եւն. ։ փ. քիւթիւկ"@xcl ; ciak:translation "Protocollo, códice, libro, atto púbblico, registro, statuto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "դրոշմել Արձան յաւիտենից ։ (որ դնել հաստատուն օրէնս ։)"@xcl ; ciak:translation "far una legge perpétua"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գիր հաստատութէ դաշանց ։ փ. թէմէսիկ"@xcl ; ciak:translation "Carta di contratto, istrumento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձան վաճառոյ"@xcl ; ciak:translation "il contratto della véndita"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձանք, կամ տերունեան օրինացն Արձանք, կամ Արձանք տերունեան գրոյն ։ (որ տասնաբանեայ օրէնքն ։)"@xcl ; ciak:translation "Le távole del Decálogo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Արձան առնել ։ արձանացուցանել, կանգնել"@xcl ; ciak:translation "innalzáre, érgere, fabbricare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագիր> a ontolex:LexicalEntry ;
+  rdfs:label "Արձանագիր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձանագիր"@xcl ] ;
+  ciak:headLine "Արձանագիր, գրի"@xcl ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=2653,3164,1317,914> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագիր/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագիր/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագիր/s1> a ontolex:LexicalSense ;
+  skos:definition "արձան գրել ։ (որ քար կամ պղինձ քառանկիւնի՝ կանգնել յորոշումն սահմանաց տեղեաց, կամ 'ի գերեզման ուրուք, եւն. յորում փորագրին համառօտ բանք յիշատակի, 'ի գովեստ կամ 'ի պարտաւ ուրուք, կամ այլ բանք վճռոց, հրամանաց, եւն. ։) տախտակ քարեղէն"@xcl ;
+  ciak:printedText "արձան գրել ։ (որ քար կմ̃ պղինձ քառանկիւնի՝ կանգնել յորոշումն սահմանաց տեղեաց, կմ̃ 'ի գերեզման ուրուք, եւն. յորում փորագրին համառօտ բանք յիշատակի, 'ի գովեստ կմ̃ 'ի պարտաւ ուրուք, կմ̃ այլ բանք վճռոց, հրամանաց, եւն. ։) տախտակ քարեղէն" ;
+  skos:definition "Lápide, colonna, monumento, lápide sepolcrale"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագիր/s2> a ontolex:LexicalSense ;
+  skos:definition "Խորագիր, մակագրութիւն"@xcl ;
+  skos:definition "inscrizióne o inscrizióne da méttersi sopra una colonna"@it ;
+  ciak:printedText "inscrizióne կամ inscrizióne da méttersi sopra una colonna" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործ> a ontolex:LexicalEntry ;
+  rdfs:label "Արձանագործ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձանագործ"@xcl ] ;
+  ciak:headLine "Արձանագործ, աց, ա"@xcl ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=2653,4078,1317,312> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործ/s1> a ontolex:LexicalSense ;
+  skos:definition "յարձանաց կամ 'ի քարանց գործեալ"@xcl ;
+  ciak:printedText "յարձանաց կմ̃ 'ի քարանց գործեալ" ;
+  skos:definition "Di lápide, fatto di piétra"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործ/s2> a ontolex:LexicalSense ;
+  skos:definition "*գ ։ Յօրինող արձանաց"@xcl ;
+  skos:definition "Scultore, statuário"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Արձանագործութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձանագործութիւն"@xcl ] ;
+  ciak:headLine "*Արձանագործութիւն"@xcl ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=2653,4390,1317,159> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագործութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "արհեստ քանդակելոյ արձանս"@xcl ;
+  skos:definition "Statuária, scultura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագրեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Արձանագրեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Արձանագրեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 244 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0244.webp#xywh=2653,4549,1317,853> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագրեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագրեմ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագրեմ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագրեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "գրել յարձանի"@xcl ;
+  skos:definition "Scrivere o inscrívere sulla lápide, scolpire una iscrizióne sulla piétra"@it ;
+  ciak:printedText "Scrivere կմ̃ inscrívere sulla lápide, scolpire una iscrizióne sulla piétra" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Անջինջ գրել զինչ 'ի մատեանս, հաստատութբ նշանակել 'ի գիրս ։ — 'ի մատեանս, 'ի գիրս"@xcl ; ciak:translation "Registrare negli archivj, o scolpíre, scrívere, méttere al libro"@it ; ciak:printedText "Registrare negli archivj, կմ̃ scolpíre, scrívere, méttere al libro" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագրեմ/s2> a ontolex:LexicalSense ;
+  skos:definition "Անջինջ դրոշմել 'ի միտս"@xcl ;
+  skos:definition "imprímere nella mente"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արձանագրիմ, կ. կամ չ."@xcl ; ciak:translation "E'ssere inscritto o scritto o impresso"@it ; ciak:printedText "E'ssere inscritto կմ̃ scritto կմ̃ impresso" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Արձանագրեմ/s3> a ontolex:LexicalSense ;
+  skos:definition ", եւն"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
   rdfs:label "Աւելի"@xcl ;
