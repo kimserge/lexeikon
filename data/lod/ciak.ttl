@@ -8879,6 +8879,33 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդիչ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդիք> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանիկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՉ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւաչական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւաչեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւասիկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՏ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւատամ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւատացուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարաբաշխ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարաբար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարամասն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարառու> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարառութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐՏ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբանութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտագործեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտակէտ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտահասակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեղ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեմ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելհոգութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելորդ> ;
@@ -163238,6 +163265,7 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւանդութիւն"@xcl ] ;
   ciak:page 260 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0260.webp#xywh=2646,4380,1161,1240> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,260,1263,922> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդութիւն/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդութիւն/s2> .
 
@@ -163250,12 +163278,442 @@
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդութիւն/s2> a ontolex:LexicalSense ;
   skos:definition "Կարգեալ օրէնք, պատուիրան, սովորութիւն, հրաման գրեալ կամ անգիր"@xcl ;
   ciak:printedText "Կարգեալ օրէնք, պատուիրան, սովորութիւն, հրաման գրեալ կմ̃ անգիր" ;
+  skos:definition "costituzióne, legge, dottrina, costume, usanza, precetto"@it ;
   ciak:collocation "հայրենի"@xcl ;
   ciak:collocation "իշխանութէ"@xcl ;
   ciak:collocation "քահանայութէ"@xcl ;
   ciak:collocation "մարգարէութէ"@xcl ;
   ciak:collocation "մօքսուր կուսութեն"@xcl ;
-  ciak:collocation "նորոյ"@xcl .
+  ciak:collocation "նորոյ պատուիրանացն"@xcl ;
+  ciak:collocation "եկեղեցւոյ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Նորաձեւ Աւանդութիւն"@xcl ; ciak:translation "moda, novità"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Վարդապետութիւն կամ պատմութիւն՝ կենդանի ձայնիւ հաղորդեալ յումեքէ, եւ առ յաջորդս տարածել կամ 'ի դիր անցուցեալ ։ — Աստուածային, առաքելական, եկեղեցական կամ մարդկային"@xcl ; ciak:translation "Tradizióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յԱւանդութէ կամ Աւանդութբ 'ի մեզ կամ առ մեզ հասեալ"@xcl ; ciak:translation "trasmesso a noi per tradizióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդումն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւանդումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւանդումն"@xcl ] ;
+  ciak:headLine "Աւանդումն, դման"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,1182,1263,379> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդումն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանդումն/s1> a ontolex:LexicalSense ;
+  skos:definition "տալն, յանձն առնելն, եւն"@xcl ;
+  skos:definition "Il dare, consegnazióne, raccomandamento"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւանդումն հոգւոյն ։ մահ"@xcl ; ciak:translation "spiramento, lo spirare dell'ánima"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանիկ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւանիկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւանիկ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,1561,1263,234> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանիկ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւանիկ/s1> a ontolex:LexicalSense ;
+  skos:definition "ահաւանիկ"@xcl ;
+  skos:definition "Ecco"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "նա՛ Աւանիկ, կամ բայց արդ Աւանիկ ։ (որ իսկ, այլ, բայց՝ արդ ։)"@xcl ; ciak:translation "Ma"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՉ> a ontolex:LexicalEntry ;
+  rdfs:label "ԱՒԱՉ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱՒԱՉ"@xcl ] ;
+  ciak:headLine "ԱՒԱՉ, ոյ, աւ,  ով"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,1795,1263,361> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՉ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՉ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՉ/s1> a ontolex:LexicalSense ;
+  skos:definition "ձայն, հնչիւն ։ փ. ավազ, համա"@xcl ;
+  skos:definition "Voce, suóno"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՉ/s2> a ontolex:LexicalSense ;
+  skos:definition "Մեղմ եւ անոյշ եղանակ, կամ երգ"@xcl ;
+  ciak:printedText "Մեղմ եւ անոյշ եղանակ, կմ̃ երգ" ;
+  skos:definition "voce soáve, melodía, canto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գրի եւ Աւաջ"@xcl ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւաչական> a ontolex:LexicalEntry ;
+  rdfs:label "Աւաչական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւաչական"@xcl ] ;
+  ciak:headLine "Աւաչական, աց"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,2156,1263,240> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւաչական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւաչական/s1> a ontolex:LexicalSense ;
+  skos:definition "քաղցրաձայն, անոյշ եղանակաւ յարմարեալ"@xcl ;
+  skos:definition "Soáve, armonióso, melodióso"@it ;
+  ciak:collocation "ձայն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւաչեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւաչեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւաչեմ"@xcl ] ;
+  ciak:headLine "Աւաչեմ, Աւաջեմ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,2396,1263,145> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւաչեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւաչեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "եղանակել, երգել"@xcl ;
+  skos:definition "Cantare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւասիկ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւասիկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւասիկ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,2541,1263,140> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւասիկ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւասիկ/s1> a ontolex:LexicalSense ;
+  skos:definition "ահաւասիկ"@xcl ;
+  skos:definition "Ecco"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւասիկ եմ"@xcl ; ciak:translation "éccomi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՏ> a ontolex:LexicalEntry ;
+  rdfs:label "ԱՒԱՏ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱՒԱՏ"@xcl ] ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,2681,1263,391> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՏ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՏ/s1> a ontolex:LexicalSense ;
+  skos:definition "հաւատ, հաւատարմութիւն"@xcl ;
+  skos:definition "Fede, fedeltà"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Վարի՝ յԱւատ գործել ։ (որ հաւատարմութբ, առանց նենգութէ կամ գողութէ ։)"@xcl ; ciak:translation "operare fedelmente, lealmente, senza ruberia"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւատամ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւատամ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւատամ"@xcl ] ;
+  ciak:headLine "Աւատամ, տա՛"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,3072,1263,542> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւատամ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւատամ/s1> a ontolex:LexicalSense ;
+  skos:definition "հաւատալ"@xcl ;
+  skos:definition "Crédere"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "*Աւատալի, ընդուն'' ։ արժանի հաւատալոյ, ստոյգ, ճշմարիտ"@xcl ; ciak:translation "Credíbile, verisímile"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "չԱւատալի"@xcl ; ciak:translation "incredíbile, falso, incerto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "չԱւատալեացն պաշտօնատար ։ (որ կռապաշտ ։)"@xcl ; ciak:translation "adoratore degl'ídoli, idolatra"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւատացուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւատացուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւատացուցանեմ"@xcl ] ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,3614,1263,151> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւատացուցանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւատացուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Հաւատացուցանեմ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐ> a ontolex:LexicalEntry ;
+  rdfs:label "ԱՒԱՐ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱՒԱՐ"@xcl ] ;
+  ciak:headLine "ԱՒԱՐ, ի,  ոյ, աւ. աց  ից, օք. վարի առաւել յեզականն"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=207,3765,1263,1646> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐ/s1> a ontolex:LexicalSense ;
+  skos:definition "կողոպուտ թշնամեաց յաղթելոց 'ի պատերազմի"@xcl ;
+  skos:definition "Bottino, preda, presa, spóglio"@it ;
+  ciak:collocation "բանակին"@xcl ;
+  ciak:collocation "առնուլ կամ կողոպտել զաւարն նց"@xcl ;
+  ciak:collocation "դիականց նց"@xcl ;
+  ciak:collocation "ոսկւոյ եւ արծաթոյ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յաղթել Աւարի նց ։ (որ տիրել ։)"@xcl ; ciak:translation "impossessarsi della loro preda"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւարելն, կողոպտելն, յափշտակութիւն իրաց թշնամեաց ։ (որ երթալ յաւար 'ի քաղաքս ։)"@xcl ; ciak:translation "saccheggiamento, sacco"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մատնել ինչ յԱւար"@xcl ; ciak:translation "méttere o porre a sacco, andare a sacco, esser saccheggiáto"@it ; ciak:printedText "méttere կմ̃ porre a sacco, andare a sacco, esser saccheggiáto" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "լինել իրք յԱւար"@xcl ; ciak:translation "esser saccheggiáto, andare a ruba"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", եւն. ։ բաշխել յԱւարի"@xcl ; ciak:translation "méttere a saccomanno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ածել Աւար կամ յԱւար կամ յԱւարի ։ կողոպտել զիրս թշնամեաց, յափշտակել, աւարել ։ — զքաղաքս, զկապուտ քաղաքացն, զանասունս,"@xcl ; ciak:translation "Saccheggiáre, dare il sacco, predare, méttere a sacco, spogliáre, rubare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— առնուլ Աւար, կամ Աւար առնուլ, կամ առնուլ յԱւարի զինս, Աւար հարկանել զինս, յԱւարի տանել զինս, հարկանել Աւար զկապուտ քաղաքին ։ Նոյն են ։ — առնուլ Աւար զքաղաքս, կամ առնուլ Աւար զամենայն բնակիչս, Աւար առնուլ զամենայն թագաւորութիւն, կամ զամենայն ստացուածս ։ Նոյն են ։ — Աւար հարկանել զտղայս"@xcl ; ciak:translation "Rubare i fanciúlli"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Աւար հարկանել զհաւատացեալս, կամ զեկեղեցին ։ (որ ցրուել, վեր 'ի վայր առնել ։)"@xcl ; ciak:translation "Dispérgere, devastáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Աւար հարկանիլ, կր. ։ մատնիլ յաւար ։ — զարդուց, կազմածոց տանց"@xcl ; ciak:translation "Esser saccheggiáto, andare a sacco"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առնուլ յաւարի, կր. ։ Նոյն է ։ — առ եւ Աւար, կամ առ Աւար"@xcl ; ciak:translation "Bottino, preda"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յառ յԱւար արշաւեալ գալ"@xcl ; ciak:translation "Venire per far preda"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "բազում կառք յԱւար հեծցեն"@xcl ; ciak:translation "con molti cocchi faranno un'invasióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարաբաշխ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարաբաշխ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարաբաշխ"@xcl ] ;
+  ciak:headLine "Աւարաբաշխ, ից"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=1465,2423,1175,146> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարաբաշխ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարաբաշխ/s1> a ontolex:LexicalSense ;
+  skos:definition "բաշխօղ աւարի"@xcl ;
+  skos:definition "Che distribuísce o divide il bottino"@it ;
+  ciak:printedText "Che distribuísce կմ̃ divide il bottino" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարաբար> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարաբար"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարաբար"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=1465,2569,1175,281> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարաբար/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարաբար/s1> a ontolex:LexicalSense ;
+  skos:definition "իբրեւ աւար, աւարելով, իբրեւ յափշտակութբ"@xcl ;
+  skos:definition "A modo di bottino, saccheggiándo"@it ;
+  ciak:collocation "առնուլ զքաղաքն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարամասն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարամասն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարամասն"@xcl ] ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=1465,2850,1175,384> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարամասն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարամասն/s1> a ontolex:LexicalSense ;
+  skos:definition "բաժին հանեալ յաւարէ, մասն աւարին"@xcl ;
+  skos:definition "Porzióne o parte di bottino"@it ;
+  ciak:printedText "Porzióne կամ parte di bottino" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւարամասն հանել ումեք"@xcl ; ciak:translation "far parte del bottino, ad alcuno"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարառու> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարառու"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարառու"@xcl ] ;
+  ciak:headLine "Աւարառու, աց"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=1465,3234,1175,558> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարառու/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարառու/s1> a ontolex:LexicalSense ;
+  skos:definition "յափշտակօղ աւարի, կողոպտիչ, ասպատակօղ"@xcl ;
+  skos:definition "Predatore, saccheggiatore, che scorre un paése"@it ;
+  ciak:collocation "ստացուածոց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւարառու առեալ, յափշտակեալ ։ — շահք"@xcl ; ciak:translation "preso per sacco, saccheggiáto, spogliáto, predato"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարառութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարառութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարառութիւն"@xcl ] ;
+  ciak:headLine "Աւարառութիւն, Աւարառումն"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=1465,3792,1175,307> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարառութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարառութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "յափշտակութիւն, աւարումն"@xcl ;
+  skos:definition "Saccheggiamento, sacco, ruba, saccomanno, soqquádro, preda, invasióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=1465,4099,1175,766> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "յափշտակել զիրս թշնամւոյն, կողոպտել"@xcl ;
+  skos:definition "Saccheggiáre, predare, spogliáre, depredare, méttere a sacco o a ruba, dare il sacco, porre a sacco, méttere a soqquádro o a bottino, manométtere"@it ;
+  ciak:printedText "Saccheggiáre, predare, spogliáre, depredare, méttere a sacco կմ̃ a ruba, dare il sacco, porre a sacco, méttere a soqquádro կմ̃ a bottino, manométtere" ;
+  ciak:collocation "զինչս"@xcl ;
+  ciak:collocation "զաւար նր"@xcl ;
+  ciak:collocation "զգերեալսն 'ի նոցանէ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Տես եւ Աւերել ։ — Աւարող, աց"@xcl ; ciak:translation "Saccheggiánte, predatore"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարումն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարումն"@xcl ] ;
+  ciak:headLine "Աւարումն, րման"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=1465,4865,1175,159> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարումն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարումն/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Աւարառութիւն"@xcl ;
+  ciak:collocation "քաղաքաց"@xcl ;
+  ciak:collocation "ընչից"@xcl ;
+  ciak:collocation "եկեղեցւոյ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐՏ> a ontolex:LexicalEntry ;
+  rdfs:label "ԱՒԱՐՏ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԱՒԱՐՏ"@xcl ] ;
+  ciak:headLine "ԱՒԱՐՏ, ի"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=1465,5024,1175,387> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐՏ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐՏ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐՏ/s1> a ontolex:LexicalSense ;
+  skos:definition "ծայր կամ վերջ իրի, վախճան, կատարած"@xcl ;
+  ciak:printedText "ծայր կմ̃ վերջ իրի, վախճան, կատարած" ;
+  skos:definition "Fine, términe"@it ;
+  ciak:collocation "իրիք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԱՒԱՐՏ/s2> a ontolex:LexicalSense ;
+  skos:definition "Գերագոյնն յիւրաքանչիւր սեռի, գլուխ, լրումն ։ զսէրն՝ աւարտ ամենայն բարեաց. աւարտ ամենայն չարեաց. աւարտ վերջին չարեաց. յոլովից տանջանացն (զգլխաւորութիւն) դնէ աւարտ"@xcl ;
+  ciak:printedText "Գերագոյնն յիւրաքանչիւր սեռի, գլուխ, լրումն ։ զսէրն՝ աւարտ ամենայն բարեաց. աւարտ ամ̃ չարեաց. աւարտ վերջին չարեաց. յոլովից տանջանացն (զգլխաւորութիւն) դնէ աւարտ" ;
+  skos:definition "capo, colmo, il maggiór colmo, il sommo, l'estremo, corona, compimento"@it ;
+  ciak:collocation "ամենայն առաքինութէ"@xcl ;
+  ciak:collocation "վայելչութէ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բովանդակութիւն, գլխաւորումն ։ — հաւատոյ"@xcl ; ciak:translation "Corollário o sunto, breve recapitolazióne"@it ; ciak:printedText "Corollário կմ̃ sunto, breve recapitolazióne" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւարտ լրման"@xcl ; ciak:translation "compimento"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտաբանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտաբանեմ"@xcl ] ;
+  ciak:headLine "Աւարտաբանեմ, "@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,1036,1173,302> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "կատարել զբան կամ զգիրս կամ զճառն ։ զխօսն 'ի վերջ անդր հասուցանել"@xcl ;
+  ciak:printedText "կատարել զբան կմ̃ զգիրս կմ̃ զճառն ։ զխօսն 'ի վերջ անդր հասուցանել" ;
+  skos:definition "Finire o terminare il discorso"@it ;
+  ciak:printedText "Finire կմ̃ terminare il discorso" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբանութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտաբանութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտաբանութիւն"@xcl ] ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,1338,1173,318> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբանութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբանութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "աւարտումն բանից, վերջին բան կամ ճառ"@xcl ;
+  ciak:printedText "աւարտումն բանից, վերջին բան կմ̃ ճառ" ;
+  skos:definition "Il finire il discorso, fine del discorso, l'último discorso, epílogo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբար> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտաբար"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտաբար"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,1656,1173,375> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբար/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտաբար/s1> a ontolex:LexicalSense ;
+  skos:definition "մինչեւ յաւարտն ։ (որ կատարելապէս, բովանդակ ։)"@xcl ;
+  skos:definition "Compiutamente, perfettamente, del tutto, pienamente, interamente"@it ;
+  ciak:collocation "շարակարգել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտագործեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտագործեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտագործեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,2031,1173,383> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտագործեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտագործեմ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտագործեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "աւարտել ըզգործն, կատարելագործել"@xcl ;
+  skos:definition "Finire o terminare l'ópera, compire"@it ;
+  ciak:printedText "Finire կմ̃ terminare l'ópera, compire" ;
+  ciak:collocation "այսպիսի զենումն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտագործեմ/s2> a ontolex:LexicalSense ;
+  skos:definition "Եւ կր."@xcl ;
+  skos:definition "Esser compiúto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտական> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտական"@xcl ] ;
+  ciak:headLine "Աւարտական, ագ"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,2414,1173,392> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտական/s1> a ontolex:LexicalSense ;
+  skos:definition "աւարտման պատշաճեալ, որ զաւարտ կամ զվերջ յայտ առնէ"@xcl ;
+  ciak:printedText "աւարտման պատշաճեալ, որ զաւարտ կմ̃ զվերջ յայտ առնէ" ;
+  skos:definition "Finale, che mostra la fine"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւարտեալ, լցացեալ"@xcl ; ciak:translation "finito, compiúto, terminato"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտակէտ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտակէտ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտակէտ"@xcl ] ;
+  ciak:headLine "Աւարտակէտ, կիտի, տովք"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,2806,1173,909> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտակէտ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտակէտ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտակէտ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտակէտ/s1> a ontolex:LexicalSense ;
+  skos:definition "կէտ կամ նշան աւարտեալ բանի, որ է զոյգ կէտ, ոպ̃ (։) 'Ի նախնեաց կոչի եւ Կէտ աւարտեալ. իսկ յետինք կոչեն զայն՝ Վերջակէտ"@xcl ;
+  skos:definition "Punto fermo o finale"@it ;
+  ciak:printedText "Punto fermo կամ finale" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտակէտ/s2> a ontolex:LexicalSense ;
+  skos:definition "կամ …"@xcl ;
+  ciak:printedText "կմ̃ …" ;
+  skos:definition "punto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտակէտ/s3> a ontolex:LexicalSense ;
+  skos:definition "Իսկ այժմ փոխանակ զոյգ կէտից՝ դնեն երիս այսպէս (∴ կմ̃ ∴) եւ երբեմն մի միայն կէտ (.) որ է առ մեօք սովորաբար՝ միջակէտ"@xcl ;
+  ciak:collocation "Ոմանք 'ի նախնի գրչութիւնս վարեն զայս զոյգ կէտս՝ եւ փոխանակ ստորակէտի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտահասակ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտահասակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտահասակ"@xcl ] ;
+  ciak:headLine "Աւարտահասակ, ա"@xcl ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,3715,1173,314> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտահասակ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտահասակ/s1> a ontolex:LexicalSense ;
+  skos:definition "կատարեալ հասակաւ, բարձրահասակ"@xcl ;
+  skos:definition "Di bella táglia, di alta o di bella statura"@it ;
+  ciak:printedText "Di bella táglia, di alta կամ di bella statura" ;
+  ciak:collocation "դիտակ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեղ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտեղ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտեղ"@xcl ] ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,4029,1173,294> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեղ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեղ/s1> a ontolex:LexicalSense ;
+  skos:definition "բառ փաղաշականց՝ է եռավանկ բառ, որոյ առաջին վանկն սուղ է, եւ երկու յետինքն՝ երկար"@xcl ;
+  skos:definition "Bráchio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Աւարտեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աւարտեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 261 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0261.webp#xywh=2635,4323,1173,1088> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեմ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի կատարումն հասուցանել, վճարել, 'ի վերջ տանել, գլխաւորել"@xcl ;
+  skos:definition "Finire, terminare, condurre a o al fine, venir a capo, venir a o al fine, recare o mandare a fine, tirare a fine"@it ;
+  ciak:printedText "Finire, terminare, condurre a կմ̃ al fine, venir a capo, venir a կմ̃ al fine, recare կամ mandare a fine, tirare a fine" ;
+  ciak:collocation "ինչ"@xcl ;
+  ciak:collocation "զգործ"@xcl ;
+  ciak:collocation "զգործն 'ի կատարումն աւարտել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Աւարտել զկեանս"@xcl ; ciak:translation "finire la súa vita o terminare i suói giórni o gli anni suói, morire"@it ; ciak:printedText "finire la súa vita կմ̃ terminare i suói giórni կմ̃ gli anni suói, morire" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի ծայր կատարելութեն հասուցանել, բովանդակել, կատարեալ գործել"@xcl ; ciak:translation "Compire, perfezionare, condurre a capo, dare compimento"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Աւարտեմ/s2> a ontolex:LexicalSense ;
+  skos:definition ","@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Աւելի> a ontolex:LexicalEntry ;
   rdfs:label "Աւելի"@xcl ;
