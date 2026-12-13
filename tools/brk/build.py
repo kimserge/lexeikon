@@ -311,6 +311,7 @@ def group(blocks):
             subs.append(s)
         if subs:
             b['subs'] = subs
+            b['page'] = [b['page'][0], max(b['page'][1], max(x['page'][1] for x in subs))]
     return blocks
 
 
