@@ -10683,7 +10683,24 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարքախռպոտ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարօրութիւն> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբառնամ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբառնիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձողական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբերանեալ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբիծ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբնակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագայիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագլուխ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագնամ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագնաց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյն> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -193630,8 +193647,14 @@
   ciak:headLine "ԲԱՑ, բացաւ, բացօք, 'ի բաց"@xcl ;
   ciak:page 306 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=2647,5172,1187,378> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=273,268,1185,2243> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s2> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s7> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s1> a ontolex:LexicalSense ;
   skos:definition "բուն այլ հոլովս ։ բացեալ"@xcl ;
@@ -193643,5 +193666,362 @@
   ciak:collocation "գերեզման"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s2> a ontolex:LexicalSense ;
-  skos:definition "ամենայն անձին"@xcl ;
-  ciak:printedText "ամ̃ անձին" .
+  skos:definition "ամենայն անձին բա՛ց"@xcl ;
+  ciak:printedText "ամ̃ անձին բա՛ց" ;
+  skos:definition "tutt'i vasi aperti"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s3> a ontolex:LexicalSense ;
+  skos:definition "դուռն իմ բա՛ց էր"@xcl ;
+  skos:definition "la mía porta era aperta"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բացաւ գլխով"@xcl ; ciak:translation "A capo scoperto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s4> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Անամօթաբար"@xcl ;
+  skos:definition "impudentemente"@it ;
+  ciak:collocation "առնուլ ձեռնադրութիւն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "աչօք Բացօք կամ Բացօք աչօք ոչ զոք տեսանէր"@xcl ; ciak:translation "avendo gli occhi aperti, non vedéa niénte"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "տեսեալ աչօք Բացօք"@xcl ; ciak:translation "vedendo cogli occhi aperti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բացաւ երեսօք կամ Բացօք երեսօք տեսեալ"@xcl ; ciak:translation "a fáccia svelata mirando"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s5> a ontolex:LexicalSense ;
+  skos:definition "կամ Յայտնապէս"@xcl ;
+  ciak:printedText "կմ̃ Յայտնապէս" ;
+  skos:definition "apertamente, palesemente"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Բաց են"@xcl ; ciak:translation "sono aperti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "թողուլ 'ի Բաց զբերան եւ զունկն մեր"@xcl ; ciak:translation "lasciar aperti la bocca e l'orécchie"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "թողուլ 'ի Բաց զքաղաքն"@xcl ; ciak:translation "lasciáre spalancate le porte della città"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s6> a ontolex:LexicalSense ;
+  skos:definition "'ի Բա՛ց է դուռն"@xcl ;
+  skos:definition "aperta o spalancata è la porta"@it ;
+  ciak:printedText "aperta կմ̃ spalancata è la porta" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Բաց ունել զգլուխն"@xcl ; ciak:translation "avere scoperta la testa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բաց 'ի ցամաք ։ (այ̃ 'ի բացագոյն ցամաք ։)"@xcl ; ciak:translation "Lontano"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բացի ։ 'ի դաշտի, 'ի վայրի, հեռի 'ի բնակութեց ։ — լինել, բնակել, թաքչիլ"@xcl ; ciak:translation "In campo, in campagna, in pratería, fuóri della città"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s7> a ontolex:LexicalSense ;
+  skos:definition "'ի բացօթեայ վայրս, ոչ ընդ յարկաւ"@xcl ;
+  skos:definition "all'ária scoperta, all'ária, a ciélo scoperto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1> a ontolex:LexicalEntry ;
+  rdfs:label "ԲԱՑ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲԱՑ"@xcl ] ;
+  ciak:headLine "ԲԱՑ, նխ. ընդդէմ զբացառական 'ի, յ, եւ նշանակէ՝ Զատ, որիչ, արտաքոյ. բայց միայն, թող"@xcl ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=273,2511,1185,3018> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s6> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "ռ. 'ի զատ"@xcl ;
+  skos:definition "Eccetto, eccettuáto, salvo, tratto, fuorchè, fuóri"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բաց յայսմանէ"@xcl ; ciak:translation "da quésto in fuóri"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բաց 'ի քէն"@xcl ; ciak:translation "fuóri di te"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Առանց"@xcl ;
+  skos:definition "senza"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բաց. երբեմն վերի փոխանակ բացառական նախդրի 'ի բարդութեան. բայց օտար է. այ̃ Բացաստյց (այ̃ 'ի սոյց կամ 'ի սոցանէ ։)"@xcl ; ciak:translation "Da quésti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց, մ. ։ հեռի, բացագոյն"@xcl ; ciak:translation "Lontano, lungi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s3> a ontolex:LexicalSense ;
+  skos:definition "Արտաքս, 'ի դուրս"@xcl ;
+  skos:definition "fuóri, fuóra"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Յոյժ, կարի, կարի յոյժ"@xcl ; ciak:translation "Molto, assái, troppo, grandemente, notabilmente, oltre modo, bene, gran fatto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "այր քաջ 'ի Բաց հին"@xcl ; ciak:translation "uómo assái antico o antichíssimo"@it ; ciak:printedText "uómo assái antico կմ̃ antichíssimo" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յոյժ հեռի 'ի Բաց են"@xcl ; ciak:translation "son assái lontani o lungi"@it ; ciak:printedText "son assái lontani կմ̃ lungi" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "քաջ 'ի Բաց յառաջագոյն թեան"@xcl ; ciak:translation "molto anterióre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "անօգուտ 'ի Բաց անշահութիւն"@xcl ; ciak:translation "assái inútile, inutilíssimo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց ։ յարի յամ բայս. 'ի նշանակել զհեռանալն կամ զհեռացուցանել"@xcl ; ciak:translation "Vía, lungi, lontano"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s4> a ontolex:LexicalSense ;
+  skos:definition "'Ի մի կողմն"@xcl ;
+  skos:definition "a parte, a disparte"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զիրսն՝ որ բազում 'ի Բաց գործեցան՝ յայտնեցին ։ (այ̃ 'ի հեռուստ ։)"@xcl ; ciak:translation "ci manifestárono le cose accadute molto in addiétro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց ։ յետս"@xcl ; ciak:translation "Indiétro, re... ri"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "այ̃ 'ի Բաց դառնալ"@xcl ; ciak:translation "ritornársene indiétro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Բաց հեռանալ"@xcl ; ciak:translation "recédere, allontanarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Բաց տալ"@xcl ; ciak:translation "restituíre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց ածիլ ։ 'ի բաց հանել ուստեք այսր ածիլ"@xcl ; ciak:translation "Esser trasportato quì, esser trasferito quì"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց առնել ։ հեռացուցանել, օտարացուցանել"@xcl ; ciak:translation "Allontanare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— քաջ 'ի Բաց անցուցանել զբազմօք ։ կարի հեռագոյնս"@xcl ; ciak:translation "Sorpassare molti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց առնուլ յումեքէ զինչ, (այ̃ յետս ։) — զիշխանութիւն"@xcl ; ciak:translation "Levar vía, tor vía, tóglier vía"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց արձակել զոք"@xcl ; ciak:translation "Congedare, lasciár andare, licenziáre, mandar vía"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s5> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Դադարիլ"@xcl ;
+  skos:definition "cessare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց բառնալ"@xcl ; ciak:translation "Levar vía, levare, tor vía, tógliere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց բարձողական"@xcl ; ciak:translation "Che tóglie vía"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց բարձումն"@xcl ; ciak:translation "Il levare, il tor vía"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց գնալ, կամ երթալ 'ի Բաց"@xcl ; ciak:translation "Andar vía, andársene, partire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց դարձուցանել"@xcl ; ciak:translation "Mandar vía"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ_1/s6> a ontolex:LexicalSense ;
+  skos:definition "կամ Խոտորեցուցանել"@xcl ;
+  ciak:printedText "կմ̃ Խոտորեցուցանել" ;
+  skos:definition "distógliere, frastornare, distornare, stornare, svólgere, distorre"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց դնել"@xcl ; ciak:translation "Lasciáre, abbandonare, disméttere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Բաց եղաւ ձմեռնայինն ցրտութիւն ։ (այ̃ էանց գնաց ։)"@xcl ; ciak:translation "è passato il rigore dell'inverno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց ընկենուլ"@xcl ; ciak:translation "Gettar vía, buttare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց թողուլ"@xcl ; ciak:translation "Lasciáre, abbandonare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զոք յերեսաց"@xcl ; ciak:translation "rigettare, lasciar in abbandono, abbandonare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զառնս ։ (այ̃ յետս տալ ։)"@xcl ; ciak:translation "restituíre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց լինել"@xcl ; ciak:translation "Allontanarsi, ritirarsi, recédere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց կալ, կալ 'ի Բաց ։ Նոյն է ։ — 'ի Բացկայք, յից, գ ։ 'ի բաց կալն, յետս կալն"@xcl ; ciak:translation "Allontanamento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առանց 'ի Բաց կալոյ հետեւել ։ (այ̃ անխափան, առանց յետս կալոյ ։)"@xcl ; ciak:translation "immancabilmente, incessantemente, irrevocabilmente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց հանել, կամ հանել 'ի բաց"@xcl ; ciak:translation "Scacciáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց հեռանալ"@xcl ; ciak:translation "Allontanarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց ձգել կամ մերժել"@xcl ; ciak:translation "Scacciáre, rigettare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց մղել ։ — զփակ դրացն"@xcl ; ciak:translation "Spínger vía, sforzare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց յառաջացեալ"@xcl ; ciak:translation "Avanzátosi molto lontano"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց պահանջել"@xcl ; ciak:translation "Ripétere, ridomandare, richiédere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց տալ ։ յետս տալ"@xcl ; ciak:translation "Dar indiétro, restituíre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց տանիլ ։ հեռացուցանել, կամ զատուցանել"@xcl ; ciak:translation "Allontanare o separare"@it ; ciak:printedText "Allontanare կամ separare" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բա՛ց տար, կամ 'ի բա՛ց անդր տար ։ մ., կամ մ̃'' հրաժարական ։ մի՛ անդր, քա՛ւ լիցի"@xcl ; ciak:translation "Mái, no, Dio guárdi, no mai, oibò"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Բաց քակել ։ եւ՝ 'ի բաց բառնալ, եւն"@xcl ; ciak:translation "Allontanare, levar vía"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", եւն. ։ 'ի Բաց քակել զաղաղակն"@xcl ; ciak:translation "cessare dal gridare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բաց ։ է մասնիկ նախդրի՝ բաղադրեալ կամ բարդեալ. փոյ նշանակել ըստ այսինքն նշանակութէ յայտնի բաց, ըստ որում բացեալ, պարզեալ, 'ի բաց հեռացեալ, զատուցեալ, սաստիկ, կամ յայտնի, եւն. որ փեսցի 'ի կարգին. յորս մեծագոյն մասն է հելլենաբանութէ ։ Այլ որ անհեթեթն է՝ երբեմն բաց կմ̃ բացա կարի ընդ այլ բառ որ նշանակէր բացառական 'ի. փես 'ի բառն Բացաստյց, որ է՝ 'ի սոյց, այ̃ 'ի սոցանէ"@xcl ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբառնամ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացաբառնամ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացաբառնամ"@xcl ] ;
+  ciak:headLine "Բացաբառնալ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,1127,1197,151> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբառնամ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբառնամ/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի բաց բառնալ"@xcl ;
+  skos:definition "Levar vía, tor vía, tógliere"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբառնիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացաբառնիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացաբառնիմ"@xcl ] ;
+  ciak:headLine "Բացաբառնիլ, բարձեալ, բարձեցեալ, "@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Կրաւորական"@hy ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,1278,1197,228> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբառնիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբառնիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի բաց բառնիլ"@xcl ;
+  skos:definition "Levarsi vía, esser tolto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձողական> a ontolex:LexicalEntry ;
+  rdfs:label "Բացաբարձողական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացաբարձողական"@xcl ] ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,1506,1197,164> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձողական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձողական/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի բաց բարձօղ, վերացուցիչ"@xcl ;
+  skos:definition "Che tóglie vía"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձումն> a ontolex:LexicalEntry ;
+  rdfs:label "Բացաբարձումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացաբարձումն"@xcl ] ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,1670,1197,228> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձումն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձումն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձումն/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի բաց բարձումն իրօք"@xcl ;
+  skos:definition "Il tóglier vía"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբարձումն/s2> a ontolex:LexicalSense ;
+  skos:definition "'Ի բաց բարձումն մտօք"@xcl ;
+  skos:definition "astrazióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբերանեալ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացաբերանեալ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացաբերանեալ"@xcl ] ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,1898,1197,84> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբերանեալ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբերանեալ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Բերանաբացեալ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբիծ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացաբիծ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացաբիծ"@xcl ] ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,1982,1197,221> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբիծ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբիծ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբիծ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբիծ/s1> a ontolex:LexicalSense ;
+  skos:definition "ունօղ զբիծ եւ զարատ կամ զմեղս յայտնի"@xcl ;
+  ciak:printedText "ունօղ զբիծ եւ զարատ կմ̃ զմեղս յայտնի" ;
+  skos:definition "Notório, público"@it ;
+  ciak:collocation "ախտ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբիծ/s2> a ontolex:LexicalSense ;
+  skos:definition "("@xcl ;
+  skos:definition "peccato"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբիծ/s3> a ontolex:LexicalSense ;
+  skos:definition ")"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբնակ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացաբնակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացաբնակ"@xcl ] ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,2203,1197,243> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբնակ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբնակ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբնակ/s1> a ontolex:LexicalSense ;
+  skos:definition "*բնակեալ 'ի բացի, բացօթեայ"@xcl ;
+  skos:definition "Che ábita all'ária scoperta"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացաբնակ/s2> a ontolex:LexicalSense ;
+  skos:definition "տես եւ Գաղթական կամ Վտարանդի"@xcl ;
+  ciak:printedText "տես եւ Գաղթական կմ̃ Վտարանդի" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագայիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագայիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագայիմ"@xcl ] ;
+  ciak:headLine "Բացագայիլ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,2446,1197,221> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագայիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագայիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի յայտ գալ, բացայայտիլ"@xcl ;
+  skos:definition "Apparire, comparire, appalesarsi"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագանչեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագանչեմ"@xcl ] ;
+  ciak:headLine "*Բացագանչեմ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,2667,1197,155> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "սաստիկ գոչել"@xcl ;
+  skos:definition "Esclamare, schiamazzare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագանչութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագանչութիւն"@xcl ] ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,2822,1197,364> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչութիւն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "սաստիկ գոչումն՝ որ 'ի բացուստ, կամ 'ի հեռաւոր վայրս լսի"@xcl ;
+  ciak:printedText "սաստիկ գոչումն՝ որ 'ի բացուստ, կմ̃ 'ի հեռաւոր վայրս լսի" ;
+  skos:definition "Esclamazióne, schiamazzo, grido"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "*Ձեւ ինչ ճարտասանից"@xcl ;
+  skos:definition "esclamazióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչումն> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագանչումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագանչումն"@xcl ] ;
+  ciak:headLine "Բացագանչումն, չման"@xcl ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,3186,1197,326> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչումն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչումն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչումն/s1> a ontolex:LexicalSense ;
+  skos:definition "Նոյն է ։ Եւ՝ Համառօտ բան վճռաբար բարբառեալ"@xcl ;
+  skos:definition "apoftegma, mássima"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագանչումն/s2> a ontolex:LexicalSense ;
+  skos:definition "Ձայնարձակութիւն, բարբառ"@xcl ;
+  skos:definition "suóno, voce"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագլուխ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագլուխ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագլուխ"@xcl ] ;
+  ciak:headLine "Բացագլուխ, ա"@xcl ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,3512,1197,301> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագլուխ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագլուխ/s1> a ontolex:LexicalSense ;
+  skos:definition "բա՛ց գլխով"@xcl ;
+  skos:definition "Di testa scoperta"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բացագլուխ, Բացագլխով, Բացագլխաւ, մ."@xcl ; ciak:translation "A testa scoperta"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագնամ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագնամ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագնամ"@xcl ] ;
+  ciak:headLine "Բացագնալ, լով"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,3813,1197,244> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագնամ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագնամ/s1> a ontolex:LexicalSense ;
+  skos:definition "ազատօրէն գնալ, ճեմել, անցանել"@xcl ;
+  skos:definition "Camminare liberamente, francamente"@it ;
+  ciak:collocation "'ի վերայ ծովուն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագնաց> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագնաց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագնաց"@xcl ] ;
+  ciak:headLine "Բացագնաց լինել"@xcl ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,4057,1197,543> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագնաց/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագնաց/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի բաց գնալ"@xcl ;
+  skos:definition "Fuggire, andársene, abbandonare il próprio paése, emigrare"@it ;
+  ciak:collocation "յերեսաց հալածչացն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բացագնաց լինել 'ի թշնամիսն առ 'ի յիւրայոցն"@xcl ; ciak:translation "desertare, e préndere il partito de' nemíci"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյ> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագոյ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագոյ"@xcl ] ;
+  ciak:headLine "Բացագոյ, ից"@xcl ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,4600,1197,221> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյ/s1> a ontolex:LexicalSense ;
+  skos:definition "որ 'ի բացեայ գոյ, բացակայ, հեռաւոր"@xcl ;
+  skos:definition "Assente, distante, lontano"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյն> a ontolex:LexicalEntry ;
+  rdfs:label "Բացագոյն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բացագոյն"@xcl ] ;
+  ciak:headLine "Բացագոյն, ա"@xcl ;
+  ciak:page 307 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0307.webp#xywh=2636,4821,1197,708> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյն/s1> a ontolex:LexicalSense ;
+  skos:definition "հեռագոյն"@xcl ;
+  skos:definition "Più lontano, assái o molto distante"@it ;
+  ciak:printedText "Più lontano, assái կմ̃ molto distante" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բացագոյն, նախադրութէ ։ 'ի նոցանէ"@xcl ; ciak:translation "Più lontano, separato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բացագոյն, կամ Բացագոյնս, մ. ։ հեռագոյն, 'ի հեռուստ ։ — երթալ, հեռացուցանել"@xcl ; ciak:translation "Più discosto, più lontano, più lungi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բացագոյն/s2> a ontolex:LexicalSense ;
+  skos:definition "զհետ նորա եր-"@xcl .
