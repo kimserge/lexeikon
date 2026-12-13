@@ -1,4 +1,4 @@
-# Brockelmann, Addenda et emendanda (pp. 839–849) и Addenda novissima (pp. 921–924)
+# Brockelmann, Addenda et emendanda (pp. 839–849) и Addenda novissima (pp. 921–923)
 
 Один файл на страницу книги: `aNNN.txt`. Строка — одна поправка:
 
@@ -8,5 +8,5 @@
 `u` — последняя строка колонки. Справа — текст поправки, как напечатан (add. = добавить, l./leg. = читать,
 del. = вычеркнуть). Нечитаемое — `⟨?⟩`, как в `src/`. В карточки поправки пока не внесены.
 
-Index latinus (pp. 851–920) и Index compendiorum (с. 925 и далее) не транскрибируются: латинский указатель
+Index latinus (pp. 851–920) и Index compendiorum (с. 924 и далее) не транскрибируются: латинский указатель
 строится из карточек.
