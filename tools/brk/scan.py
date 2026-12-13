@@ -349,6 +349,36 @@ def fragments(page, L, W, units, mid, texts=None):
     return frag, None
 
 
+def section_order(L, U, B):
+    """a page where a new letter begins (an entry whose head is the letter alone): the letter's heading
+    spans the page, so the page reads left column above it, right column above it, then both columns
+    below it. Returns the line order for reading, or None."""
+    hws = [dict(B)[f][i]['hw'] for (f, i), *_ in U]
+    if not any(re.fullmatch(r'(?:\d\. )?[\u0710-\u072f]', h) for h in hws):
+        return None
+    ys = sorted(set(y for l in L for y in range(l['y0'], l['y1'])))
+    if not ys:
+        return None
+    top, bot = min(ys), max(ys)
+    occ = set(ys)
+    best, br = 0, None
+    y = top
+    while y < bot:                               # the widest band empty in both columns
+        if y not in occ:
+            s0 = y
+            while y < bot and y not in occ:
+                y += 1
+            if y - s0 > best:
+                best, br = y - s0, (s0 + y) // 2
+        y += 1
+    hmed = sorted(l['y1'] - l['y0'] for l in L)[len(L) // 2]
+    if br is None or best < 1.2 * hmed:
+        return None
+    key = lambda k: (L[k]['y0'] >= br, L[k]['c'], L[k]['y0'])
+    order = sorted(range(len(L)), key=key)
+    return order if order != list(range(len(L))) else None
+
+
 def units_of(page, blocks_by_file):
     """entries present on the page, in order: the one carried over from the page before (no head), the
     entries of the page (a head each; «(cont. p. N)» with N < page: no head) and the notes «(… leg. …)»
@@ -412,17 +442,29 @@ def main(a):
                 base = int(np.argmax(r.sum(1)))
                 l['syr'] = float(r[max(0, base - 2):base + 3].any(0).mean())
         U = units_of(page, B)
+        order = section_order(L, U, B)              # a new letter begins: the page is set in two sections
         texts = ocr_lines(bw, L) if '--ocr' in a else None
         L = heads(L)
+        if order:
+            for l in L:                              # the ornament over the letter's heading: not a head
+                if l['x1'] - l['x0'] < 90 and l['y1'] - l['y0'] < 40 and not l.get('syr', 0) > 0.9:
+                    l['orn'] = True
+            order = [k for k in order if not L[k].get('orn')]
+            L = [L[k] for k in order]
         hf = os.path.join(HERE, 'heads.json')       # head lines set by hand (numbers as --show draws them)
         HJ = json.load(open(hf)) if os.path.exists(hf) else {}
         if str(page) in HJ:
             hj = list(HJ[str(page)])
+            if order:                                # heads.json counts the lines column by column
+                hj = [order.index(k) for k in hj if k in order]
             need = sum(1 for u in U if u[1])
             if len(hj) == need + 1 and U and not U[0][1]:   # the line of the entry carried over listed too
                 hj = sorted(hj)[1:]
             for k, l in enumerate(L):
                 l['head'] = k in hj; l['weak'] = False
+        for l in L:
+            if l.get('orn'):
+                l['head'] = l['weak'] = False
         if '--show' in a:
             show_lines(bw, L, f'/tmp/lines_{page}.png')
         fr, err = fragments(page, L, W, U, mid, texts if str(page) not in HJ else None)
