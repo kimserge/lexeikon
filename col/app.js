@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.54';
+const VER='1.55';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -750,11 +750,13 @@ function vParse(q,defB){q=String(q||'').trim().toLowerCase().replace(/\./g,' ');
   let b=m[1]?VBN[m[1]]:defB;if(b==null)return null;return {b,c:+m[2],v:m[3]?+m[3]:1}}
 function vvRange(s){const m=String(s||'').match(/^(Mt|Mc|Lc|Jn) (\d+):(\d+)-(?:(Mt|Mc|Lc|Jn) )?(?:(\d+):)?(\d+)$/);if(!m)return null;
   const b0=VB.indexOf(m[1]),b1=m[4]?VB.indexOf(m[4]):b0,c1=m[5]?+m[5]:+m[2];return {s:vNum(b0,+m[2],+m[3]),e:vNum(b1,c1,+m[6]),b0,c0:+m[2],v0:+m[3],b1,c1,v1:+m[6]}}
+/* члены группы рукописей: «@group имя X» (A,B,C) или «@group имя X F,D,E» */
+const grpMs=()=>{const g=(META.group||'').split(/\s+/);return g[2]?g[2].split(',').filter(Boolean):['A','B','C']};
 const vLbl=(b,c,v)=>(VBL[UIL]||VBL.en)[b]+' '+c+':'+v;
 function vvHere(){const l=CL();const r=l&&vvRange(VV[l.pg]);return r}
 function vvShow(){const e=$('#vvLbl');if(!e)return;const r=vvHere();e.textContent=r?(vLbl(r.b0,r.c0,r.v0)+'–'+(r.b1!==r.b0?vLbl(r.b1,r.c1,r.v1):r.c1!==r.c0?r.c1+':'+r.v1:r.v1)):'';
-  const g=(META.group||'').split(/\s+/);$('#vvNav').hidden=!Object.keys(VV).length;const sb=$('#vvSib');
-  if(g.length>=2){const cur=g[1];sb.innerHTML=['A','B','C'].map(x=>`<button data-sib="${x}" class="${x===cur?'on':''}" title="${esc(_t('vv_sib_t',{m:x}))}">${x}</button>`).join('')}else sb.innerHTML=''}
+  const g=(META.group||'').split(/\s+/);{const hv=!!Object.keys(VV).length;$('#vvNav').hidden=!hv&&g.length<2;for(const id of ['#vvGo','#bBix','#vvLbl'])$(id)&&($(id).style.display=hv?'':'none');document.querySelectorAll('#vvNav>.mut').forEach(e=>e.style.display=hv?'':'none')}const sb=$('#vvSib');
+  if(g.length>=2){const cur=g[1];sb.innerHTML=grpMs().map(x=>`<button data-sib="${x}" class="${x===cur?'on':''}" title="${esc(_t('vv_sib_t',{m:x}))}">${x}</button>`).join('')}else sb.innerHTML=''}
 function goVerse(q){const cur=vvHere(),t=vParse(q,cur?cur.b0:0);if(!t){$('#vvGo').classList.add('bad');setTimeout(()=>$('#vvGo').classList.remove('bad'),900);return false}
   const T=vNum(t.b,t.c,t.v),S=pageStarts();let best=-1,bs=-1;
   for(const i of S){const r=vvRange(VV[LN[i].pg]);if(!r)continue;if(r.s<=T&&T<=r.e){best=i;break}if(r.s<=T&&r.s>bs){bs=r.s;best=i}}
@@ -821,7 +823,7 @@ function mgInit(){$('#bMarg').onclick=mgOpen;$('#mgClose').onclick=mgClose;$('#m
 /* ---------- библейский указатель: Евангелие → глава → лист в A, B, C (по @vv всех рукописей группы) ---------- */
 const VCH=[28,16,24,21],BIXC={};
 function vvPages(txt){const P=[];let f='';for(const l of String(txt||'').split('\n')){if(l.startsWith('@folio '))f=l.slice(7).trim();else if(l.startsWith('@vv ')){const r=vvRange(l.slice(4).trim());if(r)P.push({f,r})}}return P}
-async function bixData(){const g=(META.group||'').split(/\s+/),grp=g[0],cur=g[1]||'';const ms=g.length>=2?['A','B','C']:[cur||'·'];const D={};
+async function bixData(){const g=(META.group||'').split(/\s+/),grp=g[0],cur=g[1]||'';const ms=g.length>=2?grpMs():[cur||'·'];const D={};
   for(const m of ms){if(m===cur||ms.length===1){const P=[];const S=pageStarts();for(const i of S){const r=vvRange(VV[LN[i].pg]);if(r)P.push({f:(FOL[LN[i].pg]||'').replace(/\s*\(.*$/,''),r,i})}D[m]=P;continue}
     if(!BIXC[grp+m])BIXC[grp+m]=SRC.text(`projects/${grp}-${m}/text.txt`).then(t=>vvPages(t).map(x=>({f:x.f.replace(/\s*\(.*$/,''),r:x.r}))).catch(()=>[]);D[m]=await BIXC[grp+m]}
   return {ms,D,cur,grp}}
@@ -849,7 +851,7 @@ function ckVerse(q){const cur=vvHere(),t=vParse(q,cur?cur.b0:0);if(!t){ckToast('
 function ckShow(d){const l=LN[pos];if(!l)return;const r=vvRange(VV[l.pg]);
   $('#ckWhere').textContent=where(l);$('#ckVv').textContent=r?vLbl(r.b0,r.c0,r.v0)+'–'+(r.b1!==r.b0?vLbl(r.b1,r.c1,r.v1):r.c1!==r.c0?r.c1+':'+r.v1:r.v1):'';
   const n=LN.length,a=LN.filter(ckDone).length;$('#ckProg').textContent=_t('ck_prog',{a,n});$('#ckBar').style.width=(100*a/n).toFixed(1)+'%';
-  const g=(META.group||'').split(/\s+/);$('#ckSib').innerHTML=g.length>=2?['A','B','C'].map(x=>`<button data-ck-sib="${x}" class="${x===g[1]?'on':''}">${x}</button>`).join(''):'';
+  const g=(META.group||'').split(/\s+/);$('#ckSib').innerHTML=g.length>=2?grpMs().map(x=>`<button data-ck-sib="${x}" class="${x===g[1]?'on':''}">${x}</button>`).join(''):'';
   const t=$('#ckTxt');t.dir=dirOf(l.t);t.lang=lang;t.innerHTML=l.t.split(/(\s+)/).map(w=>WCH.test(w)?`<span class="w" data-w="${esc(w.replace(/[፠-፨.,;:·܀-܍]+$/,''))}">${esc(w)}</span>`:esc(w)).join('')||'&nbsp;';
   $('#ckOrig').innerHTML=l.t!==l.o?esc(_t('orig'))+' <del>'+esc(l.o)+'</del>':'';
   document.querySelectorAll('#ck [data-ck-st]').forEach(b=>b.classList.toggle('on',b.dataset.ckSt===l.st));
