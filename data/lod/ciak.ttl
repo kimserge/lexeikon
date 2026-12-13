@@ -18844,7 +18844,19 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեմ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանենամ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեսէր> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցիչ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեսէր_2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանուհի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանուստ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտասուն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտել> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտեղակաց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտերք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -342751,9 +342763,11 @@
   ciak:headLine "Ընտանեցուցանեմ, Ընտանաց\""@xcl ;
   ciak:page 550 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0550.webp#xywh=2665,4236,1154,1244> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=248,278,1222,384> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ/s2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ/s3> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ/s4> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ/s1> a ontolex:LexicalSense ;
   skos:definition "ընտանի եւ մերձաւոր առնել, տալ ընտանենալ"@xcl ;
@@ -342773,4 +342787,306 @@
   skos:definition "placare, mitigare, disasprire, incantare"@it ;
   ciak:collocation "զօձս աղերսանօք"@xcl ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Մերձեցուցանել ։ — անհասանելեացն զմերձեալս ։ զօտարացեալսն 'ի պատուիրանացն"@xcl ; ciak:translation "Avvicinare"@it ] ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Կցորդել, յարմարել ։ — ընդ իրեարս"@xcl ; ciak:translation "Comunicare, adattare, associáre"@it ] .
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Կցորդել, յարմարել ։ — ընդ իրեարս"@xcl ; ciak:translation "Comunicare, adattare, associáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Սովորեցուցանել, վարժել ։ — զբերան իւր յերկուսն"@xcl ; ciak:translation "Avvezzare, assuefare, accostumare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանեմ/s4> a ontolex:LexicalSense ;
+  skos:definition "Սովորական առնել ինչ ումեք"@xcl ;
+  skos:definition "render consuéto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հանդարտել ։ — զմիտս Ճշմարտութե ։ զկրկմոտութն"@xcl ; ciak:translation "Acquietare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտանեցուցանիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտանեցուցանիմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=248,662,1222,153> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցանիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "կալ 'ի տան"@xcl ;
+  skos:definition "Star in casa"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցիչ> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտանեցուցիչ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտանեցուցիչ"@xcl ] ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=248,815,1222,228> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցիչ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեցուցիչ/s1> a ontolex:LexicalSense ;
+  skos:definition "որ ընտանեցուցանէ"@xcl ;
+  skos:definition "Che rende famigliáre"@it ;
+  ciak:collocation "օտարաց"@xcl ;
+  ciak:collocation "բարեկամաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեսէր_2> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտանեսէր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտանեսէր"@xcl ] ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=248,1043,1222,90> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեսէր_2/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանեսէր_2/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Ընտանասէր"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտանի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտանի"@xcl ] ;
+  ciak:headLine "Ընտանի, Ընդանի, նւոյ, նեաց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:grammar "Գոյական"@hy ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=248,1133,1222,4333> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s9> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s10> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s11> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի տան կմ̃ 'ի տանէ եղեալն, ոչ օտար ։ որպէս ընտանիք տանուտեառն են կին նորա՝ զաւակք, ծառայք եւ աղախնայք ։ ռ. անեցի, տան մարդ"@xcl ;
+  skos:definition "Doméstico, famigliáre"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s2> a ontolex:LexicalSense ;
+  skos:definition "Ազգական, մերձաւոր"@xcl ;
+  skos:definition "parente, consanguíneo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտանիք ։ ռ. անեցիք"@xcl ; ciak:translation "Famíglia, la gente di súa casa, la casa, i famigliári"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s3> a ontolex:LexicalSense ;
+  skos:definition "Ազգականք"@xcl ;
+  skos:definition "i parenti"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s4> a ontolex:LexicalSense ;
+  skos:definition "եւ՝ Ծնօղք"@xcl ;
+  skos:definition "i genitori"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s5> a ontolex:LexicalSense ;
+  skos:definition "Ծառայք"@xcl ;
+  skos:definition "la servitù, i doméstici"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s6> a ontolex:LexicalSense ;
+  skos:definition "Իւրքն"@xcl ;
+  skos:definition "i suói"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընտանիք (էք) Ա̃յ"@xcl ; ciak:translation "siéte della famíglia di Dio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտանի ։ ա. եւ գ. ։ սիրելի, բարեկամ"@xcl ; ciak:translation "I'ntimo, amico, confidente, intrínseco"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s7> a ontolex:LexicalSense ;
+  skos:definition "Ծանօթ ։ ռ. Ճանչուոր"@xcl ;
+  skos:definition "conoscente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s8> a ontolex:LexicalSense ;
+  skos:definition "Ծառայ"@xcl ;
+  skos:definition "servo di casa, famíglio, doméstico"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտանի, ա. ։ բնիկ ։ ռ. որ բուն տեղացի է ։ որ բուն ազգէ մի նէ ։ (ոպ̃ ։ ընտանի եւ մերազնեայ ։ բազմութի ընտանի արանց ։ ընտանի բնակիչք ։)"@xcl ; ciak:translation "Nazionale, paesano, terrazzano, indígeno, nativo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնական իմն եղեալ ումեք, բնաւոր"@xcl ; ciak:translation "Naturale, abituáto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Իւր, իւրական, անձին, անձնական, սեպհական, յատուկ ։ — անպատուութի, փառք, քո պայծառութի, պատկեր, անուն"@xcl ; ciak:translation "Súo, próprio, personale"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s9> a ontolex:LexicalSense ;
+  skos:definition "Բուն, կմ̃ բնիկ"@xcl ;
+  skos:definition "próprio"@it ;
+  ciak:collocation "Ա̃ր"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հարազատ կմ̃ խանդակաթ, մտերիմ ։ (ոպ̃ ։ առ ծերակոյտն՝ ընտանի ողջոյն ։)"@xcl ; ciak:translation "Famigliaresco, amorévole, affettuóso, amoroso, diméstico, amichévole, cordiále"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի տան եղեալ, որ կայ 'ի տան ։ — գազան"@xcl ; ciak:translation "Di casa, doméstico"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընտանի թռչուն ։ աքաղաղ"@xcl ; ciak:translation "Gallo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s10> a ontolex:LexicalSense ;
+  skos:definition "եւ՝ Մարի"@xcl ;
+  skos:definition "gallina"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Յարմար, պատշաճ, յանկուցիչ ։ — բացատրութի"@xcl ; ciak:translation "Convenévole, adattato, conveniénte, accomodato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Սովորական ։ — կերակուր, բանք"@xcl ; ciak:translation "Consuéto, sólito, usuále, comune"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտանի դաւաճան կմ̃ թշնամի"@xcl ; ciak:translation "Traditore o nimíco intestino"@it ; ciak:printedText "Traditore կմ̃ nimíco intestino" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտանի պատերազմ ։ ընդ քաղաքական"@xcl ; ciak:translation "Guérra civile o doméstica, o intestina"@it ; ciak:printedText "Guérra civile կմ̃ doméstica, կմ̃ intestina" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտանի, կմ̃ Ընտանի հաւատոյ ։ հաւատացեալ"@xcl ; ciak:translation "Fedele, doméstico della Fede, correligionário"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդել, ձեռնընդել, ձեռասուն ։ — կենդանիք"@xcl ; ciak:translation "Doméstico, addimesticato"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանի/s11> a ontolex:LexicalSense ;
+  skos:definition "Ոչ վայրենի"@xcl ;
+  skos:definition "doméstico, ortense, di giardino"@it ;
+  ciak:collocation "ծառք"@xcl ;
+  ciak:collocation "պտուղք"@xcl ;
+  ciak:collocation "տունկք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտանի լինել գրոց Ա̃յ ։ լինել տեղեակ գրոց"@xcl ; ciak:translation "Esser versato nella Sacra Scrittura"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտանութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտանութիւն"@xcl ] ;
+  ciak:headLine "Ընտանութի"@xcl ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=1465,806,1185,1703> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանութիւն/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "ընտանի գոլն, մերձաւորութի"@xcl ;
+  skos:definition "Famigliarità, dimestichezza"@it ;
+  ciak:collocation "մարդկան"@xcl ;
+  ciak:collocation "Ա̃յ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Բարեկամութի, մտերմութի"@xcl ;
+  skos:definition "amicízia, intrinsichezza, amicízia stretta, confidenza"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "Ծանօթութի"@xcl ;
+  skos:definition "conoscenza"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ազգականութի ։ — մարմնոյ"@xcl ; ciak:translation "Parentela, parentado, congiunzióne di sángue"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ազգական, մերձաւոր ազգական ։ (ոպ̃ ։ ընդ Ա̃մ ընտանութիս մարմնոյ խառնակէին ։)"@xcl ; ciak:translation "Parente, propinquo di sángue"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հարազատութի, նմանութի ։ — պատկերին"@xcl ; ciak:translation "Naturalezza, rassomigliánza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Տեղեկութի իմիք"@xcl ; ciak:translation "Informazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդելութի, հանդարտութի ։ — կենդանեաց"@xcl ; ciak:translation "Dimestichezza, mansuetúdine, placidezza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յԸնտանութի կոչել ։ ընդելացուցանել, զգօնացուցանել ։ — զկենդանիս"@xcl ; ciak:translation "addimesticare, ammansare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանուհի> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտանուհի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտանուհի"@xcl ] ;
+  ciak:headLine "Ընտանուհի, հւոյ, հեաց"@xcl ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=1465,2509,1185,215> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանուհի/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանուհի/s1> a ontolex:LexicalSense ;
+  skos:definition "կին ընտանի"@xcl ;
+  skos:definition "Donna famigliáre o doméstica"@it ;
+  ciak:printedText "Donna famigliáre կամ doméstica" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանուստ> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտանուստ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտանուստ"@xcl ] ;
+  ciak:headLine "յԸնտանուստ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=1465,2724,1185,375> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանուստ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտանուստ/s1> a ontolex:LexicalSense ;
+  skos:definition "յանձնէ, կմ̃ յանձանց ։ ռ. իր քովէն, իր գլխէն"@xcl ;
+  skos:definition "Da se stesso, di súa testa, di súo capo. o da se stessi, da loro"@it ;
+  ciak:printedText "Da se stesso, di súa testa, di súo capo. կմ̃ da se stessi, da loro" ;
+  ciak:collocation "գործել ինչ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտասուն> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտասուն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտասուն"@xcl ] ;
+  ciak:headLine "Ընտասուն, Ընդասուն, "@xcl ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=1465,3099,1185,785> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտասուն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտասուն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտասուն/s1> a ontolex:LexicalSense ;
+  skos:definition "Ընտանասուն, Ընդանասուն, Աստուած ։ 'ի տան սնեալ ։ ոչ վայրագ"@xcl ;
+  ciak:printedText "Ընտանասուն, Ընդանասուն, ա̃ծ ։ 'ի տան սնեալ ։ ոչ վայրագ" ;
+  skos:definition "Allevato in casa; che ábita in casa; casalingo; non selvággio; doméstico"@it ;
+  ciak:collocation "այր"@xcl ;
+  ciak:collocation "թռչուն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտասուն/s2> a ontolex:LexicalSense ;
+  skos:definition "Որ սիրէ նստել 'ի տան եւ 'ի մէջ ընտանեաց"@xcl ;
+  skos:definition "che ama stare in casa fra la súa famíglia; che non è avvezzo d' andar fuór di casa"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտել> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտել"@xcl ] ;
+  ciak:headLine "Ընտել, Ընտելութի, եւն."@xcl ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=1465,3884,1185,97> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտել/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտել/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Ընդել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտեղակաց> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտեղակաց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտեղակաց"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=1465,3981,1185,297> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտեղակաց/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտեղակաց/s1> a ontolex:LexicalSense ;
+  skos:definition "առ եւտեղ կացօղ մնացօղ, անշարժ"@xcl ;
+  skos:definition "Immóbile, che sta fermo nel luógo"@it ;
+  ciak:collocation "խամութի շղթայից"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտերք> a ontolex:LexicalEntry ;
+  rdfs:label "Ընտերք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընտերք"@xcl ] ;
+  ciak:headLine "Ընտերք, րաց"@xcl ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=1465,4278,1185,91> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտերք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընտերք/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Ընդերք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ> a ontolex:LexicalEntry ;
+  rdfs:label "ԸՆՏԻՐ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԸՆՏԻՐ"@xcl ] ;
+  ciak:headLine "ԸՆՏԻՐ, տրոյ"@xcl ;
+  ciak:page 551 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0551.webp#xywh=1465,4369,1185,1097> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ/s1> a ontolex:LexicalSense ;
+  skos:definition "ոց, իւք, ա. ։ զատեալ եւ որոշեալ իբրեւ ազնիւ քան զայլս ։ լաւ եւ պատուական համեմատութե այլոց ։ ընտրեալ, ազնիւ, լաւագոյն, բարի, պատուական ։ ռ. աղէկ, ըրնտիր ։ զընտիրս հեծելոց ընկէց 'ի ծով ։ ընտրիւք եւ վաւերօք օծանիք"@xcl ;
+  skos:definition "Scelto, eletto, squisito, buóno, óttimo, prezióso, esímio, eccellente, distinto, preferíbile, ricercato, bello, miglióre"@it ;
+  ciak:collocation "այր"@xcl ;
+  ciak:collocation "երիտասարդք"@xcl ;
+  ciak:collocation "ազգ"@xcl ;
+  ciak:collocation "կառք"@xcl ;
+  ciak:collocation "երիվարք"@xcl ;
+  ciak:collocation "վէմ"@xcl ;
+  ciak:collocation "զոհ"@xcl ;
+  ciak:collocation "նարդոս"@xcl ;
+  ciak:collocation "քան զոսկի"@xcl ;
+  ciak:collocation "վարք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զԸնտիրս խաշանց եւ զամ բարութէ"@xcl ; ciak:translation "i miglióri greggi di pécore, e tutte le cose belle"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ/s2> a ontolex:LexicalSense ;
+  skos:definition "Մատուցանել զամ ընտիրս պատարագաց"@xcl ;
+  skos:definition "portare tutti i doni ópimi"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— այր Ընտիր ։ լաւաբարոյ, անբասրգիւտ, առաքինի"@xcl ; ciak:translation "Irreprensíbile, illibato, probo, virtuóso, dabbene"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտիր ։ — գէր, պարարտ ։ — որթ, երինջք ընտիրք մարմնով"@xcl ; ciak:translation "Píngue, grasso, piéno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զուտ, յստակ ։ — արծաթ"@xcl ; ciak:translation "Fino, fine, finíssimo, puro, raffinato, di coppella"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "արծաթ Ընտիր վաճառական"@xcl ; ciak:translation "argento di buóna moneta, mercantile"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտիր ։ քաջ ։ — երիտասարդք"@xcl ; ciak:translation "Fortíssimo, valoroso"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հաճոյ, հաճելի, գովելի, վկայել"@xcl ; ciak:translation "Accetto, accettábile, gradévole, lodévole"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "հաճոյ է Ա̃յ, եւ Ընտիր՝ մարդկան"@xcl ; ciak:translation "piáce a Dío, ed è approvato dagli uómini"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ընդ Ընտիրս հանել ։ ընտրել, այլընտիր առնել, զատուցանել զլաւագոյնն"@xcl ; ciak:translation "Scégliere, fare scelta, eléggere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտիր, ընդ գ. ։ լաւագոյն մասն, լաւագոյնն ։ (ոպ̃ ։ զընտիր այգւոյ իւրոյ տուժեսցի ։)"@xcl ; ciak:translation "L' óttimo, il miglióre, la scélta, il fióre, la midolla"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտիր ընտիր, ա. եւ գ. ։ ընդ յաճախական կմ̃ յոգնական ։ ընդ ընտիր"@xcl ; ciak:translation "Scelto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ/s3> a ontolex:LexicalSense ;
+  skos:definition "Մերթ ընդ գերադրական ։ Գեղեցիկ յոյժ ։ կմ̃ Լաւագոյնքն, ընտրեալքն"@xcl ;
+  ciak:printedText "Մերթ ը̃ գերադրական ։ Գեղեցիկ յոյժ ։ կմ̃ Լաւագոյնքն, ընտրեալքն" ;
+  skos:definition "Il più célebre, squisitíssimo, óttimo, preziosíssimo"@it ;
+  ciak:collocation "պատարագք"@xcl ;
+  ciak:collocation "երկիր"@xcl ;
+  ciak:collocation "անօթք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զԸնտիր ընտիր զարդուցն եդին 'ի հպարտութի"@xcl ; ciak:translation "gli ornamenti preziósi servir fécero alla supérbia"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զԸնտիր ընտիրս յԻ̃ղէ սատակեաց ։ ընդ զընտիրսն Ի̃ղի"@xcl ; ciak:translation "Prostrò il fióre d'Israéle"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զԸնտիր ընտիր նահատակացն շուրջ զիւրեւ գումարել"@xcl ; ciak:translation "radunare intorno a se i più valorosi guerriéri"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտիր ընտիր հետեւակք ։ այլընտիր, կմ̃ կորովիք"@xcl ; ciak:translation "Il fióre della fantería"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտիր ընտիր անասունք ։ գիրապարարք"@xcl ; ciak:translation "Béstie grassíssime, pinguíssime"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտիր ընտիր մեղր ։ ռ. առաջի եկած մեղրը"@xcl ; ciak:translation "Méle vérgine"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առնուլ զԸնտիր ընտիր մայրեցն"@xcl ; ciak:translation "portar vía la midolla del cedro, o il méglio del cedro"@it ; ciak:printedText "portar vía la midolla del cedro, կմ̃ il méglio del cedro" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտիր, գ. ։ ընտրելն, ընտրութի"@xcl ; ciak:translation "Scelta, sceglimento, elezióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յԸնտիր առնել, յԸնտիր առնել ումեք զինն ։ առաջի դնել ումեք առ ընտրելոյ զոր կամի ։ թողուլ 'ի կամս ուրուք զընտրութի իւրք ըստ հաճոյս"@xcl ; ciak:translation "dare scelta, dare la scelta, concédere lo scégliere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընտրոյ տէր ։ դատաւոր կամ տէր ընտրելոյ զինն 'ի մէջ հակառակեալ կողմանց"@xcl ; ciak:translation "A'rbitro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԸՆՏԻՐ/s4> a ontolex:LexicalSense ;
+  skos:definition "վնաս թողացոյց"@xcl .
