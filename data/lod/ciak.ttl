@@ -10659,7 +10659,31 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՈՒ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուախօս> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուական> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուխօս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակաձեւ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակացեալ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակեալ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրանք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսգիտութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսեալ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՍՄՈՒՆՔ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՏԻ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրանք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրելի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոյապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքագոյն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարքախռպոտ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարօրութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -193149,9 +193173,12 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարութիւն"@xcl ] ;
   ciak:page 305 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0305.webp#xywh=2642,4915,1322,595> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,264,1196,1797> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s3> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s5> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s1> a ontolex:LexicalSense ;
   skos:definition "խնկուն բարւոյ՝ հակակայ չարութէ եւ վատթարութէ ։ լաւութիւն բնական եւ բարոյական ։ ռ. աղէկութիւն"@xcl ;
@@ -193163,4 +193190,458 @@
   skos:definition "misericórdia, pietà"@it .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s3> a ontolex:LexicalSense ;
-  skos:definition "Առաքինութիւն, լաւաբարոյութիւն"@xcl .
+  skos:definition "Առաքինութիւն, լաւաբարոյութիւն"@xcl ;
+  skos:definition "probità, pietà, virtù"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարեգործութիւն"@xcl ; ciak:translation "ópera buóna o pía o virtuósa"@it ; ciak:printedText "ópera buóna կամ pía կմ̃ virtuósa" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարին, բարիք, իրք վայելչիք ։ (այ̃ վայելել կամ կեալ կամ հանգչել 'ի բարութէ. տունս լի ամենայն բարութբ. ըղքաղցեալս լցոյց բարութբ ։)"@xcl ; ciak:translation "I beni, abbondanza de' beni terreni, delízie"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s4> a ontolex:LexicalSense ;
+  skos:definition "Բերք"@xcl ;
+  skos:definition "i beni, i prodotti della terra"@it ;
+  ciak:collocation "ամենայն երկրիս եգիպտացւոց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարութիւնք ։ հարստութիւն, ճոխութիւն"@xcl ; ciak:translation "Ricchezze"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարութիւն/s5> a ontolex:LexicalSense ;
+  skos:definition "Հանգիստ, դիւրութիւն"@xcl ;
+  skos:definition "quiéte, pace, contento, tranquillità"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարութիւնք ։ բարի իրք ։ (այ̃ բազմաց հանդիպել բարութեց. բաշխօղ բարութեց ։)"@xcl ; ciak:translation "cose buóne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ՝ Բարի լուրք ։ (այ̃ բարութիւն աւետարանել ։)"@xcl ; ciak:translation "buóne novelle"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարութէ ։ յաւելուածաբար՝ փոխանակ ածականին Բարի ։ (այ̃ երկիր բարութէ, գանձ բարութէ, շնորհք բարութէ, որ բարութէ, եւն. ։)"@xcl ; ciak:translation "Buóno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գործք բարութէ ։ գործք բարիք կամ բարեգործութիւնք"@xcl ; ciak:translation "O'pere buóne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուխօս> a ontolex:LexicalEntry ;
+  rdfs:label "Բարուխօս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարուխօս"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,2061,1196,80> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուխօս/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուխօս/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Բարոյախօս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարունակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարունակ"@xcl ] ;
+  ciak:headLine "Բարունակ, աց"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,2141,1196,453> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակ/s1> a ontolex:LexicalSense ;
+  skos:definition "երկայնատարած ուռ որթոյ"@xcl ;
+  skos:definition "Pálmite, trálcio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակ/s2> a ontolex:LexicalSense ;
+  skos:definition "Ծառ կամ ձողաբարձ՝ բարձօղ որթոյ ։ փ. ասմալըգ"@xcl ;
+  ciak:printedText "Ծառ կմ̃ ձողաբարձ՝ բարձօղ որթոյ ։ փ. ասմալըգ" ;
+  skos:definition "pérgola"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակ/s3> a ontolex:LexicalSense ;
+  skos:definition "Ոստ այլոց տնկոց"@xcl ;
+  skos:definition "sórcolo, pollone, ramo, germóglio"@it ;
+  ciak:collocation "մայրից"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակաձեւ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարունակաձեւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարունակաձեւ"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,2594,1196,316> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակաձեւ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակաձեւ/s1> a ontolex:LexicalSense ;
+  skos:definition "ունօղ զձեւ բարունակի, կամ բարունակեալ"@xcl ;
+  ciak:printedText "ունօղ զձեւ բարունակի, կմ̃ բարունակեալ" ;
+  skos:definition "Che ha la forma del pálmite, o ramoso"@it ;
+  ciak:printedText "Che ha la forma del pálmite, կմ̃ ramoso" ;
+  ciak:collocation "ծառ կենաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակացեալ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարունակացեալ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարունակացեալ"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,2910,1196,314> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակացեալ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակացեալ/s1> a ontolex:LexicalSense ;
+  skos:definition "իբր բարունակ վերաբուսեալ, կամ բուսեալ 'ի բարունակի"@xcl ;
+  ciak:printedText "իբր բարունակ վերաբուսեալ, կմ̃ բուսեալ 'ի բարունակի" ;
+  skos:definition "Germogliáto"@it ;
+  ciak:collocation "յորթոյն ողկոյզ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակեալ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարունակեալ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարունակեալ"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,3224,1196,155> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակեալ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարունակեալ/s1> a ontolex:LexicalSense ;
+  skos:definition "բարունակ բերեալ կամ պտղաբերեալ"@xcl ;
+  ciak:printedText "բարունակ բերեալ կմ̃ պտղաբերեալ" ;
+  skos:definition "Germogliáto"@it ;
+  ciak:collocation "այգի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրանք> a ontolex:LexicalEntry ;
+  rdfs:label "Բարուրանք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարուրանք"@xcl ] ;
+  ciak:headLine "Բարուրանք, նաց, անեղ"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,3379,1196,224> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրանք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրանք/s1> a ontolex:LexicalSense ;
+  skos:definition "պատճառանք, առիթ ։ ռ. մահանայ"@xcl ;
+  skos:definition "Pretesti, occasióni"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "տես եւ Բարուրք"@xcl ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք> a ontolex:LexicalEntry ;
+  rdfs:label "Բարուրք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարուրք"@xcl ] ;
+  ciak:headLine "Բարուրք, նխդր. անեղ"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,3603,1196,1771> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s6> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s1> a ontolex:LexicalSense ;
+  skos:definition "բաղբաղոյք, պատճառանք, սնոտի պատճառանք, պատրուակ ։ ռ. մահանայ, խուլիք ։ (այ̃ զմանկութիւն բարուրս առնել. այ̃ պատճառել զմանկութիւն ։)"@xcl ;
+  skos:definition "Pretesti, occasióni, figura, colore, títolo, spézie, sotterfúgio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s2> a ontolex:LexicalSense ;
+  skos:definition "Զքմեղութիւն"@xcl ;
+  skos:definition "scusa"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարուրս առնել կամ յօդել կամ բերել կամ դնել կամ կարկատել"@xcl ; ciak:translation "Addurre de' pretesti, o scusarsi"@it ; ciak:printedText "Addurre de' pretesti, կմ̃ scusarsi" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զրպարտութիւն"@xcl ; ciak:translation "Calúnnia"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s3> a ontolex:LexicalSense ;
+  skos:definition "Մեղադրանք"@xcl ;
+  skos:definition "riprensióne, táccia, incolpazióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s4> a ontolex:LexicalSense ;
+  skos:definition "իրաւացի պատճառք, պատճառք, իրաւունք, իրաւացի փաստք կամ բանք"@xcl ;
+  ciak:printedText "իրաւացի պատճառք, պատճառք, իրաւունք, իրաւացի փաստք կմ̃ բանք" ;
+  skos:definition "ragióni, ragióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s5> a ontolex:LexicalSense ;
+  skos:definition "Պատճառք ։ փ. սէպէպ"@xcl ;
+  skos:definition "cagióne, motivo, cáusa"@it ;
+  ciak:collocation "մարդասիրութէ"@xcl ;
+  ciak:collocation "սպանութէ. դուք էիք բարուրք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարուրք/s6> a ontolex:LexicalSense ;
+  skos:definition "Նիւթ ։ (այ̃ պատկաց եւ բարուրք լինին հիւանդութեն ։)"@xcl ;
+  skos:definition "giústa matéria"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գտանի ուրեք եւ յեզակին՝ Բարուր, յոգնականս"@xcl ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսգիտութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Բարսգիտութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարսգիտութիւն"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=275,5374,1196,176> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսգիտութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսգիտութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "բառս՝ հեշտասիրութիւն, խորհուրդք պղծք. օրինակ Բէ՝ բարսելի կամ բասրելի գիտութիւն"@xcl ;
+  ciak:printedText "բառս՝ հեշտասիրութիւն, խորհուրդք պղծք. օրինակ Բէ՝ բարսելի կմ̃ բասրելի գիտութիւն" ;
+  skos:definition "Concupiscenza, pensiéri osceni, lascívia"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսեալ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարսեալ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարսեալ"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,503,1186,235> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսեալ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսեալ/s1> a ontolex:LexicalSense ;
+  skos:definition "բառս՝ աղծեալ, կամ խարդախեալ, խառնակ ։ ռ. խալթ"@xcl ;
+  skos:definition "Adulterato, contraffatto"@it ;
+  ciak:collocation "բանք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարսեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարսեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,738,1186,75> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարսեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Բասրեմ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՍՄՈՒՆՔ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲԱՐՍՄՈՒՆՔ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲԱՐՍՄՈՒՆՔ"@xcl ] ;
+  ciak:headLine "ԲԱՐՍՄՈՒՆՔ, մանց, մունս, անեղ"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,813,1186,612> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՍՄՈՒՆՔ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՍՄՈՒՆՔ/s1> a ontolex:LexicalSense ;
+  skos:definition "գ ։ նուրբ գաւազանք կամ մատեան աղօթական գալարեալ իբրեւ գաւազան 'ի վերայ գլխին, զոր կրակապաշտք ունէին 'ի ձեռին 'ի վերայ կրակի 'ի ժամ պաշտամանն"@xcl ;
+  ciak:printedText "գ ։ նուրբ գաւազանք կամ մատեան աղօթական գալարեալ իբրեւ գաւազան 'ի վր̃ գլխին, զոր կրակապաշտք ունէին 'ի ձեռին 'ի վր̃ կրակի 'ի ժամ պաշտամանն" ;
+  skos:definition "Bacchette che i Persiáni tenévano in mano sopra il fuóco mentre orávano"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՏԻ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲԱՐՏԻ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲԱՐՏԻ"@xcl ] ;
+  ciak:headLine "ԲԱՐՏԻ, տւոյ, տեաց"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,1425,1186,322> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՏԻ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՏԻ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՏԻ/s1> a ontolex:LexicalSense ;
+  skos:definition "հաղնի ծառն ։ փ. գավագ"@xcl ;
+  skos:definition "Pióppo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՏԻ/s2> a ontolex:LexicalSense ;
+  skos:definition "Փայտ կամ ձող 'ի բարտւոյ"@xcl ;
+  ciak:printedText "Փայտ կմ̃ ձող 'ի բարտւոյ" ;
+  skos:definition "legno, o tronco di pióppo"@it ;
+  ciak:printedText "legno, կամ tronco di pióppo" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարտի ծառ, ա"@xcl ; ciak:translation "pióppo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրանք> a ontolex:LexicalEntry ;
+  rdfs:label "Բարրանք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարրանք"@xcl ] ;
+  ciak:headLine "Բարրանք, նաց"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,1747,1186,847> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրանք/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրանք/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրանք/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրանք/s1> a ontolex:LexicalSense ;
+  skos:definition "բարուրք ։ (այ̃ պատճառանք ։) պատրուակ, առագաստ ։ ռ. մահանայ"@xcl ;
+  skos:definition "Pretesto, velo, colore, títolo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "գտանել Բարրանաց յօդուածս"@xcl ; ciak:translation "inventar pretesti"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրանք/s2> a ontolex:LexicalSense ;
+  skos:definition "Պատրանք, կեղծաւորութիւն"@xcl ;
+  skos:definition "inganno, astúzia, finzióne"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարրանօք լինել ընդ ումեք ։ նենգութբ վարիլ, ոչ ուղիղ մտօք"@xcl ; ciak:translation "trattar doppiamente o con doppiézza"@it ; ciak:printedText "trattar doppiamente կմ̃ con doppiézza" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրանք/s3> a ontolex:LexicalSense ;
+  skos:definition "*Զրպարտութիւն"@xcl ;
+  skos:definition "Calúnnia"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրելի> a ontolex:LexicalEntry ;
+  rdfs:label "Բարրելի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարրելի"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,2594,1186,161> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրելի/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրելի/s1> a ontolex:LexicalSense ;
+  skos:definition "պատիր, կեղծ"@xcl ;
+  skos:definition "Ingannévole, finto"@it ;
+  ciak:collocation "ողոքանք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարրեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարրեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,2755,1186,461> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարրեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "պատճառանս դնել կամ բաղբաղել առ 'ի պատրել"@xcl ;
+  ciak:printedText "պատճառանս դնել կմ̃ բաղբաղել առ 'ի պատրել" ;
+  skos:definition "Addurre per pretesto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առանց Բարրելոյ ։ անպատճառ, անխափան ։ ռ. առանց մահանայ մը բերելու ։ — հարկիլ"@xcl ; ciak:translation "immancabilmente, senz'altro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոյապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Բարւոյապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարւոյապէս"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,3216,1186,78> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոյապէս/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոյապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Բարոյականաբար"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք> a ontolex:LexicalEntry ;
+  rdfs:label "Բարւոք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարւոք"@xcl ] ;
+  ciak:headLine "Բարւոք,  Բարիոք, ա. նխդր"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=1466,3294,1186,2256> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք/s1> a ontolex:LexicalSense ;
+  skos:definition "բարի, լաւ"@xcl ;
+  skos:definition "Buóno, óttimo"@it ;
+  ciak:collocation "գնացք"@xcl ;
+  ciak:collocation "անուն"@xcl ;
+  ciak:collocation "միտք"@xcl ;
+  ciak:collocation "ուղի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք/s2> a ontolex:LexicalSense ;
+  skos:definition "Գեղեցիկ"@xcl ;
+  skos:definition "bello, vago"@it ;
+  ciak:collocation "տեսանելով"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարւոք ծերութիւն"@xcl ; ciak:translation "próspera vecchiézza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարւոք վարդապետութիւն"@xcl ; ciak:translation "buóna o sana dottrina"@it ; ciak:printedText "buóna կմ̃ sana dottrina" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարւոք այր"@xcl ; ciak:translation "uómo dabbene"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Անուանի է հոլովս բարւոքաց ։ — Բարւոք, կամ Բարիոք, մ. ։ ռ. աղէկ, խիստ աղէկ"@xcl ; ciak:translation "Bene, ottimamente, beníssimo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք/s3> a ontolex:LexicalSense ;
+  skos:definition "'Ի դէպ, յարմարապէս"@xcl ;
+  skos:definition "convenevolmente, a dovere, egregiamente"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարւոք խոտել ։ (այ̃ անխիղճ ։)"@xcl ; ciak:translation "beníssimo disprezzare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարւո՛ք է, կամ Բարիո՛ք է ։ Իբր դիմառոքի, ստորասաբար եւ բայասաբար ։ այ̃ Բարւո՛ք է մեզ աստ լինել"@xcl ; ciak:translation "Buóna cosa è per noi lo star quì"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարւո՛ք է վարդապետ"@xcl ; ciak:translation "maéstro, hai detto beníssimo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարւո՛ք է բանդ, եկ երթիցուք"@xcl ; ciak:translation "tu dici beníssimo, vieni andiámo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ոչ է Բարւոք մարդոյ միայն լինել"@xcl ; ciak:translation "non è bene, che l'uómo sía solo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ոչ է Բարւոք առնուլ"@xcl ; ciak:translation "non è ben fatto di préndere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առուժել զայր արդար չէ՛ Բարւոք"@xcl ; ciak:translation "non è buóna cosa il far torto al giústo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարւոք կամ Բարիոք թուիլ ։ հաճիլ, կամիլ"@xcl ; ciak:translation "Piacersi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եթէ Բարւոք թուի առաջի քո, կամ յաչս քո"@xcl ; ciak:translation "se ti piáce"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոք/s4> a ontolex:LexicalSense ;
+  skos:definition "եւն. ։ տես 'ի Թուիլ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքագոյն> a ontolex:LexicalEntry ;
+  rdfs:label "Բարւոքագոյն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարւոքագոյն"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=2647,575,1187,85> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքագոյն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքագոյն/s1> a ontolex:LexicalSense ;
+  skos:definition "լաւագոյն"@xcl ;
+  skos:definition "Miglióre"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Բարւոքապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարւոքապէս"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=2647,660,1187,543> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքապէս/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքապէս/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "բարւոք, քաջ, պատշաճապէս, ուղիղ"@xcl ;
+  skos:definition "Bene, ottimamente, a dovere, egregiamente, eccellentemente"@it ;
+  ciak:collocation "գրել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— խորհիլ"@xcl ; ciak:translation "rettamente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքապէս/s2> a ontolex:LexicalSense ;
+  skos:definition "Սիրով, մարդասիրապէս"@xcl ;
+  skos:definition "amorevolmente, benignamente"@it ;
+  ciak:collocation "ընդունիլ զոք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարւոքեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարւոքեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=2647,1203,1187,312> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարւոքեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "բարւոք եւ լաւագոյն ինչ առնել, բարեգործել, բարերարել"@xcl ;
+  skos:definition "Far bene o benefízio, beneficare, favorire"@it ;
+  ciak:printedText "Far bene կմ̃ benefízio, beneficare, favorire" ;
+  ciak:collocation "առ ոք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲԱՐՔ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲԱՐՔ"@xcl ] ;
+  ciak:headLine "ԲԱՐՔ, րուց, րուք, անեղ"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=2647,1515,1187,2634> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ/s1> a ontolex:LexicalSense ;
+  skos:definition "ներքին սկիզբն արտաքին վարուց, բնութիւն, կամ բնաւորութիւն, խառնուած կենդանեաց՝ մանաւանդ մարդոյ, երեւեալ 'ի գործս իւր, յատկութիւն բնութէ ։ փ. խույ, թապիէթ"@xcl ;
+  ciak:printedText "ներքին սկիզբն արտաքին վարուց, բնութիւն, կմ̃ բնաւորութիւն, խառնուած կենդանեաց՝ մանաւանդ մարդոյ, երեւեալ 'ի գործս իւր, յատկութիւն բնութէ ։ փ. խույ, թապիէթ" ;
+  skos:definition "Costumi, índole, ingegno, natura, naturale, proprietà della natura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ/s2> a ontolex:LexicalSense ;
+  skos:definition "Գնացք, ընթացք կենաց, վարք"@xcl ;
+  skos:definition "condotta, tenore, procedere, costumanza, portamento, vita, andare, maniéra di procédere, tratto, uso, usanza, ábito"@it ;
+  ciak:collocation "քաղցունք"@xcl ;
+  ciak:collocation "խառնուած բարուց"@xcl ;
+  ciak:collocation "զբարս ուղղել"@xcl ;
+  ciak:collocation "բարք անասնոց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարք ։ եղանակ, օրինակ, կերպ, ազգ, տեսակ ։ (այ̃ տէրն գիներքինին յերիս Բարս բաժանէ ։)"@xcl ; ciak:translation "Maniéra, modo, guisa, sorta, spézie"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ/s3> a ontolex:LexicalSense ;
+  skos:definition "Սովորութիւն, հանգամանք, կերպ"@xcl ;
+  skos:definition "uso, usanza, stile, consuetúdine"@it ;
+  ciak:collocation "գրոց"@xcl ;
+  ciak:collocation "անուան"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մարդկօրէն Բարուք"@xcl ; ciak:translation "alla maniéra umana"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՐՔ/s4> a ontolex:LexicalSense ;
+  skos:definition "Բերումն յօժարութէ, կամաւորին, կամաւոր յօժարութիւն, կամք"@xcl ;
+  skos:definition "inclinazióne, volontà, arbítrio"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յիւրոց Բարուցն, կամ 'ի կամաց Բարուցն, կամ կամաւոր Բարուք, կամ Բարուք յօժարութէ ։ կամովին"@xcl ; ciak:translation "volontariamente, spontaneamente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "բոյս Բարուց ։ բնաւորութիւն"@xcl ; ciak:translation "índole, natura, il naturale"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Իսկ առ 'ի Բարս բացատրութիւն ։ (այ̃ 'ի պէտս վարուց, կամ առ 'ի խրատ բարոյական ։)"@xcl ; ciak:translation "E in senso morale o la morale spiegazióne"@it ; ciak:printedText "E in senso morale կմ̃ la morale spiegazióne" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարքախռպոտ> a ontolex:LexicalEntry ;
+  rdfs:label "Բարքախռպոտ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարքախռպոտ"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=2647,4149,1187,73> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարքախռպոտ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարքախռպոտ/s1> a ontolex:LexicalSense ;
+  skos:definition "խռպոտ բարուք ։ Տ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարօրութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Բարօրութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բարօրութիւն"@xcl ] ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=2647,4222,1187,950> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բարօրութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բարօրութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "ունելն զբարի օր, կամ զերջանիկ աւուրս"@xcl ;
+  skos:definition "Buon giórno, bella giornata, giórno próspero"@it ;
+  ciak:collocation "խնդրել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարեկենդանութիւն, բարեբաստութիւն, երջանկութիւն, յաջողութիւն ։ (այ̃ բարօրութբ յղփանալ ։)"@xcl ; ciak:translation "prosperità, felicità, fortuna, avventura, i beni"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բարութիւն, կամ բարերարութիւն"@xcl ; ciak:translation "bontà o benefízio"@it ; ciak:printedText "bontà կմ̃ benefízio" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զընծայս Բարօրութէ առաքել ։ (այ̃ շնորհաւորելով զբարի աւուրս ։)"@xcl ; ciak:translation "augurar coi regali giórni felici"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲԱՑ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲԱՑ"@xcl ] ;
+  ciak:headLine "ԲԱՑ, բացաւ, բացօք, 'ի բաց"@xcl ;
+  ciak:page 306 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0306.webp#xywh=2647,5172,1187,378> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s1> a ontolex:LexicalSense ;
+  skos:definition "բուն այլ հոլովս ։ բացեալ"@xcl ;
+  skos:definition "Aperto, scoperto, spalancato"@it ;
+  ciak:collocation "դուռն"@xcl ;
+  ciak:collocation "պատուհանք"@xcl ;
+  ciak:collocation "աչք"@xcl ;
+  ciak:collocation "ականջք"@xcl ;
+  ciak:collocation "գերեզման"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՑ/s2> a ontolex:LexicalSense ;
+  skos:definition "ամենայն անձին"@xcl ;
+  ciak:printedText "ամ̃ անձին" .
