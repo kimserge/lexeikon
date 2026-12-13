@@ -11275,7 +11275,20 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականապէս> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաքննին> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաքննութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԴԵՌՆ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/'Ի_բնէ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնին> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնիկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԻՈՆ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակիր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակից> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակցութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -204445,7 +204458,315 @@
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորեցուցանեմ"@xcl ] ;
   ciak:page 324 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,5272,1177,162> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ/s1> .
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=250,326,1151,472> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ/s2> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ/s1> a ontolex:LexicalSense ;
-  skos:definition "բնաւոր առնել, արմատացուցանել, տնկել, ունա-"@xcl .
+  skos:definition "բնաւոր առնել, արմատացուցանել, տնկել, ունակացուցանել, սովորական առնել"@xcl ;
+  skos:definition "Radicare nella natura, far abituále o ábito, abituársi a quálche difetto"@it ;
+  ciak:printedText "Radicare nella natura, far abituále կմ̃ ábito, abituársi a quálche difetto" ;
+  ciak:collocation "յինքեան զպակասութիւնս"@xcl ;
+  ciak:collocation "'ի բնութեանս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ/s2> a ontolex:LexicalSense ;
+  skos:definition "Գոյաւորել, արտադրել"@xcl ;
+  skos:definition "creáre, far esístere"@it ;
+  ciak:collocation "զանհատս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորիմ"@xcl ] ;
+  ciak:headLine "Բնաւորիմ, եցայ, եալ"@xcl ;
+  ciak:grammar "Կրաւորական"@hy ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=250,798,1151,4714> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Բնաւորեմ, եցի, եալ, չ. ։ 'ի բնէ լինել, բնութբ եղանիլ կամ գտանիլ, այս բնութիւն է իմ. 'ի բնէ ունիմ զայս ինչ կամ զայս բոյս բարուց"@xcl ;
+  ciak:printedText "Բնաւորեմ, եցի, եալ, չ. ։ 'ի բնէ լինել, բնութբ եղանիլ կմ̃ գտանիլ, այս բնութիւն է իմ. 'ի բնէ ունիմ զայս ինչ կմ̃ զայս բոյս բարուց" ;
+  skos:definition "Essere fatto così dalla natura, tal'è la mía natura, la mía natura è quésta"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ես Բնաւորեալ եմ 'ի խրատուէ ոչ խուսափել"@xcl ; ciak:translation "io son così fatto, che non ricuso gli ammonimenti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զոր ինչ Բնաւորեցայն՝ զայն տաց ձեզ ։ (այ̃ զոր ինչ ունիմ բնութբ ։)"@xcl ; ciak:translation "vi darò quello, che ho per o in natura"@it ; ciak:printedText "vi darò quello, che ho per կմ̃ in natura" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Սովորեալ եմ, սովոր եմ, սովորել, սովորիլ իբր 'ի բնէ, սովորական լինել, իբրեւ բնական կամ բնութիւն լինել, ունականալ, արմատանալ"@xcl ; ciak:translation "Solere, esser sólito o accostumato, avvezzarsi dalla natura, esser o diventar natura, préndere natura, ridursi in natura, naturarsi, esser convertito in natura, avvezzarsi, abituársi, esser costume di uno, aver per costume, radicarsi"@it ; ciak:printedText "Solere, esser sólito կմ̃ accostumato, avvezzarsi dalla natura, esser կմ̃ diventar natura, préndere natura, ridursi in natura, naturarsi, esser convertito in natura, avvezzarsi, abituársi, esser costume di uno, aver per costume, radicarsi" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւորեալ սովորութիւն"@xcl ; ciak:translation "A'bito, costume abituáto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "քաջուսմունութիւն Բնաւորեալ"@xcl ; ciak:translation "dottrina ben fondata"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութբ յառաջ գալ, ծնանիլ ։ (այ̃ Ճանաչես զիմ սերումն, եւ թէ ուստի բնաւորեցայ ։ սանեկին 'ի հայրենի գեօղն՝ ուստի բնաւորեալ էր երանելին ։ բնաւորեալ 'ի սուրբ կուսէն ։ բնաւորեալ 'ի Հօրէ (յոյ ։)"@xcl ; ciak:translation "Náscere, esser generato o oriúndo, aver orígine"@it ; ciak:printedText "Náscere, esser generato կմ̃ oriúndo, aver orígine" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գոյաւորիլ, գոլ, լինել, հաստիլ, եղանիլ, ծագիլ"@xcl ; ciak:translation "Esístere, farsi, éssere, divenire, diventare, esser derivato, prodursi, procédere, risultare, trovarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "բիծ յետոյ 'ի հիւանդութէ Բնաւորեալ ։ (այ̃ 'ի վեր երեւեալ ։)"@xcl ; ciak:translation "mácchie apparite dopo la malattía"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գտանիլ, հնարիլ ։ — արուեստից 'ի պէտս մարդկան"@xcl ; ciak:translation "Essere inventato, trovato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի բնէ կարգիլ, սահմանիլ, հաստատիլ ։ (այ̃ 'ի ձեռն որոյ բնաւորի կեանք եւ խաղաղութիւն ։ կայանք կրօնաւորաց յանապատի բնաւորեցան ։)"@xcl ; ciak:translation "Esser costituíto o destinato dalla natura, éssere stabilito o destinato"@it ; ciak:printedText "Esser costituíto կմ̃ destinato dalla natura, éssere stabilito կմ̃ destinato" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւորիլ 'ի հարիւրաւորն ։ (այ̃ պտղաբերել, կամ բուսանիլ ։)"@xcl ; ciak:translation "Fruttificare o dare cento per uno"@it ; ciak:printedText "Fruttificare կմ̃ dare cento per uno" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւորեաց, եցին ։ Տես Բնաւորեցաւ ։ Զղջումն զկզջումն բնաւորեաց ծնանել"@xcl ; ciak:translation "Il pentimento suol produrre il perdono"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւորեցաւ, ցան, եալ է, են. դիմառ ։ սովոր է 'ի բնէ, բնութիւն է, կամ սեփական է, կամ ընդաբոյս է նմին, արմատացեալ է, սովորեալ է"@xcl ; ciak:translation "Esser sólito o próprio, esser così fatto, naturale"@it ; ciak:printedText "Esser sólito կմ̃ próprio, esser così fatto, naturale" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", եւն. Տ. 'ի վերոյ Բնաւորիմ ։ հրոյն Բնաւորեալ է սրբել զնիւթն"@xcl ; ciak:translation "la natura di fuóco è purgare la matéria"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւորեցաւ շփոթս յարուցանել"@xcl ; ciak:translation "ordinariamente o al sólito éccita dei tumulti"@it ; ciak:printedText "ordinariamente կամ al sólito éccita dei tumulti" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "օրըստօրէ զաճելն է Բնաւորեալ"@xcl ; ciak:translation "suol créscere ogni giórno"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորութիւն"@xcl ] ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,1159,1250,552> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորութիւն/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "բոյս բարուց, բուն բնութիւն, յատկութիւն բնութէ"@xcl ;
+  skos:definition "I'ndole, génio, natura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Երկրորդ բնութիւն, սովորութիւն արմատացեալ"@xcl ;
+  skos:definition "ábito, costume"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "*Լինելն բնաւոր, ընդաբոյս"@xcl ;
+  ciak:printedText "*Լինելն բնաւոր, ը̃աբոյս" ;
+  skos:definition "l'éssere innato o ingénito, naturale: naturalezza"@it ;
+  ciak:printedText "l'éssere innato կմ̃ ingénito, naturale: naturalezza" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաքննին> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաքննին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաքննին"@xcl ] ;
+  ciak:headLine "*Բնաքննին"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,1711,1250,311> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաքննին/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաքննին/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Բնազննին"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաքննութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաքննութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաքննութիւն"@xcl ] ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,1711,1250,311> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաքննութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաքննութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "քննութիւն բնութէ իմաստասիրաբար"@xcl ;
+  skos:definition "Esame o ricerca della natura"@it ;
+  ciak:printedText "Esame կամ ricerca della natura" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԴԵՌՆ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲՆԴԵՌՆ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲՆԴԵՌՆ"@xcl ] ;
+  ciak:headLine "ԲՆԴԵՌՆ, ԲՆԴԻՌՆ, բնդռան, բնդռունք, բնդռունս"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,2022,1250,308> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԴԵՌՆ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԴԵՌՆ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԴԵՌՆ/s1> a ontolex:LexicalSense ;
+  skos:definition "ռ. բզէզ ։ փ. պօք պէօճէյի"@xcl ;
+  skos:definition "Scarafággio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԴԵՌՆ/s2> a ontolex:LexicalSense ;
+  skos:definition "Գրի եւ Փնդեռն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/'Ի_բնէ> a ontolex:LexicalEntry ;
+  rdfs:label "'Ի բնէ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "'Ի բնէ"@xcl ] ;
+  ciak:headLine "'Ի Բնէ"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,2330,1250,84> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/'Ի_բնէ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/'Ի_բնէ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես 'ի բառն Բուն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնին> a ontolex:LexicalEntry ;
+  rdfs:label "Բնին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնին"@xcl ] ;
+  ciak:headLine "Բնին, նխդր"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,2414,1250,288> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնին/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնին/s1> a ontolex:LexicalSense ;
+  skos:definition "բնիկ, բուն, հարազատ, նոյն ինքն"@xcl ;
+  skos:definition "Próprio, genuíno, stesso, stessa, istesso, desso, medésimo"@it ;
+  ciak:collocation "տէր"@xcl ;
+  ciak:collocation "միածին"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնիկ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնիկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնիկ"@xcl ] ;
+  ciak:headLine "Բնիկ, բնկի. սովորաբար նխդր. ած"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,2702,1250,1389> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնիկ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնիկ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնիկ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնիկ/s1> a ontolex:LexicalSense ;
+  skos:definition "բուն, բնաւոր, իսկական, հարազատ, սեպհական, իւրական, իւրեանց"@xcl ;
+  skos:definition "Próprio, genuíno, súo, loro, súo próprio, loro próprio, vero"@it ;
+  ciak:collocation "անուն"@xcl ;
+  ciak:collocation "նախարարութիւն"@xcl ;
+  ciak:collocation "աշխարհ"@xcl ;
+  ciak:collocation "թագաւոր"@xcl ;
+  ciak:collocation "կարգ"@xcl ;
+  ciak:collocation "տեղի"@xcl ;
+  ciak:collocation "ժառանգութիւն"@xcl ;
+  ciak:collocation "կալուած"@xcl ;
+  ciak:collocation "գիւղ"@xcl ;
+  ciak:collocation "այր"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնիկ/s2> a ontolex:LexicalSense ;
+  skos:definition "Հայրենի, վաղեմի, հին"@xcl ;
+  skos:definition "pátrio, antíco"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնիկ, գ ։ բուն կամ արմատ ազգի. նախնի նահապետ ։ (այ̃ բնիկն մերոյ նախնեացն Հայկայ ։)"@xcl ; ciak:translation "Ceppo, patriárca, capo della nazióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնիկ/s3> a ontolex:LexicalSense ;
+  skos:definition "Բնակ հայրենեաց, բուն բնակիչ ։ ռ. երկրցի, տեղացի"@xcl ;
+  skos:definition "del paése, paesano, próprio del paése, terrazzano"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնիկ 'ի յաշխարհէն է"@xcl ; ciak:translation "è oriundo del paése, nativo, natío"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԻՈՆ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲՆԻՈՆ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲՆԻՈՆ"@xcl ] ;
+  ciak:headLine "ԲՆԻՈՆ, ի"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,4091,1250,324> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԻՈՆ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԻՈՆ/s1> a ontolex:LexicalSense ;
+  skos:definition "մանր դրամ, կամ մանրագոյնն 'ի դրամս"@xcl ;
+  ciak:printedText "մանր դրամ, կմ̃ մանրագոյնն 'ի դրամս" ;
+  skos:definition "Quattrino, bezzo"@it ;
+  ciak:collocation "փայտեաց"@xcl ;
+  ciak:collocation "կապարեաց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յետին Բնիոնն"@xcl ; ciak:translation "l'último picciolo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակիր> a ontolex:LexicalEntry ;
+  rdfs:label "Բնութենակիր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնութենակիր"@xcl ] ;
+  ciak:headLine "Բնութենակիր, կրաց"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,4415,1250,220> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակիր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակիր/s1> a ontolex:LexicalSense ;
+  skos:definition "կրօղ՝ այ̃ ունօղ զբնութիւն այլոյ"@xcl ;
+  skos:definition "Che ha la stessa natura, della medésima natura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակից> a ontolex:LexicalEntry ;
+  rdfs:label "Բնութենակից"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնութենակից"@xcl ] ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,4635,1250,95> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակից/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակից/s1> a ontolex:LexicalSense ;
+  skos:definition "լաւ եւս՝ Բնութիւնակից ։ Տես անդ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակցութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Բնութենակցութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնութենակցութիւն"@xcl ] ;
+  ciak:headLine "*Բնութենակցութիւն"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,4730,1250,224> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակցութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութենակցութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Բնութիւնակցութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Բնութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնութիւն"@xcl ] ;
+  ciak:headLine "Բնութիւն, թեան, եամբ"@xcl ;
+  ciak:page 325 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0325.webp#xywh=1396,4954,1250,558> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s9> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s10> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s11> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "զինչութիւն, իսկութիւն իրին, բուն իսկն էակին, գոյացութիւն"@xcl ;
+  skos:definition "Natura"@it ;
+  ciak:collocation "իրին"@xcl ;
+  ciak:collocation "էիցն"@xcl ;
+  ciak:collocation "անմարմնոյ"@xcl ;
+  ciak:collocation "մարդոյ"@xcl ;
+  ciak:collocation "երկաթոյ"@xcl ;
+  ciak:collocation "Աստուծոյ"@xcl ;
+  ciak:collocation "Աստուածեղէն"@xcl ;
+  ciak:collocation "երկուց բնութեց Քրիստոսի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Էութիւն"@xcl ;
+  skos:definition "essenza"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "էական բնութիւն (Աստուծոյ ։) էութիւն կամ գոյացութիւն"@xcl ;
+  ciak:printedText "էական բնութիւն (Ա̃յ ։) էութիւն կմ̃ գոյացութիւն" ;
+  skos:definition "essenza, sostanza"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութիւն, կամ Բնութիւնք ։ էակ ճշմարտին կամ գոյացական, էակ, էակք, արարածք, իր, իրք"@xcl ; ciak:translation "Ente, ente reale, realità, entità, creatura, cosa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ստուեր է, եւ ոչ Բնութիւն ինչ"@xcl ; ciak:translation "è un'ombra, e non quálche entità, o sostanza"@it ; ciak:printedText "è un'ombra, e non quálche entità, կմ̃ sostanza" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ամ Բնութիւն գազանաց եւ թռչնոց ։ (այ̃ ամ ազգք կամ տեսակք ։)"@xcl ; ciak:translation "tutte le spécie di béstie, e di volátili"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— արարածական Բնութիւնք ։ (այ̃ արարածք ։)"@xcl ; ciak:translation "Le creature"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութիւնք ։ տարերք, առաջին սկիզբն կամ բունք զգալի էակաց ։ (այ̃ գիտել զհաստատութիւն աշխարհի, եւ զազդեցութիւն բնութեց ։ բնութիւնք կիզեալ լուծցին ։)"@xcl ; ciak:translation "Gli elementi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութիւն ։ բնաւորութիւն, բնական հանգամանք, բարք, բոյս բարուց, սովորութիւն, որ կոչի եւ Երկրորդ բնութիւն"@xcl ; ciak:translation "I'ndole, génio, il naturale, costume"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s4> a ontolex:LexicalSense ;
+  skos:definition "Յատկութիւն, հանգամանք"@xcl ;
+  skos:definition "proprietà"@it ;
+  ciak:collocation "թուոց"@xcl ;
+  ciak:collocation "բժշկականին"@xcl ;
+  ciak:collocation "տառից"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնական յօժարութիւն"@xcl ; ciak:translation "Inclinazióne naturale, propensióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s5> a ontolex:LexicalSense ;
+  skos:definition "Բնական կիրք կամ հաճոյք"@xcl ;
+  ciak:printedText "Բնական կիրք կմ̃ հաճոյք" ;
+  skos:definition "passióne naturale o affetto"@it ;
+  ciak:printedText "passióne naturale կամ affetto" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s6> a ontolex:LexicalSense ;
+  skos:definition "Խառնուած մարմնոյ"@xcl ;
+  skos:definition "Complessióne"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնիկ ծագումն"@xcl ; ciak:translation "Orígine"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "են սք̃ Բնութբ հրէայ ։ (այ̃ բուն կամ բնիկ հրէայ ։)"@xcl ; ciak:translation "sono quésti oriúndi o per náscita o di orígine Ebréi"@it ; ciak:printedText "sono quésti oriúndi կամ per náscita կմ̃ di orígine Ebréi" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութիւն ։ բնական լոյս, լոյս բանին"@xcl ; ciak:translation "Lume di ragióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութիւն ։ օրէնք բնական"@xcl ; ciak:translation "La legge di natura, diritto naturale"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s7> a ontolex:LexicalSense ;
+  skos:definition "կամ Բնական կարգն"@xcl ;
+  ciak:printedText "կմ̃ Բնական կարգն" ;
+  skos:definition "l'órdine della natura"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութիւն ։ զօրութիւն բանին կամ իրին, իմաստ, միտք, նշանակութիւն, դիտաւորութիւն"@xcl ; ciak:translation "Senso, valore, significazióne, significato, intenzióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "միթէ յիւրմէ՞ Բնութէ եդ զբանն ։ (այ̃ իր խելքէն, իր գլխէն ։)"@xcl ; ciak:translation "di sua testa ciò disse?"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութիւն ։ որոշումն սերի արուն եւ իգին"@xcl ; ciak:translation "Sesso, natura"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s8> a ontolex:LexicalSense ;
+  skos:definition "Ամօթոյք"@xcl ;
+  skos:definition "le parti genitali"@it ;
+  ciak:collocation "արուականք եւ իգականք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s9> a ontolex:LexicalSense ;
+  skos:definition "Նշանակ, յայտարար"@xcl ;
+  skos:definition "indízio, segno, emblema"@it ;
+  ciak:collocation "յարութէ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութիւն ։ էնթակայութիւն, անձնաւորութիւն, անձն, դէմ"@xcl ; ciak:translation "Persona, ipóstasi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութբ ։ 'ի բնէ, բնաւորապէս, կամ բնական շարժմամբ ։ (այ̃ բնութբ մահկանացու, բնութբ զօրինացն գործել, բնութբ ունել, բնութբ երկաքք են ։ Աստուած բնութբ տէր է, իսկ այլքն բնութբ ծառայք ։ Աստուած բնութբ անտանելի ։)"@xcl ; ciak:translation "Naturalmente, per natura, secondo la natura, per súa natura, di súa natura, di natura, dalla natura"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնութբ ։ եւս՝ իսկապէս, ճշմարտապէս, արդարեւ"@xcl ; ciak:translation "Veramente, realmente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s10> a ontolex:LexicalSense ;
+  skos:definition "կամ Իրապէս, ֆիզիգապէս, գոյացապէս, ոչ աւաչօք, ոչ կեղծեօք կամ նմանութբ"@xcl ;
+  ciak:printedText "կմ̃ Իրապէս, ֆիզիգապէս, գոյացապէս, ոչ աւաչօք, ոչ կեղծեօք կմ̃ նմանութբ" ;
+  skos:definition "Fisicamente, sostanzialmente, realmente, veramente"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Անձնաւորապէս, անձամբ"@xcl ; ciak:translation "In per"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնութիւն/s11> a ontolex:LexicalSense ;
+  skos:definition "-"@xcl .
