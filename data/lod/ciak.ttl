@@ -12996,7 +12996,11 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնածոյ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնահատ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնահատեմ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայուն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -233859,9 +233863,217 @@
   ciak:grammar "Չէզոք"@hy ;
   ciak:page 366 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0366.webp#xywh=2632,5299,1302,167> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s1> .
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0367.webp#xywh=282,268,1184,5219> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s6> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s1> a ontolex:LexicalSense ;
   skos:definition "երթալ, չուել"@xcl ;
+  skos:definition "Andare, portarsi"@it ;
   ciak:collocation "ուրեք"@xcl ;
-  ciak:collocation "յերկիր նր̃"@xcl .
+  ciak:collocation "յերկիր նր̃"@xcl ;
+  ciak:collocation "'ի տուն"@xcl ;
+  ciak:collocation "առ ոք"@xcl ;
+  ciak:collocation "ընդ ինն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s2> a ontolex:LexicalSense ;
+  skos:definition "Մեկնիլ ուստեք, 'ի բաց երթալ, հեռանալ, հրաժարիլ"@xcl ;
+  skos:definition "andársene, andar vía, partirsi, allontanarsi, ritirarsi"@it ;
+  ciak:collocation "անտի"@xcl ;
+  ciak:collocation "յումեքէ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գնաց անդրէն ուստի եկն"@xcl ; ciak:translation "tornò per la strada, per cúi era venuto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի բաց Գնալ յումեքէ"@xcl ; ciak:translation "Andársene"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", եւն. ։ 'ի բա՛ց Գնա յինէն"@xcl ; ciak:translation "lévamiti dinnanzi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի բա՛ց Գնա 'ի մէնջ"@xcl ; ciak:translation "ritírati da nói"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ։ ճանապարհ առնել"@xcl ; ciak:translation "Far il súo viággio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գնալ ճանապարհ հեռի"@xcl ; ciak:translation "andare a far un viággio lunghíssimo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ։ յառաջ խաղալ"@xcl ; ciak:translation "Tirar vía, tirar verso quálche luógo, partire per quálche luógo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Քայլել, շրջել, ընթանալ, ճեմել, զգնալ ։ — 'ի վր̃ կայծականց հրոյ ։ ոտս ունին եւ ոչ գնան, կաղք գնան"@xcl ; ciak:translation "Camminare, passeggiáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գնալ յետս յետս"@xcl ; ciak:translation "camminare all'indiétro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գնալ 'ի վր̃ լանջաց եւ որովայնի"@xcl ; ciak:translation "camminare sul ventre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "քստմունք Գնան ընդ անդամսն"@xcl ; ciak:translation "raccapricciársi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ։ հոսել, ընթանալ ։ — գետոց, ջրոց, ամ ուխք 'ի ծով գնան"@xcl ; ciak:translation "Córrere, scórrere, sgorgare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Քաղաքավարիլ, վարիլ, կեալ ։ — յօրէնս Ա̃ն, ընդ իրաւանց Ա̃յ, յարդարութէ կամ արդարութբ, 'ի ճշմարտութէ կամ ճշմարտութբ, յամբծութէ, ուղղութբ, ուղիղ մտօք, արժանի աւետարանին, 'ի խորհուրդս ամբարշտաց, նենգութբ ընդ ումեք, անիրաւութբ առ ոք"@xcl ; ciak:translation "Conversare, portarsi, condursi, praticare, aver condotta, trattare, vívere, usare, camminare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "նենգանօք Գնալ ընդ աւանդ ընկերին"@xcl ; ciak:translation "Por la mano sulla roba del próssimo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "խոտորնակս Գնալ ընդ ումեք"@xcl ; ciak:translation "méttersi in arringo contro d'alcuno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ զճանապարհ կամ ճանապարհ, զճանապարհաւ, ընդ ճանապարհ, զկողմամբք ։ (այ̃ երթալ 'ի ճանապարհ, կամ երթալ դէպ 'ի, կամ ընդ, կամ շուրջ ։) — զերամբքն, զկողմամբք Տարոնոյ, զճանապարհաւ արքունի ։ տեսէ՛ք ո՛ր է ճանապարհ բարի, եւ գնացէ՛ք ընդ այն"@xcl ; ciak:translation "Andare, inviársi, avviársi, incamminarsi, indirizzarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ զճանապարհս իւր ։ յառաջ վարել զճանապարհ իւր"@xcl ; ciak:translation "Proseguire l'intrapreso viággio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ընդ ճանապարհս մի՛ Գնայք"@xcl ; ciak:translation "non camminate per le strade"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ զճանապարհ ։ վարիլ, քաղաքավարիլ ։ — զճանապարհս Թիւրս, զճանապարհս Ա̃յ"@xcl ; ciak:translation "Camminare, portarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ըստ կամս անձին"@xcl ; ciak:translation "Vívere a súo modo, solazzársi, andare secondo il súo desidério"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— որ Գնայ 'ի չորս ։ չորքոտանի"@xcl ; ciak:translation "Che cammina a quáttro gambe, quadrúpede"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "որ Գնայ 'ի ձեռս կամ 'ի վր̃ ձեռաց ։ (ոպ̃ կապիկն ։)"@xcl ; ciak:translation "che cammina sulle mani"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զկնի կամ զհետ Գնալ ։ հետեւիլ, զհետ երթալ ։ — ուրուք, գնալ զկնի ուսման նր̃"@xcl ; ciak:translation "Seguíre, tenere indiétro, andar diétro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s3> a ontolex:LexicalSense ;
+  skos:definition "Նմանող լինել"@xcl ;
+  skos:definition "imitare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s4> a ontolex:LexicalSense ;
+  skos:definition "Հպատակիլ, անսալ"@xcl ;
+  skos:definition "ubbidire"@it ;
+  ciak:collocation "հրամանացն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s5> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Վարիլ, կեալ ։ (որպ̃ ։ գնալ զհետ աղքատութէ ։)"@xcl ;
+  skos:definition "vívere, portarsi"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ։ փարատիլ ։ — գիշերոյ"@xcl ; ciak:translation "Dileguársi, passare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ։ անցանել ։ — իրաց, կենաց, ժմկի, եւն"@xcl ; ciak:translation "Passare, passarsi, perire, sparire, trascórrere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ամ ցանկուն անձին քո Գնաց 'ի քէն"@xcl ; ciak:translation "tutte le cose tanto care all'ánima túa se ne sono ite da te o sono perite per te"@it ; ciak:printedText "tutte le cose tanto care all'ánima túa se ne sono ite da te կամ sono perite per te" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յապականութի անցեալ Գնալ"@xcl ; ciak:translation "corrómpersi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "էանց Գնաց"@xcl ; ciak:translation "è passato, passò"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գործք Գնացեալք ։ ռ. անցած գնացած բաներր"@xcl ; ciak:translation "le cose passate o trascorse"@it ; ciak:printedText "le cose passate կմ̃ trascorse" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Գնացելում աւուրն ։ յանցեալ աւուր, երէկ"@xcl ; ciak:translation "il giórno passato o scorso, jeri"@it ; ciak:printedText "il giórno passato կմ̃ scorso, jeri" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնացեալ ։ մեռեալն, վախճանեալն ։ (որպ̃ ։ մատակարարել զինչսն ընդ հրամանի գնացելոյն ։)"@xcl ; ciak:translation "Il trapassato, il defonto, il morto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ յաշխարհէ ։ փոխիլ յաստեաց, մեռանիլ"@xcl ; ciak:translation "Passar di vita, trapassar di quésta vita, trapassare, passare, passare all'altra vita, partire di quésto mondo, uscir di vita, spirare, morire, finir di vívere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ։ մատնիլ 'ի ձեռս այլոց, կորնչիլ ։ (որպ̃ ։ 'ի գնալ է քաղաքս ։ այ̃ ունի ծառայանալ, եւն. ։)"@xcl ; ciak:translation "Passare ad altri, pérdersi, esser tradito"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ արուեստին ։ ռ. բանի գալ, անցնիլ ։ (որպ̃ ։ ոչ գնայր արուեստ նր̃ ։)"@xcl ; ciak:translation "E'ssere in voga o in uso"@it ; ciak:printedText "E'ssere in voga կմ̃ in uso" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ։ ազդել, զօրել, ուժել, ներգործել"@xcl ; ciak:translation "Agire, valere, potere, far impressióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ոչ ինչ Գնան առ նս̃ բանք սպառնալեացն ։ (այ̃ ոչ ինչ ազդեն, 'ի դերեւ ելանեն ։)"@xcl ; ciak:translation "le minácce non li fanno impressióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնալ ։ ընծայիլ, վերագրիլ, բերիլ, համարեալ լինել, կամ հասանել ։ — յոք ։ որոյ հայհոյութին 'ի բունն իսկ գնայ"@xcl ; ciak:translation "Attribuírsi, ridondare, ascríversi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԳՆԱՄ/s6> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Դրջիլ, բերիլ"@xcl ;
+  skos:definition "ritornare, rivólgersi"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յարհամարհանս Գնալ պատուոյն"@xcl ; ciak:translation "esser disonorato, convertirsi in disonore"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայական> a ontolex:LexicalEntry ;
+  rdfs:label "Գնայական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Գնայական"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 367 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0367.webp#xywh=1461,4627,1184,159> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայական/s1> a ontolex:LexicalSense ;
+  skos:definition "գնալի, դիւրագնալի"@xcl ;
+  skos:definition "Praticábile"@it ;
+  ciak:collocation "կացուցանել զծովն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայուն> a ontolex:LexicalEntry ;
+  rdfs:label "Գնայուն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Գնայուն"@xcl ] ;
+  ciak:page 367 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0367.webp#xywh=1461,4786,1184,383> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայուն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայուն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայուն/s1> a ontolex:LexicalSense ;
+  skos:definition "որ կարէ գնալ կամ քայլել կամ ընթանալ"@xcl ;
+  ciak:printedText "որ կարէ գնալ կմ̃ քայլել կմ̃ ընթանալ" ;
+  skos:definition "Che cammína, andante"@it ;
+  ciak:collocation "կենդանիք"@xcl ;
+  ciak:collocation "աստեղք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնայուն/s2> a ontolex:LexicalSense ;
+  skos:definition "Շարժուն"@xcl ;
+  skos:definition "móbile"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Գնայուն ջուրք"@xcl ; ciak:translation "ácqua corrente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց> a ontolex:LexicalEntry ;
+  rdfs:label "Գնաց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Գնաց"@xcl ] ;
+  ciak:headLine "Գնաց, Նախադրեալ"@xcl ;
+  ciak:page 367 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0367.webp#xywh=1461,5169,1184,318> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s9> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s10> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s1> a ontolex:LexicalSense ;
+  skos:definition "սովորաբար Գնացք, ցից, ցիւք ։ գնալն, երթ, ընթացք"@xcl ;
+  skos:definition "Il camminare, camminata, gita, andamento, andatura, andata, passégio"@it ;
+  ciak:collocation "ոտից"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s2> a ontolex:LexicalSense ;
+  skos:definition "Չու, երթալն 'ի բաց, ճանապարհորդութի ։ (որպ̃ ։ բանակեցաք գնացից նոցա, գնացք յաշխարհէս հայոց ։)"@xcl ;
+  skos:definition "márcia, partita, viággio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s3> a ontolex:LexicalSense ;
+  skos:definition "Երթալն, մատչելն"@xcl ;
+  skos:definition "l'andare, avvicinamento, l'accostarsi"@it ;
+  ciak:collocation "'ի ծառն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s4> a ontolex:LexicalSense ;
+  skos:definition "Շարժումն"@xcl ;
+  skos:definition "movimento"@it ;
+  ciak:collocation "հաւու թռուցելոյ յօդս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s5> a ontolex:LexicalSense ;
+  skos:definition "Անցք, ճանապարհ"@xcl ;
+  skos:definition "strada, contrada, passággio, vía, cammino"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնաց ։ միջոց ճանապարհի"@xcl ; ciak:translation "Spázio, tratto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "գնացին երից աւուրց Գնաց ճանապարհի՝ յերկիր անապատ"@xcl ; ciak:translation "camminárono tre giórni pel deserto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "քաղաք մեծ իբրեւ Գնաց երից աւուրց ճանապարհի"@xcl ; ciak:translation "città grande, che avéa tre giórni di cammino"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "աւուր Գնաց տարի"@xcl ; ciak:translation "per lo spázio d'una giornata di cammino"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնացք ։ ոտք, թաթք ոտից, գարշապարք ։ (որպ̃ ։ ամ տեղի՝ ուր կոխիցեն գնացք ոտից ձերոց ։)"@xcl ; ciak:translation "I piédi, le piante de' piédi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s6> a ontolex:LexicalSense ;
+  skos:definition "Քայլ ոտից"@xcl ;
+  skos:definition "il passo de' piédi"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s7> a ontolex:LexicalSense ;
+  skos:definition "Քայլելն ։ (որպ̃ ։ 'ի գնացս իւրեանց քարշել զատորասս ։)"@xcl ;
+  skos:definition "il camminare, andatura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s8> a ontolex:LexicalSense ;
+  skos:definition "Հետք կամ շաւիղ ոտից"@xcl ;
+  ciak:printedText "Հետք կմ̃ շաւիղ ոտից" ;
+  skos:definition "tráccia, orma, pesta"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնացք ։ հոսանք, ընթացք ։ — ջուրց, հրոյ, գետոց, յարիցեն գետք 'ի գնացս իւրեանց"@xcl ; ciak:translation "Corso"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s9> a ontolex:LexicalSense ;
+  skos:definition "("@xcl ;
+  skos:definition "dell'ácqua"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ") Գնացք երակաց 'ի մարմնի"@xcl ; ciak:translation "corso delle vene"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Խողովակ, կամ ագուգայ ։ (որպ̃ ։ գնաց ջրոյ անցի գործել ։ ջուրս ածեալ ընդ յոլով տեղիս անցայս գնացիւք ։)"@xcl ; ciak:translation "Condotti, canali"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Պտոյտք, շրջանք ։ — լուսաւորաց"@xcl ; ciak:translation "Giro, rivoluzióne, movimento delle stelle"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ճեմելիք ։ (որպ̃ ։ դէմ ընդ դէմ պատշգամացն գնացք ։)"@xcl ; ciak:translation "Lóggia, gallería, luógo di passéggio, un passéggio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Գնացք ։ ընթացք վարուց եւ գործոց, վարք, քաղաքավարութի չար կամ բարի ։ — պարկեշտ, բարուք, օրինակ լինել բանիւք եւ գնացիւք, կանանց ։ անկարգ, երկրին քանանացւոց, անօրէնութէ նր̃ ։ ուղիղ առնել զգնացս ձեր, նր̃ լինել յամ գնացս ձեր"@xcl ; ciak:translation "Condotta, andamento, andatura, modo, maniéra, tenore, costume, trattamento, tratto, conversazióne, usanza, vita, l'operare, maniéra di vívere, portamento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "դառնալ 'ի Գնացից չարաց"@xcl ; ciak:translation "ravvedersi, vólgersi alla diritta o a miglior vía"@it ; ciak:printedText "ravvedersi, vólgersi alla diritta կամ a miglior vía" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնաց/s10> a ontolex:LexicalSense ;
+  skos:definition "Խորհուրդք, միտք"@xcl ;
+  skos:definition "pensiéri"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— մոլեգին Գնացք ։ վտարանջումն"@xcl ; ciak:translation "Ribellióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական> a ontolex:LexicalEntry ;
+  rdfs:label "Գնացական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Գնացական"@xcl ] ;
+  ciak:headLine "Գնացական, աց"@xcl ;
+  ciak:page 367 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0367.webp#xywh=2640,4928,1172,559> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական/s1> a ontolex:LexicalSense ;
+  skos:definition "գնացօղ, գնայուն"@xcl ;
+  skos:definition "Che va, andante, andato, partito"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական/s2> a ontolex:LexicalSense ;
+  skos:definition "Քայլօղ, որ կարօղ է քայլել"@xcl ;
+  skos:definition "che cammína, che può camminare"@it ;
+  ciak:collocation "կենդանիք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական/s3> a ontolex:LexicalSense ;
+  skos:definition "Ճանապարհորդ"@xcl ;
+  skos:definition "viatore, viandante"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Գնացական/s4> a ontolex:LexicalSense ;
+  skos:definition "Փախստական"@xcl ;
+  skos:definition "fuggitivo, fuggiásco, che scappa dal"@it ;
+  ciak:collocation "ծառայ"@xcl .
