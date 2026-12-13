@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.52';
+const VER='1.53';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -898,6 +898,8 @@ function ckInit(){const v=$('#ckImg'),t=$('#ckTxt');
   document.addEventListener('keydown',e=>{if(!CK||$('#ck').hidden||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowRight'||e.key==='ArrowDown'){ckNav(1);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ckNav(-1);e.preventDefault()}});
   addEventListener('resize',deb(()=>{if(CK)ckDraw()},150))}
 function ckAfterOpen(){if(ls.get('cl_ck',0)&&matchMedia('(max-width:760px)').matches)ckOpen()}
-return function start(){applyI18n();setI();bind();try{mobInit()}catch(e){}try{vvInit()}catch(e){}try{mgInit()}catch(e){console.error(e)}try{bixInit();ckInit()}catch(e){console.error(e)}show('#login');const m=location.hash.match(/reset=([A-Za-z0-9]+)/);if(m){RESET=m[1];tab('new');return}const t=ls.get('cl_sess');if(t)session(t)};
+/* переход к соседней колонке (на телефоне нет стрелок ↑/↓) */
+function goCol(d){if(!LN.length)return;if(MODE==='blk'&&BPEND)commitBlock(true);const [a,b]=pageRange(pos);let i=d>0?b+1:a-1;if(i<0||i>=LN.length)return;if(d<0)i=pageRange(i)[0];go(i,true);if(!matchMedia('(pointer: coarse)').matches)actF()}
+return function start(){applyI18n();setI();bind();try{mobInit()}catch(e){}try{vvInit()}catch(e){}try{mgInit()}catch(e){console.error(e)}try{$('#bColPrev').onclick=()=>goCol(-1);$('#bColNext').onclick=()=>goCol(1)}catch(e){}try{bixInit();ckInit()}catch(e){console.error(e)}show('#login');const m=location.hash.match(/reset=([A-Za-z0-9]+)/);if(m){RESET=m[1];tab('new');return}const t=ls.get('cl_sess');if(t)session(t)};
 
 })();
