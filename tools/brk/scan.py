@@ -361,7 +361,7 @@ def units_of(page, blocks_by_file):
             first = f.endswith(f'p{page}.txt')
             cont = not first or any(t == 'N' and r.startswith('(cont. p.') and int(re.findall(r'\d+', r)[0]) < page
                                     for t, r in b['lines'][:1])
-            notes = [r for t, r in b['lines'] if t == 'N' and re.search(r'\bleg\.|\bl\. ', r)] if first else []
+            notes = [r for t, r in b['lines'] if t == 'N' and re.search(r'\bleg\.|\bl\. ', r) and not r.startswith('(Add.')] if first else []
             body = sum(len(r) for t, r in b['lines'] if t not in 'SW' and r not in notes) + len(b['hw']) + 2
             first_txt = next((r for t, r in b['lines'] if t[:1] in 'GEP' and r.strip()), '')
             U.append(((f, i), not cont, max(1, round(body / 40)), latin(first_txt)))
