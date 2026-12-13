@@ -14681,7 +14681,28 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպողապէս> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպողութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպոյք> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուած> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուած> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակաբան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակաբանութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակավայելուչ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապայծառ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապաստ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտարան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւոր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտելի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտեմ> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -263817,13 +263838,411 @@
   ciak:headLine "Դիպուած, ոյ, ոց"@xcl ;
   ciak:page 417 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0417.webp#xywh=2639,4954,1173,506> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուած/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուած/s2> .
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=288,281,1195,849> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուած/s1> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուած/s1> a ontolex:LexicalSense ;
   skos:definition "դէպք, անցք, պատահումն, պատահար չար եւ բարի"@xcl ;
   skos:definition "Accidente, caso, avvenimento, avventura, accadimento, ventura, emergenza, evento"@it ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Աջող դէպք, յաջողութի"@xcl ; ciak:translation "Succes"@it ] .
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Աջող դէպք, յաջողութի"@xcl ; ciak:translation "Successo, riuscita, riuscimento, buon successo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ձախող պատահար ։ (ոպ̃ ։ 'ի դիպուածոց աստի վտանգեալ ։)"@xcl ; ciak:translation "Sventura, disavventura, disastro, caso violento o luttuóso"@it ; ciak:printedText "Sventura, disavventura, disastro, caso violento կմ̃ luttuóso" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հարումն, զարկուած, բախումն ։ — փայտի"@xcl ; ciak:translation "Colpo, percossa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դիպուածք լուսնի ։ փոփոխմունք լուսնի յիւրաքանչիւր քառորդս"@xcl ; ciak:translation "Fasi della Luna"@it ] .
 
-<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուած/s2> a ontolex:LexicalSense ;
-  skos:definition "-"@xcl .
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն> a ontolex:LexicalEntry ;
+  rdfs:label "Դիպումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիպումն"@xcl ] ;
+  ciak:headLine "Դիպումն, պման"@xcl ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=288,1130,1195,1448> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն/s1> a ontolex:LexicalSense ;
+  skos:definition "մունք, մանց ։ անցք պէսպէս, դիպուած"@xcl ;
+  skos:definition "Caso, accidente, avvenimento, avventura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն/s2> a ontolex:LexicalSense ;
+  skos:definition "Ըստ դիպմանց իմն ։ պատահմամբ, ըստ դիպաց"@xcl ;
+  skos:definition "a caso, per caso, casualmente, per accidente, accidentalmente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն/s3> a ontolex:LexicalSense ;
+  skos:definition "Ըստ դիպման տացեալ ։ փ. թէվէքքելի"@xcl ;
+  skos:definition "inconsideratamente, fuor di propósito, disavvedutamente, a caso"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հանդիպումն"@xcl ; ciak:translation "Rincontro, incontro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Պատահեալ կամ եղեալ իրն"@xcl ; ciak:translation "La cosa stata o accaduta"@it ; ciak:printedText "La cosa stata կմ̃ accaduta" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպումն/s4> a ontolex:LexicalSense ;
+  skos:definition "Ձախող պատահար"@xcl ;
+  skos:definition "disastro"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", եւն. ։ Տես 'ի Դիպուած ։ — Բախումն, զարկուած, ընդհարումն ։ — ալեաց, եւն"@xcl ; ciak:translation "Collisióne, urto, incontro, rincontro, colpo, percossa"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Դիպուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիպուցանեմ"@xcl ] ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=288,2578,1195,86> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուցանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիպուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Դիպեցուցանեմ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտակ"@xcl ] ;
+  ciak:headLine "Դիտակ, աց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:grammar "Գոյական"@hy ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=288,2664,1195,2443> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ/s1> a ontolex:LexicalSense ;
+  skos:definition "երեւելի նպատակ աչաց 'ի բարձր վայրի՝ դիտելոյ կամ դիտելի ։ որպ̃ են բարձրացեալ ծայրք կամ ցցուեալ ծայրք ծառոց կամ ոստոց ։ (ոպ̃ ։ 'ի դիտակ ոստոցն ։)"@xcl ;
+  ciak:printedText "երեւելի նպատակ աչաց 'ի բարձր վայրի՝ դիտելոյ կամ դիտելի ։ որպ̃ են բարձրացեալ ծայրք կմ̃ ցցուեալ ծայրք ծառոց կմ̃ ոստոց ։ (ոպ̃ ։ 'ի դիտակ ոստոցն ։)" ;
+  skos:definition "Cima degli álberi o dei rami"@it ;
+  ciak:printedText "Cima degli álberi կմ̃ dei rami" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ/s2> a ontolex:LexicalSense ;
+  skos:definition "Ոստ ծառոց"@xcl ;
+  skos:definition "ramo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Պտուղն եղեալ 'ի ծայր ծառոյ ։ ոպ̃ ։ Դիտակ թզոյ, կամ Դիտակ 'ի թզենւոջ"@xcl ; ciak:translation "Fico sulla vetta d'una ficaja"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարձր դիտանոց, դիտանոց"@xcl ; ciak:translation "Alta spécola, spécula"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դիտակ նաւուն ։ փ. չանագըրդ"@xcl ; ciak:translation "Gábbia, coffa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմք, երեսք, կերպարանք, տեսիլ դիմաց"@xcl ; ciak:translation "Volto, fáccia, ciéra, sembiánte, vista, aspetto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Տեսանելիք, աչք"@xcl ; ciak:translation "Ócchio, vista"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հասակ ։ փ. պօյ"@xcl ; ciak:translation "Statura, táglia"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջակողմն իրաց"@xcl ; ciak:translation "Facciáta, la parte d'innanzi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէտ, պահապան կարգեալ 'ի դիտանոցի"@xcl ; ciak:translation "Sentinella, veletta, vedetta, scorta"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Նշանակ ։ — ծաղիմանն"@xcl ; ciak:translation "Segno, segnale"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "արփիական լուսոյն Դիտակք ։ ժ̃բ̃ աստեղատունքն"@xcl ; ciak:translation "i"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ/s3> a ontolex:LexicalSense ;
+  skos:definition "12"@xcl ;
+  skos:definition "segni del Zodíaco"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ըստ ոմանց պիտակ, նամակ"@xcl ; ciak:translation "Scrittura, léttera, carta"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դիտակ տեղիք, ա. ։ բարձր տեղիք 'ի պէտս դիտելոյ ինչ կամ 'ի մէջն կալոյ 'ի թատրոնի"@xcl ; ciak:translation "Palchi del teátro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ_1> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտակ"@xcl ] ;
+  ciak:headLine "*Դիտակ, աւ, աց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:grammar "Գոյական"@hy ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=288,5107,1195,326> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "կամ *Դիտակն, կան, կամբ ։ դիտակունք, կանց ։ գործի դիտելոյ 'ի բացուստ ։ փ. տիւրպիւն"@xcl ;
+  ciak:printedText "կմ̃ *Դիտակն, կան, կամբ ։ դիտակունք, կանց ։ գործի դիտելոյ 'ի բացուստ ։ փ. տիւրպիւն" ;
+  skos:definition "Canocchiále, telescópio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակաբան> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտակաբան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտակաբան"@xcl ] ;
+  ciak:headLine "*Դիտակաբան, ից"@xcl ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,270,1188,303> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակաբան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակաբան/s1> a ontolex:LexicalSense ;
+  skos:definition "որ ճառէ զդիտակաց"@xcl ;
+  skos:definition "Che tratta di Dióttrica"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "—*Դիտակաբանական, ա."@xcl ; ciak:translation "Dióttrico, telescópico"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակաբանութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտակաբանութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտակաբանութիւն"@xcl ] ;
+  ciak:headLine "*Դիտակաբանութիւն"@xcl ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,573,1188,229> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակաբանութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակաբանութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "գիտութի որ ճառէ զբեկեալ ճառագայթից լուսոյ"@xcl ;
+  skos:definition "Dióttrica"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակավայելուչ> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտակավայելուչ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտակավայելուչ"@xcl ] ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,802,1188,327> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակավայելուչ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտակավայելուչ/s1> a ontolex:LexicalSense ;
+  skos:definition "վայելուչ տեսլեամբ կամ հասակաւ"@xcl ;
+  ciak:printedText "վայելուչ տեսլեամբ կմ̃ հասակաւ" ;
+  skos:definition "Di bella presenza, avvenente, leggiádro, o di bella táglia, di bella statura"@it ;
+  ciak:printedText "Di bella presenza, avvenente, leggiádro, կմ̃ di bella táglia, di bella statura" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտան> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտան"@xcl ] ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,1129,1188,74> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտան/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Դիտանոց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտանոց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտանոց"@xcl ] ;
+  ciak:headLine "Դիտանոց, աց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:grammar "Գոյական"@hy ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,1203,1188,913> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s5> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s1> a ontolex:LexicalSense ;
+  skos:definition "տեղի դիտելոյ 'ի բարձանց, աշտարակ դիտաց"@xcl ;
+  skos:definition "Vedetta, veletta, spécula, spécola"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s2> a ontolex:LexicalSense ;
+  skos:definition "Բարձր վայրք, բարձրաւանդակ"@xcl ;
+  skos:definition "luóghi eccelsi o alti, altura"@it ;
+  ciak:printedText "luóghi eccelsi կմ̃ alti, altura" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s3> a ontolex:LexicalSense ;
+  skos:definition "Ամպիոն"@xcl ;
+  skos:definition "púlpito, pérgamo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s4> a ontolex:LexicalSense ;
+  skos:definition "Բարձր կերտուած բեմին"@xcl ;
+  skos:definition "eccelsa mole dell'altare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտանոց/s5> a ontolex:LexicalSense ;
+  skos:definition "Սբ̃ խաչն"@xcl ;
+  skos:definition "la S. Croce"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "*Դիտանոց աստղաբաշխական"@xcl ; ciak:translation "Osservatório, spécola"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դիտանոց տեղի, ա. ։ դիտանոց"@xcl ; ciak:translation "spécola"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապայծառ> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտապայծառ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտապայծառ"@xcl ] ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,2116,1188,227> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապայծառ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապայծառ/s1> a ontolex:LexicalSense ;
+  skos:definition "փայլեալ 'ի բարձանց, կամ բարձր եւ պայծառ"@xcl ;
+  ciak:printedText "փայլեալ 'ի բարձանց, կմ̃ բարձր եւ պայծառ" ;
+  skos:definition "Alto e fulgente, che fulge dall'alto"@it ;
+  ciak:collocation "խաչ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապաստ> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտապաստ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտապաստ"@xcl ] ;
+  ciak:headLine "Դիտապաստ,  Դի՛ տապաստ անկանիլ"@xcl ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,2343,1188,305> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապաստ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապաստ/s1> a ontolex:LexicalSense ;
+  skos:definition "դէշ կամ տապաստ անկանիլ"@xcl ;
+  ciak:printedText "դէշ կմ̃ տապաստ անկանիլ" ;
+  skos:definition "Cader morto a terra, esser gettato al campo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտապետ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտապետ"@xcl ] ;
+  ciak:headLine "Դիտապետ, աց"@xcl ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,2648,1188,853> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s5> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s1> a ontolex:LexicalSense ;
+  skos:definition "պետ դիտաց, գլխաւոր տեսուչ"@xcl ;
+  skos:definition "Capo della guárdia"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դիտապետ երկնից ։ Ա̃ծ"@xcl ; ciak:translation "il Maéstro eterno, il reggitore del mondo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դիտապետ հօտին ։ հովուապետ"@xcl ; ciak:translation "Il Sommo Pastore"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s2> a ontolex:LexicalSense ;
+  skos:definition "քահանայապետ"@xcl ;
+  skos:definition "pontéfice"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s3> a ontolex:LexicalSense ;
+  skos:definition "Արքեպս̃"@xcl ;
+  skos:definition "arcivéscovo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s4> a ontolex:LexicalSense ;
+  skos:definition "Եպիսկոպոս"@xcl ;
+  skos:definition "véscovo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետ/s5> a ontolex:LexicalSense ;
+  skos:definition "Առաջնորդ, վերատեսուչ"@xcl ;
+  skos:definition "guída, sopraintendente, custode, capo, prelato"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետական> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտապետական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտապետական"@xcl ] ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,3501,1188,229> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետական/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջնորդական, եպիսկոպոսական"@xcl ;
+  skos:definition "Vescovile, prelatízio, patriarcale"@it ;
+  ciak:collocation "իշխանութի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտապետութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտապետութիւն"@xcl ] ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,3730,1188,309> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտապետութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "առաջնորդութի, եպսկ̃պետութի, հայրապետութի, կաթողիկոսութի"@xcl ;
+  skos:definition "Vescovado, patriarcato"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտարան> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտարան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտարան"@xcl ] ;
+  ciak:headLine "*Դիտարան, աց"@xcl ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,4039,1188,83> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտարան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտարան/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Դիտանոց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւոր> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտաւոր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտաւոր"@xcl ] ;
+  ciak:headLine "Դիտաւոր, աց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:grammar "Գոյական"@hy ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,4122,1188,216> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւոր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւոր/s1> a ontolex:LexicalSense ;
+  skos:definition "յառաջակաց դէտ նաւուն"@xcl ;
+  skos:definition "Sentinella della nave, o piloto"@it ;
+  ciak:printedText "Sentinella della nave, կմ̃ piloto" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորական> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտաւորական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտաւորական"@xcl ] ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,4338,1188,398> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորական/s1> a ontolex:LexicalSense ;
+  skos:definition "քաջ դիտելի, զգուշալի, արթնական"@xcl ;
+  skos:definition "Da cautelarsi, da guardarsi"@it ;
+  ciak:collocation "կենցաղ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դիտաւորական հանճար"@xcl ; ciak:translation "accortezza, avvedutezza"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտաւորեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտաւորեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,4736,1188,623> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորեմ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորեմ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "քաջ դիտել ։ նկատել"@xcl ;
+  skos:definition "Osservare, contemplare, guardare, vedere"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորեմ/s2> a ontolex:LexicalSense ;
+  skos:definition "Խորհել, կամ ուշ ունել"@xcl ;
+  ciak:printedText "Խորհել, կմ̃ ուշ ունել" ;
+  skos:definition "rifléttere, considerare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորեմ/s3> a ontolex:LexicalSense ;
+  skos:definition "Կանխաւ տեսանել, գուշակել ։ զհանդերձեալ խորհուրդ"@xcl ;
+  skos:definition "prevedere, prenunziáre, profetizzare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դիտաւորեալ բոլորիցն ։ երեւեալ"@xcl ; ciak:translation "veduto, comparso"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտաւորութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտաւորութիւն"@xcl ] ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=1478,5359,1188,74> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "դիտօղութի, տեսողութի"@xcl ;
+  skos:definition "Osservazióne, contemplazióne, sguárdo, mira"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "դիտել զԴիտաւորութի ։ (այ̃ դիտել որպ̃ դէտ ։)"@xcl ; ciak:translation "stare spiando come da una vedetta"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հայեցումն, նկատումն ։ Հայեցուած, տեսութի ։ — հաւատոյ, քում նմանակի"@xcl ; ciak:translation "Il vedere, veduta, vista"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Կանխատեսութի մարգարէական"@xcl ; ciak:translation "Vaticínio, predizióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Տեսիլ դիմաց, կերպարանք ։ — վայելուչ"@xcl ; ciak:translation "Aspetto, sembiánte, vista, ciéra, presenza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դիտումն մտաց 'ի վախճան ։ — մտաց"@xcl ; ciak:translation "Intenzióne, intento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Վախճան, բուն դիտեալն, նպատակ"@xcl ; ciak:translation "Fine, intento, disegno, scopo, proponimento, intendimento, oggetto, segno, progetto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դիտումն ունել ։ դիտել, ունել իւր նպատակ"@xcl ; ciak:translation "aver o porre la mira, mirare, inténdere, aver in ánimo di fare"@it ; ciak:printedText "aver կմ̃ porre la mira, mirare, inténdere, aver in ánimo di fare" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition ", եւն"@xcl ;
+  skos:definition "vólgere il pensiéro"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ոչ հանդիպել Դիտաւորութեն"@xcl ; ciak:translation "non riuscire nel suo intento, fallire i disegni, riuscire contro l'intento, rimaner deluso o frustrato, svanire"@it ; ciak:printedText "non riuscire nel suo intento, fallire i disegni, riuscire contro l'intento, rimaner deluso կմ̃ frustrato, svanire" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ըստ Դիտաւորութե բարձրութե որմոյն"@xcl ; ciak:translation "Riguárdo o a riguárdo dell'altezza, o rapporto all'altezza del muro"@it ; ciak:printedText "Riguárdo կմ̃ a riguárdo dell'altezza, կմ̃ rapporto all'altezza del muro" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դիտաւորութիւն ։ իմաստ բանից, միտք, խորհուրդ, իմացուած բանի ։ — մարգարէութեն, մտաց"@xcl ; ciak:translation "Senso, sentimento, mente, pensiére"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "կամ Նշանակութի, ակնարկութի"@xcl ;
+  ciak:printedText "կմ̃ Նշանակութի, ակնարկութի" ;
+  skos:definition "significazióne, significato, allusióne"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առաջնորդութիւն, դիտապետութի"@xcl ; ciak:translation "Cura vescovile, vescovato, prelatura, patriarcato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Տեսչութիւն, տնտեսութի, վերակացութի ։ — այգեկութե"@xcl ; ciak:translation "Inspezióne, sopraintendenza, governo, provvedimento, reggimento"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտաւորութիւն/s4> a ontolex:LexicalSense ;
+  skos:definition "Խնամակալութի"@xcl ;
+  skos:definition "cura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտելի> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտելի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտելի"@xcl ] ;
+  ciak:headLine "*Դիտելի"@xcl ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=2661,3649,1251,82> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտելի/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտելի/s1> a ontolex:LexicalSense ;
+  skos:definition "նկատելի"@xcl ;
+  skos:definition "Osservábile"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Դիտեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դիտեմ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Ներգործական"@hy ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 418 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0418.webp#xywh=2661,3731,1251,1702> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դիտեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "որպ̃ դէտ նկատել"@xcl ;
+  skos:definition "Agguardare, osservare, guardare verso, aver gli occhi a... aver gli occhi addosso a... volger in giro gli occhi, risguardare, riguardare, star osservando, mirare, contemplare"@it ;
+  ciak:collocation "զճանապարհն"@xcl ;
+  ciak:collocation "զորսն"@xcl ;
+  ciak:collocation "յա̃մ շուրջոյ ուրուք"@xcl ;
+  ciak:collocation "զբարիս եւ զչարս"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— կամ Լրտեսել, յանկն արկանել զինն որպ̃ լրտես ։ — զքաղաքն, զերկիրս, զեւլ եւ զմուտ նր̃, զողջութի մեր"@xcl ; ciak:translation "Spiáre, esaminare il paése, esplorare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Որոնել զտեղի ինչ ։ — զկնմանօր գերեզմանն"@xcl ; ciak:translation "Cercare, ricercare, rintracciáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Նայել 'ի հեռուստ, շուրջ հայել ։ — զերկինս արտաքս իւրոյ"@xcl ; ciak:translation "Guardare, o vedere da lontano, guardar intorno, osservare"@it ; ciak:printedText "Guardare, կմ̃ vedere da lontano, guardar intorno, osservare" ] .
