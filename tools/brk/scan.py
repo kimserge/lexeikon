@@ -417,8 +417,12 @@ def main(a):
         hf = os.path.join(HERE, 'heads.json')       # head lines set by hand (numbers as --show draws them)
         HJ = json.load(open(hf)) if os.path.exists(hf) else {}
         if str(page) in HJ:
+            hj = list(HJ[str(page)])
+            need = sum(1 for u in U if u[1])
+            if len(hj) == need + 1 and U and not U[0][1]:   # the line of the entry carried over listed too
+                hj = sorted(hj)[1:]
             for k, l in enumerate(L):
-                l['head'] = k in HJ[str(page)]; l['weak'] = False
+                l['head'] = k in hj; l['weak'] = False
         if '--show' in a:
             show_lines(bw, L, f'/tmp/lines_{page}.png')
         fr, err = fragments(page, L, W, U, mid, texts if str(page) not in HJ else None)
