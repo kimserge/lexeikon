@@ -9849,7 +9849,17 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՅ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՅ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայածական> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայանամ> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայանամ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայոց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՅՑ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_'ի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_արդ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_եթէ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_սակայն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -179300,3 +179310,242 @@
   skos:definition "որջանալ կենդանեաց, որպ արջոյ, աղուեսի, օձի, եւն. ։ ռ. բահել"@xcl ;
   skos:definition "Intanarsi, accovacciársi, accovacciolársi"@it ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— թռչնոց"@xcl ; ciak:translation "annidarsi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բայեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բայեմ"@xcl ] ;
+  ciak:headLine "Բայեմ, եցի,  Բայիմ, յեցայ, եցեալ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,267,1189,167> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Նոյն է"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայոց> a ontolex:LexicalEntry ;
+  rdfs:label "Բայոց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բայոց"@xcl ] ;
+  ciak:headLine "Բայոց, ի"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,434,1189,291> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայոց/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայոց/s1> a ontolex:LexicalSense ;
+  skos:definition "որջ արջոյ, եւ այլ գազանաց"@xcl ;
+  skos:definition "Tana d'orso, covile, covácciolo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'Ի Բայոց մտանել"@xcl ; ciak:translation "intanarsi, accovacciársi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՅՑ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲԱՅՑ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲԱՅՑ"@xcl ] ;
+  ciak:headLine "ԲԱՅՑ, շաղկապ"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,725,1189,1555> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՅՑ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՅՑ/s1> a ontolex:LexicalSense ;
+  skos:definition "միայն թէ ։ ռ. միայն որ ։ (որ երթ, բայց զգոյշ լինիջիր ։)"@xcl ;
+  skos:definition "Purchè, dove, là dove, laddove, con patto, con quésto, a o con condizióne, solamente che, solo che"@it ;
+  ciak:printedText "Purchè, dove, là dove, laddove, con patto, con quésto, a կմ̃ con condizióne, solamente che, solo che" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Եւ՝ Այլ, սակայն, իսկ ։ ռ. համա, ամա, անճախ ։ (որ այր մի 'ի հազարաց գտի, բայց կին՝ ամենեւին ոչ ։)"@xcl ; ciak:translation "Ma, pói, pure, eppure, con tutto ciò, non per tanto, pertuttociò, ciò non ostante, però, nondimeno, nulla di meno, tuttavía, tuttavolta, se non che, bensì"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Տես եւ Բայց սակայն ։ — Բայց եւ ։ այլ եւ ։ (որ ոչ եթէ 'ի մինն միայն, բայց եւ 'ի բոլոր ։)"@xcl ; ciak:translation "Ma ancora, ma eziandío"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բայց ։ եթէ ոչ, բայց միայն, բայց եթէ ։ (որ ոչինչ ունիմք աստ, բայց հինգ նկանակ ։)"@xcl ; ciak:translation "Se non"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_'ի> a ontolex:LexicalEntry ;
+  rdfs:label "Բայց 'ի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բայց 'ի"@xcl ] ;
+  ciak:headLine "Բայց 'ի, նխ"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,2280,1189,533> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_'ի/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_'ի/s1> a ontolex:LexicalSense ;
+  skos:definition "խնդրէ բացառական ։ բաց 'ի, բայց յ ։ (որ բայց յինէն այլ Աստուած ։)"@xcl ;
+  ciak:printedText "խնդրէ բացառական ։ բաց 'ի, բայց յ ։ (որ բայց յինէն այլ Ա̃ծ ։)" ;
+  skos:definition "Eccetto, fuóri, salvo, eccettuáto, fuorchè, fuóri che, se non che, se non se, salvo se, salvo che, tolto, toltone, cavátone, solamente che, fuóri, solamente, eccetto che, altro che"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_արդ> a ontolex:LexicalEntry ;
+  rdfs:label "Բայց արդ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բայց արդ"@xcl ] ;
+  ciak:headLine "Բայց արդ, շաղկ"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,2813,1189,237> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_արդ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_արդ/s1> a ontolex:LexicalSense ;
+  skos:definition "սկզբնաւորական ։ եւ արդ, այլ արդ ։ ռ. էյ տէյնօրի, հիմա"@xcl ;
+  skos:definition "Ora, orsù, e pói, ma, or pure"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_եթէ> a ontolex:LexicalEntry ;
+  rdfs:label "Բայց եթէ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բայց եթէ"@xcl ] ;
+  ciak:headLine "Բայց եթէ, շաղկ"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,3050,1189,601> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_եթէ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_եթէ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_եթէ/s1> a ontolex:LexicalSense ;
+  skos:definition "իսկ եթէ, սակայն թէ ։ ռ. համա թէ, ամա թէ որ"@xcl ;
+  skos:definition "Se pói, ma se, ma pure se"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բայց եթէ, կամ Բայց թէ ։ եթէ ոչ, բայց միայն"@xcl ; ciak:translation "Se non, eccetto che, se pur, fuorchè"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_եթէ/s2> a ontolex:LexicalSense ;
+  skos:definition "ապա թէ ոչ"@xcl ;
+  skos:definition "altrimenti"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ՝ Բայց թերեւս"@xcl ; ciak:translation "se pur, ma forse"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն> a ontolex:LexicalEntry ;
+  rdfs:label "Բայց միայն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բայց միայն"@xcl ] ;
+  ciak:headLine "Բայց միայն, շղ"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,3651,1189,460> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն/s1> a ontolex:LexicalSense ;
+  skos:definition "եթէ ոչ, բայց եթէ ։ (որ ոչ զոք ետես, բայց միայն զպետրոս ։)"@xcl ;
+  skos:definition "Se non o eccetto, eccetto che"@it ;
+  ciak:printedText "Se non կամ eccetto, eccetto che" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն/s2> a ontolex:LexicalSense ;
+  skos:definition "Միայն, միայն թէ ։ (որ բայց միայն լո՛ւր ձայնի իմում ։)"@xcl ;
+  skos:definition "purchè solo, solamente, soltanto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն_1> a ontolex:LexicalEntry ;
+  rdfs:label "Բայց միայն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բայց միայն"@xcl ] ;
+  ciak:headLine "Բայց միայն, նխ"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,4111,1189,237> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն_1/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_միայն_1/s1> a ontolex:LexicalSense ;
+  skos:definition "խնդրէ բացառական ։ բաց 'ի ։ (որ բայց միայն յերկուց դղեկաց ։)"@xcl ;
+  skos:definition "Eccetto, eccettuáto, salvo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_սակայն> a ontolex:LexicalEntry ;
+  rdfs:label "Բայց սակայն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բայց սակայն"@xcl ] ;
+  ciak:headLine "Բայց սակայն, շղ"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,4348,1189,150> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_սակայն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բայց_սակայն/s1> a ontolex:LexicalSense ;
+  skos:definition "եւ սակայն, այլ, սակայն"@xcl ;
+  skos:definition "Ma pure, ma nondimeno, ma"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲԱՆ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲԱՆ"@xcl ] ;
+  ciak:headLine "ԲԱՆ, ի, իւ, ից, իւք"@xcl ;
+  ciak:page 284 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0284.webp#xywh=288,4498,1189,948> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s9> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s10> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s11> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s12> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s1> a ontolex:LexicalSense ;
+  skos:definition "խօսք, ասացուած, զրոյց"@xcl ;
+  skos:definition "Parola, favella, detto, motto, dizióne"@it ;
+  ciak:collocation "մարդկան"@xcl ;
+  ciak:collocation "խիստ"@xcl ;
+  ciak:collocation "բանիւ եւ գործով"@xcl ;
+  ciak:collocation "բանիւք եւ արդեամբք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s2> a ontolex:LexicalSense ;
+  skos:definition "Ճառ, գրուած"@xcl ;
+  skos:definition "discorso, sermone, ragionamento, diccría, parlata, trattato, orazióne, omelía"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s3> a ontolex:LexicalSense ;
+  skos:definition "Հրաման, պատուէր"@xcl ;
+  skos:definition "comando, precetto, órdine"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s4> a ontolex:LexicalSense ;
+  skos:definition "Պատգամ Աստուծոյ կամ մարգարէի, յայտնութիւն"@xcl ;
+  ciak:printedText "Պատգամ Ա̃յ կմ̃ մարգարէի, յայտնութիւն" ;
+  skos:definition "orácolo"@it ;
+  ciak:collocation "Ա̃ն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բան քերականական"@xcl ; ciak:translation "discorso, orazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բարբառ կամ լեզու ազգաց"@xcl ; ciak:translation "Língua, linguággio, favella"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s5> a ontolex:LexicalSense ;
+  skos:definition "յեղուլ 'ի Յոյն բան"@xcl ;
+  skos:definition "tradurre in Greco"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'Ի Բանից եւ 'ի ձեռաց անկիտան առնել զոք ։ (որ կտրել զլեզուն եւ զձեռս ։)"@xcl ; ciak:translation "tagliáre ad alcuno la língua, e troncargli le mani"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան հաւատոյ ։ (որ վարդապետութիւն հաւատոյ ։)"@xcl ; ciak:translation "Dogma, domma"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ընդ Բանիւ առնել զոք ։ բանադրել"@xcl ; ciak:translation "Scomunicare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ընդ Բանիւ կալ ։ բանադրեալ կալ"@xcl ; ciak:translation "restare scomunicato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան առ բան ։ ընդ միոյ միոյ 'ի խօսիցն, մի ընդ միոջէ ընդ բառիցն ։ — առնել պատասխանի նամակին, լուծանել, մեկնել ինչ, տեսանել"@xcl ; ciak:translation "Parola per parola, uno a uno, minutamente, a dettáglio, dettagliatamente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան ընդ բան յեռուլ ։ ասել բան առ բան"@xcl ; ciak:translation "Dir parola per parola"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Նոյն Բան է, նոյն Բանք են, նոյն Բան կալցի ։ ընդ նոյն ասելի է, նոյն իմանալի է ։ (որ նոյն բանք են եւ վր պոռնկութէ. նաեւ զսպանութէ նոյն բանք են. նոյն բան կալցի եւ 'ի վր բարերարի ։)"@xcl ; ciak:translation "E così del resto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան ինչ ասել յոք ։ (որ անիծանել, դիմախօսել, կամ տրտնջել ։)"@xcl ; ciak:translation "Maledire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զԲանն բերել ։ Տես Բերեմ ։ — զԲանիւք առնել զոք ։ ռ. խօսքի բռնել"@xcl ; ciak:translation "Trattenere alcuno in discorso"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զԲանիւք կամ զբազում Բանիւք անկանիլ ։ դեգերիլ կամ պարապիլ 'ի խօսս, երկարել 'ի խօսս"@xcl ; ciak:translation "Trattenersi prolungando il discorso"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զԲանիւք գալ, զԲանիւք լինել եկեալ ։ այլ ընդ այլոյ խօսել, իւրոց բանից հակառակիլ"@xcl ; ciak:translation "Contraddirsi, e disdirsi, ritrattarsi, ridirsi, rivocar súo detto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s6> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Կրկնաբանել"@xcl ;
+  skos:definition "ripétere, ridire"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի Բանս ինչ գալ ընդ ումեք ։ խօսակից լինել"@xcl ; ciak:translation "Parlar con alcuno, abboccarsi, ragionare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի Բան ձգել ինչ ։ 'ի կարգ բանին անցուցանել եւ ճառել ինչ, արժան համարիլ ինչ 'ի խօսիլ, ճառել"@xcl ; ciak:translation "Degnarsi di parlar d'alcuna cosa o degnarsi di trattarne"@it ; ciak:printedText "Degnarsi di parlar d'alcuna cosa կմ̃ degnarsi di trattarne" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ել Բանս այս, կամ Բան կալաւ ։ (որ համբաւեցաւ ։)"@xcl ; ciak:translation "Si sparse quésta voce"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— պատմել 'ի Բանից ։ պատմել բերանով"@xcl ; ciak:translation "Narrare a voce o vocalmente"@it ; ciak:printedText "Narrare a voce կմ̃ vocalmente" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան տալ ումեք ։ խոստանալ"@xcl ; ciak:translation "Dar parola o la parola, prométtere, far promessa"@it ; ciak:printedText "Dar parola կմ̃ la parola, prométtere, far promessa" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s7> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Միջնորդել, բարեխօսել"@xcl ;
+  skos:definition "far il mediatore, framméttersi"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան տալ դատաւորին ։ համար կամ պատասխանի տալ"@xcl ; ciak:translation "Rénder conto al giúdice"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան ունել ընդ ումեք ։ ռ. խօսք կապել, խօսք դնել"@xcl ; ciak:translation "Impegnarsi di parola, far patto ad alcuno di"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s8> a ontolex:LexicalSense ;
+  skos:definition "…"@xcl ;
+  skos:definition "aver intelligenza con alcuno, inténdersi insiéme"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան կապել առ դիս ։ խոստանալ, ուխտս դնել"@xcl ; ciak:translation "Prométtere o far voto agl'I'doli"@it ; ciak:printedText "Prométtere կմ̃ far voto agl'I'doli" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան ։ բանականութիւն, խելք, ներքին բան, տրամաբանութիւն մտաց, խորհուրդք, իմաստութիւն ։ (որ բանիւ զարդարել զմարդն, բանիւ պրճնեալ ։)"@xcl ; ciak:translation "Ragióne, mente, intelletto, il discorso della mente, raziocínio"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s9> a ontolex:LexicalSense ;
+  skos:definition "Ծնունդ մտաց"@xcl ;
+  skos:definition "concetto della mente, idéa, nozióne, pensiére"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Խորհուրդք"@xcl ; ciak:translation "Sentimento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եւ դու 'ի նց Բանի ես ։ (որ համախոհ ես ։)"@xcl ; ciak:translation "voi pure siéte del loro sentimento o d'accordo con loro"@it ; ciak:printedText "voi pure siéte del loro sentimento կմ̃ d'accordo con loro" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s10> a ontolex:LexicalSense ;
+  skos:definition "Կարծիք"@xcl ;
+  skos:definition "opinióne, parere"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "որպ իմ Բանս է, կամ ըստ իմում Բանի ։ (որ ընդ կարծեաց իմոց ։) որպ ինձ թուի"@xcl ; ciak:translation "al mío parere, a mío avviso, come mi sembra"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի Բանի մտանել զոք ։ հաւանեցուցանել, համոզել, յինքն յանկուցանել կամ որսալ զոք"@xcl ; ciak:translation "Persuadere, disporre alcuno al súo favore"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s11> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Միջնորդ ունել զոք"@xcl ;
+  skos:definition "far mediatore"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'Ի Բանի արարեալ զոք խնդրել զխաղաղութիւն յարքայէ"@xcl ; ciak:translation "col favore d'alcuno dimandar al re la pace"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ոչ 'ի Բանի ունել զինն ։ ոչ 'ի համարի ունել, ոչ 'ի համար արկանել, կամ ոչ պահել 'ի սրտի ։ — զյանցուածս ուրուք"@xcl ; ciak:translation "Non aver o non tener in conto, non far conto, non badare"@it ; ciak:printedText "Non aver կմ̃ non tener in conto, non far conto, non badare" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի Բանս արկանել ։ հաւանեցուցանել ։ ռ. խօսքի բերել"@xcl ; ciak:translation "Persuadere, indurre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բանս արկանել ։ Տես Բանսարկել ։ *Եւ՝ Առաջարկել ինչ"@xcl ; ciak:translation "Proporre, intavolare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— առանց ընդ Բանս ինչ ածելոյ ։ անտարակոյս, առանց ինչ հակառակութէ"@xcl ; ciak:translation "Senz'altro, senza difficoltà"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան Աստուծոյ, Բան Հօր, Բանն Աստուած, կամ Բանն ։ (որ Որդին Միածին ։)"@xcl ; ciak:translation "Il Verbo, il Verbo Divino, il Figliuólo di Dio, l'Unigénito"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան ։ համեմատութիւն ըստ Թուաբանից եւ Երաժշտաց ։ — թուական, երկրաչափական"@xcl ; ciak:translation "Ragióne, analogía, proporzióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲԱՆ/s12> a ontolex:LexicalSense ;
+  skos:definition "Կարգ, յարաբերութիւն, հայեցուած միոյ առ այլ ։ (որ զնոյն բան ունին արհեստք, զոր բան եւ նց ենթակայն առ նս ։)"@xcl ;
+  skos:definition "rapporto, relazióne"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հանգամանք, եղկութիւն(?) ։ (որ որոց բան նոյն է, այսոցիկ ամ իրք միմեանց նման գոլ բնութբ հարկաւոր է ։ զերիցս զայսոցիկ քննել զբանն ։ ոչ Աստուածպաշտութէն բան պահանջէ ։ արդարութէն բան զիարդ պահիցի ։)"@xcl ; ciak:translation "Condizióne, lo stato di quálche cosa, essenza, qualità"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Պատճառ, փաստ"@xcl ; ciak:translation "Ragióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առանց Բանի պոռնկութէ"@xcl ; ciak:translation "Eccetto per ragión d'adultério"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բան ։ յոգնականն լինի եւ Բաներ, ուրեք եւ Բանեար, զբաներ, 'ի բա-"@xcl ] .
