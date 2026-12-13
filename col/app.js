@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.49';
+const VER='1.50';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -155,10 +155,10 @@ async function projects(){show('#plist');$('#plRepo').textContent=SRC.repo;$('#p
 
 /* ---------- разбор text.txt ----------
    # комментарий · @title … · @lang syr|gez|… · @page путь/к/фото.jpg · @col a · остальные непустые строки — строки рукописи */
-let FOL={};
-function parseText(src){const meta={title:'',lang:'syr'},L=[];let pg='',col='';FOL={};
+let FOL={},VV={};
+function parseText(src){const meta={title:'',lang:'syr'},L=[];let pg='',col='';FOL={};VV={};
   for(const raw of String(src).replace(/^﻿/,'').split(/\r?\n/)){const s=raw.trim();if(!s||s.startsWith('#'))continue;
-    const m=s.match(/^@(\w+)\s*(.*)$/);if(m){const k=m[1].toLowerCase(),v=m[2].trim();if(k==='page'){pg=v;col=''}else if(k==='col')col=v;else if(k==='folio')FOL[pg]=v;else meta[k]=v;continue}
+    const m=s.match(/^@(\w+)\s*(.*)$/);if(m){const k=m[1].toLowerCase(),v=m[2].trim();if(k==='page'){pg=v;col=''}else if(k==='col')col=v;else if(k==='folio')FOL[pg]=v;else if(k==='vv')VV[pg]=v;else meta[k]=v;continue}
     L.push({pg,col,o:s,t:s,st:'',note:'',w:{}})}
   renum(L);return {meta,L}}
 function renum(L=LN){const cnt={};for(const l of L){l.k=l.pg+'|'+l.col;l.j=cnt[l.k]=(cnt[l.k]??-1)+1}for(const l of L)l.n=cnt[l.k]+1}
@@ -173,7 +173,7 @@ function autoLay(l){const A=AUTO[ph(l)];if(!A||!A.c||!A.c.length)return null;con
 const layOwn=()=>Object.fromEntries(Object.entries(LAY).filter(([k,v])=>!v.auto));
 function getLay(l){if(!LAY[lk(l)]){const z=autoLay(l);if(z)LAY[lk(l)]=z}const a=LAY[lk(l)];if(a&&a.ys&&a.ys.length&&a.ys.length<l.n){const sp=lhOf(a);while(a.ys.length<l.n)a.ys.push(Math.round(a.ys[a.ys.length-1]+sp))}if(a&&!a.man&&a.top!=null&&a.bot!=null&&a.ys&&a.ys.length!==l.n){const lh=(a.bot-a.top)/l.n;a.ys=Array.from({length:l.n},(_,i)=>Math.round(a.top+lh*(i+.5)))}return a}
 function exportText(){const o=[];if(META.title)o.push('@title '+META.title);o.push('@lang '+lang);let pg=null,col=null;
-  for(const l of LN){if(l.pg!==pg){o.push('','@page '+l.pg);if(FOL[l.pg])o.push('@folio '+FOL[l.pg]);pg=l.pg;col=''}if(l.col!==col){o.push('@col '+l.col);col=l.col}o.push(l.t)}return o.join('\n')+'\n'}
+  for(const l of LN){if(l.pg!==pg){o.push('','@page '+l.pg);if(FOL[l.pg])o.push('@folio '+FOL[l.pg]);if(VV[l.pg])o.push('@vv '+VV[l.pg]);pg=l.pg;col=''}if(l.col!==col){o.push('@col '+l.col);col=l.col}o.push(l.t)}return o.join('\n')+'\n'}
 const where=l=>FOL[l.pg]?FOL[l.pg]+(l.col?' '+l.col:'')+', '+(l.j+1):(pgs(l)[0]||'').replace(/^.*\//,'').replace(/\.[a-z0-9]+$/i,'').replace(/=.*$/,'')+(l.col?' '+l.col:'')+', '+(l.j+1);
 /* перелистывание: по страницам (листам) и переход к листу по новой или старой фолиации */
 function pageStarts(){const r=[];let p=null;LN.forEach((l,i)=>{if(l.pg!==p){r.push(i);p=l.pg}});return r}
@@ -215,7 +215,7 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
   const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#root','#blk'])$(s).dir=dir;/* подписи строк (Gismondi p. 5 …) всегда слева: ряды — слева направо, текст в них — по своему направлению */$('#rPrev').dir=$('#rNext').dir='ltr';$('#cur').lang=lang;$('#blk').lang=lang;$('#root').lang=lang;
   MODE=(META.blk||'').toLowerCase()==='off'?'lin':ls.get('cl_mode','blk');FILT=ls.get('cl_filt_'+id,false);applyMode();zoom=ls.get('cl_zoom_'+id,1);FITW=ls.get('cl_fitw_'+id,false);fitBtn();buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
   if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen(MODE==='blk'?$('#blk'):$('#cur'));(MODE==='blk'?$('#blk'):$('#cur')).focus()
-                                     if(typeof checkLayoutStatus==='function')checkLayoutStatus(PID);}
+                                     if(typeof checkLayoutStatus==='function')checkLayoutStatus(PID);try{vvAfterOpen()}catch(e){}}
 function applyLines(A){const used=new Set();
   A.forEach((a,i)=>{const x=Array.isArray(a)?{t:a[0],st:a[1],note:a[2],w:a[3],o:a[4]}:a;let l=LN[i];
     if(x.o!=null&&(!l||l.o!==x.o)){const k=LN.findIndex((y,j)=>!used.has(j)&&y.o===x.o);l=k>=0?LN[k]:null;if(k>=0)used.add(k)}else used.add(i);
@@ -355,7 +355,7 @@ function qOrder(P){const s=P.slice().sort((a,b)=>a[1]-b[1]),t=s.slice(0,2).sort(
 function lineLR(a,j){if(!a.q)return [[a.x0,a.ys[j]],[a.x1,a.ys[j]]];const n=a.ys.length,f=(j+.5)/n,L=lerp(a.q[0],a.q[3],f),R=lerp(a.q[1],a.q[2],f),d=a.ys[j]-(L[1]+R[1])/2;return [[L[0],L[1]+d],[R[0],R[1]+d]]}
 const lineAng=(a,j)=>{if(!a||!a.q)return 0;const [L,R]=lineLR(a,j);return Math.atan2(R[1]-L[1],R[0]-L[0])};
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){try{lnCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
+async function drawImg(animate){try{lnCnt();vvShow()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(CL()!==l)return;const a=getLay(l),K=lk(l);
   if(FULL&&(!a||!a.ys)){kNow=null;fullPage(I0,null);return}
@@ -740,6 +740,29 @@ function mobInit(){const r=document.documentElement,m=$('#mkb');
   const upd=()=>{const on=m&&!m.hidden&&m.offsetHeight>0;document.body.classList.toggle('mkbOn',!!on);r.style.setProperty('--mkbh',(on?m.offsetHeight:0)+'px')};
   if(m){new MutationObserver(upd).observe(m,{attributes:true,attributeFilter:['hidden','style','class']});if(window.ResizeObserver)new ResizeObserver(upd).observe(m)}upd();
   $('#bAna').onclick=()=>document.body.classList.toggle('anaOn');$('#bAnaX').onclick=()=>document.body.classList.remove('anaOn')}
-return function start(){applyI18n();setI();bind();try{mobInit()}catch(e){}show('#login');const m=location.hash.match(/reset=([A-Za-z0-9]+)/);if(m){RESET=m[1];tab('new');return}const t=ls.get('cl_sess');if(t)session(t)};
+/* ---------- главы и стихи Евангелий: переход по ссылке и между рукописями группы (@group, @vv) ---------- */
+const VB=['Mt','Mc','Lc','Jn'],VBN={mt:0,matt:0,matth:0,'мф':0,'мт':0,mc:1,mk:1,mr:1,marc:1,'мк':1,lc:2,lk:2,luc:2,'лк':2,jn:3,joh:3,jo:3,'ин':3};
+const VBL={ru:['Мф','Мк','Лк','Ин'],en:['Mt','Mk','Lk','Jn'],de:['Mt','Mk','Lk','Joh'],fr:['Mt','Mc','Lc','Jn'],it:['Mt','Mc','Lc','Gv']};
+const vNum=(b,c,v)=>b*1e6+c*1000+v;
+function vParse(q,defB){q=String(q||'').trim().toLowerCase().replace(/\./g,' ');const m=q.match(/^([a-zа-яё]+)?\s*(\d+)(?:\s*[:,\s]\s*(\d+))?$/i);if(!m)return null;
+  let b=m[1]?VBN[m[1]]:defB;if(b==null)return null;return {b,c:+m[2],v:m[3]?+m[3]:1}}
+function vvRange(s){const m=String(s||'').match(/^(Mt|Mc|Lc|Jn) (\d+):(\d+)-(?:(Mt|Mc|Lc|Jn) )?(?:(\d+):)?(\d+)$/);if(!m)return null;
+  const b0=VB.indexOf(m[1]),b1=m[4]?VB.indexOf(m[4]):b0,c1=m[5]?+m[5]:+m[2];return {s:vNum(b0,+m[2],+m[3]),e:vNum(b1,c1,+m[6]),b0,c0:+m[2],v0:+m[3],b1,c1,v1:+m[6]}}
+const vLbl=(b,c,v)=>(VBL[UIL]||VBL.en)[b]+' '+c+':'+v;
+function vvHere(){const l=CL();const r=l&&vvRange(VV[l.pg]);return r}
+function vvShow(){const e=$('#vvLbl');if(!e)return;const r=vvHere();e.textContent=r?(vLbl(r.b0,r.c0,r.v0)+'–'+(r.b1!==r.b0?vLbl(r.b1,r.c1,r.v1):r.c1!==r.c0?r.c1+':'+r.v1:r.v1)):'';
+  const g=(META.group||'').split(/\s+/);$('#vvNav').hidden=!Object.keys(VV).length;const sb=$('#vvSib');
+  if(g.length>=2){const cur=g[1];sb.innerHTML=['A','B','C'].map(x=>`<button data-sib="${x}" class="${x===cur?'on':''}" title="${esc(_t('vv_sib_t',{m:x}))}">${x}</button>`).join('')}else sb.innerHTML=''}
+function goVerse(q){const cur=vvHere(),t=vParse(q,cur?cur.b0:0);if(!t){$('#vvGo').classList.add('bad');setTimeout(()=>$('#vvGo').classList.remove('bad'),900);return false}
+  const T=vNum(t.b,t.c,t.v),S=pageStarts();let best=-1,bs=-1;
+  for(const i of S){const r=vvRange(VV[LN[i].pg]);if(!r)continue;if(r.s<=T&&T<=r.e){best=i;break}if(r.s<=T&&r.s>bs){bs=r.s;best=i}}
+  if(best<0){$('#vvGo').classList.add('bad');setTimeout(()=>$('#vvGo').classList.remove('bad'),900);return false}
+  go(best,true);$('#vvGo').value='';vvShow();return true}
+function vvInit(){$('#vvGo').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();goVerse(e.target.value)}e.stopPropagation()};
+  $('#vvSib').onclick=e=>{const b=e.target.closest('[data-sib]');if(!b||b.classList.contains('on'))return;const g=(META.group||'').split(/\s+/)[0],r=vvHere();
+    if(dirty&&!confirm(_t('c_leave')))return;try{sessionStorage.setItem('cl_vgo',r?vLbl(r.b0,r.c0,r.v0).replace(/^\S+/,VB[r.b0]):'')}catch(_){}openProject(g+'-'+b.dataset.sib)}}
+function vvAfterOpen(){vvShow();let q='';try{q=sessionStorage.getItem('cl_vgo')||'';sessionStorage.removeItem('cl_vgo')}catch(_){}if(q)goVerse(q)}
+
+return function start(){applyI18n();setI();bind();try{mobInit()}catch(e){}try{vvInit()}catch(e){}show('#login');const m=location.hash.match(/reset=([A-Za-z0-9]+)/);if(m){RESET=m[1];tab('new');return}const t=ls.get('cl_sess');if(t)session(t)};
 
 })();

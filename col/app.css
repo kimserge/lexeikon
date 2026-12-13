@@ -260,3 +260,10 @@ body.kbc #kbwrap .kb{padding:3px}
   body.iosbar .mkb{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)!important}
 }
 @media (max-width:760px){#imgBox .tools [data-ln],#imgBox .tools #lnCnt{display:none!important}}
+.vvNav{display:inline-flex;align-items:center;gap:6px;margin-left:10px}
+.vvNav[hidden]{display:none}
+.vvNav input{width:7.5em;font-size:14px;padding:2px 6px}
+.vvNav input.bad{outline:2px solid #c33}
+.vvNav #vvLbl{font-weight:600;font-size:14px;white-space:nowrap}
+.vvNav .phSet button{padding:1px 9px;font-weight:700}
+@media (max-width:760px){.vvNav #vvLbl{display:none}.vvNav input{width:5.5em}}
