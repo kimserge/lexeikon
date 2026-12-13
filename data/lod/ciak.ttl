@@ -11246,7 +11246,36 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակից> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակունակ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցաբար> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցաբար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնամատեան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնամեծ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնանամ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշարժիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշխարհ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշխարհիկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաջեղք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաջինջ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնատակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնատէր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնացուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԱՒ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_ոչ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւիմբ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւին> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւոր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորաբար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորագոյն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականագոյն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -203896,6 +203925,7 @@
   ciak:grammar "Մակբայ"@hy ;
   ciak:page 323 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0323.webp#xywh=2644,5063,1178,398> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,271,1197,150> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցաբար/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցաբար/s2> .
 
@@ -203907,4 +203937,515 @@
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցաբար/s2> a ontolex:LexicalSense ;
   skos:definition "Իբրեւ ընդակից, ընտանեբար, ազգակցապէս"@xcl ;
   ciak:printedText "Իբրեւ ը̃ակից, ընտանեբար, ազգակցապէս" ;
-  skos:definition "come vicino, famigliarmente"@it .
+  skos:definition "come vicino, famigliarmente"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնակակից լինելով ։ — լինել 'ի նս̃"@xcl ; ciak:translation "abitato con loro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնակցիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնակցիմ"@xcl ] ;
+  ciak:headLine "Բնակցիմ, ցեալ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,421,1197,459> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "համաբնական լինել կամ ընկակից, բնաւորիլ, բնաւորապէս միանալ"@xcl ;
+  ciak:printedText "համաբնական լինել կմ̃ ընկակից, բնաւորիլ, բնաւորապէս միանալ" ;
+  skos:definition "E'ssere connaturale, innato, ingénito: essere unito naturalmente"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնակակից լինել"@xcl ; ciak:translation "coabitare, abitare insiéme"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Բնակցութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնակցութիւն"@xcl ] ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,880,1197,857> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցութիւն/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "համագոյութիւն կամ միաբնակութիւն Աստուածային անձանց, 'ի բնէ միութիւն"@xcl ;
+  ciak:printedText "համագոյութիւն կմ̃ միաբնակութիւն Ա̃ծային անձանց, 'ի բնէ միութիւն" ;
+  skos:definition "Consustanzialità"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Բնութենակցութիւն ընդ տեսակի, համաձայնութիւն բնութէ"@xcl ;
+  ciak:printedText "Բնութենակցութիւն ը̃ տեսակի, համաձայնութիւն բնութէ" ;
+  skos:definition "l'avere la stessa natura, l'éssere della medésima natura, somigliánza della natura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնակցութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "Ընդակցութիւն, ընտանութիւն"@xcl ;
+  skos:definition "famigliarità"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնակակցութիւն ։ — առն եւ կնոջ, առ միմեանս, ընդ հրեշտակս, վանից"@xcl ; ciak:translation "coabitazióne, il dimorare insiéme"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնամատեան> a ontolex:LexicalEntry ;
+  rdfs:label "Բնամատեան"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնամատեան"@xcl ] ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,1737,1197,154> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնամատեան/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնամատեան/s1> a ontolex:LexicalSense ;
+  skos:definition "բուն գիրք, Աստուածաշունչ մատեան"@xcl ;
+  ciak:printedText "բուն գիրք, Ա̃ծաշունչ մատեան" ;
+  skos:definition "La S. Scrittura, bíbbia"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնամեծ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնամեծ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնամեծ"@xcl ] ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,1891,1197,237> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնամեծ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնամեծ/s1> a ontolex:LexicalSense ;
+  skos:definition "որոյ բունն է մեծ, հաստաբուն"@xcl ;
+  skos:definition "Di grosso tronco, grosso"@it ;
+  ciak:collocation "ծառ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնանամ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնանամ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնանամ"@xcl ] ;
+  ciak:headLine "Բնանամ, ցեալ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,2128,1197,301> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնանամ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնանամ/s1> a ontolex:LexicalSense ;
+  skos:definition "բնաւորիլ, իբր բնական եւ համաբուն լինել"@xcl ;
+  skos:definition "Esser innato, farsi connaturale o ingénito"@it ;
+  ciak:printedText "Esser innato, farsi connaturale կմ̃ ingénito" ;
+  ciak:collocation "ընդ բարւոյն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնացեալ"@xcl ; ciak:translation "innato"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշարժիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաշարժիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաշարժիմ"@xcl ] ;
+  ciak:headLine "Բնաշարժիմ, եալ"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,2429,1197,376> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշարժիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշարժիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "իբրեւ 'ի բնէ կամ բնութբ շարժեալ, յօժարութբ բերեալ"@xcl ;
+  ciak:printedText "իբրեւ 'ի բնէ կմ̃ բնութբ շարժեալ, յօժարութբ բերեալ" ;
+  skos:definition "Inclinato o disposto dalla natura"@it ;
+  ciak:printedText "Inclinato կամ disposto dalla natura" ;
+  ciak:collocation "'ի կարգս Աստուածային պատուիրանապահութէ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշխարհ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաշխարհ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաշխարհ"@xcl ] ;
+  ciak:headLine "Բնաշխարհ, աց"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,2805,1197,553> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշխարհ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշխարհ/s1> a ontolex:LexicalSense ;
+  skos:definition "բուն աշխարհ, երեւելի մասունք աշխարհի՝ յորս բնակութիւն է մարդկան ։ (այ̃ երից բնաշխարհաց կայսր ։ Եւրոպիա է մետասան բնաշխարհ ։ Աքայիա՝ որ է բնաշխարհն Կորնթացւոց ։)"@xcl ;
+  skos:definition "La parte del mondo, paése, regno"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշխարհիկ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաշխարհիկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաշխարհիկ"@xcl ] ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,3358,1197,157> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշխարհիկ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաշխարհիկ/s1> a ontolex:LexicalSense ;
+  skos:definition "բնիկ, բնակ, որ է 'ի գաւառէ անտի"@xcl ;
+  skos:definition "Paesano, terrazzano"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Բնապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնապէս"@xcl ] ;
+  ciak:headLine "*Բնապէս"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,3515,1197,70> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնապէս/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Բնաբար"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաջեղք> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաջեղք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաջեղք"@xcl ] ;
+  ciak:headLine "Բնաջեղք,  Բնածեղք"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,3585,1197,218> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաջեղք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաջեղք/s1> a ontolex:LexicalSense ;
+  skos:definition "բուն եւ արմատական ջիղք"@xcl ;
+  skos:definition "I nervi principali o grossi"@it ;
+  ciak:printedText "I nervi principali կմ̃ grossi" ;
+  ciak:collocation "ամրձեաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաջինջ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաջինջ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաջինջ"@xcl ] ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,3803,1197,923> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաջինջ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաջինջ/s1> a ontolex:LexicalSense ;
+  skos:definition "բնաւին ջնջեալ, խաղաւ բարձեալ"@xcl ;
+  skos:definition "Distrutto affatto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— կոտորումն բանակին"@xcl ; ciak:translation "sconfitta totale"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— աւեր"@xcl ; ciak:translation "eccídio totale, stermínio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաջինջ լինել (մարդոյ, ազգի, աշխարհի ։)"@xcl ; ciak:translation "esser distrutto, sterminato intieramente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ազգի, ցեղի միոյ"@xcl ; ciak:translation "esser estinto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— առնել"@xcl ; ciak:translation "distrúggere, sterminare, estínguere, sradicare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— դիւրուդակս"@xcl ; ciak:translation "estirpare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— մեռանիլ"@xcl ; ciak:translation "morire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաջինջ յարմատոյ թողուլ"@xcl ; ciak:translation "sradicare, estirpare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնատակ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնատակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնատակ"@xcl ] ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,4726,1197,225> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնատակ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնատակ/s1> a ontolex:LexicalSense ;
+  skos:definition "ստորին կողմն բնոյ ծառոց կամ տնկոց"@xcl ;
+  ciak:printedText "ստորին կողմն բնոյ ծառոց կմ̃ տնկոց" ;
+  skos:definition "La parte infima delle piánte"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնատէր> a ontolex:LexicalEntry ;
+  rdfs:label "Բնատէր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնատէր"@xcl ] ;
+  ciak:headLine "Բնատէր, տեառն, տերանց"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,4951,1197,232> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնատէր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնատէր/s1> a ontolex:LexicalSense ;
+  skos:definition "բուն կամ բնիկ տէրն"@xcl ;
+  ciak:printedText "բուն կմ̃ բնիկ տէրն" ;
+  skos:definition "Il próprio padrone, il próprio príncipe"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնացուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնացուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնացուցանեմ"@xcl ] ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,5183,1197,163> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնացուցանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնացուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Շուրջ բնացուցանեմ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԱՒ> a ontolex:LexicalEntry ;
+  rdfs:label "ԲՆԱՒ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԲՆԱՒ"@xcl ] ;
+  ciak:headLine "ԲՆԱՒ, ի. բնաւք, ւից, իւք, ա"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=273,5346,1197,88> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԱՒ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԲՆԱՒ/s1> a ontolex:LexicalSense ;
+  skos:definition "բոլոր, ամ, բովանդակ ։ (այ̃ բնաւ գաւառ, առ բնաւ ազգօք, բնաւ կանանց, ընդ զբնաւ կենդանիս, զբնաւ արհամարհանս, զբնաւն կատարեալ զկնդիրս, լուսին բնաւի եկեղեցւոյ, ուսայց զբնաւ կողմանս Պարսից, ամի իսկ եւ բնաւի պէտք են ։)"@xcl ;
+  ciak:printedText "բոլոր, ամ, բովանդակ ։ (այ̃ բնաւ գաւառ, առ բնաւ ազգօք, բնաւ կանանց, ը̃ զբնաւ կենդանիս, զբնաւ արհամարհանս, զբնաւն կատարեալ զկնդիրս, լուսին բնաւի եկեղեցւոյ, ուսայց զբնաւ կողմանս Պարսից, ամի իսկ եւ բնաւի պէտք են ։)" ;
+  skos:definition "Tutto, ogni, tutto quánto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւ, գ ։ ամ, համօրէն ։ (այ̃ մասն ինչ 'ի բնաւէն. ընդ բնաւին տանջեցաւ ։)"@xcl ; ciak:translation "Tutto, universo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւք, ւից, զբնաւս ։ ամենեքեան, զամենայն"@xcl ; ciak:translation "Tutti, tutti quánti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւ, գ ։ տիեզերք ։ (այ̃ հաչակ հարկանել ընդ բնաւ ։)"@xcl ; ciak:translation "Tutto il mondo, l'universo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_1> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=1465,1506,1192,1234> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_1/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "բոլորովին, խաղաւ, ամիւ, գլխովին, ամ մասամբք"@xcl ;
+  skos:definition "Tutto affatto, del tutto, totalmente, intieramente"@it ;
+  ciak:collocation "ծառայանալ ամ ախտից"@xcl ;
+  ciak:collocation "թափել զբարկութիւն. բնաւ առաքինի"@xcl ;
+  ciak:collocation "զախտս եւ զբնաւ զմահ իսկ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Երբէք"@xcl ; ciak:translation "Mai"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւ ո՞ր իսկ ածեալ է զձեզ այսր"@xcl ; ciak:translation "da chi mái siéte condotti quì?"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ընդէ՞ր Բնաւ"@xcl ; ciak:translation "perche mai? perche?"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_1/s2> a ontolex:LexicalSense ;
+  skos:definition "ապաքէն, արդեօք, իսկ"@xcl ;
+  skos:definition "certamente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_1/s3> a ontolex:LexicalSense ;
+  skos:definition "Թերեւս"@xcl ;
+  skos:definition "forse"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եթէ իցէ՞ լուիցեն, եւ կամ Բնաւ ծանիցեն"@xcl ; ciak:translation "se a sorte essi ascóltino, e se a sorte conóscano"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւ իսկ, մ. ։ Նոյն է ։ Բնաւ իսկ ընդէ՞ր"@xcl ; ciak:translation "E perche mai?"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_ոչ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւ ոչ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւ ոչ"@xcl ] ;
+  ciak:headLine "Բնաւ ոչ, ոչ Բնաւ, Բնաւ իսկ ոչ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=1465,2740,1192,1756> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_ոչ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_ոչ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_ոչ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_ոչ/s1> a ontolex:LexicalSense ;
+  skos:definition "ոչ իւիք, ոչ երբէք, ամենեւին ոչ, եւ ոչ իսկ, ոչ իւիք"@xcl ;
+  skos:definition "Non, mái nò, non mái, non mica, nè tampoco"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— եւ ոչ Բնաւ ամենեւին. եւ ոչ Բնաւ իսկ"@xcl ; ciak:translation "In niun modo, a o per niun modo, per modo alcuno, a o per niun partito, a o per niúna guísa, non punto, non affatto"@it ; ciak:printedText "In niun modo, a կմ̃ per niun modo, per modo alcuno, a կմ̃ per niun partito, a կմ̃ per niúna guísa, non punto, non affatto" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զի ուսեալ Բնաւ չիք"@xcl ; ciak:translation "senz'avere imparato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ուր չէր զոք Բնաւ եդեալ"@xcl ; ciak:translation "in cúi nessuno fino allora era stato posto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւ եւ էր իսկ ոչ"@xcl ; ciak:translation "non era mica o punto o mái"@it ; ciak:printedText "non era mica կմ̃ punto կմ̃ mái" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "հոգւոյն Բնաւ չիք իսկ աչք"@xcl ; ciak:translation "ma in quánto all'ánima, è affatto ciéco"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ոչ եհատ զնա Բնաւ ։ (այ̃ իսկ, գլխովին, անդամ ։)"@xcl ; ciak:translation "non lo tagliò pure o mai, o affatto"@it ; ciak:printedText "non lo tagliò pure կմ̃ mai, կմ̃ affatto" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ընդ Բնաւ, մ. ։ ընդ ամ տեղիս, առհասարակ"@xcl ; ciak:translation "Per tutto, dappertutto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_ոչ/s2> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Ընդ ամ, համանգամայն"@xcl ;
+  skos:definition "in tutto"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ընդ Բնաւ ամք ճխա"@xcl ; ciak:translation "in tutto anni"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւ_ոչ/s3> a ontolex:LexicalSense ;
+  skos:definition "141"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւապէս"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=1465,4496,1192,231> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւապէս/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "բնաւ, բնաւին"@xcl ;
+  skos:definition "Tutto, affatto, onninamente"@it ;
+  ciak:collocation "անփորձ եղեալ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւիմբ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւիմբ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւիմբ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=1465,4727,1192,84> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւիմբ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւիմբ/s1> a ontolex:LexicalSense ;
+  skos:definition "Նոյն է"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւին> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւին"@xcl ] ;
+  ciak:headLine "Բնաւին, ած, անհ"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=1465,4811,1192,623> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւին/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւին/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւին/s1> a ontolex:LexicalSense ;
+  skos:definition "բնաւ, բոլոր"@xcl ;
+  skos:definition "Tutto, ogni"@it ;
+  ciak:collocation "երկրի"@xcl ;
+  ciak:collocation "անտառաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւին/s2> a ontolex:LexicalSense ;
+  skos:definition "Բընաւին ողորմութիւն"@xcl ;
+  skos:definition "somma misericórdia"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւին բարերար"@xcl ; ciak:translation "sommo benefattore"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւին չար"@xcl ; ciak:translation "maliziosíssimo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւին առաքինի"@xcl ; ciak:translation "il virtuosíssimo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւին, մ. ։ բոլորովին, խաղաւ, ամ իրօք ։ — բարձեալ, եղծեալ, սեւացեալ, մեռեալ աշխարհի, ոչ բնաւին մերձ"@xcl ; ciak:translation "Tutto, del tutto, totalmente, affatto, onninamente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւին մի լիցի ։ (այ̃ մի՛ բնաւ ։)"@xcl ; ciak:translation "non sarà mái"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւին իշխէ՞ք առնուլ"@xcl ; ciak:translation "e ardite mái di prendere?"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւոր> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւոր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւոր"@xcl ] ;
+  ciak:headLine "Բնաւոր, աց"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,798,1177,322> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւոր/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւոր/s1> a ontolex:LexicalSense ;
+  skos:definition "բնական, ընկակից, ընդաբոյս"@xcl ;
+  skos:definition "Naturale, innato, concreáto, ingénito"@it ;
+  ciak:collocation "ցանկութիւն"@xcl ;
+  ciak:collocation "ցաւ"@xcl ;
+  ciak:collocation "ունակութիւն"@xcl ;
+  ciak:collocation "առաքինութիւն"@xcl ;
+  ciak:collocation "տէրութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորաբար> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորաբար"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորաբար"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,1120,1177,459> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորաբար/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորաբար/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի բնէ, ընդ բնութէ, բնաբար"@xcl ;
+  ciak:printedText "'ի բնէ, ը̃ բնութէ, բնաբար" ;
+  skos:definition "Dalla natura, dalla stessa natura, conforme il corso della natura, naturalmente, dall'istinto naturale"@it ;
+  ciak:collocation "ունել զբիծս չարեաց"@xcl ;
+  ciak:collocation "պարտաւորիլ մեղ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ ա ։ Տես Բնաւոր"@xcl ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորագոյն> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորագոյն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորագոյն"@xcl ] ;
+  ciak:headLine "Բնաւորագոյն, ից, ա"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,1579,1177,394> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորագոյն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորագոյն/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորագոյն/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւել բնաւոր կամ դիպողագոյն"@xcl ;
+  skos:definition "Più naturale, più accóncio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորագոյն/s2> a ontolex:LexicalSense ;
+  skos:definition "Եւ մ. ։ 'Ի դէպ եւս"@xcl ;
+  skos:definition "Più acconciamente, più a propósito"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորական> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորական"@xcl ] ;
+  ciak:headLine "Բնաւորական, աց"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,1973,1177,1372> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորական/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորական/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորական/s1> a ontolex:LexicalSense ;
+  skos:definition "բնական, եղեալ ընդ բնութէ, յարմար բնութէ"@xcl ;
+  ciak:printedText "բնական, եղեալ ը̃ բնութէ, յարմար բնութէ" ;
+  skos:definition "Naturale, nativo, natío"@it ;
+  ciak:collocation "իր"@xcl ;
+  ciak:collocation "նիւթ"@xcl ;
+  ciak:collocation "մահ"@xcl ;
+  ciak:collocation "կապ"@xcl ;
+  ciak:collocation "մտերմութիւն"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւորեալ, ընկակից ։ — ախտք"@xcl ; ciak:translation "innato, ingénito, connaturale"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորական/s2> a ontolex:LexicalSense ;
+  skos:definition "Ֆիզիգական"@xcl ;
+  skos:definition "físico"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւորական սահման ։ (այ̃ սահման յայտնիչ բնութէ իրին ։)"@xcl ; ciak:translation "Definizióne della natura d'una cosa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւորական ։ բուն, սեպհական, յատուկ, իւրական ։ — անուն"@xcl ; ciak:translation "Próprio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւորական այրք ։ բնախօսք"@xcl ; ciak:translation "I físici, i naturalisti"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւորական մեղք ։ (այ̃ սկզբնական ։)"@xcl ; ciak:translation "il peccato originale"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բնաւորականն, գ ։ բնաբանութիւն"@xcl ; ciak:translation "La física"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականագոյն> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորականագոյն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորականագոյն"@xcl ] ;
+  ciak:headLine "Բնաւորականագոյն, գունից, ա. եւ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,3345,1177,159> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականագոյն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականագոյն/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Բնաւորագոյն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորականապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորականապէս"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,3504,1177,231> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականապէս/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորականապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "բնաւոր յօժարութբ"@xcl ;
+  skos:definition "Coll'inclinazióne naturale"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "*Տես եւ Բնաբար"@xcl ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորակից"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորակից"@xcl ] ;
+  ciak:headLine "Բնաւորակից, կցաց"@xcl ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,3735,1177,530> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից/s4> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից/s1> a ontolex:LexicalSense ;
+  skos:definition "ընկակից"@xcl ;
+  skos:definition "Innato, ingénito, naturale"@it ;
+  ciak:collocation "ունել զորակութիւն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից/s2> a ontolex:LexicalSense ;
+  skos:definition "Բուն, հարազատ"@xcl ;
+  skos:definition "figlio genuíno"@it ;
+  ciak:collocation "որդի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից/s3> a ontolex:LexicalSense ;
+  skos:definition "Ունօղ զնոյն բնութիւն"@xcl ;
+  skos:definition "della stessa natura"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորակից/s4> a ontolex:LexicalSense ;
+  skos:definition "Որ կայ կամ կեայ 'ի միասին"@xcl ;
+  ciak:printedText "Որ կայ կմ̃ կեայ 'ի միասին" ;
+  skos:definition "che sta o che vive insiéme"@it ;
+  ciak:printedText "che sta կամ che vive insiéme" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորապէս"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,4265,1177,1007> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s5> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Բնաւորաբար ։ Ֆիզիգապէս"@xcl ;
+  skos:definition "Fisicamente, realmente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s2> a ontolex:LexicalSense ;
+  skos:definition "Էապէս, իսկապէս"@xcl ;
+  skos:definition "essenzialmente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s3> a ontolex:LexicalSense ;
+  skos:definition "Մտադիւր յօժարութբ"@xcl ;
+  skos:definition "di buon grado"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնական օրինակաւ կամ օրինօք, ինքնաբերաբար"@xcl ; ciak:translation "naturalmente, spontaneamente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s4> a ontolex:LexicalSense ;
+  skos:definition "Տիրապէս, իրաւամբք"@xcl ;
+  skos:definition "certamente, meritamente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորապէս/s5> a ontolex:LexicalSense ;
+  skos:definition "Վայելչապէս, յարմարապէս"@xcl ;
+  skos:definition "convenevolmente, a propósito"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Բնաւորապէս, (այ̃ ընդ իւրումն, կամ արժանապէս) փառաբանիլ Աստուծոյ"@xcl ; ciak:translation "esser lodato convenientemente alla sua natura"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Բնաւորեցուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Բնաւորեցուցանեմ"@xcl ] ;
+  ciak:page 324 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0324.webp#xywh=2652,5272,1177,162> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Բնաւորեցուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "բնաւոր առնել, արմատացուցանել, տնկել, ունա-"@xcl .
