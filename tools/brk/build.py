@@ -349,9 +349,10 @@ def merge(blocks):
         if prev is not None and prev['page'][1] == int(m.group(1)):
             add = [(t, r) for t, r in b['lines'] if not (t == 'N' and CONT.match(r))]
             G = [i for i, (t, _) in enumerate(prev['lines']) if t.startswith('G')]
-            if add and add[0][0] == 'G' and not re.match(r'\d+\.', add[0][1]) and G and G[-1] == len(prev['lines']) - 1:
-                t, r = prev['lines'][-1]                # the sense broken by the page: one line again
-                prev['lines'][-1] = (t, r.rstrip() + ' ' + add.pop(0)[1].strip())
+            if add and add[0][0] == 'G' and not re.match(r'\d+\.', add[0][1]) and G and \
+                    all(t == 'S' for t, _ in prev['lines'][G[-1] + 1:]):
+                t, r = prev['lines'][G[-1]]             # the sense broken by the page: one line again
+                prev['lines'][G[-1]] = (t, r.rstrip() + ' ' + add.pop(0)[1].strip())
             prev['lines'] += add
             prev['page'] = [prev['page'][0], b['page'][1]]
             last[b['page'][1]] = prev
