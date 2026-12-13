@@ -88,11 +88,8 @@ function wsSource(tok){
     async text(p){const r=await call('/col/raw'+q(p));if(r.status===404)return null;if(!r.ok)throw new Error(p+': '+r.status);return r.text()},
     async blob(p){const r=await call('/col/raw'+q(p));if(!r.ok)throw new Error(p+': '+r.status);return r.blob()},
     async list(p){const r=await call('/col/list'+q(p));if(!r.ok)throw new Error(p+': '+r.status);return r.json()},
-    // GitHub sometimes does not yet see the file just written (sha missing / does not match): wait and try again
-    async put(p,content,msg){for(let i=0;;i++){const r=await call('/col/file'+q(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content,message:msg})});
-      if(r.ok)return;const d=(await r.json().catch(()=>({}))).detail||'';
-      if(i<4&&(r.status===502||r.status===409||r.status===429)&&/sha|match|conflict|rate|^$/i.test(d)){await new Promise(z=>setTimeout(z,800*2**i));continue}
-      throw new Error(p+': '+r.status+' '+d)}}};
+    async put(p,content,msg){const r=await call('/col/file'+q(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content,message:msg})});
+      if(!r.ok)throw new Error(p+': '+r.status+' '+((await r.json().catch(()=>({}))).detail||''))}};
 }
 /* ---------- источник: папка с диска ---------- */
 function localSource(files){const M={};for(const f of files){const p=f.webkitRelativePath||f.name;M[p.split('/').slice(1).join('/')||p]=f}
@@ -174,7 +171,7 @@ function autoLay(l){const A=AUTO[ph(l)];if(!A||!A.c||!A.c.length)return null;con
   const ys=C[2].slice();if(!ys.length)return null;const sp=ys.length>1?(ys[ys.length-1]-ys[0])/(ys.length-1):40;while(ys.length<l.n)ys.push(Math.round(ys[ys.length-1]+sp));
   return {x0:C[0],x1:C[1],ys,auto:true}}
 const layOwn=()=>Object.fromEntries(Object.entries(LAY).filter(([k,v])=>!v.auto));
-function getLay(l){if(!LAY[lk(l)]){const z=autoLay(l);if(z)LAY[lk(l)]=z}const a=LAY[lk(l)];if(a&&a.auto&&a.ys.length<l.n){const sp=lhOf(a);while(a.ys.length<l.n)a.ys.push(Math.round(a.ys[a.ys.length-1]+sp))}if(a&&a.top!=null&&a.bot!=null&&a.ys&&a.ys.length!==l.n){const lh=(a.bot-a.top)/l.n;a.ys=Array.from({length:l.n},(_,i)=>Math.round(a.top+lh*(i+.5)))}return a}
+function getLay(l){if(!LAY[lk(l)]){const z=autoLay(l);if(z)LAY[lk(l)]=z}const a=LAY[lk(l)];if(a&&a.ys&&a.ys.length&&a.ys.length<l.n){const sp=lhOf(a);while(a.ys.length<l.n)a.ys.push(Math.round(a.ys[a.ys.length-1]+sp))}if(a&&!a.man&&a.top!=null&&a.bot!=null&&a.ys&&a.ys.length!==l.n){const lh=(a.bot-a.top)/l.n;a.ys=Array.from({length:l.n},(_,i)=>Math.round(a.top+lh*(i+.5)))}return a}
 function exportText(){const o=[];if(META.title)o.push('@title '+META.title);o.push('@lang '+lang);let pg=null,col=null;
   for(const l of LN){if(l.pg!==pg){o.push('','@page '+l.pg);if(FOL[l.pg])o.push('@folio '+FOL[l.pg]);pg=l.pg;col=''}if(l.col!==col){o.push('@col '+l.col);col=l.col}o.push(l.t)}return o.join('\n')+'\n'}
 const where=l=>FOL[l.pg]?FOL[l.pg]+(l.col?' '+l.col:'')+', '+(l.j+1):(pgs(l)[0]||'').replace(/^.*\//,'').replace(/\.[a-z0-9]+$/i,'').replace(/=.*$/,'')+(l.col?' '+l.col:'')+', '+(l.j+1);
@@ -217,7 +214,8 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
   $('#pTitle').textContent=(META.title||id)+' · '+lname(lang)+' · '+_t('lines_n',{n:LN.length});
   const dir=RTL.has(lang)?'rtl':'ltr';for(const s of ['#cur','#hl','#root','#blk'])$(s).dir=dir;/* подписи строк (Gismondi p. 5 …) всегда слева: ряды — слева направо, текст в них — по своему направлению */$('#rPrev').dir=$('#rNext').dir='ltr';$('#cur').lang=lang;$('#blk').lang=lang;$('#root').lang=lang;
   MODE=(META.blk||'').toLowerCase()==='off'?'lin':ls.get('cl_mode','blk');FILT=ls.get('cl_filt_'+id,false);applyMode();zoom=ls.get('cl_zoom_'+id,1);FITW=ls.get('cl_fitw_'+id,false);fitBtn();buildDchk();go(Math.min(pos,LN.length-1),true);setSave();
-  if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen(MODE==='blk'?$('#blk'):$('#cur'));(MODE==='blk'?$('#blk'):$('#cur')).focus()}
+  if(typeof kbOpen==='function'&&!matchMedia('(pointer: coarse)').matches)kbOpen(MODE==='blk'?$('#blk'):$('#cur'));(MODE==='blk'?$('#blk'):$('#cur')).focus()
+                                     if(typeof checkLayoutStatus==='function')checkLayoutStatus(PID);}
 function applyLines(A){const used=new Set();
   A.forEach((a,i)=>{const x=Array.isArray(a)?{t:a[0],st:a[1],note:a[2],w:a[3],o:a[4]}:a;let l=LN[i];
     if(x.o!=null&&(!l||l.o!==x.o)){const k=LN.findIndex((y,j)=>!used.has(j)&&y.o===x.o);l=k>=0?LN[k]:null;if(k>=0)used.add(k)}else used.add(i);
@@ -357,7 +355,7 @@ function qOrder(P){const s=P.slice().sort((a,b)=>a[1]-b[1]),t=s.slice(0,2).sort(
 function lineLR(a,j){if(!a.q)return [[a.x0,a.ys[j]],[a.x1,a.ys[j]]];const n=a.ys.length,f=(j+.5)/n,L=lerp(a.q[0],a.q[3],f),R=lerp(a.q[1],a.q[2],f),d=a.ys[j]-(L[1]+R[1])/2;return [[L[0],L[1]+d],[R[0],R[1]+d]]}
 const lineAng=(a,j)=>{if(!a||!a.q)return 0;const [L,R]=lineLR(a,j);return Math.atan2(R[1]-L[1],R[0]-L[0])};
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
+async function drawImg(animate){try{lnCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(CL()!==l)return;const a=getLay(l),K=lk(l);
   if(FULL&&(!a||!a.ys)){kNow=null;fullPage(I0,null);return}
@@ -400,6 +398,12 @@ function paint(I0,sx,sy,sw,sh,dw,dh,band,rot,box,ex){const cv=$('#cv'),dpr=devic
   g.setTransform(dpr*k,0,0,dpr*k,-sx*dpr*k,-sy*dpr*k);if(rot&&rot.a){g.translate(rot.cx,rot.cy);g.rotate(-rot.a);g.translate(-rot.cx,-rot.cy)}drawRot(g,I0,angOf());g.setTransform(dpr,0,0,dpr,0,0);if(!band)return;const y1=dh/2-band/2-((ex&&ex[0])||0),y2=dh/2+band/2+((ex&&ex[1])||0);band=y2-y1;g.fillStyle='rgba(20,20,20,.38)';g.fillRect(0,0,dw,y1);g.fillRect(0,y2,dw,dh-y2);
   /* рамка: обводится только своя колонка строки, остальное в полосе затемнено */if(box&&box[1]-box[0]<dw*.9){const bx0=Math.max(0,box[0]-6),bx1=Math.min(dw,box[1]+6);g.fillRect(0,y1,bx0,band);g.fillRect(bx1,y1,dw-bx1,band);g.strokeStyle='#5b9bd5';g.lineWidth=2.5;g.strokeRect(bx0,y1,bx1-bx0,band);return}g.strokeStyle='#5b9bd5';g.lineWidth=2;g.beginPath();g.moveTo(0,y1);g.lineTo(dw,y1);g.moveTo(0,y2);g.lineTo(dw,y2);g.stroke()}
 /* размер рамки строки: края колонки слева/справа (вся колонка), запас сверху/снизу (et/eb, для всей колонки) */
+/* свои линии строк: добавить после текущей / удалить текущую (число линий больше не привязано к тексту) */
+function lnEdit(d){const l=CL(),a=getLay(l);if(!a||!a.ys)return;const j=Math.min(l.j,a.ys.length-1),p=lhOf(a),all=$('#lyAll').checked;
+  if(d>0){const nx=a.ys[j+1];let y;if(all||nx==null){y=a.ys[j]+p;if(all)for(let k=j+1;k<a.ys.length;k++)a.ys[k]+=p}else y=(a.ys[j]+nx)/2;a.ys.splice(j+1,0,Math.round(y))}
+  else{if(a.ys.length<2)return;a.ys.splice(j,1);if(all)for(let k=j;k<a.ys.length;k++)a.ys[k]-=p}
+  a.man=true;a.auto=false;delete a.top;delete a.bot;layDirty=true;kNow=null;drawImg(false);touch();lnCnt()}
+function lnCnt(){const l=CL(),a=l&&getLay(l),e=$('#lnCnt');if(e)e.textContent=a&&a.ys?_t('ln_n',{n:a.ys.length}):''}
 function frEdge(v){const l=CL(),a=getLay(l);if(!a||!a.ys)return;
   if(v==='0'){delete a.et;delete a.eb}else{const [sd,d0]=v.split(','),d=+d0,sx=Math.max(2,(a.x1-a.x0)/60),sy=Math.max(1,lhOf(a)/10);
     if(sd==='l'){a.x0-=sx*d;if(a.q){a.q[0][0]-=sx*d;a.q[3][0]-=sx*d}}
@@ -581,11 +585,11 @@ function bind(){
     if(!T.length){alert(_t('no_text'));return}
     const pick=T.length===1?T[0]:prompt(_t('which')+T.join('\n'),T[0]);if(!pick)return;
     const base=pick.replace(/text\.txt$/,''),id=(base.match(/projects\/([^/]+)\/$/)||[])[1]||(F[0].webkitRelativePath||'').split('/')[0]||'local';openProject(id,base)};
-  document.addEventListener('click',e=>{const tg=e.target.closest('[data-tab],[data-adm],[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-lx],[data-fe],[data-zm],[data-sg],[data-cd],[data-pg]');if(!tg)return;const d=tg.dataset;
+  document.addEventListener('click',e=>{const tg=e.target.closest('[data-tab],[data-adm],[data-act],[data-p],[data-nav],[data-st],[data-ly],[data-lx],[data-fe],[data-ln],[data-zm],[data-sg],[data-cd],[data-pg]');if(!tg)return;const d=tg.dataset;
     if(d.tab){tab(d.tab);return}if(d.adm){admAct(d.adm,d.n);return}
     if(d.act==='logout')logout();else if(d.act==='projects'){if(dirty&&!confirm(_t('c_leave')))return;SRC.kind==='gh'?projects():location.reload()}
     else if(d.pg)goPage(+d.pg);else if(d.p)openProject(d.p);else if(d.nav)step(+d.nav);else if(d.st!=null&&tg.closest('.lctl')){setSt(d.st);$('#cur').focus()}
-    else if(d.ly)shiftLine(+d.ly);else if(d.lx)shiftCol(+d.lx);else if(d.fe)frEdge(d.fe);else if(d.zm==='w'){FITW=!FITW;ls.set('cl_fitw_'+PID,FITW);fitBtn();kNow=null;drawImg(false)}else if(d.zm){FITW=false;ls.set('cl_fitw_'+PID,false);fitBtn();zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
+    else if(d.ly)shiftLine(+d.ly);else if(d.lx)shiftCol(+d.lx);else if(d.fe)frEdge(d.fe);else if(d.ln)lnEdit(+d.ln);else if(d.zm==='w'){FITW=!FITW;ls.set('cl_fitw_'+PID,FITW);fitBtn();kNow=null;drawImg(false)}else if(d.zm){FITW=false;ls.set('cl_fitw_'+PID,false);fitBtn();zoom=Math.max(.4,Math.min(4,zoom*(+d.zm>0?1.2:1/1.2)));ls.set('cl_zoom_'+PID,zoom);drawImg(false)}
     else if(d.sg){const a=$('#ana');a.value=(a.value?a.value+'; ':'')+d.sg;a.dispatchEvent(new Event('input'))}
     else if(d.cd){rootLock=true;$('#root').value=d.cd;document.querySelectorAll('#cands button').forEach(b=>b.classList.toggle('on',b===tg));showDict(d.cd)}});
   const c=$('#cur');
