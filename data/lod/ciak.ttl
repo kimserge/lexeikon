@@ -17725,7 +17725,21 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկծեցուցիչ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկծիմ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկծումն> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_այսորիկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_ժամանակաւ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիսն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիընթացաբար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկրկտանք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթանք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԱԼ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԵԱՐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջալի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջական> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -319892,9 +319906,13 @@
   ciak:headLine "Զկնի, նխ"@xcl ;
   ciak:page 510 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0510.webp#xywh=2644,5122,1175,403> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=232,314,1265,3022> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s1> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s2> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s3> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s6> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s1> a ontolex:LexicalSense ;
   skos:definition "բառ դետական ։ զհետ, ընդ հետս շաւղաց"@xcl ;
@@ -319902,7 +319920,369 @@
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s2> a ontolex:LexicalSense ;
   skos:definition "Ազատաբար՝ Յետ, յետոյ քան ։ ռ. ետեւ, ետեւը, ետեւէն ։ (ոպ̃ ։ զկնի Աբրահամու մինչեւ ցԵրուսաղէմ ։)"@xcl ;
-  skos:definition "Dopo"@it .
+  skos:definition "Dopo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ", Զկնի ոչ բազում աւուրց"@xcl ; ciak:translation "alcuni giórni dopo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եկա՛յք Զկնի իմ"@xcl ; ciak:translation "venite diétro a me"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "որ Զկնին իմ գայ"@xcl ; ciak:translation "che viéne dopo di me"@it ] .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s3> a ontolex:LexicalSense ;
-  skos:definition ","@xcl .
+  skos:definition "եւ՝ Ընդ, 'ի միասին"@xcl ;
+  skos:definition "Con"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s4> a ontolex:LexicalSense ;
+  skos:definition "որ զմեր կնի ոչ շրջի"@xcl ;
+  skos:definition "che non viéne con nói"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զդուռն ձգել Զկնի իւր"@xcl ; ciak:translation "chiúder diétro a se la porta"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s5> a ontolex:LexicalSense ;
+  skos:definition "Զմիմեանց կնի"@xcl ;
+  skos:definition "uno dopo l' altro, successivaménte"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զերիս ամս ամ զամի Զկնի ։ ամս երիս անընդհատ"@xcl ; ciak:translation "per tre anni continui"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի/s6> a ontolex:LexicalSense ;
+  skos:definition "մի զմիոյ կնի կցեալ"@xcl ;
+  skos:definition "l'una si unisce all'altra"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յետ Զկնի աղաչելոյ"@xcl ; ciak:translation "Dopo il pregare, dopo che ha pregato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զկնի այսորիկ, մ. ։ ռ. անկից ետեւ, ետքը"@xcl ; ciak:translation "Dopo, e pói, póscia"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "իսկ որ ինչ Զկնի այսորիկ ։ մնացեալ իրքն, բաց յայսմանէ այլն ա̃մ"@xcl ; ciak:translation "del resto pói, per altro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— խաբել Զկնի մոլար խաբէութեն ։ մոլորել Զկնի խրատու ուրուք"@xcl ; ciak:translation "Esser sedotto da alcuno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Զկնի խոտորիլ ուրուք ։ յարել յանդգամ ոք"@xcl ; ciak:translation "rivoltarsi diétro ad alcuno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Յետկոյս, 'ի թիկանց ։ — նր̃ կալ"@xcl ; ciak:translation "Indiétro, da diétro, alle spalle, di diétro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զկնի ։ 'ի խնդիր, կամ վն̃ ։ (ոպ̃ ։ զկնի զօրու գնաց յարեւելս ։)"@xcl ; ciak:translation "In cerca, per"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զկնի բնութեն ։ համաձայն բնութեն, ընդ բնական օրինաց ։ — օրէնք"@xcl ; ciak:translation "Conforme alla natura"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զկնի պսակացն՝ որ անտի է ։ բաց յերկնաւոր պսակացն ։ կամ ընդ պսակացն"@xcl ; ciak:translation "Eccetto le corone celestiáli"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զկնի, բայատական ձեւով ։ (ոպ̃ 'ի յայսմանէ զկնի թուելոցն ։ ընդ 'ի թուելոցն զկնի այսորիկ ։)"@xcl ; ciak:translation "Dopo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_1> a ontolex:LexicalEntry ;
+  rdfs:label "Զկնի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զկնի"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=232,3336,1265,1195> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_1/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_1/s1> a ontolex:LexicalSense ;
+  skos:definition "յետոյ, ապա ։ ռ. ետեւ, վերջը, ետքը"@xcl ;
+  skos:definition "Dopo, di pói, póscia, indi, pói, e pói"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Յետուստ, յետկոյս"@xcl ;
+  skos:definition "diétro, di diétro, indiétro, da diétro, alle spalle"@it ;
+  ciak:collocation "լինել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "իսկ որ Զկնին են"@xcl ; ciak:translation "ma quelli che sono indiétro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_1/s3> a ontolex:LexicalSense ;
+  skos:definition "Յետուստ, 'ի թիկանց"@xcl ;
+  skos:definition "alle spalle"@it ;
+  ciak:collocation "հասանել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եւ որ Զկնի ։ եւ այլն, այլովքն հանդերձ"@xcl ; ciak:translation "eccétera"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զկնի գալ՝ գնալ՝ երթալ՝ ընթանալ ուրուք ։ հետեւել"@xcl ; ciak:translation "Seguíre, andar diétro o di diétro o appresso, tener diétro"@it ; ciak:printedText "Seguíre, andar diétro կմ̃ di diétro կմ̃ appresso, tener diétro" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Զկնի պնդիլ՝ մտանել՝ լինել ։ հետամուտ լինել, հալածել, վարել ։ — նց̃, թշնամեաց"@xcl ; ciak:translation "inseguíre, incalzare, perseguitare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_այսորիկ> a ontolex:LexicalEntry ;
+  rdfs:label "Զկնի այսորիկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զկնի այսորիկ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=232,4531,1265,67> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_այսորիկ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_այսորիկ/s1> a ontolex:LexicalSense ;
+  skos:definition "յետոյ, ապա, յետ այսորիկ"@xcl ;
+  skos:definition "Dopo, dopo ciò, póscia, pói"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_ժամանակաւ> a ontolex:LexicalEntry ;
+  rdfs:label "Զկնի ժամանակաւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զկնի ժամանակաւ"@xcl ] ;
+  ciak:headLine "Զկնի ժամանակաւ, "@xcl ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=232,4598,1265,270> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_ժամանակաւ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնի_ժամանակաւ/s1> a ontolex:LexicalSense ;
+  skos:definition "յետին"@xcl ;
+  skos:definition "Posterióre"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիս> a ontolex:LexicalEntry ;
+  rdfs:label "Զկնիս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զկնիս"@xcl ] ;
+  ciak:headLine "Զկնիս, զկնեաց,  զկնից"@xcl ;
+  lexinfo:partOfSpeech lexinfo:noun ;
+  ciak:grammar "Գոյական"@hy ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=232,4868,1265,660> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիս/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիս/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիս/s1> a ontolex:LexicalSense ;
+  skos:definition "զկնի եկեալքն ։ (ոպ̃ ։ առաջնոյքս ոչ տեսանեն զկնիսն ։)"@xcl ;
+  skos:definition "Quélli che séguono, i seguénti"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիս/s2> a ontolex:LexicalSense ;
+  skos:definition "Յաջորդ բանքն ։ (ոպ̃ ։ երկրորդել զկնիսն ։ 'ի ձեռն զկնիցս ։)"@xcl ;
+  skos:definition "la parola o la cosa susseguénte"@it ;
+  ciak:printedText "la parola կամ la cosa susseguénte" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եւ Զկնիսն ։ կամ եւ որ Զկնիսն ։ եւ այլն՝ որ 'ի կարգին"@xcl ; ciak:translation "eccétera"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զկնիք ։ յետագայք, ապագայք, յաջորդք ։ (ոպ̃ ։ զկնեացս ըղձալի ։)"@xcl ; ciak:translation "I pósteri, la posterità"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիսն> a ontolex:LexicalEntry ;
+  rdfs:label "Զկնիսն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զկնիսն"@xcl ] ;
+  ciak:headLine "— Զկնիսն"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=1492,512,1163,545> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիսն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիսն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիսն/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիսն/s1> a ontolex:LexicalSense ;
+  skos:definition "յետոյ, 'ի վախճան բանիցս, յետոյ յիւրում կարգի"@xcl ;
+  skos:definition "Dopo, in último, ultimaménte, finalménte"@it ;
+  ciak:collocation "պատմել"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիսն/s2> a ontolex:LexicalSense ;
+  skos:definition "'ի յետին ժամանակս, յետոյ"@xcl ;
+  skos:definition "negli último tempi"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիսն/s3> a ontolex:LexicalSense ;
+  skos:definition "'ի վերջոյ, յետուստ"@xcl ;
+  skos:definition "in último luógo, in último"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիընթացաբար> a ontolex:LexicalEntry ;
+  rdfs:label "Զկնիընթացաբար"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զկնիընթացաբար"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=1492,1057,1163,238> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիընթացաբար/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկնիընթացաբար/s1> a ontolex:LexicalSense ;
+  skos:definition "զհետ ընթանալով"@xcl ;
+  skos:definition "Seguéndo, seguitando le altrúi pedate"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկրկտանք> a ontolex:LexicalEntry ;
+  rdfs:label "Զկրկտանք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զկրկտանք"@xcl ] ;
+  ciak:headLine "Զկրկտանք, նաց"@xcl ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=1492,1295,1163,157> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զկրկտանք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զկրկտանք/s1> a ontolex:LexicalSense ;
+  skos:definition "ռ. ձըղըռտալը"@xcl ;
+  skos:definition "Rutto, il ruttare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ> a ontolex:LexicalEntry ;
+  rdfs:label "Զհետ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զհետ"@xcl ] ;
+  ciak:headLine "Զհետ, նխ"@xcl ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=1492,1452,1163,4076> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s9> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s10> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s11> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s12> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s13> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s1> a ontolex:LexicalSense ;
+  skos:definition "ներգործական ։ յետ, յետոյ, զկնի ։ ռ. ետեւ, ետեւէն, ետքը ։ (ոպ̃ ։ արձակեաց զաղաւնին զհետ նր̃ ։ սղալակէ զհետ մեր ։ այր զեղջօր զհետ երթիցէ ։ երթալ զհետ ուրուք ։)"@xcl ;
+  skos:definition "Dopo, diétro"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի խնդիր, յորոնել, զկնի շաւղաց ուրուք առ 'ի գտանել զնա ։ (ոպ̃ ։ գնաց Յովսէփ զհետ եղբարց իւրոց ։)"@xcl ; ciak:translation "In tráccia d'alcuno"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s2> a ontolex:LexicalSense ;
+  skos:definition "("@xcl ;
+  skos:definition "andare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s3> a ontolex:LexicalSense ;
+  skos:definition ") ։ (ոպ̃ ։ զհետ ուրուք լինել ։ զհետ նց̃ կալաւ ։ զհետ նց̃ էին ։ )"@xcl ;
+  skos:definition "Presso, appresso"@it ;
+  ciak:collocation "Մօտ"@xcl ;
+  ciak:collocation "առընթեր"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "իւրաքանչիւր Զհետ միմեանց"@xcl ; ciak:translation "uno appresso l'altro; uno contíguo all'altro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Մի զմիոյ հետ ։ հետ զհետէ"@xcl ; ciak:translation "Di mano in mano; successivaménte; uno dopo l'altro; di séguito"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s4> a ontolex:LexicalSense ;
+  skos:definition "Զորոյ հետ ։ Զսորին հետ ։ յետ որոյ"@xcl ;
+  skos:definition "dopo di ciò"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ ։ ընդ, 'ի միասին ։ ռ. հետ, հետը ։ (ոպ̃ ։ զհայց ոչ առաք զհետ մեր ։ ջուրն զոր ունէի զհետ իմ ։ զհետ լինելով ։)"@xcl ; ciak:translation "Con, insiéme"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Զհետ, մ. ։ յետոյ, զկնի ։ ռ. ետեւէն"@xcl ; ciak:translation "Dopo, diétro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "դատախազ ոք չէ՛ Զհետ ։ չի՛ք ոք ամբաստանող հետամուտ նոցին կամ ընդ նոսին"@xcl ; ciak:translation "nessuno gli accusa; nessuno inténtagli un processo; o nessun'accusatore si presenta con loro"@it ; ciak:printedText "nessuno gli accusa; nessuno inténtagli un processo; կմ̃ nessun'accusatore si presenta con loro" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Զհետ առաքել ։ առաքել զոք 'ի կոչել զոմն"@xcl ; ciak:translation "mandare per alcuno"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ բերել ։ 'ի վր̃ բերել, յարել յառաջինն ։ — յերեւելիսն զհանդատեանն սողմս ։ ասայելոցս"@xcl ; ciak:translation "Aggiúngere, soggiúngere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— գնալ Զհետ ուրուք ։ Զհետ շրջել ուրուք ։ հետեւել"@xcl ; ciak:translation "Seguíre, andar o tener diétro ad alcuno, seguitare"@it ; ciak:printedText "Seguíre, andar կմ̃ tener diétro ad alcuno, seguitare" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "գնալ Զհետ կամաց իւրոց ։ կատարել զկամս անձին"@xcl ; ciak:translation "far il próprio piacere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ երթալ, զուրուք հետ երթալ ։ հետեւել"@xcl ; ciak:translation "Seguíre"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s5> a ontolex:LexicalSense ;
+  skos:definition "եւ՝ Յարիլ յոք"@xcl ;
+  skos:definition "seguíre, seguitare, aderire"@it ;
+  ciak:collocation "տն̃ ա̃յ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s6> a ontolex:LexicalSense ;
+  skos:definition "Պահել"@xcl ;
+  skos:definition "osservare"@it ;
+  ciak:collocation "հրամանի տն̃"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s7> a ontolex:LexicalSense ;
+  skos:definition "Խնդրել զինն ջանիւք, կամ ջանալ, ջանիւ հետամուտ լինել"@xcl ;
+  ciak:printedText "Խնդրել զինն ջանիւք, կմ̃ ջանալ, ջանիւ հետամուտ լինել" ;
+  skos:definition "cercare, seguíre, studiáre"@it ;
+  ciak:collocation "արդարութէ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Զհետ երթալ դատարկութէ"@xcl ; ciak:translation "amar l' ózio, esser amico dell' ózio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ երթալ ։ եւ՝ Հաւանել ։ — ումեք, կամաց ուրուք"@xcl ; ciak:translation "Consentire, esser d'accordo, secondare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s8> a ontolex:LexicalSense ;
+  skos:definition "Հաւատալ"@xcl ;
+  skos:definition "crédere, prestar fede"@it ;
+  ciak:collocation "աչաց"@xcl ;
+  ciak:collocation "առասպելին"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s9> a ontolex:LexicalSense ;
+  skos:definition "Զակատիլ, մոլիլ"@xcl ;
+  skos:definition "andar diétro a... rivólgersi, impazzire"@it ;
+  ciak:collocation "կռոց"@xcl ;
+  ciak:collocation "վհկաց"@xcl ;
+  ciak:collocation "հոմանեաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s10> a ontolex:LexicalSense ;
+  skos:definition "Քննել"@xcl ;
+  skos:definition "esaminare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ երթալ ճանապարհաց ուրուք"@xcl ; ciak:translation "Tener diétro ad alcuno; seguir la tráccia o le orme di qualcheduno; prénder la strada d'alcuno; seguíre o seguitare le altrúi pedate"@it ; ciak:printedText "Tener diétro ad alcuno; seguir la tráccia կմ̃ le orme di qualcheduno; prénder la strada d'alcuno; seguíre կմ̃ seguitare le altrúi pedate" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s11> a ontolex:LexicalSense ;
+  skos:definition "եւ՝ Հետեւել ումեք"@xcl ;
+  skos:definition "seguíre l'altrúi condotta"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ երթալ ։ հետամուտ լինել ումեք, վարել, հալածել ։ — նոցա, փախստեայց"@xcl ; ciak:translation "Inseguíre; seguíre le orme già segnate da alcuno; perseguitare; dar cáccia; incalzare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ պնդիլ՝ յարձակիլ՝ ելանել՝ մտանել՝ ընթանալ՝ ունել ։ Նոյն են ։ Զո՞ր հետ ելեալ ես"@xcl ; ciak:translation "Chi è colúi, cui tu perséguiti?"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ մտանել ։ հետամուտ լինել իմիք, ջանալ"@xcl ; ciak:translation "Studiársi; tener diétro a quálche cosa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ լինել ուրուք ։ երթալ զկնի"@xcl ; ciak:translation "Seguitare, seguíre"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s12> a ontolex:LexicalSense ;
+  skos:definition "Հետամուտ լինել, հալածել"@xcl ;
+  skos:definition "inseguíre, incalzare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Զհետ լինել ցքւոյն ։ անյագաբար կամ անդադար ըմպել զցքի"@xcl ; ciak:translation "sbevazzare, o trangugiáre il sidro"@it ; ciak:printedText "sbevazzare, կմ̃ trangugiáre il sidro" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետ/s13> a ontolex:LexicalSense ;
+  skos:definition "Զուղղութեց հետ լինել"@xcl ;
+  skos:definition "seguíre il retto o il giústo"@it ;
+  ciak:printedText "seguíre il retto կմ̃ il giústo" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զհետ հեծանել ։ յարձակիլ պատերազմաւ 'ի վր̃ ուրուք ։ — ժողովրդեան քո՝ զօրօք, կառօք եւ երիվարօք"@xcl ; ciak:translation "Inseguíre o assalire coi cavalli"@it ; ciak:printedText "Inseguíre կմ̃ assalire coi cavalli" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Զհետ վարիլ ճշմարտութէ բանից"@xcl ; ciak:translation "andar diétro alla verità"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթանք> a ontolex:LexicalEntry ;
+  rdfs:label "Զհետերթանք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զհետերթանք"@xcl ] ;
+  ciak:headLine "Զհետերթանք, նաց"@xcl ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=2650,3512,1197,482> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթանք/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթանք/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթանք/s1> a ontolex:LexicalSense ;
+  skos:definition "հետեւանք, հետեւութի, հետեւորդ"@xcl ;
+  skos:definition "Conseguénza, conseguénte, seguénte, susseguénte"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթանք/s2> a ontolex:LexicalSense ;
+  skos:definition "կամ Երկրորդական, որ ինչ չէ գլխաւոր եւ հարկաւոր"@xcl ;
+  skos:definition "cosa secondária. o accessória"@it ;
+  ciak:printedText "cosa secondária. կմ̃ accessória" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Զհետերթութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զհետերթութիւն"@xcl ] ;
+  ciak:headLine "Զհետերթութի"@xcl ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=2650,3994,1197,238> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զհետերթութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "հետեւումն, զհետ գնալն կամ գալն"@xcl ;
+  skos:definition "Il seguíre, il seguitare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԱԼ> a ontolex:LexicalEntry ;
+  rdfs:label "ԶՂԱԼ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԶՂԱԼ"@xcl ] ;
+  ciak:headLine "ԶՂԱԼ, ԶՈՂԱԼ"@xcl ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=2650,4232,1197,244> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԱԼ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԱԼ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԱԼ/s1> a ontolex:LexicalSense ;
+  skos:definition "շուն, հոյն ։ փ. գըզըլճըգ"@xcl ;
+  skos:definition "Córniola"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԱԼ/s2> a ontolex:LexicalSense ;
+  skos:definition "Ձմենի ։ փ. գըզըլճըգ աղաճը"@xcl ;
+  skos:definition "córniolo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԵԱՐ> a ontolex:LexicalEntry ;
+  rdfs:label "ԶՂԵԱՐ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԶՂԵԱՐ"@xcl ] ;
+  ciak:headLine "* ԶՂԵԱՐ, * ԶՂԵՌ, եւ ԶԿԵՌ"@xcl ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=2650,4476,1197,220> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԵԱՐ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԶՂԵԱՐ/s1> a ontolex:LexicalSense ;
+  skos:definition "ռ. զըղէր ։ փ. մուշմուլա, աէօնկէլ"@xcl ;
+  skos:definition "Néspola"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջալի> a ontolex:LexicalEntry ;
+  rdfs:label "Զղջալի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զղջալի"@xcl ] ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=2650,4696,1197,171> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջալի/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջալի/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջալի/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջալի/s1> a ontolex:LexicalSense ;
+  skos:definition "զղջմամբ լի"@xcl ;
+  skos:definition "Piéno di pentimento, doloroso"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Զղջացեալ, որ զղջայ"@xcl ; ciak:translation "pentito, contrito, che si pente"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջալի/s2> a ontolex:LexicalSense ;
+  skos:definition ", կամ Ողբացօղ"@xcl ;
+  ciak:printedText ", կմ̃ Ողբացօղ" ;
+  skos:definition "piagnente"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջալի/s3> a ontolex:LexicalSense ;
+  skos:definition "* Արժանի զղջալոյ"@xcl ;
+  skos:definition "Da pentirsi, degno di pentimento"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջական> a ontolex:LexicalEntry ;
+  rdfs:label "Զղջական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Զղջական"@xcl ] ;
+  ciak:headLine "Զղջական, աց, "@xcl ;
+  ciak:page 511 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0511.webp#xywh=2650,4867,1197,661> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջական/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջական/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջական/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջական/s1> a ontolex:LexicalSense ;
+  skos:definition "որ բերէ զեղջ"@xcl ;
+  skos:definition "Che fa pentirsi"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջական/s2> a ontolex:LexicalSense ;
+  skos:definition "Որ զղջայ ։ (ոպ̃ ։ թողուլ զղջականին ։)"@xcl ;
+  skos:definition "penitente, che si pente, pentito, contrito, converti"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Զղջական/s3> a ontolex:LexicalSense ;
+  skos:definition "-"@xcl .
