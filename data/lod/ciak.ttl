@@ -14021,7 +14021,19 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձեալ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձեալ_1> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձեալ_1> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձընթաց> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձընթաց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձողապէս> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուած> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանելի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանողական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանողութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցիչ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԱՐՄԱՆ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարմանական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարմանատու> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -252459,8 +252471,251 @@
   ciak:headLine "Դարձընթաց լինել"@xcl ;
   ciak:page 398 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0398.webp#xywh=2591,5219,1298,238> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձընթաց/s1> .
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=250,232,1253,170> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձընթաց/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձընթաց/s2> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձընթաց/s1> a ontolex:LexicalSense ;
   skos:definition "դարձ առնել յընթացս, վերստին ընթանալ"@xcl ;
   skos:definition "Ritornare, far ritorno, tornar indiétro"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձընթաց/s2> a ontolex:LexicalSense ;
+  skos:definition "կամ Ընդդէմ երթալ, ընդ առաջ ելանել"@xcl ;
+  ciak:printedText "կմ̃ Ընդդէմ երթալ, ը̃ առաջ ելանել" ;
+  skos:definition "andar incontro"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձողապէս> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձողապէս"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձողապէս"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=250,402,1253,97> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձողապէս/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձողապէս/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Դարձաւորաբար"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուած> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձուած"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձուած"@xcl ] ;
+  ciak:headLine "Դարձուած, ոյ, ոց"@xcl ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=250,499,1253,2452> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուած/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուած/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուած/s1> a ontolex:LexicalSense ;
+  skos:definition "դարձ, շրջումն"@xcl ;
+  skos:definition "Ritorno, ritornata"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Փոխարէն, կամ հատուցումն"@xcl ; ciak:translation "Paríglia, contraccámbio, ricompensa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "դարձուցանել զԴարձուածս ուրուք ։ առնել Դարձուածս՝ փոխարէն իրիք"@xcl ; ciak:translation "réndere la paríglia, contraccambiáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Սակաւ դարձումն ։ — 'ի թերեհաւատութէ 'ի թերեհաւատութի"@xcl ; ciak:translation "Cambiamento, volubilità, permutazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուածք ։ շրջանք կամ պտոյտք գետոց ։ — Եփրատայ"@xcl ; ciak:translation "Giro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Պատասխանի բանիւ կամ գրով"@xcl ; ciak:translation "Risposta"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դարձուած բանից ։ Դարձուած պատասխանոյ ։ Նոյն են ։ — առնել դարձուած բանից ։ զԴարձուածն փոխադրել ։ Դարձուածս պատասխանւոյ առաքել կամ Դարձուած առնել ։ պատասխանի առնել"@xcl ; ciak:translation "Rispóndere, far o dar risposta, dar in o per risposta"@it ; ciak:printedText "Rispóndere, far կմ̃ dar risposta, dar in կմ̃ per risposta" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուածք բանից ։ մանուած բանից, խրթնութի ։ կամ զօրութի եւ գաղտնի իմաստ բանից"@xcl ; ciak:translation "Oscurità, gli artifízi del discorso, il senso"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուած/s2> a ontolex:LexicalSense ;
+  skos:definition "կամ Ոճ խօսից եւ գրութե"@xcl ;
+  ciak:printedText "կմ̃ Ոճ խօսից եւ գրութե" ;
+  skos:definition "stilo, maniéra di formare un período, stile, modo di esprímersi, modo di scrívere"@it ;
+  ciak:collocation "դժուարալուր"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուած ։ այլ եւ այլ գնացք կամ ընթացք վարուց ուրուք"@xcl ; ciak:translation "Várie condotte, varj contegni"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձութիւն"@xcl ] ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=250,2951,1253,79> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "Տես Դարձումն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձումն> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձումն"@xcl ] ;
+  ciak:headLine "Դարձումն, ձման, մամբ"@xcl ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=250,3030,1253,552> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձումն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձումն/s1> a ontolex:LexicalSense ;
+  skos:definition "դառնալն, դառնալ յետս"@xcl ;
+  skos:definition "Ritorno, il ritornare, ritornata"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի մեղաց, առ ա̃ծ"@xcl ; ciak:translation "conversióne, convertimento, ravvedimento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "դոյզն ինչ Դարձումն շնչոյ ընկալեալ"@xcl ; ciak:translation "riavuto un poco, ripigliándo il fiáto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձուցանեմ"@xcl ] ;
+  ciak:headLine "Դարձուցանեմ, ձուցի, ձո"@xcl ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=250,3582,1253,1894> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s5> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "տալ դառնալ յառաջին տեղին կամ 'ի վիճակն, յետս առաքել"@xcl ;
+  ciak:printedText "տալ դառնալ յառաջին տեղին կմ̃ 'ի վիճակն, յետս առաքել" ;
+  skos:definition "Far ritornare, rimandare, ridurre"@it ;
+  ciak:collocation "զոք յերկիր իւր"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s2> a ontolex:LexicalSense ;
+  skos:definition "Յետս տանել, տանել"@xcl ;
+  skos:definition "ricondurre, riportare, portare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s3> a ontolex:LexicalSense ;
+  skos:definition "Յետս բերել"@xcl ;
+  skos:definition "portar indiétro"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել զոք առ ա̃ծ"@xcl ; ciak:translation "Convertire a Dio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել ։ շրջել յայլ կողմն ։ — զերեսս իւր յորմն, զերեսս յումեքէ կամ յիրաց ինչ, ուրեք զհայեցուածս մտաց"@xcl ; ciak:translation "Vólgere, voltare, rivólgere, rivoltare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զսիրտ"@xcl ; ciak:translation "convertire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դարձուցանել զանկողինս"@xcl ; ciak:translation "accomodare il letto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել ։ 'ի բաց առնել, հեռացուցանել, խոտորեցուցանել ։ — զբարկութի իւր յումեքէ, զոտն քո 'ի ճանապարհէ չարէ"@xcl ; ciak:translation "Allontanare, ritirare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յապականութի Դարձուցանել ։ ապականել, կործանել ։ — զքաղաքս"@xcl ; ciak:translation "Guastáre, distrúggere, mandare in rovina, disfare, abbáttere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հանել, կամ 'ի բաց առնուլ ։ — յիմեքէ զայրէջ զօրութին"@xcl ; ciak:translation "Tógliere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել զսրտմտութի, զբարկութի ուրուք ։ զիջուցանել, շիջուցանել"@xcl ; ciak:translation "Rómpere o ammorzar l'ira"@it ; ciak:printedText "Rómpere կմ̃ ammorzar l'ira" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել զական իւր յումեքէ ։ անտես առնել"@xcl ; ciak:translation "Disprezzare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել զոք 'ի մեղաց"@xcl ; ciak:translation "Convertire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ազատել ։ — զոք 'ի կապանաց, 'ի բանտէ"@xcl ; ciak:translation "Liberare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել ։ փոփոխել ։ — 'ի մի օրէնս զամ̃ ազգս"@xcl ; ciak:translation "Mutare, cambiáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Փոխադրել ։ — ինչ ումեք, զթագաւորութին առ ոք"@xcl ; ciak:translation "Trasferire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Փոխել, փոխարկել զիրս յայլ ինչ ։ — զուռ յուրախութի, զկէտն 'ի վտակս ջուրց, յարիւն, զանուշահոտութին նր̃ 'ի ժահահոտութի, զծով 'ի ցամաք"@xcl ; ciak:translation "Cangiáre, convertire, trasmutare, ridurre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել հողմոց զջուրս ծովուն ։ յուզել ։ — 'ի ներքսն յատակացն"@xcl ; ciak:translation "Agitare il mare, sconvólgere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Փսխել ։ — զմաղձն"@xcl ; ciak:translation "Vomitare, rigettare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի բաց կամ յետս առնուլ զառեալ կամ զկորուսեալ տէրութին ։ — 'ի մեզ զտէրութին Քուշանաց"@xcl ; ciak:translation "Riconquistare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զառեալն յետս տալ, կամ հատուցանել ։ — ինչ յոք, ինչ ումեք, զործաթն առ մայրն, զգրաւն, 'ի նա զնախադահութին"@xcl ; ciak:translation "Restituíre, réndere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Փոխարինել, փոխարէն հատուցանել ։ — երախտեաց երախտիս"@xcl ; ciak:translation "Contraccambiáre, réndere, restituíre, ricompensare, rimunerare, guiderdonare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել զչարն 'ի վր̃ գլխաթան ուրուք"@xcl ; ciak:translation "Far tornare sopra alcuno o in capo ad alcuno"@it ; ciak:printedText "Far tornare sopra alcuno կմ̃ in capo ad alcuno" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել զմիտս իւր՝ առնել ինչ ։ դիտել ։ հաստատել 'ի մտի"@xcl ; ciak:translation "Mirare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դարձուցանել զմիտս յինն ։ պարապիլ"@xcl ; ciak:translation "Darsi a quálche cosa"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— կենաց 'ի կեանս Դարձուցանել ։ յարուցանել"@xcl ; ciak:translation "Risuscitare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի փախուստ Դարձուցանել ։ փախուցանել, վանել ։ — զզօրս"@xcl ; ciak:translation "Méttere in fuga, sbaragliáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— թիկունս Դարձուցանել յումեքէ ։ դառնալ յետս, մեկնիլ"@xcl ; ciak:translation "Ritirarsi, allontanarsi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s4> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Փախչել"@xcl ;
+  skos:definition "dare o vólgere o voltare le spalle, fuggire, ésser o méttersi in volta"@it ;
+  ciak:printedText "dare կմ̃ vólgere կմ̃ voltare le spalle, fuggire, ésser կմ̃ méttersi in volta" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— թիկունս Դարձուցանել յոք"@xcl ; ciak:translation "Voltar le spalle ad alcuno, rivólgersi, rivoltarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել անդրէն, այսրէն կամ անդրէն Դարձուցանել ։ — ինչ յոք, ումեք"@xcl ; ciak:translation "Réndere, restituíre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յետս կամ 'ի բաց Դարձուցանել ։ ռ. ետ դարձնել"@xcl ; ciak:translation "Rimandare, rivocare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի բաց Դարձուցանել ։ Եւ՝ Մերժել ։ — զպատգամաւորս"@xcl ; ciak:translation "Scacciáre, rigettare, ributtare, respígnere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զդեղս"@xcl ; ciak:translation "rifiutare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի բաց Դարձուցանել զինն յումեքէ ։ յետս առնուլ ։ — զամ̃ աւարն, զժողովուրդն 'ի գերութէ"@xcl ; ciak:translation "Riprendere, ricuperare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանեմ/s5> a ontolex:LexicalSense ;
+  skos:definition "("@xcl ;
+  skos:definition "tutto il bottino"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value ") — Դարձուցանել զանձինս իւրեանց յիւրեանս ։ կազդուրիլ (հացիւ,) զօրանալ"@xcl ; ciak:translation "Ristorarsi, riconfortarsi, refocillarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանել զինքն ։ հայել, տեսանել ։ (ոպ̃ ։ յանցանել ընդ հուրդ՝ դարձո զքեզ ։)"@xcl ; ciak:translation "Guardare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "—*Դարձուցանել զոք 'ի հայրենիս իւր"@xcl ; ciak:translation "Far rimpatriáre"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "*Դարձուցանել զոք յառաջին վիճակ իւր"@xcl ; ciak:translation "Ripristinare, ristabilire, riméttere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարձուցանիմ, կ."@xcl ; ciak:translation "Esser renduto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դարձուցաւ ինձ այսրէն արծաթն"@xcl ; ciak:translation "mi è stato renduto il denaro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանելի> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձուցանելի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձուցանելի"@xcl ] ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=2688,1991,1165,303> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանելի/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանելի/s1> a ontolex:LexicalSense ;
+  skos:definition "յորմէ ոք 'ի բաց դառնայ, զզուելի ։ (ոպ̃ ։ սգեղ առնել զերեսն եւ դարձուցանելի ։)"@xcl ;
+  skos:definition "Ributtante, disamábile"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանողական> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձուցանողական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձուցանողական"@xcl ] ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=2688,2294,1165,235> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանողական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանողական/s1> a ontolex:LexicalSense ;
+  skos:definition "ունօղ զկարողութի դարձուցանելոյ"@xcl ;
+  skos:definition "Convertitore, convertente"@it ;
+  ciak:collocation "առ ինքն"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանողութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձուցանողութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձուցանողութիւն"@xcl ] ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=2688,2529,1165,157> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանողութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցանողութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "դարձուցիչ զօրութի"@xcl ;
+  skos:definition "Virtù convertitrice"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցիչ> a ontolex:LexicalEntry ;
+  rdfs:label "Դարձուցիչ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարձուցիչ"@xcl ] ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=2688,2686,1165,222> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցիչ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարձուցիչ/s1> a ontolex:LexicalSense ;
+  skos:definition "դարձուցանօղ"@xcl ;
+  skos:definition "Che fa ritornare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— մոլորելոց"@xcl ; ciak:translation "convertitore, che convertisce"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԱՐՄԱՆ> a ontolex:LexicalEntry ;
+  rdfs:label "ԴԱՐՄԱՆ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԴԱՐՄԱՆ"@xcl ] ;
+  ciak:headLine "ԴԱՐՄԱՆ, ոյ, ոց, ովք"@xcl ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=2688,2908,1165,2240> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԱՐՄԱՆ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԱՐՄԱՆ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԱՐՄԱՆ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԱՐՄԱՆ/s1> a ontolex:LexicalSense ;
+  skos:definition "եւ ի, ից, օք ։ խնամ եւ հոգ 'ի պէտս կենաց եւ 'ի գեղ ցաւոց"@xcl ;
+  skos:definition "Cura, sollecitúdine, premura"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դարման տանել ։ հոգալ, խնամել ։ — ումեք, երկնի եւ երկրի"@xcl ; ciak:translation "curare, aver cura, préndersi cura, provvedére"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դարման անկոց"@xcl ; ciak:translation "coltivazione"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դարման տանել անկոց"@xcl ; ciak:translation "coltivare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դեղ"@xcl ; ciak:translation "Rimédio"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԱՐՄԱՆ/s2> a ontolex:LexicalSense ;
+  skos:definition "Հնարք ։ ռ. ճար"@xcl ;
+  skos:definition "rimédio, ripiégo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Պաշար, ռոճիկ, պարէնք, պէտք ապրելոյ, պիտոյք"@xcl ; ciak:translation "Vettováglia, vitto, sostentamento, mantenimento, alimento, cibo, nodrimento, provvisióne, tutti i bisogni"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարման ։ սնուցանելն, բուծանելն ։ — մարդկան, անասնոց"@xcl ; ciak:translation "Il nodrire, l'alimentare, il mantenere, allevamento"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԱՐՄԱՆ/s3> a ontolex:LexicalSense ;
+  skos:definition "Ոյժ, առողջութի"@xcl ;
+  skos:definition "vigore, salute"@it ;
+  ciak:collocation "մարմնոյ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարման անասնոց ։ Եւ՝ Խոտ, խոտ, յարդ, եւն"@xcl ; ciak:translation "Forággio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարման մատուցանել, զԴարմանսն առնել, տալ զամ̃ Դարման"@xcl ; ciak:translation "Somministrare le cose necessárie, proccurare, provvedere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դարման ։ կարգաւորեալ կերակուր եւ ըմպելի ընդ կանոնի բժշկաց"@xcl ; ciak:translation "Diéta"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարմանական> a ontolex:LexicalEntry ;
+  rdfs:label "Դարմանական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարմանական"@xcl ] ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=2688,5148,1165,146> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարմանական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարմանական/s1> a ontolex:LexicalSense ;
+  skos:definition "խնամօղ"@xcl ;
+  skos:definition "Che cura, che provvede"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարմանատու> a ontolex:LexicalEntry ;
+  rdfs:label "Դարմանատու"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դարմանատու"@xcl ] ;
+  ciak:headLine "Դարմանատու, աց"@xcl ;
+  ciak:page 399 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0399.webp#xywh=2688,5294,1165,182> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դարմանատու/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դարմանատու/s1> a ontolex:LexicalSense ;
+  skos:definition "Դարմանատուք ։ տուօղ դարմանոյ, խնամածու"@xcl ;
+  skos:definition "Che"@it .
