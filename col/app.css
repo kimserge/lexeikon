@@ -284,3 +284,61 @@ body.kbc #kbwrap .kb{padding:3px}
 .mgId{font-size:12px;color:#555}
 .mgSrc{font-size:12px;margin:2px 0}
 @media (max-width:760px){.mgBody{flex-direction:column}#mgList{flex:0 0 45%}}
+/* библейский указатель */
+#bix{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 8px}
+#bix[hidden]{display:none}
+.bixBox{background:var(--bg,#fff);border-radius:8px;max-width:520px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.bixBox .spBar{display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid #ddd}
+#bixBody{overflow:auto;padding:6px 12px 12px}
+.bixT{border-collapse:collapse;width:100%;font-size:15px}
+.bixT th,.bixT td{padding:3px 8px;text-align:center;border-bottom:1px solid #eee}
+.bixT thead th{position:sticky;top:0;background:var(--bg,#fff);z-index:1}
+.bixT thead th.on{color:var(--lap,#2a5d9f)}
+.bixT tr.bk th{text-align:left;padding-top:10px;font-size:16px;color:var(--lap,#2a5d9f)}
+.bixT tbody th{color:#777;font-weight:normal;width:3em}
+.bixT a{cursor:pointer;color:var(--lap,#2a5d9f);text-decoration:none;display:inline-block;min-width:3.5em;padding:2px 4px;border-radius:4px}
+.bixT a:hover{background:#eef3fa}
+.bixT a.part{font-style:italic;opacity:.75}
+.vvNav #bBix{font-size:16px;padding:0 4px}
+/* телефон: режим проверки */
+#ck{position:fixed;inset:0;z-index:30;background:var(--bg,#fbfaf7);display:flex;flex-direction:column;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px;overflow:auto}
+#ck[hidden]{display:none}
+body.iosbar #ck{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.ckTop,.ckTop2{display:flex;align-items:center;gap:6px}
+.ckTop .ckW{flex:1 1 auto;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ckTop button,.ckTop2 button{font-size:16px;padding:6px 10px;min-width:40px}
+#ckGo{font-size:16px;width:7em;padding:5px 6px}
+.ckOnly{font-size:14px;display:flex;align-items:center;gap:4px;margin-left:auto}
+.ckOnly input{width:20px;height:20px}
+#ckSib button{font-size:15px;padding:5px 9px}
+.ckProgW{position:relative;height:18px;background:#e8e6df;border-radius:9px;overflow:hidden}
+#ckBar{position:absolute;left:0;top:0;bottom:0;background:#9cc59a;transition:width .3s}
+#ckProg{position:absolute;inset:0;text-align:center;font-size:12px;line-height:18px}
+#ckView{display:flex;flex-direction:column;gap:8px}
+#ckImg{position:relative;touch-action:none;border-radius:6px;overflow:hidden;background:#222}
+#ckCv{display:block;width:100%}
+#ckImgMsg{position:absolute;left:8px;right:8px;bottom:6px;color:#ddd;font-size:13px;text-shadow:0 1px 2px #000}
+#ckTxt{font-size:28px;line-height:1.5;padding:10px 8px;background:#fff;border:1px solid #ddd;border-radius:6px;min-height:1.6em;word-break:break-word;touch-action:pan-y}
+#ckTxt .w{border-radius:4px;padding:0 1px}
+#ckTxt .w.on{background:#ffe08a}
+#ckEd .kbw{display:flex;gap:6px}
+#ckEdT{flex:1;font-size:24px;line-height:1.4;padding:8px}
+.ckEdB{display:flex;gap:8px;margin-top:6px}.ckEdB button{flex:1;font-size:17px;padding:10px}
+#ckOrig{font-size:15px}
+#ckNote{font-size:16px;padding:8px;width:100%;box-sizing:border-box}
+.ckBtns{display:flex;gap:6px;margin-top:auto}
+.ckBtns button{flex:1 1 0;font-size:18px;padding:14px 4px;border-radius:10px}
+.ckBtns #ckPrev,.ckBtns #ckNext{flex:0 0 52px}
+.ckBtns .ckOk.on{background:#9cc59a;color:#fff;border-color:#7aa778}
+.ckBtns .ckQ.on{background:#e8b04a;color:#fff;border-color:#c99030}
+.ckFoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ckMsg{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:18px;font-size:14px;z-index:35}
+#ckView.ckL{animation:ckL .22s ease-out}#ckView.ckR{animation:ckR .22s ease-out}
+@keyframes ckL{from{transform:translateX(28px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes ckR{from{transform:translateX(-28px);opacity:.4}to{transform:none;opacity:1}}
+body.ckOn:not(.ckEdOn) #mkb,body.ckOn:not(.ckEdOn) #kbp{display:none!important}
+body.ckOn #mkb{z-index:50}
+@media (max-width:760px){#bCk{font-size:18px!important;padding:3px 10px!important}}
+.sm{font-size:12px}
+.bixBox .spBar{background:transparent;color:inherit}
+.bixBox .spBar b{font-size:17px}

@@ -7,12 +7,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ColLexEikôn</title>
 <script>/* если страница из кэша старее опубликованной версии — один раз перезагрузить без кэша */
-(function(){var PV='1.51';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+(function(){var PV='1.52';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(j&&j.ver&&j.ver!==PV&&sessionStorage.getItem('cl_rl')!==j.ver){sessionStorage.setItem('cl_rl',j.ver);location.replace(location.pathname+'?u='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
 <link rel="stylesheet" href="ekb.css?v=1.38">
-<link rel="stylesheet" href="app.css?v=1.51">
+<link rel="stylesheet" href="app.css?v=1.52">
 </head>
 <body>
 <div id="upd" hidden><span data-i18n="upd_bar"></span> <b id="updV"></b> <button data-act="upd" class="pri" data-i18n="upd_btn"></button> <button class="lnk" onclick="this.parentNode.hidden=true" data-i18n="later"></button></div>
@@ -117,14 +117,30 @@
 </section>
 
 <!-- ===== работа ===== -->
+<section id="bix" hidden><div class="bixBox"><div class="spBar"><b data-i18n="bix_title"></b><span class="grow"></span><button id="bixX" class="lnk" data-i18n-t="sp_close_t">✕</button></div><div id="bixBody"></div></div></section>
+<section id="ck" hidden>
+  <div class="ckTop"><button id="ckX" data-i18n-t="ck_x_t">✕</button><span class="ckW"><b id="ckWhere"></b> <span id="ckVv" class="mut"></span></span><span id="ckSib" class="phSet"></span></div>
+  <div class="ckTop2"><input id="ckGo" data-i18n-ph="vv_ph" data-i18n-t="vv_t" spellcheck="false" enterkeyhint="go"><button id="ckBix" data-i18n-t="bix_t">📑</button><button id="ckFull" data-i18n-t="ck_full_t">▣</button><button id="ckPh" hidden></button><label class="ckOnly"><input type="checkbox" id="ckOnly"> <span data-i18n="ck_only"></span></label></div>
+  <div class="ckProgW"><div id="ckBar"></div><span id="ckProg"></span></div>
+  <div id="ckView">
+    <div id="ckImg"><canvas id="ckCv"></canvas><div id="ckImgMsg" class="mut" hidden></div></div>
+    <div id="ckTxt"></div>
+    <div id="ckEd" hidden><span class="kbw"><textarea id="ckEdT" rows="2" spellcheck="false"></textarea><button type="button" class="kbb" data-kb>⌨</button></span><div class="ckEdB"><button id="ckEdOk" class="pri" data-i18n="ck_save"></button><button id="ckEdNo" data-i18n="ck_cancel"></button></div></div>
+    <div id="ckOrig" class="mut"></div>
+    <textarea id="ckNote" rows="2" data-i18n-ph="ck_note_ph" hidden></textarea>
+  </div>
+  <div id="ckMsg" hidden></div>
+  <div class="ckBtns"><button id="ckPrev" data-i18n-t="ck_prev_t">◀</button><button data-ck-st="ok" class="ckOk">✓ <span data-i18n="ck_ok"></span></button><button data-ck-st="q" class="ckQ">? <span data-i18n="ck_q"></span></button><button id="ckEdB" class="ckE">✎ <span data-i18n="ck_ed"></span></button><button id="ckNext" data-i18n-t="ck_next_t">▶</button></div>
+  <div class="ckFoot"><span class="mut sm" data-i18n="ck_help"></span><button id="ckSave" class="lnk" data-i18n="ck_savep"></button></div>
+</section>
 <section id="work" hidden>
   <header id="bar">
     <b class="logo">ColLexEikôn</b>
     <span id="pTitle"></span>
-    <span id="vvNav" class="vvNav" hidden><span class="mut">§</span><input id="vvGo" size="8" data-i18n-ph="vv_ph" data-i18n-t="vv_t" spellcheck="false"><b id="vvLbl" data-i18n-t="vv_lbl_t"></b><span id="vvSib" class="phSet"></span></span>
+    <span id="vvNav" class="vvNav" hidden><span class="mut">§</span><input id="vvGo" size="8" data-i18n-ph="vv_ph" data-i18n-t="vv_t" spellcheck="false"><b id="vvLbl" data-i18n-t="vv_lbl_t"></b><span id="vvSib" class="phSet"></span><button id="bBix" class="lnk" data-i18n-t="bix_t">📑</button></span>
     <span class="grow"></span>
     <span id="saveSt" class="mut"></span>
-    <button id="bAna" class="mob" data-i18n-t="ana_t">ⓘ</button>
+    <button id="bCk" class="mob" data-i18n-t="ck_t">✓</button><button id="bAna" class="mob" data-i18n-t="ana_t">ⓘ</button>
     <button id="bSave" class="pri" title="Ctrl+S" data-i18n="save"></button>
     <button data-act="projects" class="lnk" data-i18n="projects"></button>
     <select class="uil"><option value="ru">RU</option><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option></select>
@@ -252,8 +268,8 @@
 </div>
 
 <script>window.EKB_CFG={sel:'#cur,#ana,#note,#root,#anc,#blk',fields:'#cur',scroller:'#lscroll',kbb:false,gezRow:true,syrRow:true};</script>
-<script src="i18n.js?v=1.51"></script>
-<script src="app.js?v=1.51"></script>
+<script src="i18n.js?v=1.52"></script>
+<script src="app.js?v=1.52"></script>
 <script src="ekb.js?v=1.38"></script>
 <script>appStart()</script>
   <script src="layoutStatus.js"></script>
