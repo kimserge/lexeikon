@@ -18581,7 +18581,17 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունայնասոյր> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունայնարհեստութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունայնութիւն> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ_1> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունօղ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողականագոյն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողականութիւն> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -337489,8 +337499,10 @@
   ciak:headLine "Ընդունարան, աց"@xcl ;
   ciak:page 541 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0541.webp#xywh=2647,5057,1168,420> ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=294,302,1237,392> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան/s1> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան/s2> .
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան/s3> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան/s1> a ontolex:LexicalSense ;
   skos:definition "տեղի կամ աման ընդունելոյ ինչ"@xcl ;
@@ -337500,4 +337512,363 @@
   ciak:collocation "կռոց"@xcl .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան/s2> a ontolex:LexicalSense ;
-  skos:definition "Պարու-"@xcl .
+  skos:definition "Պարունակիչ"@xcl ;
+  skos:definition "che contiéne in se"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընդունօղ ։ — շնորհաց"@xcl ; ciak:translation "che riceve, che accóglie"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունարան/s3> a ontolex:LexicalSense ;
+  skos:definition "կամ Բնակարան"@xcl ;
+  ciak:printedText "կմ̃ Բնակարան" ;
+  skos:definition "albergo, abitácolo, abitazióne, residenza, sede"@it ;
+  ciak:collocation "Ա̃յ բանին"@xcl ;
+  ciak:collocation "հոգւոյն շնորհաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելական> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունելական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունելական"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=294,694,1237,157> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելական/s1> a ontolex:LexicalSense ;
+  skos:definition "ընդունելի, հաճոյ"@xcl ;
+  ciak:printedText "ը̃ունելի, հաճոյ" ;
+  skos:definition "Accettévole"@it ;
+  ciak:collocation "աղօթք"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելի> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունելի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունելի"@xcl ] ;
+  ciak:headLine "Ընդունելի, լւոյ, լեաց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=294,851,1237,1700> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելի/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելի/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելի/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելի/s1> a ontolex:LexicalSense ;
+  skos:definition "զոր մա՛րթ է կմ̃ պա՛րտ է ընդունել"@xcl ;
+  ciak:printedText "զոր մա՛րթ է կմ̃ պա՛րտ է ը̃ունել" ;
+  skos:definition "Da préndere, che si può préndere"@it ;
+  ciak:collocation "յումեքէ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելի/s2> a ontolex:LexicalSense ;
+  skos:definition "Արժանի ընդունելոյ, հաճոյական, ախորժելի"@xcl ;
+  ciak:printedText "Արժանի ը̃ունելոյ, հաճոյական, ախորժելի" ;
+  skos:definition "Accettévole, accettábile, accetto, gradito, grato, caro, aggradévole"@it ;
+  ciak:collocation "պատարագ"@xcl ;
+  ciak:collocation "աղօթք"@xcl ;
+  ciak:collocation "ժամանակ"@xcl ;
+  ciak:collocation "օր"@xcl ;
+  ciak:collocation "ամ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընդունելի լինել ։ — պատարագաց"@xcl ; ciak:translation "esser accetto"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— աղօթից"@xcl ; ciak:translation "esser esaudito"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ցանկութի արդարոց Ընդունելի է նմա"@xcl ; ciak:translation "i giústi otterranno quel che desíderano"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— * եւ՝ Հաւանելի, հաւանական ։ — կարծիք"@xcl ; ciak:translation "Probábile, sostenibile"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդունօղ, ընկալուչ"@xcl ; ciak:translation "Che riceve, che accóglie, che raccóglie, che píglia, accettánte"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելի/s3> a ontolex:LexicalSense ;
+  skos:definition "Ապաւէն, օգնական, պաշտպան"@xcl ;
+  skos:definition "rifúgio, ajuto, difensore"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդունելիք, գ. ։ հաճոյք, հաճութի"@xcl ; ciak:translation "Beneplácito, benevolenza"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունելութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունելութիւն"@xcl ] ;
+  ciak:headLine "Ընդունելութի"@xcl ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=294,2551,1237,2955> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s9> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "ընդունելն ինչ, առնուլն"@xcl ;
+  ciak:printedText "ը̃ունելն ինչ, առնուլն" ;
+  skos:definition "Ricevimento, il pigliáre, il préndere, prendimento, accoglimento, raccoglimento, il raccettare"@it ;
+  ciak:collocation "սբ̃ հոգւոյն"@xcl ;
+  ciak:collocation "կերակրոյ"@xcl ;
+  ciak:collocation "բարեաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s2> a ontolex:LexicalSense ;
+  skos:definition "Լուր, լսելութի"@xcl ;
+  skos:definition "l'udire, l'ascoltare"@it ;
+  ciak:collocation "բանից"@xcl ;
+  ciak:collocation "ձայնից"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Յինքեան կրելն կմ̃ պարունակելն ինչ"@xcl ; ciak:translation "Il contenere in se, l'avere in se"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s3> a ontolex:LexicalSense ;
+  skos:definition "Օգնելն"@xcl ;
+  skos:definition "il soccórrere, soccorso"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ժողովելն զոք առ իւր, սիրով կմ̃ պատուով ընդունելն զոք ։ — զեղբարս"@xcl ; ciak:translation "Accoglimento, accogliénza, buon trattamento, ricevimento cortese, cortesía"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s4> a ontolex:LexicalSense ;
+  skos:definition "եւ՝ Հիւրընկալութիւն"@xcl ;
+  skos:definition "ospitalità"@it ;
+  ciak:collocation "օտարաց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընդունելութի առնել օտարաց"@xcl ; ciak:translation "albergare i forestiéri"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Մարդասիրութի, գթարկութի ։ — մեղաւորաց"@xcl ; ciak:translation "Amorevolezza, pietà"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Պատուելն, յարգելն, պատիւ ։ — ծերոց"@xcl ; ciak:translation "Riverenza, rispetto, il riverire, osséquio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Խնջոյք, կոչունք"@xcl ; ciak:translation "Convitto, banchetto, accogliénza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընդունելութի առնել ումեք ։ սիրով եւ պատուով ժողովել զոք"@xcl ; ciak:translation "accógliere o trattare amorevolménte"@it ; ciak:printedText "accógliere կմ̃ trattare amorevolménte" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s5> a ontolex:LexicalSense ;
+  skos:definition "եւ՝ Կոչունս առնել ումեք"@xcl ;
+  skos:definition "far festino o banchetto"@it ;
+  ciak:printedText "far festino կմ̃ banchetto" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յԸնդունելութի լինել Ա̃յ ։ հաւատալ յԱ̃Ծ, ճանաչել զԱ̃Ծ"@xcl ; ciak:translation "Crédere in Dio, conoscer Dio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հաճիլն ընդ իմն"@xcl ; ciak:translation "Il piacere, l'accettare, accettazióne, aggradimento"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հաւանիլն, հաւանութի"@xcl ; ciak:translation "L'approvare, approvazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընկալեալ լինելն"@xcl ; ciak:translation "L'esser ricevuto o accolto o accettato"@it ; ciak:printedText "L'esser ricevuto կմ̃ accolto կմ̃ accettato" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընդունելի կմ̃ հաճոյ գոլն"@xcl ; ciak:translation "l'esser accettévole o aggradito"@it ; ciak:printedText "l'esser accettévole կամ aggradito" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s6> a ontolex:LexicalSense ;
+  skos:definition "Լսելի լինելն ։ ռ. խօսքը անցնիլը"@xcl ;
+  skos:definition "l'éssere esaudito, impetrazióne"@it ;
+  ciak:collocation "բանից ուրուք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հաճութի ։ (ոպ̃ ։ մատուցանել յընդունելութի Ա̃յ ։ տալ Ա̃յ 'ի հաճութի ընդունելութե ։)"@xcl ; ciak:translation "Aggradimento, gradimento, accettazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ա̃մ Ընդունելութե արժանի ։ կարի ընդունելի ։ — բան"@xcl ; ciak:translation "accettevolíssimo, degno di ogni accettazióne, sommaménte accettévole"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'Ի սբ̃ գիրս ։ Երբ՝ Հաճոյք"@xcl ; ciak:translation "Beneplácito"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s7> a ontolex:LexicalSense ;
+  skos:definition "Երբ՝ Օրհնութի"@xcl ;
+  skos:definition "benedizióne"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s8> a ontolex:LexicalSense ;
+  skos:definition "եւ Երբ՝ Նուէր"@xcl ;
+  skos:definition "offerta"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "կամ Ընդունելի ինչ ։ ընդ, զոհ, պատարագն"@xcl ; ciak:translation "Cosa accettévole"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ժամանակ Ընդունելութե ։ ընդ ընդունելի"@xcl ; ciak:translation "tempo accettévole"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդունելութի ։ մասնակցութի, կցորդութի"@xcl ; ciak:translation "Partecipazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ունելն զվերաբերութի ինչ, յարաբերութի"@xcl ; ciak:translation "Relazióne, rispetto, riguárdo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Յարմարութի առ իմն"@xcl ; ciak:translation "Attitúdine, disposizióne di natura, destrezza, attezza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Յարմարութի առ մտաւորութի կմ̃ առ ուսումն ։ (ոպ̃ ։ վարդապետել ընդ աշակերտացն ընդունելութե ։)"@xcl ; ciak:translation "Capacità, abilità, talento, sufficiénza"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հասարակաց կամ ընկալեալ ինչ սովորութի ։ (ոպ̃ ։ զհօծ ծառոցն անտառ՝ դրախտ սովորեաց կոչել ընդունելութին ։)"@xcl ; ciak:translation "L'uso comune"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ըստ քերականաց՝ մի յութ մասանց բանին"@xcl ; ciak:translation "Participio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդունօղ ։ — անկարաց"@xcl ; ciak:translation "Ricevitore, che accóglie, chi píglia, chi prende"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունելութիւն/s9> a ontolex:LexicalSense ;
+  skos:definition "Օգնական, ապաւէն"@xcl ;
+  skos:definition "ajutatore, ajuto, ricóvero, rifúgio"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունիմ"@xcl ] ;
+  ciak:headLine "Ընդունիմ, ընկալայ, լայց, ընկա՛լ, լարո՛ւք կմ̃ լա՛յք, ընկալեալ"@xcl ;
+  ciak:grammar "Կրաւորական"@hy ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=1526,3478,1173,2028> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s7> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s8> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s9> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "սովորաբար՝ ն. ։ յինքն առնուլ հաճութե, առնուլ"@xcl ;
+  skos:definition "Ricévere, pigliáre, préndere"@it ;
+  ciak:collocation "զոք"@xcl ;
+  ciak:collocation "զբաժակ"@xcl ;
+  ciak:collocation "զկերակուրս"@xcl ;
+  ciak:collocation "զոք առ իւր"@xcl ;
+  ciak:collocation "թուղթս ինչ յումեքէ"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— զմանուկն 'ի գիրկս իւր"@xcl ; ciak:translation "prénder il fanciúllo tra le súe bráccia"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Տանել, կարօղ լինել տանել, բաւել ։ — սեղանոյն զողջակէզն"@xcl ; ciak:translation "Capire, capere, contenere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բառնալ կամ առնուլ 'ի ձեռս, կրել յինքեան ։ — զոք 'ի բազուկս, կամ 'ի վերայ բազկաց"@xcl ; ciak:translation "Portare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s2> a ontolex:LexicalSense ;
+  skos:definition "("@xcl ;
+  skos:definition "sulle mani"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s3> a ontolex:LexicalSense ;
+  skos:definition ",)"@xcl ;
+  skos:definition "gestare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Առնուլ, 'ի ձեռս բերել, ստանալ ։ — զվարձս, զաւետիս"@xcl ; ciak:translation "Portare, riportare, conseguíre, ottenere"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s4> a ontolex:LexicalSense ;
+  skos:definition "Կրել"@xcl ;
+  skos:definition "portare, soffrire, portar la pena, pagar il fio"@it ;
+  ciak:collocation "զպատիժ"@xcl ;
+  ciak:collocation "զատանջանս"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— մեղս Ընդունել ։ անկանել 'ի մեղս"@xcl ; ciak:translation "Cadere in peccato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Բռնել զինն ։ ըմբռնել մտօք, հասու լինել ։ — զօրէնսդիրն զիմաստութին ։ մտաց աչօք"@xcl ; ciak:translation "Inténdere, compréndere, capire"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— յինքն Ընդունել ։ գրաւել ։ — ծովու զսահմանս անդատանաց"@xcl ; ciak:translation "Occupare, impadronirsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդունել ։ ժողովել զոք 'ի տուն իւր"@xcl ; ciak:translation "Accógliere, fare accogliénza, ricévere, veder volentiéri, cógliere onorevolménte"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հաւաքել, ժողովել ։ — զնս̃ յա̃մ երկրէ"@xcl ; ciak:translation "Radunare, raccogliere, congregare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s5> a ontolex:LexicalSense ;
+  skos:definition "Ընտրել"@xcl ;
+  skos:definition "scégliere"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդունել զոք 'ի սբ̃ աւազանէն ։ ռ. կնքահայր ըլլալ"@xcl ; ciak:translation "Farsi o esser compare d'uno; tenere alcuno al battésimo; levare al sacro fonte"@it ; ciak:printedText "Farsi կմ̃ esser compare d'uno; tenere alcuno al battésimo; levare al sacro fonte" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Յանձն առնուլ"@xcl ; ciak:translation "Assúmere, addossarsi, impegnarsi o préndere o pigliár a fare una cosa"@it ; ciak:printedText "Assúmere, addossarsi, impegnarsi կմ̃ préndere կմ̃ pigliár a fare una cosa" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հաճիլ, հաւանիլ ։ — զոք"@xcl ; ciak:translation "Accettare, consentire, assentire, accordare, approvare, confermare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Հաւանիլ ընդ կարծիս ինչ"@xcl ; ciak:translation "Amméttere, approvare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s6> a ontolex:LexicalSense ;
+  skos:definition "կամ Հաւատալ"@xcl ;
+  ciak:printedText "կմ̃ Հաւատալ" ;
+  skos:definition "crédere"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Անսալ, ունկնդիր լինել ։ — խրնդութե զբանն, զխրատ"@xcl ; ciak:translation "Accógliere, abbracciáre, ascoltare, dar retta"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s7> a ontolex:LexicalSense ;
+  skos:definition "Լսել"@xcl ;
+  skos:definition "esaudire, gradire"@it ;
+  ciak:collocation "զաղաչանս"@xcl ;
+  ciak:collocation "զխնդրուածս ուրուք"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ձեռնտու՝ օգնական լինել"@xcl ; ciak:translation "Soccórrere, ajutare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s8> a ontolex:LexicalSense ;
+  skos:definition "Պահպանել"@xcl ;
+  skos:definition "conservare"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ/s9> a ontolex:LexicalSense ;
+  skos:definition "Մխիթարել"@xcl ;
+  skos:definition "consolare"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Ընդունիմ, ն. ։ 'ի յետին դարս նախնեաց՝ գտանի ուրեք ուրեք խոնարհեալ, Ընդունեցայ, ցաւ, նեաց ։ ցաք, ցայք ։ նեա՛, ցարո՛ւք ։ նեսջիք ։ նեսցէն ։ ընդունեալ եմ ։ այլ առ Մօ+ համարի իբր ռամկական"@xcl ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ_1> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունիմ"@xcl ] ;
+  ciak:grammar "Կրաւորական"@hy ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=2694,3161,1204,470> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ_1/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "ընկալեալ կմ̃ ընդունելի լինել"@xcl ;
+  ciak:printedText "ընկալեալ կմ̃ ը̃ունելի լինել" ;
+  skos:definition "Esser ricevuto o pigliáto o preso"@it ;
+  ciak:printedText "Esser ricevuto կամ pigliáto կմ̃ preso" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ_1/s2> a ontolex:LexicalSense ;
+  skos:definition "Հաճոյ լինել"@xcl ;
+  skos:definition "esser accettato o accetto"@it ;
+  ciak:printedText "esser accettato կմ̃ accetto" ;
+  ciak:collocation "պատարագաց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիմ_1/s3> a ontolex:LexicalSense ;
+  skos:definition "Ժողովիլ 'ի տուն"@xcl ;
+  skos:definition "esser accolto o alloggiáto"@it ;
+  ciak:printedText "esser accolto կմ̃ alloggiáto" ;
+  ciak:collocation "հիւրոց"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունիչ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունիչ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=2694,3631,1204,930> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s5> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s1> a ontolex:LexicalSense ;
+  skos:definition "ընդունօղ, ընկալուչ"@xcl ;
+  ciak:printedText "ը̃ունօղ, ընկալուչ" ;
+  skos:definition "Che riceve, ricevitore, che accóglie, che raccóglie"@it ;
+  ciak:collocation "երակ"@xcl ;
+  ciak:collocation "գզօղ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s2> a ontolex:LexicalSense ;
+  skos:definition "Պարունակօղ"@xcl ;
+  skos:definition "che contiéne in se"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s3> a ontolex:LexicalSense ;
+  skos:definition "Որ հաճութե ընդունի"@xcl ;
+  ciak:printedText "Որ հաճութե ը̃ունի" ;
+  skos:definition "accettatore, ch'esaudisce"@it ;
+  ciak:collocation "պատարագաց"@xcl ;
+  ciak:collocation "աղօթից"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s4> a ontolex:LexicalSense ;
+  skos:definition "Պարունակօղ"@xcl ;
+  skos:definition "che contiéne in se"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունիչ/s5> a ontolex:LexicalSense ;
+  skos:definition "Սիրով յանձն առօղ"@xcl ;
+  skos:definition "che abbráccia, amatore"@it ;
+  ciak:collocation "սակաւապիտութե"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "մարմին Ընդունիչ մահու ։ ընդ մահկանացու"@xcl ; ciak:translation "corpo mortale"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "եւ գ. ։ Ընդունարան, աման"@xcl ; ciak:translation "Recipiénte, vaso"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունօղ> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունօղ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունօղ"@xcl ] ;
+  ciak:headLine "Ընդունօղ, աց"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=2694,4561,1204,469> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունօղ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունօղ/s1> a ontolex:LexicalSense ;
+  skos:definition "Նոյն է ընդ այսինքն եւ ընդ նշ\" ։ եւ գ. ։ Ընդունարան"@xcl ;
+  ciak:printedText "Նոյն է ը̃ ա̃ եւ ը̃ նշ\" ։ եւ գ. ։ Ընդունարան" ;
+  skos:definition "Recipiénte, vaso, ricettácolo"@it ;
+  ciak:collocation "կերակրոց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընդունօղ 'ի մկրտութէ ։ ռ. կնքահայր"@xcl ; ciak:translation "compare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Ընդունօղ խոստովանութե ։ խոստովանահայր"@xcl ; ciak:translation "confessore"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողական> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունողական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունողական"@xcl ] ;
+  ciak:headLine "* Ընդունողական"@xcl ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=2694,5030,1204,138> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողական/s1> a ontolex:LexicalSense ;
+  skos:definition "ընդունակ, յարմար"@xcl ;
+  ciak:printedText "ը̃ունակ, յարմար" ;
+  skos:definition "Capace, ábile"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողականագոյն> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունողականագոյն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունողականագոյն"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=2694,5168,1204,153> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողականագոյն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողականագոյն/s1> a ontolex:LexicalSense ;
+  skos:definition "առաւել ընդունակ"@xcl ;
+  ciak:printedText "առաւել ը̃ունակ" ;
+  skos:definition "Più o molto capace"@it ;
+  ciak:printedText "Più կմ̃ molto capace" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողականութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "Ընդունողականութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Ընդունողականութիւն"@xcl ] ;
+  ciak:headLine "Ընդունողականութի"@xcl ;
+  ciak:page 542 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0542.webp#xywh=2694,5321,1204,185> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողականութիւն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Ընդունողականութիւն/s1> a ontolex:LexicalSense ;
+  skos:definition "ընդունակութի, յարմարութի"@xcl ;
+  ciak:printedText "ը̃ունակութի, յարմարութի" ;
+  skos:definition "Capacità, abilità"@it .
