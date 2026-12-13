@@ -15,7 +15,7 @@
   dct:creator "Carl Brockelmann" ;
   dct:publisher "Halle: Max Niemeyer, 1928 (editio secunda)" ;
   dct:source "OCR LexEikôn" ;
-  lime:lexicalEntries 17263 ;
+  lime:lexicalEntries 17269 ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܐܐܬܝܘܣ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܐܐܪ> ;
@@ -17278,7 +17278,13 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܘܬܠܝܬܐ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܥ> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܝܥܝܐ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܝܥܝܘܬܐ> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܝܥܝܘܬܐ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܥܣܪ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܬܬ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܪ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܡܠܘܢ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܢ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܪܐ> .
 
 <https://kimserge.github.io/lexeikon/lod/brk/e/ܐ> a ontolex:LexicalEntry ;
   rdfs:label "ܐ"@syc ;
@@ -342470,7 +342476,7 @@
 <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܥ> a ontolex:LexicalEntry ;
   rdfs:label "ܬܫܥ"@syc ;
   ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܫܥ"@syc ] ;
-  dct:bibliographicCitation "Brockelmann 1928, p. 838" ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 838–839" ;
   brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0838.webp#xywh=606,1394,460,48> ;
   ety:etymology <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܥ/ety> ;
   ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܥ/s0> .
@@ -342498,3 +342504,78 @@
   skos:definition "novem numerus"@la ;
   frac:attestation [ a frac:Attestation ; frac:locus "EOE 56₂₁" ] ;
   frac:attestation [ a frac:Attestation ; frac:locus "Jšddep 100₁₀" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܥܣܪ> a ontolex:LexicalEntry ;
+  rdfs:label "ܬܫܥܣܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܫܥܣܪ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 839" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0839.webp#xywh=150,137,464,163> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܥܣܪ/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܥܣܪ/s0> a ontolex:LexicalSense ;
+  skos:definition "undeviginti ܚܘܕܪܐ ܕܫܢ̈ܝܐ ܬܫܥܣܪܝܬܐ"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "GeZA 8 9₁₈" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "EOE 21₁" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "MiS 336b₁₇" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܬܬ> a ontolex:LexicalEntry ;
+  rdfs:label "ܬܫܬܬ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܫܬܬ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 839" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/brk/e/ܫܬܐ> ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0839.webp#xywh=150,290,464,47> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܬܬ/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܫܬܬ/s0> a ontolex:LexicalSense ;
+  skos:definition "v. s. v. ↗ ܫܬܐ"@la .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܪ> a ontolex:LexicalEntry ;
+  rdfs:label "ܬܬܪ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܬܪ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 839" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/brk/e/ܚܪ> ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0839.webp#xywh=150,328,464,98> ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0839.webp#xywh=606,137,460,72> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܪ/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܪ/s0> a ontolex:LexicalSense ;
+  skos:definition "f. (N § 86) gluten"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Js 44₁₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "ESL 2 111₉" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Gal ZDMG 39 277₃₅" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "RHRB 93u" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Bhcar 148₁₃" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Med 78₁₆" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܡܠܘܢ> a ontolex:LexicalEntry ;
+  rdfs:label "ܬܬܘܡܠܘܢ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܬܘܡܠܘܢ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 839" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0839.webp#xywh=606,199,460,71> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܡܠܘܢ/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܡܠܘܢ/s0> a ontolex:LexicalSense ;
+  skos:definition "τιθύμαλλον euphorbia"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Med 171₂₀" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BB 2059₁₄" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܢ> a ontolex:LexicalEntry ;
+  rdfs:label "ܬܬܘܢ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܬܘܢ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 839" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0839.webp#xywh=606,260,460,52> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܢ/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܢ/s0> a ontolex:LexicalSense ;
+  skos:definition "turc. توتون tabacum"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "Sing 84₁₆" ] .
+
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܪܐ> a ontolex:LexicalEntry ;
+  rdfs:label "ܬܬܘܪܐ"@syc ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ܬܬܘܪܐ"@syc ] ;
+  dct:bibliographicCitation "Brockelmann 1928, p. 839" ;
+  brk:scan <https://kimserge.github.io/lexeikon/data/brk-scan/b0839.webp#xywh=606,302,460,124> ;
+  ety:etymology <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܪܐ/ety> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܪܐ/s0> .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܪܐ/ety> a ety:Etymology ;
+  rdfs:comment "(acc. titurru agger Jens. = talm. תיתורא Lotz, Tigl. 144, md. תאתורא)" .
+<https://kimserge.github.io/lexeikon/lod/brk/e/ܬܬܘܪܐ/s0> a ontolex:LexicalSense ;
+  skos:definition "agger, moles"@la ;
+  frac:attestation [ a frac:Attestation ; frac:locus "MiS 539a₂" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "EN 52₉₀" ] ;
+  frac:attestation [ a frac:Attestation ; frac:locus "BB 2095₁₅" ] .
