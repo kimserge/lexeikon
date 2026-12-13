@@ -219,19 +219,28 @@ def struct(b):
     return e
 
 
-def card(b):
-    """header; labels chip (+ vowel class) and the book's parenthesis in grey; senses (stem as a chip at
-    the line start); notes in grey; blank line; page + scan."""
-    hw = re.sub(r'^\d+\.', '', b['hw'])
-    head = [mark(r) for t, r in b['lines'] if t == 'H'] or [r.strip() for t, r in b['lines'] if t == 'W'] or [hw]
+def body(b, lines):
+    """the card's text without the page line: header; labels chip (+ vowel class) and the book's parenthesis
+    in grey; senses (stem as a chip at the line start); notes in grey"""
+    hw = re.sub(r'^\d+\.\s*', '', b['hw'])
+    H = [r.strip() for t, r in lines if t == 'H']
+    if H and not re.match(r'[ܐ-ݏ]', H[0]):        # an H line of the old pages without the headword: «pl. …»
+        H[0] = hw + ' ' + H[0]
+    head = [mark(h) for h in H] or [r.strip() for t, r in lines if t == 'W'] or [hw]
     out = [head[0]]
-    P = ' '.join(mark(r) for t, r in b['lines'] if t == 'P')
-    V = ' '.join('\x02' + r.strip() + '\x03' for t, r in b['lines'] if t == 'V')
-    E = ' '.join(r.strip() for t, r in b['lines'] if t == 'E')
+    P = ' '.join(mark(r) for t, r in lines if t == 'P')
+    V = ' '.join('\x02' + r.strip() + '\x03' for t, r in lines if t == 'V')
+    E = ' '.join(r.strip() for t, r in lines if t == 'E')
     lab = ' '.join(x for x in [P, V] if x)
     if lab or E:
         out.append(' '.join(x for x in [lab, ('\x0e' + mark(E) + '\x0f') if E else ''] if x))
-    for t, r in b['lines']:
+    out += senses(lines)
+    return out
+
+
+def senses(lines):
+    out = []
+    for t, r in lines:
         if t.startswith('G'):                   # gloss line; its loci on their own line under it (technical, grey)
             stem = t[2:].replace('\u00a0', ' ') if t.startswith('G#') else ''
             first = True
@@ -247,10 +256,62 @@ def card(b):
                     out.append(ind + '\x0b' + mark(loc) + '\x0c')
         elif t == 'N':
             out.append('\x0e' + mark(r.strip()) + '\x0f')
-    a, c = b['page']
-    sc = ';'.join(r for t, r in b['lines'] if t == 'S')
+    return out
+
+
+def card(b):
+    """a root's card holds the article as printed: the verb, its derived words as sub-cards (each line
+    \ue052 + head; every derived word keeps its own card too), then the derived stems; blank line; page + scan"""
+    moved = [id(x) for x in b.get('moved', [])]
+    own = [x for x in b['lines'] if id(x) not in moved]
+    out = body(b, own)
+    pages, sc = [b['page']], [r for t, r in b['lines'] if t == 'S']
+    for s in b.get('subs', []):
+        sb = body(s, s['lines'])
+        out += ['\ue052' + sb[0]] + sb[1:]
+        pages.append(s['page']); sc += [r for t, r in s['lines'] if t == 'S']
+    if moved:
+        out += senses([x for x in b['lines'] if id(x) in moved])
+    a, c = min(p[0] for p in pages), max(p[1] for p in pages)
+    sc = ';'.join(sc)
     out += ['', '\x0bp. ' + (str(a) if a == c else f'{a}–{c}') + '\x0c' + (f'\x12{sc}\x13' if sc else '')]
     return '\n'.join(out)
+
+
+def levels(blocks):
+    """the printed level of each block's first line (levels.json, from scan.py: True = at the column margin,
+    a root or main entry; False = indented, a derived word or a continuation); per page in block order"""
+    lv = json.load(open(os.path.join(HERE, 'levels.json'))) if os.path.exists(os.path.join(HERE, 'levels.json')) else {}
+    seen, cnt = {}, {}
+    for b in blocks:
+        cnt[b['page'][0]] = cnt.get(b['page'][0], 0) + 1
+    for b in blocks:
+        p = b['page'][0]; k = seen.get(p, 0); seen[p] = k + 1
+        v = lv.get(str(p))
+        b['top'] = v[k] if v and k < len(v) and len(v) == cnt[p] else None
+    return blocks
+
+
+def group(blocks):
+    """an article as printed: the derived words set indented after a root (up to the next entry at the margin)
+    are its sub-cards; where the levels are unknown, the derived words sharing the root's consonants"""
+    for k, b in enumerate(blocks):
+        h = _root(b['hw'])
+        if not (b.get('top') or (b.get('top') is None and h)):
+            continue
+        subs = []
+        for s in blocks[k + 1:k + 60]:
+            if s.get('top') is not None:
+                if s['top']:
+                    break
+            else:
+                w = re.sub(r'^\d+\.\s*', '', s['hw'])
+                if not h or _root(s['hw']) or s['page'][0] - b['page'][1] > 3 or not _sub(h, w):
+                    break
+            subs.append(s)
+        if subs:
+            b['subs'] = subs
+    return blocks
 
 
 XR = re.compile(r'\b(i\. q\.|leg\.|cf\.|l\.|v\.)\s+(?=[ܐ-ܯ])')
@@ -332,6 +393,7 @@ def stems(blocks):
                 b['lines'] = b['lines'][:i] + [x for x in b['lines'][i:] if x[0] == 'S']
                 j = max([n for n, (t, _) in enumerate(r['lines']) if t != 'S'] + [-1]) + 1
                 r['lines'][j:j] = mv
+                r.setdefault('moved', []).extend(mv)
                 r['page'] = [r['page'][0], max(r['page'][1], b['page'][1])]
                 break
     return blocks
@@ -342,7 +404,7 @@ def main(argv):
     allf = sorted(glob.glob(os.path.join(HERE, 'src', 'p*.txt')), key=pnum)
     files = [a for a in argv if a != '-n'] or allf
     want = {pnum(f) for f in files}
-    allb = stems(merge([b for f in allf for b in parse(f)]))
+    allb = group(stems(merge(levels([b for f in allf for b in parse(f)]))))
     xrefs(allb)
     blocks = [b for b in allb if any(p in want for p in range(b['page'][0], b['page'][1] + 1))]
     entries = [[re.sub(r'^\d+\.', '', b['hw']), card(b)] for b in blocks]

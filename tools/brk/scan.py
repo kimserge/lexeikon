@@ -201,7 +201,7 @@ def heads(L):
             top = x <= lk + 0.4 * STEP
             level = top or abs(x - l1k) <= 0.4 * STEP
             same = top and k and abs(x - xs[k - 1]) <= 0.4 * STEP and x1s[k - 1] >= right - 8
-            l['head'] = bool(level and not same)
+            l['head'] = bool(level and not same); l['top'] = bool(top)
             l['weak'] = bool(level and same)       # a head only if the count of entries asks for it
     return L
 
