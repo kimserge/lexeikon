@@ -272,6 +272,8 @@ def card(b):
         pages.append(s['page']); sc += [r for t, r in s['lines'] if t == 'S']
     if moved:
         out += senses([x for x in b['lines'] if id(x) in moved])
+    if b.get('root'):                       # a sub-card's own card: the article (root's card) it belongs to
+        out += ['in art. ↗ ' + b['root']]
     a, c = min(p[0] for p in pages), max(p[1] for p in pages)
     sc = ';'.join(sc)
     out += ['', '\x0bp. ' + (str(a) if a == c else f'{a}–{c}') + '\x0c' + (f'\x12{sc}\x13' if sc else '')]
@@ -309,6 +311,7 @@ def group(blocks):
                 if not h or _root(s['hw']) or s['page'][0] - b['page'][1] > 3 or not _sub(h, w):
                     break
             subs.append(s)
+            s['root'] = re.sub(r'^\d+\.\s*', '', b['hw'])
         if subs:
             b['subs'] = subs
             b['page'] = [b['page'][0], max(b['page'][1], max(x['page'][1] for x in subs))]
