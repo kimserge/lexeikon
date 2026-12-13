@@ -14225,7 +14225,26 @@
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերասանութիւն> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերաքրիստոս> ;
   lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐԲՈՒԿ> ;
-  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐԵՒ> .
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐԵՒ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւանամ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւանք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւացուցանեմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւիմ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւումն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհատուցական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհիւսիսական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհիւսային> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐՁԱՆ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձիկք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերփուկ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՒ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԶԻ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷԶ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/Դէզադէզ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՂ_2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1> .
 
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/Ա> a ontolex:LexicalEntry ;
@@ -255811,10 +255830,378 @@
   ciak:grammar "Գոյական"@hy ;
   ciak:page 403 ;
   ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0403.webp#xywh=2642,4665,1170,781> ;
-  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐԵՒ/s1> .
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=237,260,1192,2009> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐԵՒ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐԵՒ/s2> .
 
 <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐԵՒ/s1> a ontolex:LexicalSense ;
   skos:definition "աւերակ, խոպան, ամայի վայր"@xcl ;
   skos:definition "Rovina, deserto, solitúdine"@it ;
   lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Դերեւ ։ ունայն, զուր, անպիտան ։ — կարծել զխոստումնն"@xcl ; ciak:translation "Vano, inútile, fútile, vuóto"@it ] ;
-  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դերեւ, 'ի Դերեւ, 'ի Դերեւս առնել, 'ի Դերեւ հանել ։ ունայնացուցանել, անգործ կամ անպտուղ առնել, յոչինչ դնել, եղծանել, անհետ"@xcl ] .
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դերեւ, 'ի Դերեւ, 'ի Դերեւս առնել, 'ի Դերեւ հանել ։ ունայնացուցանել, անգործ կամ անպտուղ առնել, յոչինչ դնել, եղծանել, անհետ առնել ։ — զհաւատացողութի, զփրկագործութին, զխնդրուածս, զմահն քս̃ի, զբազմամեայ վաստակս"@xcl ; ciak:translation "Render vano, inútile, voto, inefficace; annullare, sventare"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Դերեւ կացուցանել ։ ազատել ։ — զաղքատութին"@xcl ; ciak:translation "liberare, tógliere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Դերեւ ելանել, Դերեւ լինել ։ ունայնանալ, անգործ լինել ։ — աղօթից"@xcl ; ciak:translation "Réndersi vano, inútile, inefficace"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— դաւաճանութեն"@xcl ; ciak:translation "sventare, sventarsi, svanire, non riuscire, non valere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Վրէպ լինել"@xcl ; ciak:translation "Privarsi, restar privo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի յաղթութէ 'ի Դերեւս ելանել ։ չկարել յաղթել"@xcl ; ciak:translation "non poter víncere, soccómbere"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Դերեւ ելանել ։ Ճողոպրիլ ։ — 'ի նեղչաց"@xcl ; ciak:translation "Scampare, scansare, elúdere"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐԵՒ/s2> a ontolex:LexicalSense ;
+  skos:definition "Եւ՝ Անցանել, աւարտիլ"@xcl ;
+  skos:definition "passare, aver fine"@it ;
+  ciak:collocation "վշտաց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ելանել 'ի Դերեւս ։ անպիտանանալ ։ — պիտոյից կերակրոյ"@xcl ; ciak:translation "Diventar inútile, guastarsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դերեւ, ա. ։ խոպան, ամայի ։ — երկիր"@xcl ; ciak:translation "Deserto, incolto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւանամ> a ontolex:LexicalEntry ;
+  rdfs:label "Դերեւանամ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերեւանամ"@xcl ] ;
+  ciak:headLine "Դերեւանամ, ացայ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=237,2269,1192,771> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւանամ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւանամ/s1> a ontolex:LexicalSense ;
+  skos:definition "'ի դերեւ ելանել, նուազել, թերի գտանիլ, յետնիլ"@xcl ;
+  skos:definition "Réndersi vano, inútile"@it ;
+  ciak:collocation "անվարժութբ̃"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— ժառանգութեն"@xcl ; ciak:translation "diminuírsi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Խոպանանալ, անբեր մնալ ։ — անդաստանաց"@xcl ; ciak:translation "Réndersi incolto, infruttuóso, squállido; non esser coltivato"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դերեւացեալ անդաստան"@xcl ; ciak:translation "campo incolto"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւանք> a ontolex:LexicalEntry ;
+  rdfs:label "Դերեւանք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերեւանք"@xcl ] ;
+  ciak:headLine "Դերեւանք, նաց"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=237,3040,1192,380> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւանք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւանք/s1> a ontolex:LexicalSense ;
+  skos:definition "դերեւանալն, յետնիլն, անպիտանութի"@xcl ;
+  skos:definition "Inutilità, infruttuosità"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Դերեւանս զառածանել (զոգիս ։) անպիտան առնել"@xcl ; ciak:translation "rénder inútile o ozióso"@it ; ciak:printedText "rénder inútile կմ̃ ozióso" ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւացուցանեմ> a ontolex:LexicalEntry ;
+  rdfs:label "Դերեւացուցանեմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերեւացուցանեմ"@xcl ] ;
+  ciak:headLine "Դերեւացուցանեմ, Դերեւեցուցանեմ"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=237,3420,1192,534> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւացուցանեմ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւացուցանեմ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւացուցանեմ/s1> a ontolex:LexicalSense ;
+  skos:definition "անպիտանացուցանել, 'ի դերեւ հանել"@xcl ;
+  skos:definition "Rénder vano, distrúggere"@it ;
+  ciak:collocation "զբարեկարգութի"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւացուցանեմ/s2> a ontolex:LexicalSense ;
+  skos:definition "Անգործ եւ անպտուղ կացուցանել, խոպանացուցանել"@xcl ;
+  skos:definition "rénder stérile, desolato; desolare"@it ;
+  ciak:collocation "զանդաստանս"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւիմ> a ontolex:LexicalEntry ;
+  rdfs:label "Դերեւիմ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերեւիմ"@xcl ] ;
+  ciak:headLine "Դերեւիմ, եցայ"@xcl ;
+  lexinfo:partOfSpeech lexinfo:verb ;
+  ciak:grammar "Չէզոք"@hy ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=237,3954,1192,222> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւիմ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւիմ/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Դերեւանամ ։ Եւ՝ Զրկիլ, թափուր լինել"@xcl ;
+  skos:definition "Privarsi, mancare"@it ;
+  ciak:collocation "դարմանոյ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւումն> a ontolex:LexicalEntry ;
+  rdfs:label "Դերեւումն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերեւումն"@xcl ] ;
+  ciak:headLine "Դերեւումն, եւման"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=237,4176,1192,303> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւումն/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերեւումն/s1> a ontolex:LexicalSense ;
+  skos:definition "Տ. Դերեւանք ։ Եւ՝ Զրկումն, անմասն լինելն"@xcl ;
+  skos:definition "Privazióne, mancanza"@it ;
+  ciak:collocation "'ի փարթամութէ"@xcl ;
+  ciak:collocation "'ի բարեփառութէ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհատուցական> a ontolex:LexicalEntry ;
+  rdfs:label "Դերհատուցական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերհատուցական"@xcl ] ;
+  ciak:headLine "Դերհատուցական, աց"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=237,4479,1192,617> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհատուցական/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհատուցական/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհատուցական/s1> a ontolex:LexicalSense ;
+  skos:definition "ըստ քերականաց՝ փոխարինական կամ վերբերական (անուանք ։ որպ̃ են բառս Այսպիսի, այսչափ, այսքան, եւն. ։)"@xcl ;
+  ciak:printedText "ըստ քերականաց՝ փոխարինական կմ̃ վերբերական (անուանք ։ որպ̃ են բառս Այսպիսի, այսչափ, այսքան, եւն. ։)" ;
+  skos:definition "Recíproco, o pronome di qualità"@it ;
+  ciak:printedText "Recíproco, կամ pronome di qualità" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհատուցական/s2> a ontolex:LexicalSense ;
+  skos:definition "Կշտամբողական ընդ արժանւոյն, դիպողագոյն ընդդէմ հակառակորդաց"@xcl ;
+  ciak:printedText "Կշտամբողական ը̃ արժանւոյն, դիպողագոյն ընդդէմ հակառակորդաց" ;
+  skos:definition "riprensivo, invettivo"@it ;
+  ciak:collocation "բան"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհիւսիսական> a ontolex:LexicalEntry ;
+  rdfs:label "Դերհիւսիսական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերհիւսիսական"@xcl ] ;
+  ciak:headLine "Դերհիւսիսական, Դերհիւսիւսական"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=237,5096,1192,335> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհիւսիսական/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհիւսիսական/s1> a ontolex:LexicalSense ;
+  skos:definition "դէմ ընդդէմ դնեալն հիւսիսային բեւեռի երկնից ։ (այ̃ հարաւային կամ հակարջային բեւեռ կամ կէտ ։)"@xcl ;
+  ciak:printedText "դէմ ընդդէմ դնեալն հիւսիսային բեւեռի երկնից ։ (այ̃ հարաւային կամ հակարջային բեւեռ կմ̃ կէտ ։)" ;
+  skos:definition "Antártico, settentrionale"@it ;
+  ciak:collocation "կէտ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհիւսային> a ontolex:LexicalEntry ;
+  rdfs:label "Դերհիւսային"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերհիւսային"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adjective ;
+  ciak:grammar "Ածական"@hy ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,340,1185,154> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհիւսային/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերհիւսային/s1> a ontolex:LexicalSense ;
+  skos:definition "հարաւային կողմն"@xcl ;
+  skos:definition "Australe"@it ;
+  ciak:collocation "բնակիչ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձակ> a ontolex:LexicalEntry ;
+  rdfs:label "Դերձակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերձակ"@xcl ] ;
+  ciak:headLine "Դերձակ, աց"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,494,1185,154> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձակ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձակ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձակ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձակ/s1> a ontolex:LexicalSense ;
+  skos:definition "փ. թէրզի"@xcl ;
+  skos:definition "Sartore, sarto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձակ/s2> a ontolex:LexicalSense ;
+  skos:definition ", ար. եւ"@xcl ;
+  skos:definition "sarta, sartora"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձակ/s3> a ontolex:LexicalSense ;
+  skos:definition ", իգ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐՁԱՆ> a ontolex:LexicalEntry ;
+  rdfs:label "ԴԵՐՁԱՆ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԴԵՐՁԱՆ"@xcl ] ;
+  ciak:headLine "ԴԵՐՁԱՆ, ի"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,648,1185,77> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐՁԱՆ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՐՁԱՆ/s1> a ontolex:LexicalSense ;
+  skos:definition "առղանի"@xcl ;
+  skos:definition "Áccia, filo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձիկք> a ontolex:LexicalEntry ;
+  rdfs:label "Դերձիկք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերձիկք"@xcl ] ;
+  ciak:headLine "*Դերձիկք"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,725,1185,80> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձիկք/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերձիկք/s1> a ontolex:LexicalSense ;
+  skos:definition "շփոթ, խռով"@xcl ;
+  skos:definition "Tumulto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերփուկ> a ontolex:LexicalEntry ;
+  rdfs:label "Դերփուկ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դերփուկ"@xcl ] ;
+  ciak:headLine "*Դերփուկ"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,805,1185,153> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դերփուկ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դերփուկ/s1> a ontolex:LexicalSense ;
+  skos:definition "բոյս ինչ"@xcl ;
+  skos:definition "Centáurea, centúria"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՒ> a ontolex:LexicalEntry ;
+  rdfs:label "ԴԵՒ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԴԵՒ"@xcl ] ;
+  ciak:headLine "ԴԵՒ, դիւի"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,958,1185,391> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՒ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՒ/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՒ/s3> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՒ/s1> a ontolex:LexicalSense ;
+  skos:definition "ւաց, օք ։ որպէս եւ դիւով ։ այս, ոգի չար"@xcl ;
+  skos:definition "Demónio, diávolo"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՒ/s2> a ontolex:LexicalSense ;
+  skos:definition "Կուռք"@xcl ;
+  skos:definition "ídolo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դեւ, կամ Դեւ բարի ։ ոգի, հրեշտակ"@xcl ; ciak:translation "génio, ángelo"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԵՒ/s3> a ontolex:LexicalSense ;
+  skos:definition "Դիւով մոլիմ ։ Տ. Դիւահարիմ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԶԻ> a ontolex:LexicalEntry ;
+  rdfs:label "ԴԶԻ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԴԶԻ"@xcl ] ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,1349,1185,227> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԶԻ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԶԻ/s1> a ontolex:LexicalSense ;
+  skos:definition "ձի ։ կամ ազգ ինչ ազնիւ ձիոյ"@xcl ;
+  ciak:printedText "ձի ։ կմ̃ ազգ ինչ ազնիւ ձիոյ" ;
+  skos:definition "Cavallo. o spézie di buon cavallo, cavallo generoso, destriére"@it ;
+  ciak:printedText "Cavallo. կմ̃ spézie di buon cavallo, cavallo generoso, destriére" .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷԶ> a ontolex:LexicalEntry ;
+  rdfs:label "ԴԷԶ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԴԷԶ"@xcl ] ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,1576,1185,384> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷԶ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷԶ/s1> a ontolex:LexicalSense ;
+  skos:definition "կոյտ, շեղջ, բարդ"@xcl ;
+  skos:definition "Múcchio, catasta, massa, bica, cúmulo"@it ;
+  ciak:collocation "վիճոց"@xcl ;
+  ciak:collocation "հացի"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դէզս դէզս կուտել"@xcl ; ciak:translation "ammucchiáre, accumulare, ammassare"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դէզադէզ> a ontolex:LexicalEntry ;
+  rdfs:label "Դէզադէզ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Դէզադէզ"@xcl ] ;
+  lexinfo:partOfSpeech lexinfo:adverb ;
+  ciak:grammar "Մակբայ"@hy ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,1960,1185,309> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/Դէզադէզ/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/Դէզադէզ/s1> a ontolex:LexicalSense ;
+  skos:definition "դիզեալ"@xcl ;
+  skos:definition "A múcchio"@it ;
+  ciak:collocation "կուտակել"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Եւ ա. ։ Դէզ դէզ ։ — բարձումն ջուրց"@xcl ; ciak:translation "Ammucchiáto, ammassato, ammontato, accumulato"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՂ_2> a ontolex:LexicalEntry ;
+  rdfs:label "ԴԷՂ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԴԷՂ"@xcl ] ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,2269,1185,76> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՂ_2/s1> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՂ_2/s1> a ontolex:LexicalSense ;
+  skos:definition "ռ. թեղ ։ Տես Դեղ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ> a ontolex:LexicalEntry ;
+  rdfs:label "ԴԷՄ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԴԷՄ"@xcl ] ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,2345,1185,1771> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ/s2> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ/s1> a ontolex:LexicalSense ;
+  skos:definition "դիմումն, դիմելն ուրեք, երթ"@xcl ;
+  skos:definition "Andata, corso, il portarsi, il tirar verso quálche luógo, márcia"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ուղղել զԴէմն"@xcl ; ciak:translation "dirígere o addirizzare il corso"@it ; ciak:printedText "dirígere կմ̃ addirizzare il corso" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դէմս առնել ։ դիմել ։ — առ ոք, առ 'ի վկայարան նր̃"@xcl ; ciak:translation "Ricórrere, far o aver ricorso"@it ; ciak:printedText "Ricórrere, far կմ̃ aver ricorso" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմ առնել 'ի լուսութէ վախճան"@xcl ; ciak:translation "Far gran progressi nella virtù"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմ փախստի առնել ուրեք ։ դարձուցանել զերեսս 'ի փախչել"@xcl ; ciak:translation "Dar volta, darsi alla fuga verso quálche luógo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "ոչ գիտել զԴէմ փախստի նր̃"@xcl ; ciak:translation "non sapere verso dove diréssero la loro fuga"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմ դնել ։ դիմել դէպ ուղիղ 'ի տեղի ուրեք, ուղղել զընթացս ուրեք ։ — երթալ ուրեք, առ արքայ, դէմ եդեալ գնաց անդ"@xcl ; ciak:translation "Avviársi, inviársi, méttersi in viággio, andarvi, portarsi"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ/s2> a ontolex:LexicalSense ;
+  skos:definition "որպ̃ Յառաջադէմ"@xcl ;
+  ciak:collocation "ԴԷՄ"@xcl ;
+  ciak:collocation "'ի բարդութիս նշանակէ՝ Դիմօղ"@xcl .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1> a ontolex:LexicalEntry ;
+  rdfs:label "ԴԷՄ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ԴԷՄ"@xcl ] ;
+  ciak:headLine "ԴԷՄ, դիմի, մաւ"@xcl ;
+  ciak:page 404 ;
+  ciak:scan <https://kimserge.github.io/lexeikon/data/ciak-scan/q0404.webp#xywh=1424,4116,1185,1315> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s1> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s2> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s3> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s4> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s5> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s6> ;
+  ontolex:sense <https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s7> .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s1> a ontolex:LexicalSense ;
+  skos:definition "Յոգնական՝ Դէմք, դիմաց, դիմօք ։ առաջք գլխոյ, երեսք մարդոյ"@xcl ;
+  skos:definition "Volto, fáccia, ciéra, sembiánte, aspetto, viso, vista"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "հայել ընդ միմեանց Դէմ"@xcl ; ciak:translation "guardare l'un l'altro"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դէմք ։ — գազանաց, առիւծու, եւն"@xcl ; ciak:translation "muso"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Զդիմաց մարդոյ ասա 'ի նախատինս (?) կ̃ առ 'ի ծաղր (?)"@xcl ; ciak:translation "Muso, grugno, ceffo, grifo, mostáccio"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմք ։ երեսք ։ — քարտենի, տոմսակի"@xcl ; ciak:translation "Facciáta, fáccia, página"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Աչք, տեսութի ։ (ոպ̃ ։ դէմք յոլով ուրեք սխալեն ։)"@xcl ; ciak:translation "Ócchio, vista"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "զԴէմս գողանալ ։ պատրել զաչս"@xcl ; ciak:translation "ingannare gli occhi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմք ։ առաջակողմն ամենայն իրաց, երեսք ։ ռ. երեսի կողմը"@xcl ; ciak:translation "La parte d'avanti"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s2> a ontolex:LexicalSense ;
+  skos:definition "'ի Դիմաց կողմանէ կամարացն ։ հանդէպ ։ ռ. առջեւի դին, առջեւի կողմը"@xcl ;
+  skos:definition "In fáccia"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Դիմաց ։ 'ի հանդիպոյ ։ — Երուսղեմ"@xcl ; ciak:translation "A dirimpetto, contro"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s3> a ontolex:LexicalSense ;
+  skos:definition "'ի Դիմաց կալ"@xcl ;
+  skos:definition "stare a dirimpetto"@it .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s4> a ontolex:LexicalSense ;
+  skos:definition "փախչել 'ի Դիմաց աշխարհիս ։ (այ̃ յերեսաց կամ 'ի տեսոյ ։)"@xcl ;
+  ciak:printedText "փախչել 'ի Դիմաց աշխարհիս ։ (այ̃ յերեսաց կմ̃ 'ի տեսոյ ։)" ;
+  skos:definition "fuggire la vista del mondo"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Դիմաց եւ 'ի թիկանց ։ յառաջոյ եւ յետոյ"@xcl ; ciak:translation "Davanti, e di diétro; di fronte, e alle spalle"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմք ։ կողմն ։ — դրանդեաց, երկրի, յեդեմեան դիմաց"@xcl ; ciak:translation "Lato, parte, banda, regióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— 'ի Դիմաց ծովու ։ ըստ ոճոյ սբ̃ գրոց ։ դէպ 'ի հարաւ"@xcl ; ciak:translation "Verso il mezzodì o il mare"@it ; ciak:printedText "Verso il mezzodì կմ̃ il mare" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դէմք ։ մասն"@xcl ; ciak:translation "parte"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— արտաքին Դիմօք ։ ռ. դրսուանց, երեսանց ։ — մեծարել զոք"@xcl ; ciak:translation "Esternamente, esteriormente, al di fuóri, apparentemente, in apparenza, superficialmente"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմք ծովուց ։ բերանք մտանաւոր ծովուց՝ ուր գնան թափին յՈվկիանոսն"@xcl ; ciak:translation "Foce, imboccatura"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմք ։ հանգամանք, որպիսութի, օրինակ, եղանակ ։ — իրաց, ա̃ծաշունչ գրոց, զանազան դէմք սիրելութե"@xcl ; ciak:translation "Modo, maniéra, guisa, fóggia, qualità, condizióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "յոր Դէմս ։ զիարդ, որպէս օրինակաւ"@xcl ; ciak:translation "qualmente? in che maniera? come?"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s5> a ontolex:LexicalSense ;
+  skos:definition "կամ Յինչ միտս"@xcl ;
+  ciak:printedText "կմ̃ Յինչ միտս" ;
+  skos:definition "in che senso?"@it ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Դէմս իմն մեկնութե ։ մեկնութբ̃ իւիք"@xcl ; ciak:translation "con quálche spiegazióne"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "առ Դէմս աղօթից ։ աղօթից օրինակաւ"@xcl ; ciak:translation "in modo di orazióne"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s6> a ontolex:LexicalSense ;
+  skos:definition "ամ̃ Դիմօք ։ ամ̃ իրօք, ա̃մբ"@xcl ;
+  skos:definition "con ogni modo, in tutto"@it ;
+  ciak:collocation "հնազանդիլ հրամանաց"@xcl ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Դէմս առակի ։ առակաւ, 'ի ձեւ առակի ։ — ցուցանել ինչ"@xcl ; ciak:translation "sotto una parábola"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "'ի Դէմս դէմս, մ. ։ ազգի ազգի օրինակաւ"@xcl ; ciak:translation "in varj modi"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմք ։ կարգ, կանոն կամ հանգամանք ։ — ապաշխարութե"@xcl ; ciak:translation "Régola, órdine"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Սահման, չափ, կերպ ։ (ոպ̃ ։ խոտորիլ 'ի դիմացն համարձակութե ։ այ̃ ելանել ընդ չափ համարձակութե ։)"@xcl ; ciak:translation "Límite, términe, modo"@it ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Արտաքին երեւոյթք իրաց եւ բանից, կերպարանք, ցոյց, երեւոյթ ։ (ոպ̃ ։ դէմք իրացն՝ ցամաքն են նշանակիչք ։ զդէմս ողորմածութե ցուցանել ։ ըղձալոյ զդէմս զդեցեալ ։)"@xcl ; ciak:translation "Apparenza, vista, mostra, aspetto, sembiánte"@it ] .
+
+<https://kimserge.github.io/lexeikon/lod/ciak/e/ԴԷՄ_1/s7> a ontolex:LexicalSense ;
+  skos:definition "բայց որչափ Դիմացն էր նշանակել"@xcl ;
+  skos:definition "ma quánto all'apparenza, o ma in apparenza"@it ;
+  ciak:printedText "ma quánto all'apparenza, կմ̃ ma in apparenza" ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "Դէմք առակիս"@xcl ; ciak:translation "il senso apparente o óvvio di quésta parábola"@it ; ciak:printedText "il senso apparente կմ̃ óvvio di quésta parábola" ] ;
+  lexicog:usageExample [ a lexicog:UsageExample ; rdf:value "— Դէմք ։ միտք՝ խիմացուած կամ իմաստ բանից, նշանակութի, մեկնութի ։ — առակիս, բանից"@xcl ; ciak:translation "Senso, il significato, significazióne, spiegazióne"@it ] .
