@@ -7,12 +7,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ColLexEikôn</title>
 <script>/* если страница из кэша старее опубликованной версии — один раз перезагрузить без кэша */
-(function(){var PV='1.50';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+(function(){var PV='1.51';try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(j&&j.ver&&j.ver!==PV&&sessionStorage.getItem('cl_rl')!==j.ver){sessionStorage.setItem('cl_rl',j.ver);location.replace(location.pathname+'?u='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital@0;1&family=Noto+Sans+Syriac&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Armenian&family=Noto+Sans+Coptic&display=swap">
 <link rel="stylesheet" href="ekb.css?v=1.38">
-<link rel="stylesheet" href="app.css?v=1.50">
+<link rel="stylesheet" href="app.css?v=1.51">
 </head>
 <body>
 <div id="upd" hidden><span data-i18n="upd_bar"></span> <b id="updV"></b> <button data-act="upd" class="pri" data-i18n="upd_btn"></button> <button class="lnk" onclick="this.parentNode.hidden=true" data-i18n="later"></button></div>
@@ -98,6 +98,24 @@
   <p class="spHelp mut" data-i18n="sp_help"></p>
 </section>
 
+<!-- ===== пометы на полях ===== -->
+<section id="marg" hidden>
+  <header class="spBar">
+    <button id="mgPrev" data-i18n-t="mg_prev_t">◀</button>
+    <b id="mgTtl"></b>
+    <button id="mgNext" data-i18n-t="mg_next_t">▶</button>
+    <label class="mut"><input type="checkbox" id="mgUn"> <span data-i18n="mg_un"></span></label>
+    <span id="mgCnt" class="mut"></span>
+    <span class="grow"></span>
+    <button id="mgOut">−</button><button id="mgIn">+</button>
+    <button id="mgAdd" class="pri" data-i18n="mg_add" data-i18n-t="mg_add_t"></button>
+    <button id="mgGo" data-i18n="sp_work" data-i18n-t="mg_go_t"></button>
+    <button id="mgClose" data-i18n-t="sp_close_t">✕</button>
+  </header>
+  <div class="mgBody"><div id="mgView"><canvas id="mgCv"></canvas></div><aside id="mgList"></aside></div>
+  <div id="mgMsg" class="spMsg" hidden></div>
+</section>
+
 <!-- ===== работа ===== -->
 <section id="work" hidden>
   <header id="bar">
@@ -121,6 +139,7 @@
         <div id="imgMsg" hidden></div>
         <div class="tools">
           <button id="bSpread" data-i18n-t="sp_open_t" data-i18n="sp_open"></button>
+          <button id="bMarg" data-i18n-t="mg_btn_t" hidden>✎</button>
           <span id="phSet" class="phSet" data-i18n-t="b_ph"></span>
           <span class="sep"></span>
           <button id="bView" data-i18n-t="view_t"></button>
@@ -233,8 +252,8 @@
 </div>
 
 <script>window.EKB_CFG={sel:'#cur,#ana,#note,#root,#anc,#blk',fields:'#cur',scroller:'#lscroll',kbb:false,gezRow:true,syrRow:true};</script>
-<script src="i18n.js?v=1.50"></script>
-<script src="app.js?v=1.50"></script>
+<script src="i18n.js?v=1.51"></script>
+<script src="app.js?v=1.51"></script>
 <script src="ekb.js?v=1.38"></script>
 <script>appStart()</script>
   <script src="layoutStatus.js"></script>

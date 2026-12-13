@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.50';
+const VER='1.51';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -198,6 +198,7 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
   const txt=await SRC.text(B+'text.txt');if(txt==null){alert(_t('e_nofile',{p:B+'text.txt'}));return projects()}
   BASEH=hashS(txt);const P=parseText(txt);META=P.meta;LN=P.L;pos=ls.get('cl_pos_'+id,0);lang=(META.lang||'syr').toLowerCase();
   LAY=JSON.parse(await SRC.text(B+'layout.json')||'{}');try{AUTO=JSON.parse(await SRC.text(B+'autolayout.json')||'{}')}catch(e){AUTO={}}
+  try{await mgLoad(id,B)}catch(e){MG=[]}
   const resP=SRC.kind==='gh'?`results/${id}/collation.json`:'collation.json';
   let col=null;try{col=JSON.parse(await SRC.text(resP)||'null')}catch(e){}
   if(!col&&SRC.kind==='local'){try{col=JSON.parse(await SRC.text(`results/${id}/collation.json`)||'null')}catch(e){}}
@@ -355,7 +356,7 @@ function qOrder(P){const s=P.slice().sort((a,b)=>a[1]-b[1]),t=s.slice(0,2).sort(
 function lineLR(a,j){if(!a.q)return [[a.x0,a.ys[j]],[a.x1,a.ys[j]]];const n=a.ys.length,f=(j+.5)/n,L=lerp(a.q[0],a.q[3],f),R=lerp(a.q[1],a.q[2],f),d=a.ys[j]-(L[1]+R[1])/2;return [[L[0],L[1]+d],[R[0],R[1]+d]]}
 const lineAng=(a,j)=>{if(!a||!a.q)return 0;const [L,R]=lineLR(a,j);return Math.atan2(R[1]-L[1],R[0]-L[0])};
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){try{lnCnt();vvShow()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
+async function drawImg(animate){try{lnCnt();vvShow();mgCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(CL()!==l)return;const a=getLay(l),K=lk(l);
   if(FULL&&(!a||!a.ys)){kNow=null;fullPage(I0,null);return}
@@ -551,6 +552,7 @@ async function save(auto){if(!LN.length)return;if(PEND&&!auto)commitLine(true);i
   try{const c=collation(),msg=`ColLexEikôn: ${PID} — ${c.user} ${new Date(c.ts).toISOString().slice(0,16)}`;
     const R=SRC.kind==='gh'?`results/${PID}/`:'';
     await SRC.put(R+'collation.json',JSON.stringify(c,null,1),msg);await SRC.put(R+'text.txt',exportText(),msg);await SRC.put(R+'report.md',report(c),msg);
+    if(mgDirty){await SRC.put((SRC.kind==='gh'?R:'')+'marginalia.json',JSON.stringify(MG,null,1),msg+' (marginalia)');mgDirty=false}
     if(layDirty){await SRC.put(SRC.kind==='gh'?SRC.base+'layout.json':'layout.json',JSON.stringify(layOwn(),null,1),msg+_t('layout_msg'));layDirty=false}
     dirty=false;COLTS=c.ts;ls.del(dkey());setSave(SRC.kind==='gh'?_t('saved_in',{p:R}):_t('downloaded'))}
   catch(e){setSave(_t('err',{e:e.message}));if(!auto)alert(_t('e_save',{e:e.message}))}
@@ -763,6 +765,59 @@ function vvInit(){$('#vvGo').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(
     if(dirty&&!confirm(_t('c_leave')))return;try{sessionStorage.setItem('cl_vgo',r?vLbl(r.b0,r.c0,r.v0).replace(/^\S+/,VB[r.b0]):'')}catch(_){}openProject(g+'-'+b.dataset.sib)}}
 function vvAfterOpen(){vvShow();let q='';try{q=sessionStorage.getItem('cl_vgo')||'';sessionStorage.removeItem('cl_vgo')}catch(_){}if(q)goVerse(q)}
 
-return function start(){applyI18n();setI();bind();try{mobInit()}catch(e){}try{vvInit()}catch(e){}show('#login');const m=location.hash.match(/reset=([A-Za-z0-9]+)/);if(m){RESET=m[1];tab('new');return}const t=ls.get('cl_sess');if(t)session(t)};
+/* ---------- пометы на полях: отдельный слой (results/<проект>/marginalia.json; затравка — projects/<проект>/marginalia.json) ---------- */
+let MG=[],mgDirty=false,MGV=null;
+const MGT=['amm','can','tit','lit','end','corr','late','other'],MGH=['orig','later','occ','unvoc','restored'];
+async function mgLoad(id,B){MG=[];mgDirty=false;let seed=[],own=null;
+  try{seed=JSON.parse(await SRC.text(B+'marginalia.json')||'[]')}catch(e){}
+  try{own=JSON.parse(await SRC.text((SRC.kind==='gh'?`results/${id}/`:'')+'marginalia.json')||'null')}catch(e){}
+  const m=new Map();for(const x of seed)m.set(x.id,x);if(Array.isArray(own))for(const x of own)m.set(x.id,x);MG=[...m.values()];mgCnt()}
+function mgPageOf(x){if(x.pg)return x.pg;const f=String(x.fol||'').toLowerCase();for(const i of pageStarts()){const g=(FOL[LN[i].pg]||'').toLowerCase().match(/^(\d+[rv]?)/);if(g&&g[1]===f)return x.pg=LN[i].pg}return null}
+function mgOnPage(pg){return MG.filter(x=>mgPageOf(x)===pg)}
+function mgCnt(){const b=$('#bMarg');if(!b)return;const l=CL();const n=l?mgOnPage(l.pg).length:0;b.textContent='✎ '+_t('mg_btn')+(n?' ('+n+')':'');b.hidden=!LN.length}
+function mgOpen(){const l=CL();if(!l)return;MGV={pg:l.pg,sel:null,drag:null,z:1};$('#marg').hidden=false;mgDraw()}
+function mgClose(){$('#marg').hidden=true;MGV=null;mgCnt();actF()}
+function mgPages(){return pageStarts().map(i=>LN[i].pg)}
+function mgNav(d,unchk){const P=mgPages();let i=P.indexOf(MGV.pg);for(;;){i+=d;if(i<0||i>=P.length)return;if(!unchk||mgOnPage(P[i]).some(x=>!x.st))break}MGV.pg=P[i];MGV.sel=null;mgDraw()}
+async function mgDraw(){const pg=MGV.pg,P=pgs({pg}),fol=FOL[pg]||pg.replace(/^.*\//,''),L=mgOnPage(pg);
+  $('#mgTtl').textContent=_t('mg_title')+': '+fol;const tot=MG.length,ok=MG.filter(x=>x.st==='ok').length;$('#mgCnt').textContent=_t('mg_cnt',{a:ok,b:tot});
+  const T=t=>_t('mg_t_'+t),H=h=>_t('mg_h_'+h);
+  $('#mgList').innerHTML=L.length?L.map(x=>`<div class="mgIt${MGV.sel===x.id?' sel':''}${x.st==='ok'?' ok':x.st==='q'?' q':''}" data-id="${esc(x.id)}">
+    <div class="mgRow"><b class="mgId">${esc(x.id)}</b><select data-f="type">${MGT.map(t=>`<option value="${t}"${x.type===t?' selected':''}>${esc(T(t))}</option>`).join('')}</select>
+    <select data-f="hand">${MGH.map(h=>`<option value="${h}"${x.hand===h?' selected':''}>${esc(H(h))}</option>`).join('')}</select>
+    <span class="grow"></span><button data-a="ok" class="${x.st==='ok'?'on':''}" title="${esc(_t('st_ok_t'))}">✓</button><button data-a="q" class="${x.st==='q'?'on':''}" title="${esc(_t('st_q_t'))}">?</button></div>
+    <input data-f="t" lang="${esc(lang)}" value="${esc(x.t||'')}" placeholder="${esc(_t('mg_t_ph'))}" spellcheck="false">
+    ${x.en||x.per?`<div class="mgSrc mut">${esc([x.per,x.en].filter(Boolean).join(' — '))}${x.ref?' · '+esc(x.ref):''}</div>`:''}
+    <div class="mgRow"><input data-f="note" value="${esc(x.note||'')}" placeholder="${esc(_t('note_ph'))}" spellcheck="false"><button data-a="box" title="${esc(_t('mg_box_t'))}">${x.box?'▭':'＋▭'}</button><button data-a="del" title="${esc(_t('mg_del_t'))}">🗑</button></div></div>`).join(''):`<p class="mut">${esc(_t('mg_none'))}</p>`;
+  const cv=$('#mgCv'),wrap=$('#mgView');let I0;try{I0=await img(P[0])}catch(e){return}
+  const W=wrap.clientWidth,Hh=wrap.clientHeight,s=Math.min(W/I0.width,Hh/I0.height)*MGV.z;cv.width=I0.width*s;cv.height=I0.height*s;MGV.s=s;MGV.I0=I0;mgPaint()}
+function mgPaint(){const {I0,s}=MGV,g=$('#mgCv').getContext('2d');g.setTransform(s,0,0,s,0,0);g.drawImage(I0,0,0);
+  for(const x of mgOnPage(MGV.pg)){if(!x.box)continue;const [a,b,c,d]=x.box,sel=MGV.sel===x.id;g.lineWidth=(sel?4:2)/s;g.strokeStyle=x.st==='ok'?'#2a8a3a':x.st==='q'?'#d08a00':'#c0392b';g.strokeRect(a,b,c-a,d-b);
+    g.fillStyle=g.strokeStyle;g.font=`${Math.round(14/s)}px sans-serif`;g.fillText(x.id,a,b-4/s)}
+  if(MGV.drag&&MGV.drag.r){const r=MGV.drag.r;g.lineWidth=2/s;g.strokeStyle='#2f5d8a';g.setLineDash([6/s,4/s]);g.strokeRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);g.setLineDash([])}}
+function mgXY(e){const r=$('#mgCv').getBoundingClientRect();return [(e.clientX-r.left)/MGV.s,(e.clientY-r.top)/MGV.s]}
+function mgNew(){const l=CL(),id='m'+Date.now().toString(36);const x={id,pg:MGV.pg,fol:(FOL[MGV.pg]||'').split(' ')[0],type:'other',hand:'orig',t:'',st:'',note:'',box:null};MG.push(x);mgDirty=true;touch();MGV.sel=id;MGV.wantBox=id;mgDraw();$('#mgMsg').textContent=_t('mg_draw');$('#mgMsg').hidden=false}
+function mgInit(){$('#bMarg').onclick=mgOpen;$('#mgClose').onclick=mgClose;$('#mgPrev').onclick=()=>mgNav(-1,$('#mgUn').checked);$('#mgNext').onclick=()=>mgNav(1,$('#mgUn').checked);$('#mgAdd').onclick=mgNew;
+  $('#mgIn').onclick=()=>{MGV.z=Math.min(4,MGV.z*1.3);mgDraw()};$('#mgOut').onclick=()=>{MGV.z=Math.max(.5,MGV.z/1.3);mgDraw()};
+  $('#mgGo').onclick=()=>{const k=LN.findIndex(l=>l.pg===MGV.pg);mgClose();if(k>=0)go(k,true)};
+  const list=$('#mgList');
+  list.addEventListener('click',e=>{const it=e.target.closest('.mgIt');if(!it)return;const x=MG.find(y=>y.id===it.dataset.id);if(!x)return;const a=e.target.closest('[data-a]');
+    if(!a){if(MGV.sel!==x.id){MGV.sel=x.id;list.querySelectorAll('.mgIt').forEach(n=>n.classList.toggle('sel',n.dataset.id===x.id));mgPaint()}return}
+    const A=a.dataset.a;if(A==='ok'||A==='q'){x.st=x.st===A?'':A}else if(A==='box'){MGV.sel=x.id;MGV.wantBox=x.id;$('#mgMsg').textContent=_t('mg_draw');$('#mgMsg').hidden=false;mgPaint();return}
+    else if(A==='del'){if(!confirm(_t('mg_del_c',{id:x.id})))return;MG=MG.filter(y=>y!==x)}mgDirty=true;touch();mgDraw()});
+  list.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const x=MG.find(y=>y.id===e.target.closest('.mgIt').dataset.id);x[f]=e.target.value;mgDirty=true;touch();if(f!=='t'&&f!=='note')mgDraw()});
+  list.addEventListener('input',e=>{const f=e.target.dataset.f;if(f!=='t'&&f!=='note')return;const x=MG.find(y=>y.id===e.target.closest('.mgIt').dataset.id);x[f]=e.target.value;mgDirty=true;touch()});
+  list.addEventListener('focusin',e=>{if(e.target.dataset.f==='t'&&typeof kbOpen==='function')kbOpen(e.target)});
+  const cv=$('#mgCv');
+  cv.addEventListener('mousedown',e=>{const p=mgXY(e);MGV.drag={p,r:null}});
+  addEventListener('mousemove',e=>{if(!MGV||!MGV.drag)return;const p=mgXY(e),q=MGV.drag.p;if(Math.abs(p[0]-q[0])*MGV.s<5&&Math.abs(p[1]-q[1])*MGV.s<5)return;MGV.drag.r=[Math.min(p[0],q[0]),Math.min(p[1],q[1]),Math.max(p[0],q[0]),Math.max(p[1],q[1])];mgPaint()});
+  addEventListener('mouseup',e=>{if(!MGV||!MGV.drag)return;const d=MGV.drag;MGV.drag=null;
+    if(d.r){let id=MGV.wantBox||MGV.sel;if(!id){mgNew();id=MGV.sel}const x=MG.find(y=>y.id===id);if(x){x.box=d.r.map(Math.round);x.pg=MGV.pg;mgDirty=true;touch()}MGV.wantBox=null;$('#mgMsg').hidden=true;mgDraw();return}
+    const [px,py]=d.p,hit=mgOnPage(MGV.pg).find(x=>x.box&&px>=x.box[0]&&px<=x.box[2]&&py>=x.box[1]&&py<=x.box[3]);if(hit){MGV.sel=hit.id;mgDraw();const n=$('#mgList').querySelector(`[data-id="${CSS.escape(hit.id)}"]`);if(n)n.scrollIntoView({block:'nearest'})}else mgPaint()});
+  addEventListener('keydown',e=>{if(!MGV||$('#marg').hidden)return;if(e.key==='Escape'){if(MGV.wantBox){MGV.wantBox=null;$('#mgMsg').hidden=true}else mgClose();e.preventDefault();e.stopPropagation()}
+    else if(!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&(e.key==='PageDown'||e.key==='PageUp')){mgNav(e.key==='PageDown'?1:-1,$('#mgUn').checked);e.preventDefault()}},true);
+  addEventListener('resize',()=>{if(MGV)mgDraw()})}
+
+return function start(){applyI18n();setI();bind();try{mobInit()}catch(e){}try{vvInit()}catch(e){}try{mgInit()}catch(e){console.error(e)}show('#login');const m=location.hash.match(/reset=([A-Za-z0-9]+)/);if(m){RESET=m[1];tab('new');return}const t=ls.get('cl_sess');if(t)session(t)};
 
 })();
