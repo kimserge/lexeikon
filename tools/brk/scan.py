@@ -458,7 +458,7 @@ def main(a):
             if order:                                # heads.json counts the lines column by column
                 hj = [order.index(k) for k in hj if k in order]
             need = sum(1 for u in U if u[1])
-            if len(hj) == need + 1 and U and not U[0][1]:   # the line of the entry carried over listed too
+            if len(hj) == need + 1 and U and not U[0][1] and min(hj) == 0:   # the line of the entry carried over listed too
                 hj = sorted(hj)[1:]
             for k, l in enumerate(L):
                 l['head'] = k in hj; l['weak'] = False
