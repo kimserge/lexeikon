@@ -8,7 +8,7 @@
 // /priv/* (any signed-in user): dictionaries kept out of the public repository (ՆԲՀԼ), read from kimserge/collexeikon with the same token.
 const ORIGINS = new Set(['https://kimserge.github.io']);
 const REPO = 'kimserge/lexeikon', BRANCH = 'contrib', COLREPO = 'kimserge/collexeikon';
-let ready = false;
+let ready = false, SYRLEM = null;
 
 async function init(db) {
   if (ready) return;
@@ -214,6 +214,20 @@ export default {
         const u = await db.prepare('SELECT * FROM users WHERE id=?1').bind(r.user_id).first(), token = rand(40);
         await db.prepare('INSERT INTO sessions VALUES (?1,?2,?3)').bind(token, u.id, now()).run();
         return reply({ token, nick: u.nick, email: u.email, sig: u.sig || '', admin: isAdmin(env, u) });
+      }
+      // ---- Syriac word-form lookup for search: answers only the lemmata of the requested forms; the table itself is never sent ----
+      if (request.method === 'GET' && P[0] === 'lem' && P[1] === 'syr') {
+        const ws = String(url.searchParams.get('w') || '').split(/\s+/).filter(Boolean).slice(0, 3).map((x) => x.slice(0, 40));
+        if (!ws.length) return reply({ L: {} });
+        if (!SYRLEM) SYRLEM = (async () => {
+          const r = await fetch('https://api.github.com/repos/' + COLREPO + '/contents/lexeikon/syr-lem.json.gz', { headers: { Authorization: 'Bearer ' + (env.COL_GITHUB_TOKEN || env.GITHUB_TOKEN),
+            'User-Agent': 'lexeikon', 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github.raw' } });
+          if (!r.ok) throw new Error('github ' + r.status);
+          return JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()).F;
+        })().catch((e) => { SYRLEM = null; throw e; });
+        const F = await SYRLEM, nf = (x) => x.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\u0640\u070F\u200C-\u200F]/g, '').toLowerCase().trim(), L = {};
+        for (const w of ws) { let k = nf(w), a = F[k]; for (let i = 0; !a && i < 3 && /^[\u0718\u0715\u0720\u0712]/.test(k) && k.length > 3; i++) { k = k.slice(1); a = F[k]; } if (a) L[w] = a; }
+        return new Response(JSON.stringify({ L }), { status: 200, headers: { ...headers, 'Cache-Control': 'private, max-age=86400' } });
       }
       const tok = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/, '');
       const user = tok ? await db.prepare('SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token=?1').bind(tok).first() : null;

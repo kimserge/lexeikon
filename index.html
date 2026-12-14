@@ -1899,16 +1899,17 @@ async function kaLem(w){const K=await mget('data/lem/ka.json');return K&&K.F[kaF
 const copF=s=>norm(s).replace(/[^\u2c80-\u2cff\u03e2-\u03ef]/g,'');
 async function copLem(w){const K=await mget('data/lem/cop.json');if(!K)return [];const f=copF(w);if(K.F[f])return K.F[f];for(const x of ['ⲧⲏⲩⲧⲉⲛ','ⲧⲉⲧⲛ','ⲧⲉⲛ','ⲧⲛ','ⲥⲟⲩ','ⲟⲩ','ⲥⲉ','ϥ','ⲥ','ⲕ','ⲓ','ⲛ','ⲧ','ⲉ']){if(f.length>x.length+1&&f.endsWith(x)){const r=K.F[f.slice(0,-x.length)+'⸗'];if(r)return r}}return []}
 let CUF=null;async function cuLem(w){if(!CUF){const K=await mget('data/lem/cu.json');if(!K)return [];CUF={};for(const f in K.F){const k=norm(f);(CUF[k]=CUF[k]||[]).push(...K.F[f])}}return [...new Set(CUF[norm(w)]||[])]}
-async function lemmas(w){const L=scriptLang(w);if(/^[\u0400-\u04FF\uA640-\uA69F\u0300-\u036F\s]+$/.test(w)&&/[\u0400-\u04FF]/.test(w))return cuLem(w);return L==='cop'?copLem(w):L==='ka'?kaLem(w):L==='grc'?grcLem(w):L==='ar'?arLem(w):L==='gez'||(gezOn()&&/^[a-zəǝäāēīōūʾʿ'’\-]+$/i.test(w))?gezLem(w):[]}
+const SYRL=new Map();async function syrLem(w){if(SYRL.has(w))return SYRL.get(w);const p=fetch(PAPI+'/lem/syr?w='+encodeURIComponent(w)).then(r=>r.ok?r.json():null).then(j=>j&&j.L&&j.L[w]||[]).catch(()=>[]);SYRL.set(w,p);return p}
+async function lemmas(w){const L=scriptLang(w);if(/^[\u0400-\u04FF\uA640-\uA69F\u0300-\u036F\s]+$/.test(w)&&/[\u0400-\u04FF]/.test(w))return cuLem(w);return L==='syr'?syrLem(w):L==='cop'?copLem(w):L==='ka'?kaLem(w):L==='grc'?grcLem(w):L==='ar'?arLem(w):L==='gez'||(gezOn()&&/^[a-zəǝäāēīōūʾʿ'’\-]+$/i.test(w))?gezLem(w):[]}
 function lemHits(lem,L){const k=norm(lem),r=[];for(const d of dicts){if(off.has(d.id)||d.user)continue;if(d.lang!==L&&d.lang!=='mix')continue;keys(d);d.hk.forEach((h,i)=>{if(h===k&&elang(d,i)===L)r.push([d,i])})}return r}
 let lemTok=0;
-async function lemBanner(q){const t=++lemTok,w=q.trim();if(!w||/\s/.test(w)&&scriptLang(w)!=='ar')return;let L=scriptLang(w);if(L!=='gez'&&gezOn()&&/^[a-zəǝäāēīōūʾʿ'’\-]+$/i.test(w))L='gez';if(/[\u0400-\u04FF]/.test(w))L='cu';if(L!=='grc'&&L!=='ar'&&L!=='gez'&&L!=='ka'&&L!=='cop'&&L!=='cu')return;
+async function lemBanner(q){const t=++lemTok,w=q.trim();if(!w||/\s/.test(w)&&scriptLang(w)!=='ar')return;let L=scriptLang(w);if(L!=='gez'&&gezOn()&&/^[a-zəǝäāēīōūʾʿ'’\-]+$/i.test(w))L='gez';if(/[\u0400-\u04FF]/.test(w))L='cu';if(L!=='grc'&&L!=='ar'&&L!=='gez'&&L!=='ka'&&L!=='cop'&&L!=='cu'&&L!=='syr')return;
   const ws=w.split(/\s+/).slice(0,3),ls=[];for(const x of ws)for(const l of await lemmas(x))if(norm(l)!==norm(x)&&!ls.includes(l))ls.push(l);
   if(t!==lemTok||$('#q').value!==q||!ls.length)return;
   let html='',n=0;const lh=[];for(const l of ls){const hs=lemHits(l,L);if(!hs.length)continue;lh.push(l);html+=hs.map(([d,i])=>hitHtml([1,0,d,i],'m'+(n++))).join('')}
   if(!html)return;
   if(!results.length)$('#stat').textContent='';
-  const head=`<li class="lemh">${esc(I.lemof||'Form of')} ${lh.map(l=>`<b dir="auto">${esc(l)}</b>`).join(', ')}</li>`;
+  const head=L==='syr'?'':`<li class="lemh">${esc(I.lemof||'Form of')} ${lh.map(l=>`<b dir="auto">${esc(l)}</b>`).join(', ')}</li>`;
   $('#res').insertAdjacentHTML('afterbegin',head+html.replace(/<li class="" data-k="m/g,'<li class="lemx" data-k="m')+'<li class="lemh lemend"></li>');if(L==='cop')for(const x of $('#res').querySelectorAll('.lemx'))fmHl(x,w,0);
   requestAnimationFrame(()=>{for(const h of $('#res').querySelectorAll('.hit:not([data-m])')){h.dataset.m=1;const d=h.querySelector('.def');if(d.scrollHeight>(d.querySelector('.tv')?18:7.6)*parseFloat(getComputedStyle(d).fontSize)+4)h.classList.add('long')}})}
 function wordAt(e){let r=null;if(document.caretRangeFromPoint)r=document.caretRangeFromPoint(e.clientX,e.clientY);else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(e.clientX,e.clientY);if(p){r=document.createRange();r.setStart(p.offsetNode,p.offset)}}
@@ -1916,9 +1917,9 @@ function wordAt(e){let r=null;if(document.caretRangeFromPoint)r=document.caretRa
 async function showLem(w){const L=scriptLang(w),ls=[w,...(await lemmas(w)).filter(l=>norm(l)!==norm(w))],seen=new Set(),r=[];
   for(const l of ls)for(const x of lemHits(l,L)){const id=x[0].id+'|'+x[1];if(!seen.has(id)){seen.add(id);r.push(x)}}
   {const q=popSort(r);r.length=0;r.push(...q)}
-  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b dir="auto">${esc(w)}</b>${ls.length>1?` → ${ls.slice(1).map(l=>`<span dir="auto">${esc(l)}</span>`).join(', ')}`:''}</span><button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}">×</button></div>`+
+  $('#pop').innerHTML=`<div class="ph"><span class="pt"><b dir="auto">${esc(w)}</b>${ls.length>1&&L!=='syr'?` → ${ls.slice(1).map(l=>`<span dir="auto">${esc(l)}</span>`).join(', ')}`:''}</span><button class="btn ghost pcx" id="popX" aria-label="${esc(I.close)}">×</button></div>`+
     (r.length?r.map(([d,i])=>{const e=d.entries[i];return `<article><div class="hd"><span class="hw" dir="auto">${esc(e[0])}</span>${trTag(elang(d,i)==='syr'?syrHead(d,i):d.id==='b-che'?arHead(d,i):e[0],elang(d,i))} <span class="tag"><abbr class="sgt" title="${esc(fullN(d))}">${esc(sgl(d))}</abbr></span></div><div class="def" dir="${L==='ar'&&!LATDEF.has(d.id)?ddir(e[1]):'ltr'}">${defHtml(d,e,elang(d,i))}</div></article>`}).join(''):'<p class="note">—</p>')+
-    `<p class="xs"><button type="button" class="btn ghost" data-xs="${esc(ls[1]||w)}">${I.search||'Search'} → ${esc(ls[1]||w)}</button></p>`;
+    `<p class="xs"><button type="button" class="btn ghost" data-xs="${esc(L==='syr'?w:ls[1]||w)}">${I.search||'Search'} → ${esc(L==='syr'?w:ls[1]||w)}</button></p>`;
   $('#pop').hidden=false;$('#pop').scrollTop=0}
 const glossOf=d=>' '+(GLOSS[d.id]||d.tl||'')+' ',popPrio=d=>glossOf(d).includes(' '+UIL+' ')?0:glossOf(d).includes(' en ')?1:2;
 const popSort=r=>r.map((x,n)=>[x,n]).sort((a,b)=>popPrio(a[0][0])-popPrio(b[0][0])||a[1]-b[1]).map(x=>x[0]);
