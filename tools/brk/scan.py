@@ -201,7 +201,7 @@ def heads(L):
             top = x <= lk + 0.4 * STEP
             level = top or abs(x - l1k) <= 0.4 * STEP
             same = top and k and abs(x - xs[k - 1]) <= 0.4 * STEP and x1s[k - 1] >= right - 8
-            l['head'] = bool(level and not same); l['top'] = bool(top)
+            l['head'] = bool(level and not same); l['top'] = bool(top); l['dx'] = int(x - lk)
             l['weak'] = bool(level and same)       # a head only if the count of entries asks for it
     return L
 
@@ -332,7 +332,7 @@ def fragments(page, L, W, units, mid, texts=None):
             starts.append((key, hs[j])); j += 1
         else:
             starts.append((key, 0))
-    frag = {}
+    frag = {'__starts': starts}
     for n, (key, k) in enumerate(starts):
         end = starts[n + 1][1] if n + 1 < len(starts) else len(L)
         hmed = sorted(l['y1'] - l['y0'] for l in L)[len(L) // 2] if L else 0
@@ -421,6 +421,9 @@ def write_scans(f, blocks, frag, done):
     open(f, 'w', encoding='utf-8').write('\n'.join(out).rstrip('\n') + '\n')
 
 
+LV = {}
+
+
 def main(a):
     pdf = a[a.index('--pdf') + 1] if '--pdf' in a else a[a.index('--img') + 1]
     pages = [int(x) for x in a if x.isdigit()]
@@ -431,7 +434,8 @@ def main(a):
     for page in pages:
         im = load(pdf, page)
         W, H = im.size
-        im.resize((1200, round(H * 1200 / W)), Image.LANCZOS).save(os.path.join(ROOT, 'data', 'brk-scan', f'b{page:04d}.webp'),
+        if '--levels' not in a:
+          im.resize((1200, round(H * 1200 / W)), Image.LANCZOS).save(os.path.join(ROOT, 'data', 'brk-scan', f'b{page:04d}.webp'),
                                                                 quality=60)
         bw = im.point(lambda v: 0 if v < 150 else 255)
         L, W, mid = lines(bw)
@@ -471,10 +475,20 @@ def main(a):
         if err:
             print(err); continue
         done.add(page)
+        starts = fr.pop('__starts')
+        if '--levels' in a:                         # the printed level of each entry's first line
+            lv = {}
+            for key, k in starts:
+                h = next(u[1] for u in U if u[0] == key)
+                lv[key] = [h and L[k].get('dx'), L[k]['y0'], L[k]['c']]
+            LV[str(page)] = [lv[u[0]] for u in U]
+            continue
         for k, v in fr.items():
             frag.setdefault(k, []).extend(v)
         for (f, i), *_ in U:
             print(page, dict(B)[f][i]['hw'], ';'.join(x for x in frag.get((f, i), []) if x.startswith(f'b{page:04d}')))
+    if '--levels' in a:
+        json.dump(LV, open('/tmp/levels_dx.json', 'w'))
     if '--apply' in a:
         for f, blocks in B:
             if any(k[0] == f for k in frag):
