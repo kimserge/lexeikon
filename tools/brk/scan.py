@@ -434,9 +434,6 @@ def main(a):
     for page in pages:
         im = load(pdf, page)
         W, H = im.size
-        if '--levels' not in a:
-          im.resize((1200, round(H * 1200 / W)), Image.LANCZOS).save(os.path.join(ROOT, 'data', 'brk-scan', f'b{page:04d}.webp'),
-                                                                quality=60)
         bw = im.point(lambda v: 0 if v < 150 else 255)
         L, W, mid = lines(bw)
         A = np.array(bw) < 128
@@ -476,6 +473,9 @@ def main(a):
             print(err); continue
         done.add(page)
         starts = fr.pop('__starts')
+        if '--levels' not in a and '--apply' in a:  # the page image the fragments are measured on, only then
+            im.resize((1200, round(H * 1200 / W)), Image.LANCZOS).save(
+                os.path.join(ROOT, 'data', 'brk-scan', f'b{page:04d}.webp'), quality=60)
         if '--levels' in a:                         # the printed level of each entry's first line
             lv = {}
             for key, k in starts:
