@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.55';
+const VER='1.56';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -376,7 +376,8 @@ const boxH=()=>{const tb=$('#txtBox');if(tb&&MODE!=='blk'){const avl=()=>$('#lsc
     /* мало места над клавиатурой: прячем соседние строки, чтобы ничего не уходило под клавиатуру */
     if(!tb.classList.contains('tight')&&avl()<110)tb.classList.add('tight');else if(tb.classList.contains('tight')&&avl()>220)tb.classList.remove('tight');
     const bc=document.body.classList;if(tb.classList.contains('tight')&&!bc.contains('kbc')&&avl()<70)bc.add('kbc');else if(bc.contains('kbc')&&(!tb.classList.contains('tight')||avl()>200))bc.remove('kbc')}else document.body.classList.remove('kbc');
-  const L=$('#lscroll'),av=L?L.clientHeight-(MODE==='blk'?230:(($('#txtBox')||{}).offsetHeight||260))-((($('#imgBox .tools')||{}).offsetHeight||44)+16):innerHeight;
+  const L=$('#lscroll');if(MODE==='blk'&&!FULL&&L&&matchMedia('(max-width:760px)').matches){const th=(($('#imgBox .tools')||{}).offsetHeight||36);return Math.round(Math.max(90,Math.min(L.clientHeight*.5,L.clientHeight-th-190)))}
+  const av=L?L.clientHeight-(MODE==='blk'?230:(($('#txtBox')||{}).offsetHeight||260))-((($('#imgBox .tools')||{}).offsetHeight||44)+16):innerHeight;
   /* окно фото подстраивается под место над клавиатурой, чтобы ничего не уходило под неё */
   return FULL?Math.round(Math.max(120,Math.min(innerHeight*.62,av))):Math.round(Math.max(64,Math.min(270,innerHeight*.27,av)))};
 function fullPage(I0,a){const l=CL(),W=$('#imgBox').clientWidth,H=boxH(),[x0,y0,x1,y1]=pageBox(l,I0),pw=(x1-x0)*1.08,phh=(y1-y0)*1.06;
@@ -456,7 +457,7 @@ function blkNext(){const s=blkSel(),B=$('#blk');if(s.a===s.b){B.setSelectionRang
 function blkPush(){const B=$('#blk'),p=B.selectionStart,rest=B.value.slice(p).replace(/^\s+/,'');if(!rest.trim())return;B.value=B.value.slice(0,p).replace(/\s+$/,'');BPEND=true;commitBlock(true);
   const [a,b]=pageRange(pos);if(b+1>=LN.length){alert(_t('no_more'));return}const n=LN[b+1],same=n.t===n.o;n.t=(rest.replace(/\s*\n\s*/g,' ')+' '+n.t).trim();if(same)n.o=n.t;touch();srvSave();go(b+1,true)}
 function setMode(m){if(MODE==='blk')commitBlock(true);else commitLine(true);MODE=m;ls.set('cl_mode',m);VL=null;applyMode();go(pos,true);const f=m==='blk'?$('#blk'):$('#cur');if(typeof kbOpen==='function'&&!$('#kbp').hidden)kbOpen(f);f.focus()}
-function applyMode(){const blk=MODE==='blk';$('#blkBox').hidden=!blk;document.querySelectorAll('#txtBox .row,#txtBox .lctl,#orig').forEach(e=>e.hidden=blk);
+function applyMode(){const blk=MODE==='blk';document.body.classList.toggle('blkM',blk);$('#blkBox').hidden=!blk;document.querySelectorAll('#txtBox .row,#txtBox .lctl,#orig').forEach(e=>e.hidden=blk);
   document.querySelectorAll('.ttab').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
   /* @blk off в text.txt (проверка словарей): вкладка «Разбивка на строки» видна, но неактивна */
   const off=(META.blk||'').toLowerCase()==='off',tb=document.querySelector('.ttab[data-mode=blk]');if(tb){tb.disabled=off;tb.classList.toggle('dis',off)}}
@@ -737,6 +738,8 @@ function spInit(){const v=$('#spView');let drag=null;
 
 /* мобильный: место над экранной клавиатурой и панель разбора по кнопке ⓘ */
 function mobInit(){const r=document.documentElement,m=$('#mkb');
+  {const st=document.getElementById('layoutStatus');if(st){document.body.appendChild(st);let tm=null;new MutationObserver(()=>{clearTimeout(tm);st.classList.toggle('on',!!st.textContent);if(/готова|ready|prête/i.test(st.textContent))tm=setTimeout(()=>st.classList.remove('on'),2500)}).observe(st,{childList:true,characterData:true,subtree:true})}}
+  {const L=$('#lscroll');if(L)L.addEventListener('scroll',()=>{if(document.body.classList.contains('blkM')&&matchMedia('(max-width:760px)').matches&&L.scrollTop)L.scrollTop=0})}
   /* Safari на iPhone: плавающая панель браузера закрывает низ экрана */
   if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)document.body.classList.add('iosbar');
   const upd=()=>{const on=m&&!m.hidden&&m.offsetHeight>0;document.body.classList.toggle('mkbOn',!!on);r.style.setProperty('--mkbh',(on?m.offsetHeight:0)+'px')};

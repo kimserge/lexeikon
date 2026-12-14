@@ -349,3 +349,33 @@ body.ckOn #mkb{z-index:50}
   #bar .vvNav input{flex:1 1 auto;width:auto;min-width:4em}
   #bar #pTitle{flex:1 1 0}
 }
+
+/* статус разбивки — всплывающая плашка, не сдвигает экран */
+#layoutStatus{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:70;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px 12px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none;display:none}
+#layoutStatus.on{display:block}
+/* телефон, разбивка на строки: фото и текст делят экран, ничего не прокручивается и не съезжает */
+@media (max-width:760px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  #work{position:fixed;left:0;right:0;top:0;height:auto;bottom:var(--mkbh,0px)}
+  body.blkM #left{padding:3px 4px;overflow:hidden}
+  body.blkM #lscroll{overflow:hidden}
+  body.blkM #imgBox{border-radius:6px}
+  body.blkM #imgBox .tools{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:2px 4px}
+  body.blkM #imgBox .tools button{padding:3px 8px;font-size:14px;flex:0 0 auto}
+  body.blkM #imgBox .tools #pgLbl{white-space:nowrap;font-size:12px}
+  body.blkM #txtBox{margin-top:3px;padding:3px 4px;border-radius:6px}
+  body.blkM .ttabs{display:none}
+  body.blkM #blkBox .bhead{margin:0 0 2px}
+  body.blkM #blkBox .bhead .small{display:none}
+  body.blkM #blkBox .bhead .ln{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  body.blkM #blk{min-height:0;font-size:20px!important;line-height:1.5;padding:4px 8px}
+  body.blkM #blkBox .bctl{flex-wrap:nowrap;gap:4px;margin-top:3px}
+  body.blkM #blkBox .bctl button{flex:1 1 0;min-width:0;padding:7px 0;font-size:0;line-height:1}
+  body.blkM #blkBox .bctl button::before{font-size:19px}
+  body.blkM #bColPrev::before{content:'↑▯'}
+  body.blkM #bColNext::before{content:'▯↓'}
+  body.blkM #bBlkSave::before{content:'💾'}
+  body.blkM #bBlkPrev::before{content:'⇤'}
+  body.blkM #bBlkNext::before{content:'⇥'}
+  #bBlkKb,#bKb,#kbwrap{display:none!important}
+}
