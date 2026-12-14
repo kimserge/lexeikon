@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.64';
+const VER='1.65';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -661,9 +661,9 @@ function phBtns(){const l=CL();if(!l)return;const P=pgs(l),pi=Math.min(PH[l.pg]|
   box.querySelectorAll('button[data-phi]').forEach(b=>b.onclick=()=>{PH[l.pg]=+b.dataset.phi;kNow=null;touch();drawImg(false)})}
 let PHALL={pid:null,n:[]};
 /* фолиации страницы: лист рукописи (наша нумерация) и старая (AG I, …) */
-/* лист с буквой (156a r/v — лист вне фолиации) */
+/* лист с буквой (156Ar/156Av — лист вне фолиации, как 399A у Macomber) */
 function folOf(pg){const f=FOL[pg]||'',m=f.match(/^\s*(\d+)(?:([a-z])(?=[rv]))?\s*([rv])?/i),o=f.match(/\(=\s*([^)]+)\)/),fm=(pg.match(/A-0*(\d+)([rv])/i)||[]);
-  const n=m?+m[1]:(fm[1]?+fm[1]:null),sx=((m&&m[2])||'').toLowerCase(),sd=((m&&m[3])||fm[2]||'').toLowerCase();return {n,sx,sd,nf:n!=null?n+sx+sd:'',old:o?o[1].trim():'',raw:f}}
+  const n=m?+m[1]:(fm[1]?+fm[1]:null),sx=((m&&m[2])||''),sd=((m&&m[3])||fm[2]||'').toLowerCase();return {n,sx,sd,nf:n!=null?n+sx+sd:'',old:o?o[1].trim():'',raw:f}}
 let SP=null;
 /* сигла рукописи (из @group или из имени снимка) и направление листания: сирийские/арабские/еврейские — справа налево */
 function msSig(){const g=(META.group||'').split(/\s+/)[1];if(g)return g;for(const l of LN){const m=String(l.pg||'').replace(/^.*\//,'').match(/^([A-Z][A-Za-z]?)[-_]/);if(m)return m[1]}return ''}
