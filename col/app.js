@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.60';
+const VER='1.61';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -356,7 +356,7 @@ function qOrder(P){const s=P.slice().sort((a,b)=>a[1]-b[1]),t=s.slice(0,2).sort(
 function lineLR(a,j){if(!a.q)return [[a.x0,a.ys[j]],[a.x1,a.ys[j]]];const n=a.ys.length,f=(j+.5)/n,L=lerp(a.q[0],a.q[3],f),R=lerp(a.q[1],a.q[2],f),d=a.ys[j]-(L[1]+R[1])/2;return [[L[0],L[1]+d],[R[0],R[1]+d]]}
 const lineAng=(a,j)=>{if(!a||!a.q)return 0;const [L,R]=lineLR(a,j);return Math.atan2(R[1]-L[1],R[0]-L[0])};
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){try{lnCnt();vvShow();mgCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d|hmml|(?:^|[^C])IMG_\d/i.test(fn)?'HMML 2012':/MERC|HAbdu/.test(fn)?'Gervers 2005':/Davies/.test(fn)?'Davies 1968':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
+async function drawImg(animate){try{lnCnt();vvShow();mgCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=(s=>s.k.startsWith('f:')?'':s.n+(s.f?' ('+s.f+')':''))(srcOf(fn));$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(CL()!==l)return;const a=getLay(l),K=lk(l);
   if(FULL&&(!a||!a.ys)){kNow=null;fullPage(I0,null);return}
@@ -647,12 +647,14 @@ function srcOf(p){const fn=String(p||'').replace(/^.*\//,'');let m;
   /* съёмка М. Герверса 2005 г. (файлы MERC и HAbdu — один и тот же набор) */
   if(/MERC|HAbdu/.test(fn)){m=fn.match(/CIMG0*(\d+)/);return {k:'gerv',n:'Gervers 2005',f:m?'CIMG '+m[1]:'',fn}}
   if(/Davies/.test(fn)){m=fn.match(/Page_0*(\d+)/);return {k:'dav',n:'Davies 1968',f:m?_t('sp_page')+' '+m[1]:'',fn}}
+  /* чёрно-белые снимки Ж. Леруа (1960), «Abba Garima A/B détail N» */
+  if(/Leroy1960/.test(fn)){m=fn.match(/Leroy1960-([AB]\d+)/);return {k:'ler',n:'Leroy 1960',f:m?'phot. '+m[1]:'',fn}}
   return {k:'f:'+fn,n:fn.replace(/\.[a-z0-9]+$/i,''),f:'',fn}}
 /* кнопки фото текущей страницы: по одной на каждый набор */
 function phBtns(){const l=CL();if(!l)return;const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1),box=$('#phSet');if(!box)return;
   /* все источники снимков проекта всегда на месте: недоступные на этой странице видны блёкло, чтобы кнопки не скакали */
   if(PHALL.pid!==PID||PHALL.ln!==LN){const seen=[],pgSeen=new Set();for(const x of LN){if(!x||pgSeen.has(x.pg))continue;pgSeen.add(x.pg);for(const q of pgs(x)){const s=srcOf(q);if(!s.k.startsWith('f:')&&!seen.includes(s.n))seen.push(s.n)}}PHALL={pid:PID,ln:LN,n:seen}}
-  const cur=P.map(p=>srcOf(p).n),all=PHALL.n.length>1?PHALL.n.concat(cur.filter(n=>!PHALL.n.includes(n))):(P.length<2?[]:cur);
+  const cur=P.map(p=>srcOf(p).n).map((n,i,a)=>{const k=a.slice(0,i).filter(x=>x===n).length;return k?n+' · '+(k+1):n}),all=PHALL.n.length>1?PHALL.n.concat(cur.filter(n=>!PHALL.n.includes(n))):(P.length<2?[]:cur);
   box.innerHTML=all.map(n=>{const i=cur.indexOf(n);return i<0?`<button disabled class="phx">📷 ${esc(n)}</button>`:`<button data-phi="${i}" class="${i===pi?'on':''}" title="${esc(srcOf(P[i]).fn)}">📷 ${esc(n)}</button>`}).join('');
   box.querySelectorAll('button[data-phi]').forEach(b=>b.onclick=()=>{PH[l.pg]=+b.dataset.phi;kNow=null;touch();drawImg(false)})}
 let PHALL={pid:null,n:[]};
