@@ -224,7 +224,7 @@ export default {
       //   GET /priv/nbhl.json  — ՆԲՀԼ for the app (tools/nbhl/build.py);  GET /priv/nbhl.ttl — the same as OntoLex RDF (tools/nbhl/rdf.py)
       if (request.method === 'GET' && P[0] === 'priv') {
         const PRIV = { 'nbhl.json': ['lexeikon/nbhl.json.gz', 'application/json; charset=utf-8'], 'nbhl.ttl': ['lexeikon/nbhl.ttl.gz', 'text/turtle; charset=utf-8'],
-          'graf.json': ['lexeikon/graf.json.gz', 'application/json; charset=utf-8'], 'graf.ttl': ['lexeikon/graf.ttl.gz', 'text/turtle; charset=utf-8'] };
+          'graf.json': ['lexeikon/graf.json.gz', 'application/json; charset=utf-8'], 'syr-lem.json': ['lexeikon/syr-lem.json.gz', 'application/json; charset=utf-8'], 'graf.ttl': ['lexeikon/graf.ttl.gz', 'text/turtle; charset=utf-8'] };
         //   GET /priv/graf.json, /priv/graf.ttl — Graf 1954 (© CSCO) in full; GET /priv/graf-scan/fNNN.webp — its page images pp. 4–120
         const f = P[1] === 'graf-scan' && /^f\d{3}\.webp$/.test(P[2] || '') ? ['lexeikon/graf-scan/' + P[2], 'image/webp'] : PRIV[P[1]];
         if (!f) return reply({ error: 'not found' }, 404);
