@@ -1670,7 +1670,7 @@ addEventListener('resize',layoutKeys);
 const OFFC='lexeikon-offline';
 function offRender(p){const t=$('#offT');if(!t)return;const done=LS.get('offline',null);t.textContent=p!=null?I.offp.replace('{p}',p):done?I.offok.replace('{d}',new Date(done).toLocaleDateString(UIL)):I.offdl}
 async function offDownload(){if(!window.caches)return;const b=$('#offB');b.disabled=true;b.classList.add('busy');
-  try{const c=await caches.open(OFFC);const L=['data/laen.json','data/lafr.json','data/lade.json','data/la.json','data/latforms.json','data/deu-fra.json','data/deu-rus.json','data/deu-eng.json','data/deu-ita.json','data/chlex.json','data/lem/ar.json','data/lem/ka.json','data/lem/cop.json','data/lem/cu.json','data/lem/grc/_lemmata.txt'];
+  try{const c=await caches.open(OFFC);const L=['data/laen.json','data/lafr.json','data/lade.json','data/la.json','data/latforms.json','data/deu-fra.json','data/deu-rus.json','data/deu-eng.json','data/deu-ita.json','data/chlex.json','data/lem/ar.json','data/lem/ka.json','data/lem/cop.json','data/lem/cu.json','data/lem/syr.json','data/lem/grc/_lemmata.txt'];
     const g=await (await fetch('data/lem/grc/_files.json',{cache:'no-cache'})).json();for(const f of g)L.push('data/lem/grc/'+encodeURIComponent(f));
     const N=L.length;let n=0,fail=0;offRender(0);
     const work=async()=>{while(L.length){const u=L.shift();try{const r=await fetch(u,{cache:'no-cache'});if(r.ok)await c.put(u,r);else fail++}catch(e){fail++}n++;if(n%20===0)offRender(Math.round(n*100/N))}};
@@ -1899,7 +1899,7 @@ async function kaLem(w){const K=await mget('data/lem/ka.json');return K&&K.F[kaF
 const copF=s=>norm(s).replace(/[^\u2c80-\u2cff\u03e2-\u03ef]/g,'');
 async function copLem(w){const K=await mget('data/lem/cop.json');if(!K)return [];const f=copF(w);if(K.F[f])return K.F[f];for(const x of ['ⲧⲏⲩⲧⲉⲛ','ⲧⲉⲧⲛ','ⲧⲉⲛ','ⲧⲛ','ⲥⲟⲩ','ⲟⲩ','ⲥⲉ','ϥ','ⲥ','ⲕ','ⲓ','ⲛ','ⲧ','ⲉ']){if(f.length>x.length+1&&f.endsWith(x)){const r=K.F[f.slice(0,-x.length)+'⸗'];if(r)return r}}return []}
 let CUF=null;async function cuLem(w){if(!CUF){const K=await mget('data/lem/cu.json');if(!K)return [];CUF={};for(const f in K.F){const k=norm(f);(CUF[k]=CUF[k]||[]).push(...K.F[f])}}return [...new Set(CUF[norm(w)]||[])]}
-const SYRL=new Map();async function syrLem(w){if(SYRL.has(w))return SYRL.get(w);const p=fetch(PAPI+'/lem/syr?w='+encodeURIComponent(w)).then(r=>r.ok?r.json():null).then(j=>j&&j.L&&j.L[w]||[]).catch(()=>[]);SYRL.set(w,p);return p}
+const SYRL=new Map();const syrH=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lxk\x1f'+x)))].slice(0,5).map(b=>b.toString(16).padStart(2,'0')).join('');async function syrLem(w){if(SYRL.has(w))return SYRL.get(w);const p=(async()=>{const K=await mget('data/lem/syr.json');if(!K||!crypto.subtle)return [];let k=norm(w);for(let i=0;i<4;i++){const v=K.H[await syrH(k)];if(v!=null)return [].concat(v).map(j=>K.L[j]);if(!/^[ܘܕܠܒ]/.test(k)||k.length<4)break;k=k.slice(1)}return []})();SYRL.set(w,p);return p}
 async function lemmas(w){const L=scriptLang(w);if(/^[\u0400-\u04FF\uA640-\uA69F\u0300-\u036F\s]+$/.test(w)&&/[\u0400-\u04FF]/.test(w))return cuLem(w);return L==='syr'?syrLem(w):L==='cop'?copLem(w):L==='ka'?kaLem(w):L==='grc'?grcLem(w):L==='ar'?arLem(w):L==='gez'||(gezOn()&&/^[a-zəǝäāēīōūʾʿ'’\-]+$/i.test(w))?gezLem(w):[]}
 function lemHits(lem,L){const k=norm(lem),r=[];for(const d of dicts){if(off.has(d.id)||d.user)continue;if(d.lang!==L&&d.lang!=='mix')continue;keys(d);d.hk.forEach((h,i)=>{if(h===k&&elang(d,i)===L)r.push([d,i])})}return r}
 let lemTok=0;
