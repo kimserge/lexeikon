@@ -414,3 +414,11 @@ body.ckOn #mkb{z-index:50}
   #imgBox .tools [data-pg]{font-size:0!important;min-width:34px}
   #imgBox .tools [data-pg="-1"]::before{content:'◀';font-size:15px}#imgBox .tools [data-pg="1"]::before{content:'▶';font-size:15px}
 }
+
+/* v1.67: телефон — строка под фото не прокручивается и не «ездит»: только ◀ лист ▶, наборы снимков и ✎ */
+@media (max-width:760px){
+  #imgBox .tools,body.blkM #imgBox .tools{flex-wrap:nowrap!important;overflow:hidden!important;touch-action:manipulation}
+  #imgBox .tools #bView,#imgBox .tools #bFull,#imgBox .tools [data-zm],#imgBox .tools #bFitW,#imgBox .tools #pgLbl{display:none!important}
+  #imgBox .tools #bMarg{font-size:0!important;padding:3px 8px!important;min-width:34px}
+  #imgBox .tools #bMarg::before{content:'✎';font-size:16px}
+}
