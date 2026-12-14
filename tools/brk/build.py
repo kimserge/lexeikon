@@ -174,7 +174,7 @@ def pieces(t):
 
 
 def struct(b):
-    e = {'hw': b['hw'], 'lemma': re.sub(r'^\d+\.', '', b['hw']), 'page': b['page'], 'labels': [], 'gender': [],
+    e = {'hw': b['hw'], 'lemma': re.sub(r'^\d+\.\s*', '', b['hw']), 'page': b['page'], 'labels': [], 'gender': [],
          'pos': [], 'senses': [], 'notes': [], 'scan': []}
     for tag, rest in b['lines']:
         if tag == 'W':
@@ -324,7 +324,7 @@ XR = re.compile(r'\b(i\. q\.|leg\.|cf\.|l\.|v\.)\s+(?=[ܐ-ܯ])')
 def xrefs(blocks):
     """«id.» -> «id. ↗ previous headword» (as Tchoubinof); i. q. / leg. / cf. / v. + Syriac -> ↗ before the word"""
     for i, b in enumerate(blocks):
-        prev = re.sub(r'^\d+\.', '', blocks[i - 1]['hw']) if i else ''
+        prev = re.sub(r'^\d+\.\s*', '', blocks[i - 1]['hw']) if i else ''
         L = []
         for t, r in b['lines']:
             if t.startswith('G') or t in ('N', 'E'):
@@ -412,7 +412,7 @@ def main(argv):
     allb = group(stems(merge(levels([b for f in allf for b in parse(f)]))))
     xrefs(allb)
     blocks = [b for b in allb if any(p in want for p in range(b['page'][0], b['page'][1] + 1))]
-    entries = [[re.sub(r'^\d+\.', '', b['hw']), card(b)] for b in blocks]
+    entries = [[re.sub(r'^\d+\.\s*', '', b['hw']), card(b)] for b in blocks]
     model = [struct(b) for b in blocks]
     if dry:
         for x in entries:
