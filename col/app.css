@@ -379,8 +379,9 @@ body.ckOn #mkb{z-index:50}
   body.blkM #bBlkNext::before{content:'⇥'}
   #bBlkKb,#bKb,#kbwrap{display:none!important}
 }
-/* невысокое окно компьютера: клавиатура компактнее, чтобы фото в разбивке на строки показывало три строки */
-@media (min-width:761px) and (max-height:820px){#kb .kbr{margin:2px 0!important}#kb .kbr button{height:38px!important}#blk{min-height:76px}#kb .ktop .kk button,#kb .ktop .kk button:has(img.vki),#kb .ktop button{height:40px!important;min-height:40px!important;max-height:40px!important}}
+/* компьютер: клавиатура не выше четверти окна (5 рядов клавиш + заголовок) */
+@media (min-width:761px){#kbwrap{--kh:max(20px,calc((25vh - 36px) / 5 - 4px))}#kbwrap #kb .kbr{margin:2px 0!important}#kbwrap #kb button,#kbwrap #kb .ktop .kk button,#kbwrap #kb .ktop .kk button:has(.vk),#kbwrap #kb .ktop .kk button:has(img.vki){height:var(--kh)!important;min-height:var(--kh)!important;max-height:var(--kh)!important;padding-top:0!important;padding-bottom:0!important;font-size:calc(var(--kh) * .5)!important;line-height:1!important}#kbwrap #kb button img{max-height:calc(var(--kh) * .8)!important}#kbwrap #kb button sup,#kbwrap #kb button .kl,#kbwrap #kb button small{font-size:max(9px,calc(var(--kh) * .3))!important}#kbwrap .kbh,#kbwrap .kbhead{padding-top:2px!important;padding-bottom:2px!important}}
+@media (min-width:761px) and (max-height:820px){#blk{min-height:76px}}
 
 .phSet button.phx{opacity:.35;cursor:default}
 #lnCnt{display:inline-block;min-width:6.5em}

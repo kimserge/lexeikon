@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.58';
+const VER='1.59';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -651,8 +651,8 @@ function srcOf(p){const fn=String(p||'').replace(/^.*\//,'');let m;
 /* кнопки фото текущей страницы: по одной на каждый набор */
 function phBtns(){const l=CL();if(!l)return;const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1),box=$('#phSet');if(!box)return;
   /* все источники снимков проекта всегда на месте: недоступные на этой странице видны блёкло, чтобы кнопки не скакали */
-  if(PHALL.pid!==PID){const seen=[],pgSeen=new Set();for(const x of LN){if(!x||pgSeen.has(x.pg))continue;pgSeen.add(x.pg);for(const q of pgs(x)){const n=srcOf(q).n;if(!seen.includes(n))seen.push(n)}}PHALL={pid:PID,n:seen}}
-  const cur=P.map(p=>srcOf(p).n),all=PHALL.n.length>1?PHALL.n:(P.length<2?[]:cur);
+  if(PHALL.pid!==PID||PHALL.ln!==LN){const seen=[],pgSeen=new Set();for(const x of LN){if(!x||pgSeen.has(x.pg))continue;pgSeen.add(x.pg);for(const q of pgs(x)){const s=srcOf(q);if(!s.k.startsWith('f:')&&!seen.includes(s.n))seen.push(s.n)}}PHALL={pid:PID,ln:LN,n:seen}}
+  const cur=P.map(p=>srcOf(p).n),all=PHALL.n.length>1?PHALL.n.concat(cur.filter(n=>!PHALL.n.includes(n))):(P.length<2?[]:cur);
   box.innerHTML=all.map(n=>{const i=cur.indexOf(n);return i<0?`<button disabled class="phx">📷 ${esc(n)}</button>`:`<button data-phi="${i}" class="${i===pi?'on':''}" title="${esc(srcOf(P[i]).fn)}">📷 ${esc(n)}</button>`}).join('');
   box.querySelectorAll('button[data-phi]').forEach(b=>b.onclick=()=>{PH[l.pg]=+b.dataset.phi;kNow=null;touch();drawImg(false)})}
 let PHALL={pid:null,n:[]};
