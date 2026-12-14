@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.57';
+const VER='1.58';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -356,7 +356,7 @@ function qOrder(P){const s=P.slice().sort((a,b)=>a[1]-b[1]),t=s.slice(0,2).sort(
 function lineLR(a,j){if(!a.q)return [[a.x0,a.ys[j]],[a.x1,a.ys[j]]];const n=a.ys.length,f=(j+.5)/n,L=lerp(a.q[0],a.q[3],f),R=lerp(a.q[1],a.q[2],f),d=a.ys[j]-(L[1]+R[1])/2;return [[L[0],L[1]+d],[R[0],R[1]+d]]}
 const lineAng=(a,j)=>{if(!a||!a.q)return 0;const [L,R]=lineLR(a,j);return Math.atan2(R[1]-L[1],R[0]-L[0])};
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){try{lnCnt();vvShow();mgCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d/.test(fn)?'HMML 2012':/MERC/.test(fn)?'Mercier 2005':/Davies/.test(fn)?'Davies 1968':/HAbdu/.test(fn)?'HAbdu':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
+async function drawImg(animate){try{lnCnt();vvShow();mgCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=/Img\d|hmml|(?:^|[^C])IMG_\d/i.test(fn)?'HMML 2012':/MERC|HAbdu/.test(fn)?'Gervers 2005':/Davies/.test(fn)?'Davies 1968':'';$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(CL()!==l)return;const a=getLay(l),K=lk(l);
   if(FULL&&(!a||!a.ys)){kNow=null;fullPage(I0,null);return}
@@ -642,9 +642,11 @@ function bind(){
 /* ---------- источники фото и разворот (verso предыдущего листа | recto текущего) ---------- */
 function srcOf(p){const fn=String(p||'').replace(/^.*\//,'');let m;
   if(m=fn.match(/Img0*(\d+)/))return {k:'hmml',n:'HMML 2012',f:_t('sp_frame')+' '+m[1],fn};
-  if(/MERC/.test(fn)){m=fn.match(/CIMG0*(\d+)/);return {k:'merc',n:'Mercier 2005',f:m?'CIMG '+m[1]:'',fn}}
+  /* HMML 2012 для рукописи C: файлы IMG_NNNN и с пометкой hmml */
+  if(/hmml/i.test(fn)||/(?:^|[^C])IMG_\d/.test(fn)){m=fn.match(/IMG_0*(\d+)/);return {k:'hmml',n:'HMML 2012',f:m?'IMG '+m[1]:'',fn}}
+  /* съёмка М. Герверса 2005 г. (файлы MERC и HAbdu — один и тот же набор) */
+  if(/MERC|HAbdu/.test(fn)){m=fn.match(/CIMG0*(\d+)/);return {k:'gerv',n:'Gervers 2005',f:m?'CIMG '+m[1]:'',fn}}
   if(/Davies/.test(fn)){m=fn.match(/Page_0*(\d+)/);return {k:'dav',n:'Davies 1968',f:m?_t('sp_page')+' '+m[1]:'',fn}}
-  if(/HAbdu/.test(fn))return {k:'habdu',n:'HAbdu',f:'',fn};
   return {k:'f:'+fn,n:fn.replace(/\.[a-z0-9]+$/i,''),f:'',fn}}
 /* кнопки фото текущей страницы: по одной на каждый набор */
 function phBtns(){const l=CL();if(!l)return;const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1),box=$('#phSet');if(!box)return;
