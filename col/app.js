@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.62';
+const VER='1.63';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -163,7 +163,8 @@ function parseText(src){const meta={title:'',lang:'syr'},L=[];let pg='',col='';F
   renum(L);return {meta,L}}
 function renum(L=LN){const cnt={};for(const l of L){l.k=l.pg+'|'+l.col;l.j=cnt[l.k]=(cnt[l.k]??-1)+1}for(const l of L)l.n=cnt[l.k]+1}
 /* несколько фото одной страницы: @page a.jpg | b.jpg | c.jpg */
-const pgs=l=>l.pg.split(/\s*\|\s*/).filter(Boolean);
+/* «@page #168v» — страница без снимка (метка только различает страницы) */
+const pgs=l=>l.pg.split(/\s*\|\s*/).filter(x=>x&&x[0]!=='#');
 let PH={};const ph=l=>{const P=pgs(l);return P[Math.min(PH[l.pg]||0,P.length-1)]||''};
 const lk=l=>ph(l)+'|'+l.col;
 /* авторазметка (autolayout.json): страница p=[x0,y0,x1,y1], колонки c=[[x0,x1,[ys]]…] — используется, пока колонка не размечена вручную */
@@ -357,6 +358,7 @@ function lineLR(a,j){if(!a.q)return [[a.x0,a.ys[j]],[a.x1,a.ys[j]]];const n=a.ys
 const lineAng=(a,j)=>{if(!a||!a.q)return 0;const [L,R]=lineLR(a,j);return Math.atan2(R[1]-L[1],R[0]-L[0])};
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
 async function drawImg(animate){try{lnCnt();vvShow();mgCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=(s=>s.k.startsWith('f:')?'':s.n+(s.f?' ('+s.f+')':''))(srcOf(fn));$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
+  if(!P.length){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=_t('no_img');return}
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(CL()!==l)return;const a=getLay(l),K=lk(l);
   if(FULL&&(!a||!a.ys)){kNow=null;fullPage(I0,null);return}
