@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.63';
+const VER='1.64';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -182,13 +182,13 @@ const actF=()=>{const f=MODE==='blk'?$('#blk'):$('#cur');if(typeof kbOpen==='fun
 function goPage(d){if(MODE==='blk'&&BPEND)askBlock();const S=pageStarts();let k=0;for(let i=0;i<S.length;i++)if(S[i]<=pos)k=i;
   const t=d<0&&pos>S[k]?k:k+d;go(S[Math.max(0,Math.min(S.length-1,t))],true);actF()}
 function goFolio(q){if(MODE==='blk'&&BPEND)askBlock();q=String(q||'').trim().toLowerCase().replace(/\s+/g,' ');if(!q)return;const S=pageStarts();
-  const old=/^ag\b/.test(q),m=q.replace(/^ag\s*(i{1,3}|iv)?\s*,?\s*/,'').match(/^(\d+)\s*([rv]?)/);
+  const old=/^ag\b/.test(q),m=q.replace(/^ag\s*(i{1,3}|iv)?\s*,?\s*/,'').match(/^(\d+)(?:([a-z])(?=\s*[rv]))?\s*([rv]?)/);
   let hit=-1;
-  if(m){const n=+m[1],sd=m[2];for(const i of S){const f=(FOL[LN[i].pg]||'').toLowerCase();
-      const mm=old?f.match(/ag\s*[iv]+,\s*(\d+)([rv]?)/):f.match(/^(\d+)([rv]?)/);
+  if(m){const n=+m[1],sx=old?'':(m[2]||''),sd=m[3];for(const i of S){const f=(FOL[LN[i].pg]||'').toLowerCase();
+      const mm=old?f.match(/ag\s*[iv]+,\s*(\d+)()([rv]?)/):f.match(/^(\d+)(?:([a-z])(?=[rv]))?([rv]?)/);
       const ph=old?null:(LN[i].pg.match(/A-(\d{3})(r|v)?/i)||[]);
-      const N=mm?+mm[1]:(ph[1]?+ph[1]:NaN),SD=mm?mm[2]:(ph[2]||'');
-      if(N===n&&(!sd||!SD||SD===sd)){hit=i;break}}}
+      const N=mm?+mm[1]:(ph[1]?+ph[1]:NaN),SX=mm?(mm[2]||''):'',SD=mm?mm[3]:(ph[2]||'');
+      if(N===n&&SX===sx&&(!sd||!SD||SD===sd)){hit=i;break}}}
   if(hit<0)for(const i of S)if(((FOL[LN[i].pg]||'')+' '+LN[i].pg).toLowerCase().includes(q)){hit=i;break}
   if(hit<0){$('#goF').classList.add('bad');setTimeout(()=>$('#goF').classList.remove('bad'),900);return}
   go(hit,true);$('#goF').value='';actF()}
@@ -661,8 +661,9 @@ function phBtns(){const l=CL();if(!l)return;const P=pgs(l),pi=Math.min(PH[l.pg]|
   box.querySelectorAll('button[data-phi]').forEach(b=>b.onclick=()=>{PH[l.pg]=+b.dataset.phi;kNow=null;touch();drawImg(false)})}
 let PHALL={pid:null,n:[]};
 /* фолиации страницы: лист рукописи (наша нумерация) и старая (AG I, …) */
-function folOf(pg){const f=FOL[pg]||'',m=f.match(/^\s*(\d+)\s*([rv])?/i),o=f.match(/\(=\s*([^)]+)\)/),fm=(pg.match(/A-0*(\d+)([rv])/i)||[]);
-  const n=m?+m[1]:(fm[1]?+fm[1]:null),sd=((m&&m[2])||fm[2]||'').toLowerCase();return {n,sd,nf:n!=null?n+sd:'',old:o?o[1].trim():'',raw:f}}
+/* лист с буквой (156a r/v — лист вне фолиации) */
+function folOf(pg){const f=FOL[pg]||'',m=f.match(/^\s*(\d+)(?:([a-z])(?=[rv]))?\s*([rv])?/i),o=f.match(/\(=\s*([^)]+)\)/),fm=(pg.match(/A-0*(\d+)([rv])/i)||[]);
+  const n=m?+m[1]:(fm[1]?+fm[1]:null),sx=((m&&m[2])||'').toLowerCase(),sd=((m&&m[3])||fm[2]||'').toLowerCase();return {n,sx,sd,nf:n!=null?n+sx+sd:'',old:o?o[1].trim():'',raw:f}}
 let SP=null;
 /* сигла рукописи (из @group или из имени снимка) и направление листания: сирийские/арабские/еврейские — справа налево */
 function msSig(){const g=(META.group||'').split(/\s+/)[1];if(g)return g;for(const l of LN){const m=String(l.pg||'').replace(/^.*\//,'').match(/^([A-Z][A-Za-z]?)[-_]/);if(m)return m[1]}return ''}
