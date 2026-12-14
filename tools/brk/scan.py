@@ -480,7 +480,8 @@ def main(a):
             lv = {}
             for key, k in starts:
                 h = next(u[1] for u in U if u[0] == key)
-                lv[key] = [h and L[k].get('dx'), L[k]['y0'], L[k]['c']]
+                nx = L[k + 1] if k + 1 < len(L) and L[k + 1]['c'] == L[k]['c'] and not L[k + 1]['head'] else None
+                lv[key] = [h and L[k].get('dx'), L[k]['y0'], L[k]['c'], nx.get('dx') if h and nx else None]
             LV[str(page)] = [lv[u[0]] for u in U]
             continue
         for k, v in fr.items():
