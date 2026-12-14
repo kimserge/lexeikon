@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.67';
+const VER='1.68';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -206,7 +206,10 @@ async function openProject(id,base){PID=id;PMP=null;const B=base??`projects/${id
   COLTS=0;PH={};if(col&&Array.isArray(col.lines)&&col.lines.length&&col.lines.every(x=>x.pg!=null)){LN=fromFull(col.lines);pos=col.pos||0;COLTS=col.ts||0;PH=col.ph||{}}
   else if(col&&Array.isArray(col.lines)){applyLines(col.lines);pos=col.pos||0;COLTS=col.ts||0;PH=col.ph||{};
     if(col.lines.length!==LN.length)alert(_t('c_mism',{a:col.lines.length,b:LN.length}))}
-  const dr=ls.get(dkey());
+  /* renames.json: старое имя снимка → новое; переносим на него локальный черновик (разметку и строки) */
+  let RN={};try{RN=JSON.parse(await SRC.text(B+'renames.json')||'{}')}catch(e){RN={}}
+  const rnPg=p=>p&&Object.keys(RN).length?p.split(/\s*\|\s*/).map(x=>RN[x]||x).join(' | '):p,rnLay=o=>{if(!o)return o;const r={};for(const k in o){const i=k.lastIndexOf('|'),im=i<0?k:k.slice(0,i);r[(RN[im]||im)+(i<0?'':k.slice(i))]=o[k]}return r};
+  const dr=ls.get(dkey());if(dr&&Object.keys(RN).length){dr.lay=rnLay(dr.lay);if(dr.full)dr.full.forEach(x=>{if(x&&x.pg)x.pg=rnPg(x.pg)})}
   /* локальный черновик: только если в нём есть настоящие правки; если текст проекта с тех пор обновлён — переносим лишь правки (по исходному тексту строк) */
   if(dr&&dr.ts>COLTS){const A=dr.full||dr.lines||[],E=A.filter(x=>x&&!Array.isArray(x)&&(x.t!==x.o||x.st||x.note||(x.w&&Object.keys(x.w).length))).length;
     if(!E&&!dr.lay)ls.del(dkey());
