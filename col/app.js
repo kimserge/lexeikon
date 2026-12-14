@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.65';
+const VER='1.66';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -357,7 +357,7 @@ function qOrder(P){const s=P.slice().sort((a,b)=>a[1]-b[1]),t=s.slice(0,2).sort(
 function lineLR(a,j){if(!a.q)return [[a.x0,a.ys[j]],[a.x1,a.ys[j]]];const n=a.ys.length,f=(j+.5)/n,L=lerp(a.q[0],a.q[3],f),R=lerp(a.q[1],a.q[2],f),d=a.ys[j]-(L[1]+R[1])/2;return [[L[0],L[1]+d],[R[0],R[1]+d]]}
 const lineAng=(a,j)=>{if(!a||!a.q)return 0;const [L,R]=lineLR(a,j);return Math.atan2(R[1]-L[1],R[0]-L[0])};
 const lhOf=a=>a.ys.length>1?(a.ys[a.ys.length-1]-a.ys[0])/(a.ys.length-1):(a.lh||((a.bot-a.top)||60));
-async function drawImg(animate){try{lnCnt();vvShow();mgCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=(s=>s.k.startsWith('f:')?'':s.n+(s.f?' ('+s.f+')':''))(srcOf(fn));$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();
+async function drawImg(animate){try{lnCnt();vvShow();mgCnt()}catch(e){}const l=CL(),msg=$('#imgMsg'),cv=$('#cv');const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1);const fn=ph(l).replace(/^.*\//,''),src=(s=>s.k.startsWith('f:')?'':s.n+(s.f?' ('+s.f+')':''))(srcOf(fn));$('#pgLbl').textContent=(FOL[l.pg]||fn)+(l.col?' · '+_t('col')+' '+l.col:'')+(src?' · '+src:'');$('#pgLbl').title=fn;phBtns();{const g=$('#goF');if(g)g.placeholder=(FOL[l.pg]||'').split(/\s/)[0]||'58r · AG 68'}
   if(!P.length){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=_t('no_img');return}
   let I0;try{msg.hidden=true;I0=await img(ph(l))}catch(e){cv.width=0;cv.height=0;cv.style.height='120px';msg.hidden=false;msg.textContent=e.message;return}
   if(CL()!==l)return;const a=getLay(l),K=lk(l);
@@ -657,7 +657,8 @@ function phBtns(){const l=CL();if(!l)return;const P=pgs(l),pi=Math.min(PH[l.pg]|
   /* все источники снимков проекта всегда на месте: недоступные на этой странице видны блёкло, чтобы кнопки не скакали */
   if(PHALL.pid!==PID||PHALL.ln!==LN){const seen=[],pgSeen=new Set();for(const x of LN){if(!x||pgSeen.has(x.pg))continue;pgSeen.add(x.pg);for(const q of pgs(x)){const s=srcOf(q);if(!s.k.startsWith('f:')&&!seen.includes(s.n))seen.push(s.n)}}PHALL={pid:PID,ln:LN,n:seen}}
   const cur=P.map(p=>srcOf(p).n).map((n,i,a)=>{const k=a.slice(0,i).filter(x=>x===n).length;return k?n+' · '+(k+1):n}),all=PHALL.n.length>1?PHALL.n.concat(cur.filter(n=>!PHALL.n.includes(n))):(P.length<2?[]:cur);
-  box.innerHTML=all.map(n=>{const i=cur.indexOf(n);return i<0?`<button disabled class="phx">📷 ${esc(n)}</button>`:`<button data-phi="${i}" class="${i===pi?'on':''}" title="${esc(srcOf(P[i]).fn)}">📷 ${esc(n)}</button>`}).join('');
+  const sh=n=>{const m=n.match(/^(\S)\S*\s+\d\d(\d\d)(?:\s*·\s*(\d+))?$/);return m?m[1]+m[2]+(m[3]?'·'+m[3]:''):n.slice(0,6)},lb=n=>`<i class="phI">📷 </i><span class="phL">${esc(n)}</span><span class="phS">${esc(sh(n))}</span>`;
+  box.innerHTML=all.map(n=>{const i=cur.indexOf(n);return i<0?`<button disabled class="phx" title="${esc(n)}">${lb(n)}</button>`:`<button data-phi="${i}" class="${i===pi?'on':''}" title="${esc(n+' — '+srcOf(P[i]).fn)}">${lb(n)}</button>`}).join('');
   box.querySelectorAll('button[data-phi]').forEach(b=>b.onclick=()=>{PH[l.pg]=+b.dataset.phi;kNow=null;touch();drawImg(false)})}
 let PHALL={pid:null,n:[]};
 /* фолиации страницы: лист рукописи (наша нумерация) и старая (AG I, …) */
@@ -774,6 +775,7 @@ const grpMs=()=>{const g=(META.group||'').split(/\s+/);return g[2]?g[2].split(',
 const vLbl=(b,c,v)=>(VBL[UIL]||VBL.en)[b]+' '+c+':'+v;
 function vvHere(){const l=CL();const r=l&&vvRange(VV[l.pg]);return r}
 function vvShow(){const e=$('#vvLbl');if(!e)return;const r=vvHere();e.textContent=r?(vLbl(r.b0,r.c0,r.v0)+'–'+(r.b1!==r.b0?vLbl(r.b1,r.c1,r.v1):r.c1!==r.c0?r.c1+':'+r.v1:r.v1)):'';
+  /* в поле перехода — текущее место (на телефоне метка стихов скрыта) */{const gi=$('#vvGo');if(gi)gi.placeholder=e.textContent||_t('vv_ph')}
   const g=(META.group||'').split(/\s+/);{const hv=!!Object.keys(VV).length;$('#vvNav').hidden=!hv&&g.length<2;for(const id of ['#vvGo','#bBix','#vvLbl'])$(id)&&($(id).style.display=hv?'':'none');document.querySelectorAll('#vvNav>.mut').forEach(e=>e.style.display=hv?'':'none')}const sb=$('#vvSib');
   if(g.length>=2){const cur=g[1];sb.innerHTML=grpMs().map(x=>`<button data-sib="${x}" class="${x===cur?'on':''}" title="${esc(_t('vv_sib_t',{m:x}))}">${x}</button>`).join('')}else sb.innerHTML=''}
 function goVerse(q){const cur=vvHere(),t=vParse(q,cur?cur.b0:0);if(!t){$('#vvGo').classList.add('bad');setTimeout(()=>$('#vvGo').classList.remove('bad'),900);return false}

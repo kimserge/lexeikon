@@ -400,3 +400,17 @@ body.ckOn #mkb{z-index:50}
 .spBar #spSrc{flex:1 1 0;min-width:0;overflow:hidden;flex-wrap:nowrap}
 .spBar #spSrc button{max-width:16em;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
 }
+
+/* v1.66: кнопки наборов снимков — полное имя; на телефоне коротко (G05, L60, H12, D68); на телефоне вернулись ◀ лист ▶ */
+.phSet .phS{display:none}.phSet .phI{font-style:normal}
+@media (max-width:760px){
+  .phSet .phL,.phSet .phI{display:none}.phSet .phS{display:inline}
+  .phSet button{padding:3px 6px!important;font-size:13px!important}
+  #imgBox .tools [data-pg],#imgBox .tools #goF{display:inline-block!important}
+  #imgBox .tools #goF{width:5.2em;padding:2px 4px;flex:0 0 auto}
+  #imgBox .tools [data-pg]{padding:3px 7px!important}
+  #imgBox .tools [data-pg="-1"]{order:-3}#imgBox .tools #goF{order:-2}#imgBox .tools [data-pg="1"]{order:-1}
+  #imgBox .tools #bMarg{order:2}
+  #imgBox .tools [data-pg]{font-size:0!important;min-width:34px}
+  #imgBox .tools [data-pg="-1"]::before{content:'◀';font-size:15px}#imgBox .tools [data-pg="1"]::before{content:'▶';font-size:15px}
+}
