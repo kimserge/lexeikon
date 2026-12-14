@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.61';
+const VER='1.62';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -663,7 +663,7 @@ function folOf(pg){const f=FOL[pg]||'',m=f.match(/^\s*(\d+)\s*([rv])?/i),o=f.mat
   const n=m?+m[1]:(fm[1]?+fm[1]:null),sd=((m&&m[2])||fm[2]||'').toLowerCase();return {n,sd,nf:n!=null?n+sd:'',old:o?o[1].trim():'',raw:f}}
 let SP=null;
 /* сигла рукописи (из @group или из имени снимка) и направление листания: сирийские/арабские/еврейские — справа налево */
-function msSig(){const g=(META.group||'').split(/\s+/)[1];if(g)return g;for(const l of LN){const m=String(l.pg||'').replace(/^.*\//,'').match(/^([A-Z][A-Za-z]?)-/);if(m)return m[1]}return ''}
+function msSig(){const g=(META.group||'').split(/\s+/)[1];if(g)return g;for(const l of LN){const m=String(l.pg||'').replace(/^.*\//,'').match(/^([A-Z][A-Za-z]?)[-_]/);if(m)return m[1]}return ''}
 const spRtl=()=>RTL.has(lang);
 function spPages(){const r=[];let p=null;for(const l of LN)if(l.pg!==p){r.push(l.pg);p=l.pg}return r}
 function spAt(i){const P=spPages(),f=folOf(P[i]||'');
