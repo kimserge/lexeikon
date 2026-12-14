@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.56';
+const VER='1.57';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -377,9 +377,9 @@ const boxH=()=>{const tb=$('#txtBox');if(tb&&MODE!=='blk'){const avl=()=>$('#lsc
     if(!tb.classList.contains('tight')&&avl()<110)tb.classList.add('tight');else if(tb.classList.contains('tight')&&avl()>220)tb.classList.remove('tight');
     const bc=document.body.classList;if(tb.classList.contains('tight')&&!bc.contains('kbc')&&avl()<70)bc.add('kbc');else if(bc.contains('kbc')&&(!tb.classList.contains('tight')||avl()>200))bc.remove('kbc')}else document.body.classList.remove('kbc');
   const L=$('#lscroll');if(MODE==='blk'&&!FULL&&L&&matchMedia('(max-width:760px)').matches){const th=(($('#imgBox .tools')||{}).offsetHeight||36);return Math.round(Math.max(90,Math.min(L.clientHeight*.5,L.clientHeight-th-190)))}
-  const av=L?L.clientHeight-(MODE==='blk'?230:(($('#txtBox')||{}).offsetHeight||260))-((($('#imgBox .tools')||{}).offsetHeight||44)+16):innerHeight;
+  const tbx=$('#txtBox'),bk=$('#blk'),av=L?L.clientHeight-(MODE==='blk'?(tbx&&bk&&bk.offsetHeight?tbx.offsetHeight-bk.offsetHeight+(matchMedia('(max-height:820px)').matches?76:110):230):((tbx||{}).offsetHeight||260))-((($('#imgBox .tools')||{}).offsetHeight||44)+16):innerHeight;
   /* окно фото подстраивается под место над клавиатурой, чтобы ничего не уходило под неё */
-  return FULL?Math.round(Math.max(120,Math.min(innerHeight*.62,av))):Math.round(Math.max(64,Math.min(270,innerHeight*.27,av)))};
+  return FULL?Math.round(Math.max(120,Math.min(innerHeight*.62,av))):Math.round(Math.max(MODE==='blk'?150:64,Math.min(270,innerHeight*.27,av)))};
 function fullPage(I0,a){const l=CL(),W=$('#imgBox').clientWidth,H=boxH(),[x0,y0,x1,y1]=pageBox(l,I0),pw=(x1-x0)*1.08,phh=(y1-y0)*1.06;
   const s=FITW?W/((x1-x0)*1.03):Math.min(W/pw,H/phh),sw=W/s,sh=H/s,px=(x0+x1)/2-sw/2,yc=FITW&&a&&a.ys?Math.max(y0+sh/2-phh*.02,Math.min(y1-sh/2+phh*.02,yNow??a.ys[l.j])):(y0+y1)/2,py=yc-sh/2;paint(I0,px,py,sw,sh,W,H,0);if(!a||!a.ys)return;
   const g=$('#cv').getContext('2d'),lh=lhOf(a),dy=(yNow??a.ys[l.j])-a.ys[l.j],[L,R]=lineLR(a,l.j),an=lineAng(a,l.j),ox=-Math.sin(an)*lh/2,oy=Math.cos(an)*lh/2;
@@ -648,8 +648,12 @@ function srcOf(p){const fn=String(p||'').replace(/^.*\//,'');let m;
   return {k:'f:'+fn,n:fn.replace(/\.[a-z0-9]+$/i,''),f:'',fn}}
 /* кнопки фото текущей страницы: по одной на каждый набор */
 function phBtns(){const l=CL();if(!l)return;const P=pgs(l),pi=Math.min(PH[l.pg]||0,P.length-1),box=$('#phSet');if(!box)return;
-  box.innerHTML=P.length<2?'':P.map((p,i)=>{const s=srcOf(p);return `<button data-phi="${i}" class="${i===pi?'on':''}" title="${esc(s.fn)}">📷 ${esc(s.n)}</button>`}).join('');
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{PH[l.pg]=+b.dataset.phi;kNow=null;touch();drawImg(false)})}
+  /* все источники снимков проекта всегда на месте: недоступные на этой странице видны блёкло, чтобы кнопки не скакали */
+  if(PHALL.pid!==PID){const seen=[],pgSeen=new Set();for(const x of LN){if(!x||pgSeen.has(x.pg))continue;pgSeen.add(x.pg);for(const q of pgs(x)){const n=srcOf(q).n;if(!seen.includes(n))seen.push(n)}}PHALL={pid:PID,n:seen}}
+  const cur=P.map(p=>srcOf(p).n),all=PHALL.n.length>1?PHALL.n:(P.length<2?[]:cur);
+  box.innerHTML=all.map(n=>{const i=cur.indexOf(n);return i<0?`<button disabled class="phx">📷 ${esc(n)}</button>`:`<button data-phi="${i}" class="${i===pi?'on':''}" title="${esc(srcOf(P[i]).fn)}">📷 ${esc(n)}</button>`}).join('');
+  box.querySelectorAll('button[data-phi]').forEach(b=>b.onclick=()=>{PH[l.pg]=+b.dataset.phi;kNow=null;touch();drawImg(false)})}
+let PHALL={pid:null,n:[]};
 /* фолиации страницы: лист рукописи (наша нумерация) и старая (AG I, …) */
 function folOf(pg){const f=FOL[pg]||'',m=f.match(/^\s*(\d+)\s*([rv])?/i),o=f.match(/\(=\s*([^)]+)\)/),fm=(pg.match(/A-0*(\d+)([rv])/i)||[]);
   const n=m?+m[1]:(fm[1]?+fm[1]:null),sd=((m&&m[2])||fm[2]||'').toLowerCase();return {n,sd,nf:n!=null?n+sd:'',old:o?o[1].trim():'',raw:f}}
@@ -779,7 +783,7 @@ async function mgLoad(id,B){MG=[];mgDirty=false;let seed=[],own=null;
   const m=new Map();for(const x of seed)m.set(x.id,x);if(Array.isArray(own))for(const x of own)m.set(x.id,x);MG=[...m.values()];mgCnt()}
 function mgPageOf(x){if(x.pg)return x.pg;const f=String(x.fol||'').toLowerCase();for(const i of pageStarts()){const g=(FOL[LN[i].pg]||'').toLowerCase().match(/^(\d+[rv]?)/);if(g&&g[1]===f)return x.pg=LN[i].pg}return null}
 function mgOnPage(pg){return MG.filter(x=>mgPageOf(x)===pg)}
-function mgCnt(){const b=$('#bMarg');if(!b)return;const l=CL();const n=l?mgOnPage(l.pg).length:0;b.textContent='✎ '+_t('mg_btn')+(n?' ('+n+')':'');b.hidden=!LN.length}
+function mgCnt(){const b=$('#bMarg');if(!b)return;const l=CL();const n=l?mgOnPage(l.pg).length:0;b.innerHTML='✎ '+esc(_t('mg_btn'))+'<span class="mgn">'+(n?' ('+n+')':'')+'</span>';b.hidden=!LN.length}
 function mgOpen(){const l=CL();if(!l)return;MGV={pg:l.pg,sel:null,drag:null,z:1};$('#marg').hidden=false;mgDraw()}
 function mgClose(){$('#marg').hidden=true;MGV=null;mgCnt();actF()}
 function mgPages(){return pageStarts().map(i=>LN[i].pg)}

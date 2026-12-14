@@ -214,7 +214,7 @@ h1 select.uil{font-family:'Noto Sans',sans-serif}
 #txtBox.tight #rPrev,#txtBox.tight #rNext{display:none}
 /* мало места по высоте: клавиатура компактнее, чтобы фото и строка не уходили под неё */
 body.kbc #kb .kbr button{height:34px!important;min-height:34px!important;font-size:18px}
-body.kbc #kb .ktop .kk button,body.kbc #kb .ktop button{height:36px!important;min-height:36px!important;max-height:36px!important}
+body.kbc #kb .ktop .kk button,body.kbc #kb .ktop button{height:40px!important;min-height:40px!important;max-height:40px!important}
 body.kbc #kb .kbr .kk>button:has(img.vki){min-height:34px}
 body.kbc #kb img.vki{height:30px}
 body.kbc #kbwrap .kb{padding:3px}
@@ -379,3 +379,9 @@ body.ckOn #mkb{z-index:50}
   body.blkM #bBlkNext::before{content:'⇥'}
   #bBlkKb,#bKb,#kbwrap{display:none!important}
 }
+/* невысокое окно компьютера: клавиатура компактнее, чтобы фото в разбивке на строки показывало три строки */
+@media (min-width:761px) and (max-height:820px){#kb .kbr{margin:2px 0!important}#kb .kbr button{height:38px!important}#blk{min-height:76px}#kb .ktop .kk button,#kb .ktop .kk button:has(img.vki),#kb .ktop button{height:40px!important;min-height:40px!important;max-height:40px!important}}
+
+.phSet button.phx{opacity:.35;cursor:default}
+#lnCnt{display:inline-block;min-width:6.5em}
+#bMarg .mgn{display:inline-block;min-width:2.8em;text-align:start}
