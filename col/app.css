@@ -386,3 +386,17 @@ body.ckOn #mkb{z-index:50}
 .phSet button.phx{opacity:.35;cursor:default}
 #lnCnt{display:inline-block;min-width:6.5em}
 #bMarg .mgn{display:inline-block;min-width:2.8em;text-align:start}
+
+/* верхние панели не скачут: на компьютере всегда ровно две строки, переменные надписи — в ячейках постоянной ширины */
+@media (min-width:761px){
+#bar{flex-wrap:nowrap;height:64px;box-sizing:border-box;overflow:hidden}
+#bar #pTitle{flex:1 1 0;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+#bar .grow{display:none}
+#bar #saveSt{flex:0 0 11em;width:11em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;font-size:13px}
+#bar .vvNav{flex:0 0 auto}
+.spBar{flex-wrap:wrap;height:88px;box-sizing:border-box;align-content:space-around;overflow:hidden}
+.spBar .spBrk{flex-basis:100%;height:0}
+.spBar #spTtl{flex:0 0 13em;width:13em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spBar #spSrc{flex:1 1 0;min-width:0;overflow:hidden;flex-wrap:nowrap}
+.spBar #spSrc button{max-width:16em;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
+}
