@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.68';
+const VER='1.70';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -351,7 +351,9 @@ function syrCands(s){const P='ܘܕܒܠ',SUF=['ܝܗܘܢ','ܗܘܢ','ܟܘܢ','ܝܗ�
   return R}
 
 /* ---------- окно фото ---------- */
-async function img(pg){if(!IMG[pg])IMG[pg]=SRC.blob(SRC.base+pg).then(b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(_t('e_img',{p:pg})));i.src=URL.createObjectURL(b)}));return IMG[pg]}
+/* путь снимка может ссылаться на другой проект: «../sev-hex-A/img/…» */
+const normP=p=>{const o=[];for(const x of p.split('/')){if(x==='..')o.pop();else if(x!=='.')o.push(x)}return o.join('/')};
+async function img(pg){if(!IMG[pg])IMG[pg]=SRC.blob(normP(SRC.base+pg)).then(b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(_t('e_img',{p:pg})));i.src=URL.createObjectURL(b)}));return IMG[pg]}
 let yNow=null,kNow=null,anim=0;
 /* четырёхугольная колонка (4 точки: углы, косые края): a.q=[[x,y]×4] — верх-лево, верх-право, низ-право, низ-лево */
 const lerp=(p,q,f)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f];

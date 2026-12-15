@@ -1,22 +1,11 @@
-/* ---------- статус разбивки на строки ---------- */
-async function checkLayoutStatus(projectName) {
-  const box = document.getElementById('layoutStatus');
-  if (!box) return;
-  box.textContent = 'Проверка разбивки…';
-  try {
-    const tok = ls.get('cl_sess');
-    const r = await fetch('https://lexeikon-projects.revsergeykim.workers.dev/col/raw?path=projects/' + encodeURIComponent(projectName) + '/autolayout.json', {
-      headers: { Authorization: 'Bearer ' + tok }
-    });
-    if (r.ok) {
-      box.textContent = 'Разбивка на строки готова';
-      box.style.color = 'green';
-    } else {
-      box.textContent = 'Разбивка на строки выполняется…';
-      box.style.color = '#b86e00';
-      setTimeout(() => checkLayoutStatus(projectName), 15000);
-    }
-  } catch (e) {
-    box.textContent = 'Не удалось проверить статус';
-  }
+/* ---------- статус разметки строк ----------
+   Разметка (autolayout.json / layout.json) готовится заранее и грузится вместе с проектом;
+   в браузере ничего не «выполняется». Показываем коротко, есть ли она у проекта. */
+function checkLayoutStatus(){
+  const box=document.getElementById('layoutStatus');if(!box)return;
+  const ui=(document.documentElement.lang||'ru').slice(0,2);
+  const n=Object.keys((typeof AUTO==='object'&&AUTO)||{}).length+Object.keys((typeof LAY==='object'&&LAY)||{}).length;
+  const T={ru:['Разметка строк готова','Разметки строк у проекта нет'],fr:['Réglure prête','Pas de réglure pour ce projet'],en:['Line layout ready','No line layout for this project']}[ui]||['Разметка строк готова','Разметки строк у проекта нет'];
+  box.style.color=n?'green':'#b86e00';box.textContent=n?T[0]:T[1];
+  setTimeout(()=>{box.textContent=''},n?2500:5000);
 }
