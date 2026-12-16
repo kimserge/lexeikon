@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
 from hwfix import Fixer
+from card import card
 
 SEC = {'PN': 'Persische Namen', 'PW': 'Persische Wörter', 'NA': 'Neupersische und arabische Wörter',
        'SN': 'Syrische Namen', 'SW': 'Syrische Wörter', 'GN': 'Griechische Namen',
@@ -95,14 +96,9 @@ def main():
             st = 'translit'
             if len(hw) < 2:
                 continue
-        body = clean(e['raw'].replace('\u200e', '').replace('\u200f', ''))
-        if e['arm'] and st != 'translit':
-            body = re.sub(r'^\S*[\u0531-\u058F]\S*', hw, body, count=1)
-        lines = split_eq(body)
         s = S.get((e['sec'], e['n']))
-        if s and s['conf'] in ('high', 'medium') and s['cands']:
-            c = s['cands'][0]
-            lines.append('→ ' + c['hw'] + (' (Brockelmann p. %d)' % c['page'] if c.get('page') else ''))
+        bm = s['cands'][0] if s and s['conf'] in ('high', 'medium') and s['cands'] else None
+        lines = card(hw, e['raw'], bm['hw'] if bm else None, bm.get('page') if bm else None)
         page = e['page'] if e['page'] else e['pdf_page'] - OFF
         fr = frag(e, nxt)
         loc = '\x0bp. %d\x0c' % page + ('\x12' + fr + '\x13' if fr else '')
@@ -112,7 +108,7 @@ def main():
         out.append([hw, hw + '\n' + '\n'.join(lines)])
         struct.append(dict(hw=hw, hw_status=st, arm_ocr=e['arm'], tr=e['tr'], sec=e['sec'],
                            n=e['n'], page=page, pdf_page=e['pdf_page'], gloss=e.get('gloss', ''),
-                           eq=e.get('eq', ''), scan=[x for x in fr.split(';') if x], text=lines[:-4] if False else [l for l in lines if not l.startswith('\x0b') and l and not l.startswith('→')], brk=(s['cands'][0]['hw'] if s and s['conf'] in ('high', 'medium') and s['cands'] else None)))
+                           eq=e.get('eq', ''), scan=[x for x in fr.split(';') if x], text=[l for l in lines if l and not l.startswith('\x0b')], brk=(s['cands'][0]['hw'] if s and s['conf'] in ('high', 'medium') and s['cands'] else None)))
     d = dict(id='b-hub', name='Hübschmann, Armenische Etymologie (1897)', lang='hy', entries=out)
     json.dump(d, open(os.path.join(ROOT, 'data', 'hub.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(struct, open(os.path.join(ROOT, 'data', 'hub-struct.json'), 'w'), ensure_ascii=False, indent=0)
