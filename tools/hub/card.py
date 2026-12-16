@@ -77,7 +77,7 @@ def card(hw, raw, brk=None, brkp=None):
     parts = EQ.split(t)
     head = parts[0]
     hd, disc = split_discussion(clean_words(head))
-    if hd: lines.append(mark(hd))
+    if hd: lines += layout(hd)
     notes = [disc] if disc else []
     for p in parts[1:]:
         for q in re.split(r'[,;]\s(?=' + LANGS + r'\.\s)', p):
@@ -91,15 +91,74 @@ def card(hw, raw, brk=None, brkp=None):
             if d: notes.append(d)
             if lab == 'syr.' and brk:
                 body = brk + ' ' + body
-            s = '\x02' + lab + '\x03 ' + mark(body)
+            L = layout(body, lab)
             if lab == 'syr.' and brk:
-                s += ' \x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + '\x0c'
+                L.append('\x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + '\x0c')
                 brk = None
-            lines.append(s.strip(' '))
+            lines += L
     if brk:   # matched, but the book's equation was not recognised as 'syr.'
         lines.append('\x02syr.\x03 ' + brk + ' \x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + '\x0c')
     for n in notes:
         n = clean_words(n)
         if len(n) > 2:
-            lines.append('\x0e' + mark(n).replace('\x0b', '').replace('\x0c', '') + '\x0f')
+            lines.append('\x0e' + QUOTE.sub(lambda m: '‘' + m.group(1).strip() + '’', n) + '\x0f')
     return [l for l in lines if l.strip('\x02\x03\x0b\x0c\x0e\x0f ,;')]
+
+
+ABBR = re.compile(r"^\(?(?:[1-4]\s?)?[A-ZÄÖÜ][A-Za-zäöüÄÖÜ]{0,7}\.(?:[A-Za-z]{1,4}\.)*[,;:)]?$")
+SMALL = re.compile(r"^(?:p|d|u|s|w|f|ff|z|v\.u|vgl|ed|var|cap|col|ib|Bd|Nr|Gl|Wb|Hs|Hss)\.[,;)]?$")
+NUM = re.compile(r"^\(?(?:\d[\d,.;:)\-–]*|[IVX]{1,4}[,.]?|[IT]{2}[,.]?)$")
+
+
+NOSRC = set("""lat lw np gr arab syr pers phl arm armen gen nom acc dat abl pl sg vgl vergl var st
+    mp ap zd aw skr hebr aram bal afgh kurd oss georg türk osm päz pehl sogd chald assyr mand äth kopt
+    franz ital deutsch neuarm altarm modernarm nr cf ib ibid etc bzw""".split())
+
+
+def runs(t):
+    """split text into [(text, sources)]: a source run starts at an abbreviation with a period
+    (Mt. MGg. Erznk. Leb. FB.) and goes on over numbers, small abbreviations (p. d. u. s. w.)
+    and capitalised words of the same title (Leb. d. Väter)"""
+    toks = t.split(' ')
+    out, txt, src, inrun = [], [], [], False
+    for i, w in enumerate(toks):
+        bare = w.strip('‘’')
+        q = '‘' in w or '’' in w
+        nx = toks[i + 1] if i + 1 < len(toks) else ''
+        longw = re.match(r'^\(?[A-ZÄÖÜ][a-zäöü]{3,}\.[,;)]?$', w) and not (w.endswith(',') or NUM.match(nx) or SMALL.match(nx) or ABBR.match(nx))
+        if not q and (inrun or bare.strip('(),;:.').lower() not in NOSRC) and (ABBR.match(w) and not longw or
+                (inrun and (NUM.match(w) or SMALL.match(w) or re.match(r'^[A-ZÄÖÜ][a-zäöü]+[,;.)]?$', w)))):
+            if not inrun and (txt or not out):
+                out.append([' '.join(txt), []]); txt = []
+            out[-1][1].append(w); inrun = True
+        else:
+            if inrun and not txt and out:
+                pass
+            inrun = False
+            txt.append(w)
+    if txt or not out:
+        out.append([' '.join(txt), []])
+    res = []
+    for a, b in out:
+        a = a.strip(' ,;'); b = ' '.join(b).strip(' ,;')
+        if a or b:
+            res.append((a, b))
+    return res
+
+
+def layout(t, lab=''):
+    """text with sources -> lines: text line, then its sources as a grey line (as b-brk loci)"""
+    t = QUOTE.sub(lambda m: '‘' + m.group(1).strip() + '’', t)
+    lines = []
+    first = True
+    for a, b in runs(t):
+        if a:
+            lines.append(('\x02' + lab + '\x03 ' if lab and first else '') + a)
+            first = False
+        elif lab and first:
+            lines.append('\x02' + lab + '\x03'); first = False
+        if b:
+            lines.append('\x0b' + b + '\x0c')
+    if lab and first:
+        lines.append('\x02' + lab + '\x03')
+    return lines
