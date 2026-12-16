@@ -72,7 +72,7 @@ class Fixer:
                 best = (s, c)
         cap = bool(ocr) and '\u0531' <= ocr.lstrip('[(«')[:1] <= '\u0556'
         C = lambda w: (w[:1].upper() + w[1:]) if cap and w else w
-        if best and best[0] <= max(1, len(t) // 6):
+        if best and best[0] == 0 and len(t) >= 3:   # the transliteration must confirm the correction exactly
             return C(best[1]), 'fixed'
         return C(base), 'ocr' if base not in self.W else 'lex'
 

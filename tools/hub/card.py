@@ -14,7 +14,7 @@ import re
 LANGS = (r'(?:syr|phl|pers|np|mp|ap|gr|arab|zd|aw|skr|lat|hebr|aram|bal|afgh|kurd|oss|georg|'
          r'türk|osm|pehl|päz|sogd|ar|gd|ai|altp|npers|mpers|jüd|chald|assyr|ass|mand|äth|kopt)')
 OPEN, CLOSE = '‘“"\'*„', '’”"\''
-QUOTE = re.compile(r"(?:(?<=^)|(?<=[\s(,;]))[‘“\"'*„]{1,2}([^‘’“”\"\n]{1,90}?)[’”\"'!]{1,2}(?=$|[\s,.;:)!?])")
+QUOTE = re.compile(r"(?:(?<=^)|(?<=[\s(,;]))[‘“\"'*„]{1,2}([^‘’“”\"\n*]{1,90}?)[’”\"'!*]{1,2}(?=$|[\s,.;:)!?])")
 LOCUS = re.compile(r"""(?<![\w\u0080-￿])(
     (?:[1-4]\s)?[A-ZÄÖÜ][a-zäöü]{0,8}\.(?:\s?[A-Z][a-z]{0,5}\.)?\s?(?:p\.\s?)?\d{1,4}(?:\s?,\s?\d{1,4}){0,3}(?:\s?f\.)?
   | [A-ZÄÖÜ]{1,4}\.?\s?(?:p\.\s?)?\d{1,4}(?:\s?,\s?\d{1,4}){0,3}
@@ -81,11 +81,24 @@ def armdub(t):
             # not in the word lists, but placed as an Armenian form: before a gloss or a locus
             rest = m.string[m.end():]
             ok = bool(re.match(r'\s*(?:[‘"*„“]|$)', rest)) and not re.search(r'[A-Z]', w)
-        return w + ' (' + a + ')' if ok and a and len(a) >= 3 else w
+        return a + ' \uE0B4' + w + '\uE0B5' if ok and a and len(a) >= 3 else w
     out = []
     for seg in re.split(r'(‘[^’]*’|\x0b[^\x0c]*\x0c)', t):   # not inside glosses or loci
         out.append(seg if seg[:1] in '‘\x0b' else ARMT.sub(f, seg))
     return ''.join(out)
+
+
+def topsplit(p):
+    """split '…, np. x, arab. y' at language labels outside parentheses"""
+    out, d, last = [], 0, 0
+    for m in re.finditer(r'[()]|[,;]\s(?=' + LANGS + r'\.\s)', p):
+        g = m.group(0)
+        if g == '(': d += 1
+        elif g == ')': d = max(0, d - 1)
+        elif d == 0:
+            out.append(p[last:m.start()]); last = m.end()
+    out.append(p[last:])
+    return out
 
 
 def card(hw, raw, brk=None, brkp=None, trw=None):
@@ -110,7 +123,7 @@ def card(hw, raw, brk=None, brkp=None, trw=None):
     if hd: lines += [armdub(l) for l in layout(hd)]
     notes = [disc] if disc else []
     for p in parts[1:]:
-        for q in re.split(r'[,;]\s(?=' + LANGS + r'\.\s)', p):
+        for q in topsplit(p):
             q = tidy(q).strip(' ,;')
             lm = re.match(r'(' + LANGS + r'\.)\s*(.*)', q)
             if not lm:
@@ -123,11 +136,11 @@ def card(hw, raw, brk=None, brkp=None, trw=None):
                 body = brk + ' ' + body
             L = layout(body, lab)
             if lab == 'syr.' and brk:
-                L.append('\x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + '\x0c')
+                L.append('\x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + ':\x0c ↗ ' + brk)
                 brk = None
             lines += L
     if brk:   # matched, but the book's equation was not recognised as 'syr.'
-        lines.append('\x02syr.\x03 ' + brk + ' \x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + '\x0c')
+        lines.append('\x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + ':\x0c ↗ ' + brk)
     for n in notes:
         n = clean_words(n)
         if len(n) > 2:
@@ -136,13 +149,19 @@ def card(hw, raw, brk=None, brkp=None, trw=None):
 
 
 ABBR = re.compile(r"^\(?(?:[1-4]\s?)?[A-ZÄÖÜ][A-Za-zäöüÄÖÜ]{0,7}\.(?:[A-Za-z]{1,4}\.)*[,;:)]?$")
-SMALL = re.compile(r"^(?:p|d|u|s|w|f|ff|z|v\.u|vgl|ed|var|cap|col|ib|Bd|Nr|Gl|Wb|Hs|Hss)\.[,;)]?$")
+SMALL = re.compile(r"^(?:p|d|u|s|w|f|ff|z|v|v\.u|vgl|ed|var|cap|col|ib|Bd|Nr|Gl|Wb|Hs|Hss)\.[,;)]?$")
 NUM = re.compile(r"^\(?(?:\d[\d,.;:)\-–]*|[IVX]{1,4}[,.]?|[IT]{2}[,.]?)$")
 
 
 NOSRC = set("""lat lw np gr arab syr pers phl arm armen gen nom acc dat abl pl sg vgl vergl var st
     mp ap zd aw skr hebr aram bal afgh kurd oss georg türk osm päz pehl sogd chald assyr mand äth kopt
     franz ital deutsch neuarm altarm modernarm nr cf ib ibid etc bzw""".split())
+
+
+BIBLE = set("""Josua Richter Ruth Hiob Esther Judith Tobit Daniel Hosea Joel Amos Obadja Jona Micha Nahum
+    Habakuk Zephanja Haggai Sacharja Maleachi Psalm Ps Sprüche Prediger Weisheit Sirach Baruch Matth
+    Marcus Markus Lucas Lukas Johannes Röm Gal Eph Phil Kol Tit Philem Hebr Jak Apok Offenb Eznik Elische
+    Agath Agathang Moses Faustus Lazar Ephrem""".split())
 
 
 def runs(t):
@@ -156,6 +175,10 @@ def runs(t):
         q = '‘' in w or '’' in w
         nx = toks[i + 1] if i + 1 < len(toks) else ''
         longw = re.match(r'^\(?[A-ZÄÖÜ][a-zäöü]{3,}\.[,;)]?$', w) and not (w.endswith(',') or NUM.match(nx) or SMALL.match(nx) or ABBR.match(nx))
+        if not inrun and not q and w.strip('(,') in BIBLE and NUM.match(nx):
+            if txt or not out:
+                out.append([' '.join(txt), []]); txt = []
+            out[-1][1].append(w); inrun = True; continue
         if not q and (inrun or bare.strip('(),;:.').lower() not in NOSRC) and (ABBR.match(w) and not longw or
                 (inrun and (NUM.match(w) or SMALL.match(w) or re.match(r'^[A-ZÄÖÜ][a-zäöü]+[,;.)]?$', w)))):
             if not inrun and (txt or not out):
