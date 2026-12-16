@@ -15,7 +15,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
-from hwfix import Fixer
+from hwfix import Fixer, tr2arm
 from card import card
 
 SEC = {'PN': 'Persische Namen', 'PW': 'Persische Wörter', 'NA': 'Neupersische und arabische Wörter',
@@ -80,25 +80,42 @@ def frag(e, nxt):
     return ';'.join(segs)
 
 
+GER = set('der die das des dem den ein eine und oder aus bei mit von zu im in ist auch nur für nach'.split())
+
+
+def trtok(raw):
+    """Hübschmann's transliteration: the word before the first gloss quote or parenthesis"""
+    toks = raw.split()
+    for j, t in enumerate(toks[:6]):
+        if j and t[:1] in '"\'‘“*„(':
+            return toks[j - 1].strip(',;:')
+    return toks[1].strip(',;:') if len(toks) > 1 else ''
+
+
 def main():
     E = json.load(open(os.path.join(HERE, 'src', 'entries.json')))
     S = {(r['sec'], r['n']): r for r in json.load(open(os.path.join(HERE, 'src', 'syr.json')))}
     F = Fixer(json.load(open(os.path.join(HERE, 'src', 'armlex.json'))))
+    import card as C
+    C.ARMW = (tr2arm, F.W, set(json.load(open(os.path.join(HERE, 'src', 'german.json')))))
     out = []; struct = []
     for k, e in enumerate(E):
         nxt = E[k + 1] if k + 1 < len(E) else None
         hw, st = F.fix(e['arm'], e['tr'])
+        t = trtok(e['raw']) if not e['arm'] else (e['tr'] or '')
+        cap = t[:1].isupper()
+        a, found = tr2arm(t.lower(), F.W) if t and t.lower() not in GER else (None, False)
+        if a and cap: a = a[:1].upper() + a[1:]
+        if st == 'ocr' and found:                 # OCR form unknown, transliteration gives a known word
+            hw, st = a, 'tr-lex'
         if len(hw) < 2:
-            hw = re.sub(r"[^A-Za-zäöüÄÖÜ'‘’\-]", '', e['tr'] or '')
-            if len(hw) < 2:
-                m = re.search(r"(?:^|\s)([a-zäöüA-Z][a-zäöüčšžłṙ'‘’\-]{1,20})(?=\s*(?:\(|['‘\"“]))", e['raw'][:60])
-                hw = m.group(1) if m else ''
-            st = 'translit'
-            if len(hw) < 2:
+            if a and (found or len(a) >= 3):
+                hw, st = a, ('tr-lex' if found else 'tr-gen')
+            else:
                 continue
         s = S.get((e['sec'], e['n']))
         bm = s['cands'][0] if s and s['conf'] in ('high', 'medium') and s['cands'] else None
-        lines = card(hw, e['raw'], bm['hw'] if bm else None, bm.get('page') if bm else None)
+        lines = card(hw, e['raw'], bm['hw'] if bm else None, bm.get('page') if bm else None, t if not e['arm'] else None)
         page = e['page'] if e['page'] else e['pdf_page'] - OFF
         fr = frag(e, nxt)
         loc = '\x0bp. %d\x0c' % page + ('\x12' + fr + '\x13' if fr else '')

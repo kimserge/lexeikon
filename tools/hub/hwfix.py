@@ -75,3 +75,38 @@ class Fixer:
         if best and best[0] <= max(1, len(t) // 6):
             return C(best[1]), 'fixed'
         return C(base), 'ocr' if base not in self.W else 'lex'
+
+
+# Hübschmann transliteration (diacritics often lost in OCR) -> Armenian script candidates
+L2A = [('ou', ['ու']), ('u', ['ու', 'ւ']), ('t\'', ['թ']), ('tʻ', ['թ']), ('cʻ', ['ց']), ('čʻ', ['չ']),
+       ('pʻ', ['փ']), ('kʻ', ['ք']), ('a', ['ա']), ('b', ['բ']), ('g', ['գ']), ('d', ['դ']),
+       ('e', ['ե', 'է', 'ը']), ('ē', ['է']), ('ə', ['ը']), ('z', ['զ', 'ժ', 'խ']), ('ž', ['ժ']),
+       ('t', ['տ', 'թ']), ('i', ['ի']), ('l', ['լ', 'ղ']), ('ł', ['ղ']), ('x', ['խ']), ('c', ['ց', 'ծ', 'չ', 'ճ']),
+       ('k', ['կ', 'ք']), ('h', ['հ']), ('j', ['ջ', 'ձ']), ('m', ['մ']), ('y', ['յ']), ('n', ['ն']),
+       ('š', ['շ']), ('s', ['ս', 'շ']), ('o', ['ո', 'օ']), ('č', ['չ', 'ճ']), ('p', ['պ', 'փ']), ('ǰ', ['ջ']),
+       ('ṙ', ['ռ']), ('r', ['ր', 'ռ']), ('v', ['վ', 'ւ']), ('w', ['ւ']), ('f', ['ֆ']), ('ō', ['օ'])]
+
+
+def tr2arm(tr, words, limit=4000):
+    """-> (armenian, found_in_lexicon) or (None, False)"""
+    t = unicodedata.normalize('NFC', (tr or '').lower())
+    t = re.sub(r"-.*$", '', t).strip(".,;:'’‘")
+    t = t.replace('$', 'š').replace('&', 'š').replace('£', 'k')
+    if not re.fullmatch(r"[a-zəžłčšǰṙēōʻ']{2,20}", t):
+        return None, False
+    seq, i = [], 0
+    while i < len(t):
+        for k, v in L2A:
+            if t.startswith(k, i):
+                seq.append(v); i += len(k); break
+        else:
+            i += 1
+    n = 1
+    for v in seq: n *= len(v)
+    if n <= limit:
+        import itertools
+        for comb in itertools.product(*seq):
+            w = ''.join(comb)
+            if w in words:
+                return w, True
+    return ''.join(v[0] for v in seq), False

@@ -184,6 +184,7 @@ body[data-tl=en] .tlb .en,body[data-tl=fr] .tlb .fr,body[data-tl=de] .tlb .de{co
 #edp .leg,#edp .est{font-size:12px;color:var(--mut)}#edp .est b{color:var(--lap)}#edp .pv{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}#edp .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#edp .row button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--lap);background:transparent;color:var(--lap);font:600 14px 'Noto Sans',sans-serif;cursor:pointer}#edp .row button.pri{background:var(--lap);color:var(--bg)}#edp .row button.del{border-color:var(--line);color:var(--mut);margin-left:auto}
 .cp{background:none;border:0;color:var(--rub);cursor:pointer;width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}.cp:hover{background:color-mix(in srgb,var(--rub) 12%,transparent)}.cp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lw{cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--lap) 55%,transparent);text-underline-offset:3px}
+.lgr{cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--lap) 55%,transparent);text-underline-offset:3px}
 .lw:hover,.xr:hover{color:var(--lap)}.lw.pmk,.xr.pmk{color:var(--rub);font-weight:inherit}.xr{unicode-bidi:isolate;cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--lap) 55%,transparent);text-underline-offset:3px}.pop .xs{margin-top:8px}body[data-trm=both] .tbo .lw{text-decoration:none}
 .pop{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgb(0 0 0/.18);max-height:33.3vh;max-height:33.3dvh;overflow:auto;padding:14px max(5vw,16px) 22px;border-radius:16px 16px 0 0}
 .pop .popb{padding:4px 10px;font-size:13px;flex:none}.pop .ph{display:flex;align-items:baseline;gap:10px;justify-content:space-between;position:sticky;top:-14px;background:var(--bg);padding:6px 0}
@@ -1054,7 +1055,7 @@ async function loadUserDicts(){
   loadEdits();
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
-const DZA='[\\u0600-\\u06ff\\u0750-\\u077f\\ufb50-\\ufdff\\ufe70-\\ufeff]+';const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','dozy','jas','nbhl','hub'],BVER=1342;const LAZY={nbhl:'hy',jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={nbhl:54196,jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const DZA='[\\u0600-\\u06ff\\u0750-\\u077f\\ufb50-\\ufdff\\ufe70-\\ufeff]+';const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','dozy','jas','nbhl','hub'],BVER=1343;const LAZY={nbhl:'hy',jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={nbhl:54196,jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1230,7 +1231,7 @@ function defHtml1(d,e,l){if(d.user)return linkXr(defHtml0(d,e,l),d);if(!JSON.str
 let FMD='',KLOC=0,KLN=0;
 function defHtml0(d,e,l){FMD=d.id;
   if(e[3]&&e[3].pair){const f=x=>cabr(formatDef(x,l,e[0]).replace(/\uE07C([^\uE07D]*)\uE07D/g,'<span class="kedt">$1</span>').replace(/\uE07E([^\uE07F]*)\uE07F/g,'<span class="kbase">$1</span>').replace(/\uE002/g,'<span class="dege">').replace(/\uE003/g,'</span>'),d);const g=x=>GERDEF.has(d.id)?linkGer(x):x,A=pSw(e)?g(f(e[3].de)):f(e[1]),B=pSw(e)?f(e[1]):g(f(e[3].de));return `<div class="pp${e[3].two?' pq':''}"><div class="tv tla">${A}</div><div class="tv tru">${B}</div><div class="tv tbo">${g(f(e[3].bo))}</div></div>`}
-  const base=x=>LATDEF.has(d.id)?linkLat(x):GERDEF.has(d.id)?linkGer(x):x,la=base(formatDef(e[1],l,e[0])),r=trOf(e);if(!r)return la;
+  const base=x=>LATDEF.has(d.id)?linkLat(x):GERDEF.has(d.id)?(GRKDEF.has(d.id)?linkGrk(linkGer(x)):linkGer(x)):x,la=base(formatDef(e[1],l,e[0])),r=trOf(e);if(!r)return la;
   const a=e[1].split('\n'),b=r.split('\n');
   const pair=(x,y,i)=>{const lh=formatDef(x,l,i?'':e[0],i>0);if(x===y)return lh;return `<div class="pla">${base(lh)}</div><div class="pru">${formatDef(y,l,i?'':e[0],i>0)}</div>`};
   const both=a.length===b.length?a.map((x,i)=>pair(x,b[i],i)).join(''):`<div class="pla">${la}</div><div class="pru">${formatDef(r,l,e[0])}</div>`;
@@ -1832,7 +1833,7 @@ function showLat(w,t){
 }
 
 /* ---------- German glosses → UI language (FreeDict/WikDict, Portyannikov) ---------- */
-const GERDEF=new Set(['b-agwb','b-graf','b-kun','b-hub']),GERD={fr:['f-deu-fra'],ru:['f-chlex','f-deu-rus'],en:['f-deu-eng'],it:['f-deu-ita']},geIdx={};
+const GERDEF=new Set(['b-agwb','b-graf','b-kun','b-hub']),GRKDEF=new Set(['b-hub']),GERD={fr:['f-deu-fra'],ru:['f-chlex','f-deu-rus'],en:['f-deu-eng'],it:['f-deu-ita']},geIdx={};
 const GSTOP=new Set('der die das des dem den ein eine einer eines einem einen und oder aber auch nicht noch nur von vom mit für auf aus bei bis nach über unter vor zu zum zur im in an am ist sind war wird werden sein hat haben als wie wenn dass daß sich man er sie es wir ihr ich du so da hier dort etwa usw vgl bzw sog jmdn jmdm jmds etw sehr mehr dann denn doch schon'.split(' '));
 const gerT=()=>{const t=LS.get('gerT',null);return GERD[t]?t:(GERD[UIL]?UIL:'fr')};
 const gerDicts=t=>(GERD[t||gerT()]||[]).map(laGet).filter(Boolean);
@@ -1852,6 +1853,8 @@ function linkGer(html){
   let gr=0;return html.split(/(<[^>]+>)/).map(t=>{if(t.startsWith('<')){if(t.startsWith('<i class="gr"'))gr=1;else if(t==='</i>')gr=0;return t}if(gr)return t;
     return t.replace(/(?<![A-Za-zÄÖÜäöüß\-])[A-Za-zÄÖÜäöüß]{3,}(?![A-Za-zÄÖÜäöüß.])/g,w=>!GSTOP.has(w.toLowerCase())&&geLookup(w).length?`<span class="lw gw" data-g="${w}">${w}</span>`:w)}).join('');
 }
+/* Greek words cited in German-language entries: marked; a tap opens the Greek lemma popup (showLem via .def click) */
+function linkGrk(html){return html.split(/(<[^>]+>)/).map(t=>t.startsWith('<')?t:t.replace(/[\u0370-\u03FF\u1F00-\u1FFF]{2,}/g,w=>`<span class="lgr">${w}</span>`)).join('')}
 let lastGer='';
 function showGer(w){
   lastGer=w;const t=gerT(),r=geLookup(w,t);

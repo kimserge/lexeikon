@@ -28,7 +28,7 @@ EQ = re.compile(r'(?:^|\s)(?:=+|—)\s?(?=' + LANGS + r'\.\s)')
 def tidy(t):
     t = re.sub(r'\b[ՏS][ԵՒԷ]\b\.?', 'St.', t)
     t = t.replace('‎', '').replace('‏', '')
-    t = re.sub(r'(\w)- (?=[a-zäöüß])', r'\1', t)
+    t = re.sub(r'(\w)- (?=[a-zäöüß\u03B1-\u03C9\u1F00-\u1FFF\u0561-\u0587])', r'\1', t)
     t = re.sub(r'\s+([,;.:)])', r'\1', t)
     t = re.sub(r'\(\s+', '(', t)
     return re.sub(r'[ \t\n]+', ' ', t).strip(' ')
@@ -62,11 +62,41 @@ def split_discussion(t):
     return t, ''
 
 
-def card(hw, raw, brk=None, brkp=None):
+ARMW = None   # set by build.py: (tr2arm, lexicon words, German words)
+ARMT = re.compile(r"(?<![\w\u0080-\uFFFF'’])([a-zəžłčšǰṙēōʻ]{3,16})(?![\w\u0080-\uFFFF])")
+STOPT = set("""und oder auch nur aus bei mit von für nach dem den der die das des ein eine einer ist sind war
+    wird nicht noch als wie vgl. sprich lies var. gen. nom. acc. pl. sg. st. später älteres modern neben
+    alt häufig einmal falsch""".split())
+
+
+def armdub(t):
+    """Armenian words cited in transliteration get their Armenian form: merhem → merhem (մերհեմ)"""
+    if not ARMW: return t
+    tr2arm, W, G = ARMW
+    def f(m):
+        w = m.group(1)
+        if w in STOPT or w in G: return w
+        a, ok = tr2arm(w, W)
+        if not ok and a and len(w) >= 4:
+            # not in the word lists, but placed as an Armenian form: before a gloss or a locus
+            rest = m.string[m.end():]
+            ok = bool(re.match(r'\s*(?:[‘"*„“]|$)', rest)) and not re.search(r'[A-Z]', w)
+        return w + ' (' + a + ')' if ok and a and len(a) >= 3 else w
+    out = []
+    for seg in re.split(r'(‘[^’]*’|\x0b[^\x0c]*\x0c)', t):   # not inside glosses or loci
+        out.append(seg if seg[:1] in '‘\x0b' else ARMT.sub(f, seg))
+    return ''.join(out)
+
+
+def card(hw, raw, brk=None, brkp=None, trw=None):
     t = tidy(raw)
     # the book's headword and transliteration (the app shows its own transliteration)
+    if trw and not re.match(r'^\S*[Ա-֏]', t):
+        k = t.find(trw)
+        if 0 <= k < 40:
+            t = t[k + len(trw):].lstrip(' ,')
     t = re.sub(r'^\S*[Ա-֏]\S*\s+', '', t, count=1)
-    if not t.startswith('('):
+    if not t.startswith('(') and not trw:
         t = re.sub(r"^[^\s(‘“\"*„]+(?:,\s*[^\s(‘“\"*„]+)?\s*", '', t, count=1)
     lines = []
     pm = re.match(r'\(([^)]{1,60}?St\.?[^)]{0,40})\)\s*', t)
@@ -77,7 +107,7 @@ def card(hw, raw, brk=None, brkp=None):
     parts = EQ.split(t)
     head = parts[0]
     hd, disc = split_discussion(clean_words(head))
-    if hd: lines += layout(hd)
+    if hd: lines += [armdub(l) for l in layout(hd)]
     notes = [disc] if disc else []
     for p in parts[1:]:
         for q in re.split(r'[,;]\s(?=' + LANGS + r'\.\s)', p):
@@ -101,7 +131,7 @@ def card(hw, raw, brk=None, brkp=None):
     for n in notes:
         n = clean_words(n)
         if len(n) > 2:
-            lines.append('\x0e' + QUOTE.sub(lambda m: '‘' + m.group(1).strip() + '’', n) + '\x0f')
+            lines.append('\x0e' + armdub(QUOTE.sub(lambda m: '‘' + m.group(1).strip() + '’', n)) + '\x0f')
     return [l for l in lines if l.strip('\x02\x03\x0b\x0c\x0e\x0f ,;')]
 
 
