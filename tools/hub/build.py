@@ -15,7 +15,8 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
-from hwfix import Fixer, tr2arm
+from hwfix import Fixer, tr2arm, hub_choose, lat_norm, lev, marks
+import register as RG
 from card import card
 
 SEC = {'PN': 'Persische Namen', 'PW': 'Persische Wörter', 'NA': 'Neupersische und arabische Wörter',
@@ -83,6 +84,30 @@ def frag(e, nxt):
 GER = set('der die das des dem den ein eine und oder aus bei mit von zu im in ist auch nur für nach'.split())
 
 
+def crop_pick(cr, raw, W):
+    """crop reading -> (headword, status) when Hübschmann's transliteration next to it agrees"""
+    from hwfix import arm2lat
+    a = re.sub(r'[^\u0531-\u0556\u0561-\u0587]', '', cr)
+    a = a[:1] + a[1:].lower()
+    if len(a) < 2: return None
+    toks = [lat_norm(x) for x in raw.split()[:5]]
+    toks = [x for x in toks if len(x) >= 2]
+    vs = {a}
+    for i, ch in enumerate(a):                      # this font: հ is often read as ծ / ձ
+        if ch in 'ծձ':
+            vs |= {v[:i] + 'հ' + v[i + 1:] for v in list(vs)}
+    best = None
+    for v in vs:
+        for t in toks:
+            d = lev(arm2lat(v), t)
+            if best is None or d < best[0] or (d == best[0] and v.lower() in W):
+                best = (d, v)
+    if best and best[0] <= max(1, len(best[1]) // 4):
+        v = best[1]
+        return v, ('crop-lex' if v.lower() in W else 'crop')
+    return None
+
+
 def trtok(raw):
     """Hübschmann's transliteration: the word before the first gloss quote or parenthesis"""
     toks = raw.split()
@@ -101,6 +126,16 @@ def main():
     C.ABBRS = AB.parse(os.path.join(HERE, 'src', 'ocr1'))   # the list reads best in pass 1
     C.SRCW = {k for k in C.ABBRS if not k.endswith('.') and ' ' not in k and len(k) > 3}
     C.ARMW = (tr2arm, F.W, set(json.load(open(os.path.join(HERE, 'src', 'german.json')))))
+    # Wortregister: transliterated words by page
+    REG = {}
+    for w, pages, src in RG.parse(os.path.join(HERE, 'src')):
+        for p in pages:
+            REG.setdefault(p, {})
+            k = lat_norm(w)
+            if len(k) >= 2 and (k not in REG[p] or marks(w) > marks(REG[p][k])):
+                REG[p][k] = w
+    cf = os.path.join(HERE, 'src', 'hwcrop.json')
+    CROP = json.load(open(cf)) if os.path.exists(cf) else {}
     out = []; struct = []
     for k, e in enumerate(E):
         nxt = E[k + 1] if k + 1 < len(E) else None
@@ -116,6 +151,27 @@ def main():
                 hw, st = a, ('tr-lex' if found else 'tr-gen')
             else:
                 continue
+        # the register confirms (or corrects) the transliteration; the Armenian form follows from it
+        page0 = e['page'] if e['page'] else e['pdf_page'] - OFF
+        tk = lat_norm(t or e['tr'] or '')
+        if len(tk) >= 2:
+            best = None
+            for p in (page0, page0 + 1):
+                for k, w in REG.get(p, {}).items():
+                    dd = lev(k, tk)
+                    if dd <= max(0, len(tk) // 5) and (best is None or dd < best[0]):
+                        best = (dd, w)
+            if best:
+                a2, s2 = hub_choose(best[1], F.W, e['arm'])
+                if a2 and len(a2) >= 2 and (best[0] == 0 or st not in ('lex',)):
+                    if s2 == 'reg-lex' or st != 'lex' or best[0] == 0:
+                        hw, st = a2, s2
+                e['tr_reg'] = best[1]
+        # still unverified: the headword re-read alone from a crop (tools/hub/src/hwcrop.json)
+        cr = CROP.get('%s%d' % (e['sec'], e['n']))
+        if st in ('ocr', 'tr-gen', 'tr-lex', 'fixed') and cr:
+            c2 = crop_pick(cr, e['raw'], F.W)
+            if c2: hw, st = c2
         s = S.get((e['sec'], e['n']))
         bm = s['cands'][0] if s and s['conf'] in ('high', 'medium') and s['cands'] else None
         lines = card(hw, e['raw'], bm['hw'] if bm else None, bm.get('page') if bm else None, t if not e['arm'] else None)
@@ -126,7 +182,7 @@ def main():
         lines.append('')
         lines.append(loc)
         out.append([hw, hw + '\n' + '\n'.join(lines)])
-        struct.append(dict(hw=hw, hw_status=st, arm_ocr=e['arm'], tr=e['tr'], sec=e['sec'],
+        struct.append(dict(hw=hw, hw_status=st, arm_ocr=e['arm'], tr=e.get('tr_reg') or e['tr'], sec=e['sec'],
                            n=e['n'], page=page, pdf_page=e['pdf_page'], gloss=e.get('gloss', ''),
                            eq=e.get('eq', ''), scan=[x for x in fr.split(';') if x], text=[l for l in lines if l and not l.startswith('\x0b')], brk=(s['cands'][0]['hw'] if s and s['conf'] in ('high', 'medium') and s['cands'] else None)))
     d = dict(id='b-hub', name='Hübschmann, Armenische Etymologie (1897)', lang='hy', abbr=C.ABBRS, entries=out)

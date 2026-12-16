@@ -7,6 +7,7 @@ OCR LexEikôn: Tesseract (`hye+deu+grc+lat+syr`, для сирийского р�
 
 ## Сборка
     python3 tools/hub/merge.py tools/hub/src/ocr1 tools/hub/src/ocr0 tools/hub/src/ocr2 tools/hub/src/ocr
+    python3 tools/hub/crops.py TSVDIR PDF     # gr./hebr./syr. words re-read from crops (src/crops.json)
     python3 tools/hub/parse.py tools/hub/src/ocr tools/hub/src/entries.json
     python3 tools/hub/syrmatch.py tools/hub/src/entries.json data/brk.json tools/hub/src/syr.json
     python3 tools/hub/build.py        # data/hub.json, data/hub-struct.json
@@ -21,7 +22,18 @@ OCR LexEikôn: Tesseract (`hye+deu+grc+lat+syr`, для сирийского р�
   (`abbr`); в строках источников они размечены `\uE07Aсокр.\uE07B` (как грамматические пометы Чакчака)
   и показывают расшифровку при наведении и нажатии: Leb. d. Väter = Leben der heiligen Väter …
   Сокращения без точки (Michael, Eznik, Koriun) тоже начинают строку источников.
-- Заголовок: армянское слово из OCR, сверенное со словниками армянских словарей LexEikôn
+- Заголовок (по порядку проверки, статус в `hub-struct.json`):
+  1. `reg-lex` / `reg` — транскрипция подтверждена указателем слов книги (Wortregister I. Armenisch,
+     PDF 547–579, `register.py`: слово стоит на странице статьи); армянская форма выводится из неё по
+     схеме Хюбшмана (`hwfix.hub_choose`: ł → ղ, č → ճ, čʻ → չ, ǰ → ջ, ṙ → ռ, ē → է, ə → ը, u → ու …;
+     буквы, потерявшие знак, сверяются со словниками LexEikôn и с армянским OCR);
+  2. `crop` / `crop-lex` — заголовок перечитан отдельно с вырезки скана (600 dpi, только армянская
+     модель, `src/hwcrop.json`) и сходится с транскрипцией рядом (հ, прочитанное как ծ / ձ, исправляется);
+  3. `lex`, `fixed`, `tr-lex`, `tr-gen`, `ocr` — как раньше (OCR, словники, транскрипция).
+- Сирийское у Хюбшмана напечатано еврейским квадратным письмом: в карточке оно дано сирийским
+  письмом (буква в букву); если найдено у Брокельмана — его формой и ссылкой ↗. Еврейское (`hebr.`)
+  остаётся еврейским письмом.
+- Прежнее правило заголовка: армянское слово из OCR, сверенное со словниками армянских словарей LexEikôn
   (`src/armlex.json`) и с транслитерацией Хюбшмана (`hwfix.py`). Статус в `hub-struct.json`:
   `lex` найдено в словнике, `fixed` исправлено, `ocr` не проверено, `translit` армянское не
   распознано и заголовок — транслитерация.

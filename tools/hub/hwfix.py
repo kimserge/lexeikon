@@ -110,3 +110,90 @@ def tr2arm(tr, words, limit=4000):
             if w in words:
                 return w, True
     return ''.join(v[0] for v in seq), False
+
+
+# Hübschmann's own transliteration (with diacritics, as in his Wortregister) -> Armenian
+H_MULTI = [("t'", 'թ'), ('tʻ', 'թ'), ('t‘', 'թ'), ('ť', 'թ'), ("p'", 'փ'), ('pʻ', 'փ'), ('p‘', 'փ'),
+           ("k'", 'ք'), ('kʻ', 'ք'), ('k‘', 'ք'), ("č'", 'չ'), ('čʻ', 'չ'), ('č‘', 'չ'), ("c'", 'ց'),
+           ('cʻ', 'ց'), ('c‘', 'ց'), ('ć', 'ց'), ('ł', 'ղ'), ('č', 'ճ'), ('ǰ', 'ջ'), ('ṙ', 'ռ'), ('ř', 'ռ'),
+           ('š', 'շ'), ('ž', 'ժ'), ('ē', 'է'), ('ê', 'է'), ('ə', 'ը'), ('ō', 'օ'), ('ô', 'օ'), ('ó', 'օ'),
+           ('iu', 'իւ'), ('u', 'ու'), ('w', 'ւ')]
+H_ONE = {'a': ['ա'], 'b': ['բ'], 'g': ['գ'], 'd': ['դ'], 'e': ['ե', 'է'], 'z': ['զ', 'ժ'], 'i': ['ի'],
+         'l': ['լ', 'ղ'], 'x': ['խ'], 'c': ['ծ', 'ց'], 'k': ['կ', 'ք'], 'h': ['հ'], 'j': ['ձ', 'ջ'],
+         'm': ['մ'], 'y': ['յ'], 'n': ['ն'], 'o': ['ո', 'օ'], 'p': ['պ', 'փ'], 's': ['ս', 'շ'],
+         't': ['տ', 'թ'], 'r': ['ր', 'ռ'], 'v': ['վ', 'ւ'], 'f': ['ֆ'], 'é': ['է'], 'è': ['է'],
+         'á': ['ա'], 'à': ['ա'], 'í': ['ի'], 'ú': ['ու']}
+
+
+def hub2arm(tr, words, limit=2000):
+    """Hübschmann transliteration -> (Armenian, found in the word lists); letters with diacritics
+    are unambiguous, plain letters try their alternatives against the word lists"""
+    t = unicodedata.normalize('NFC', tr.strip(".,;:()?")).replace('’', "'").replace('ʼ', "'")
+    cap = t[:1].isupper()
+    t = t.lower().split('-')[0]
+    seq, i = [], 0
+    while i < len(t):
+        for k, v in H_MULTI:
+            if t.startswith(k, i):
+                seq.append([v]); i += len(k); break
+        else:
+            c = t[i]
+            if c in H_ONE: seq.append(H_ONE[c])
+            elif c.isalpha(): return None, False
+            i += 1
+    if not seq: return None, False
+    n = 1
+    for v in seq: n *= len(v)
+    out = None
+    if n <= limit:
+        import itertools
+        for comb in itertools.product(*seq):
+            w = ''.join(comb)
+            if w in words:
+                out = w; break
+    found = out is not None
+    if out is None:
+        out = ''.join(v[0] for v in seq)
+    if cap: out = out[:1].upper() + out[1:]
+    return out, found
+
+
+def hub_choose(tr, words, ocr='', limit=2000):
+    """best Armenian form for Hübschmann's transliteration: the strict reading, or a word of the
+    lists that differs in plain letters (lost diacritics), weighed against the OCR Armenian form.
+    -> (form, status) status: reg-lex (in the word lists) / reg (strict reading)"""
+    t = unicodedata.normalize('NFC', tr.strip(".,;:()?")).replace('’', "'").replace('ʼ', "'")
+    cap = t[:1].isupper()
+    t = t.lower().split('-')[0]
+    seq, i = [], 0
+    while i < len(t):
+        for k, v in H_MULTI:
+            if t.startswith(k, i):
+                seq.append([v]); i += len(k); break
+        else:
+            c = t[i]
+            if c in H_ONE: seq.append(H_ONE[c])
+            elif c.isalpha(): return None, None
+            i += 1
+    if not seq: return None, None
+    import itertools
+    n = 1
+    for v in seq: n *= len(v)
+    prim = ''.join(v[0] for v in seq)
+    cands = {prim: 0}
+    if n <= limit:
+        for comb in itertools.product(*seq):
+            w = ''.join(comb)
+            if w in words:
+                cands[w] = sum(1 for c, v in zip(comb, seq) if c != v[0])
+    o = re.sub(r'[^ա-և]', '', (ocr or '').lower())
+    def score(w):
+        return cands[w] + (lev(w, o) if o else 0) - (0.9 if w in words else 0)
+    best = min(cands, key=lambda w: (score(w), cands[w]))
+    out = (best[:1].upper() + best[1:]) if cap else best
+    return out, ('reg-lex' if best in words else 'reg')
+
+
+def marks(w):
+    d = unicodedata.normalize('NFD', w)
+    return sum(1 for c in d if unicodedata.category(c) == 'Mn') + len(re.findall(r"[ʻʼ'‘’łəšžčǰṙ]", w))

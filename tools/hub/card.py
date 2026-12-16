@@ -35,8 +35,19 @@ def tidy(t):
     return re.sub(r'[ \t\n]+', ' ', t).strip(' ')
 
 
+HE2SY = dict(zip('אבגדהוזחטיכךלמםנןסעפףצץקרשׁשׂשת', 'ܐܒܓܕܗܘܙܚܛܝܟܟܠܡܡܢܢܣܥܦܦܨܨܩܪܫܫܫܬ'))
+
+
 def clean_words(t):
-    return ' '.join(w for w in t.split() if not JUNK.match(w) and not HEB.search(w))
+    return ' '.join(w for w in t.replace('\u202b', ' ').replace('\u202c', ' ').split() if not JUNK.match(w))
+
+
+def heb2syr(t):
+    """Hübschmann prints Syriac in Hebrew square letters: give it in Syriac script"""
+    def f(m):
+        w = re.sub(r'[\u0591-\u05C7]', '', m.group(0))
+        return ''.join(HE2SY.get(c, c) for c in w)
+    return re.sub(r'[\u0590-\u05FF]+', f, t)
 
 
 def mark(t):
@@ -84,7 +95,8 @@ def armdub(t):
         if not ok and a and len(w) >= 4:
             # not in the word lists, but placed as an Armenian form: before a gloss or a locus
             rest = m.string[m.end():]
-            ok = bool(re.match(r'\s*(?:[‘"*„“]|$)', rest)) and not re.search(r'[A-Z]', w)
+            ok = bool(re.match(r'\s*(?:[‘"*„“]|$)', rest)) and not re.search(r'[A-Z]', w) \
+                and not re.search(r'(?:en|ern|eln|st|te|ten|ung|lich|isch|keit|heit|cht|ht|nd|ig|chen|lein)$', w)
         return a + ' \uE0B4' + w + '\uE0B5' if ok and a and len(a) >= 3 else w
     out = []
     for seg in re.split(r'(‘[^’]*’|\x0b[^\x0c]*\x0c)', t):   # not inside glosses or loci
@@ -137,7 +149,11 @@ def card(hw, raw, brk=None, brkp=None, trw=None):
             body, d = split_discussion(body)
             if d: notes.append(d)
             if lab == 'syr.' and brk:
+                body = re.sub(r'^[\u0590-\u05FF\s]+', '', body)    # Brockelmann's form instead
                 body = brk + ' ' + body
+            elif lab == 'syr.':
+                m0 = re.match(r'^([\u0590-\u05FF][\u0590-\u05FF\s]*)', body)   # the Syriac word only
+                if m0: body = heb2syr(m0.group(1)) + body[m0.end():]
             L = layout(body, lab)
             if lab == 'syr.' and brk:
                 L.append('↗ ' + brk)
@@ -149,6 +165,8 @@ def card(hw, raw, brk=None, brkp=None, trw=None):
         n = clean_words(n)
         if len(n) > 2:
             lines.append('\x0e' + armdub(QUOTE.sub(lambda m: '‘' + m.group(1).strip() + '’', n)) + '\x0f')
+    # 'syr. <Hebrew letters>' anywhere in the text: Syriac script
+    lines = [re.sub(r'(syr\.\s+)([\u0590-\u05FF]+)', lambda m: m.group(1) + heb2syr(m.group(2)), l) for l in lines]
     return [l for l in lines if l.strip('\x02\x03\x0b\x0c\x0e\x0f ,;')]
 
 
