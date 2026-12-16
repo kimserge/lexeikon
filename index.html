@@ -1056,7 +1056,7 @@ async function loadUserDicts(){
   loadEdits();
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
-const DZA='[\\u0600-\\u06ff\\u0750-\\u077f\\ufb50-\\ufdff\\ufe70-\\ufeff]+';const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','dozy','jas','nbhl','hub'],BVER=1344;const LAZY={nbhl:'hy',jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={nbhl:54196,jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const DZA='[\\u0600-\\u06ff\\u0750-\\u077f\\ufb50-\\ufdff\\ufe70-\\ufeff]+';const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','dozy','jas','nbhl','hub'],BVER=1346;const LAZY={nbhl:'hy',jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={nbhl:54196,jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1232,7 +1232,7 @@ function defHtml1(d,e,l){if(d.user)return linkXr(defHtml0(d,e,l),d);if(!JSON.str
 let FMD='',KLOC=0,KLN=0;
 function defHtml0(d,e,l){FMD=d.id;
   if(e[3]&&e[3].pair){const f=x=>cabr(formatDef(x,l,e[0]).replace(/\uE07C([^\uE07D]*)\uE07D/g,'<span class="kedt">$1</span>').replace(/\uE07E([^\uE07F]*)\uE07F/g,'<span class="kbase">$1</span>').replace(/\uE002/g,'<span class="dege">').replace(/\uE003/g,'</span>'),d);const g=x=>GERDEF.has(d.id)?linkGer(x):x,A=pSw(e)?g(f(e[3].de)):f(e[1]),B=pSw(e)?f(e[1]):g(f(e[3].de));return `<div class="pp${e[3].two?' pq':''}"><div class="tv tla">${A}</div><div class="tv tru">${B}</div><div class="tv tbo">${g(f(e[3].bo))}</div></div>`}
-  const base=x=>LATDEF.has(d.id)?linkLat(x):GERDEF.has(d.id)?(GRKDEF.has(d.id)?linkGrk(linkGer(x)):linkGer(x)):x,la=base(formatDef(e[1],l,e[0])),r=trOf(e);if(!r)return la;
+  const base=x=>LATDEF.has(d.id)?linkLat(x):GERDEF.has(d.id)?(GRKDEF.has(d.id)?habr(linkGrk(linkGer(x)),d):linkGer(x)):x,la=base(formatDef(e[1],l,e[0])),r=trOf(e);if(!r)return la;
   const a=e[1].split('\n'),b=r.split('\n');
   const pair=(x,y,i)=>{const lh=formatDef(x,l,i?'':e[0],i>0);if(x===y)return lh;return `<div class="pla">${base(lh)}</div><div class="pru">${formatDef(y,l,i?'':e[0],i>0)}</div>`};
   const both=a.length===b.length?a.map((x,i)=>pair(x,b[i],i)).join(''):`<div class="pla">${la}</div><div class="pru">${formatDef(r,l,e[0])}</div>`;
@@ -1855,6 +1855,8 @@ function linkGer(html){
     return t.replace(/(?<![A-Za-zÄÖÜäöüß\-])[A-Za-zÄÖÜäöüß]{3,}(?![A-Za-zÄÖÜäöüß.])/g,w=>!GSTOP.has(w.toLowerCase())&&geLookup(w).length?`<span class="lw gw" data-g="${w}">${w}</span>`:w)}).join('');
 }
 /* Greek words cited in German-language entries: marked; a tap opens the Greek lemma popup (showLem via .def click) */
+/* Hübschmann: the book's abbreviations (sources) with their expansion from its list (d.abbr) */
+function habr(h,d){return h.replace(/\uE07A([^\uE07B]*)\uE07B/g,(m,w)=>{let sh=w;if(w.includes('\uE070'))[w,sh]=w.split('\uE070');const t=d.abbr&&d.abbr[w];return t?`<abbr class="cabr" tabindex="0" title="${esc(w+' = '+t)}">${sh}</abbr>`:sh})}
 function linkGrk(html){return html.split(/(<[^>]+>)/).map(t=>t.startsWith('<')?t:t.replace(/[\u0370-\u03FF\u1F00-\u1FFF]{2,}/g,w=>`<span class="lgr">${w}</span>`)).join('')}
 let lastGer='';
 function showGer(w){

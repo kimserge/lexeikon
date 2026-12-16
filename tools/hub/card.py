@@ -27,6 +27,7 @@ EQ = re.compile(r'(?:^|\s)(?:=+|—)\s?(?=' + LANGS + r'\.\s)')
 
 def tidy(t):
     t = re.sub(r'\b[ՏS][ԵՒԷ]\b\.?', 'St.', t)
+    t = re.sub(r'(?<![\w])6-St', 'o-St', t)
     t = t.replace('‎', '').replace('‏', '')
     t = re.sub(r'(\w)- (?=[a-zäöüß\u03B1-\u03C9\u1F00-\u1FFF\u0561-\u0587])', r'\1', t)
     t = re.sub(r'\s+([,;.:)])', r'\1', t)
@@ -66,7 +67,10 @@ ARMW = None   # set by build.py: (tr2arm, lexicon words, German words)
 ARMT = re.compile(r"(?<![\w\u0080-\uFFFF'’])([a-zəžłčšǰṙēōʻ]{3,16})(?![\w\u0080-\uFFFF])")
 STOPT = set("""und oder auch nur aus bei mit von für nach dem den der die das des ein eine einer ist sind war
     wird nicht noch als wie vgl. sprich lies var. gen. nom. acc. pl. sg. st. später älteres modern neben
-    alt häufig einmal falsch""".split())
+    alt häufig einmal falsch hat haben hatte war waren wird werden kann muss soll sein seine wohl also
+    nun dann denn doch schon sehr mehr hier dort wenn weil dass aber wie so wo was wer man sich
+    mir mich dir dich uns ihr ihm ihn ihnen sie er es wir lies las vom zum zur beim ins am im an auf
+    unter über vor nach seit bis gegen ohne um durch für mit von aus bei zu""".split())
 
 
 def armdub(t):
@@ -136,11 +140,11 @@ def card(hw, raw, brk=None, brkp=None, trw=None):
                 body = brk + ' ' + body
             L = layout(body, lab)
             if lab == 'syr.' and brk:
-                L.append('\x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + ':\x0c ↗ ' + brk)
+                L.append('↗ ' + brk)
                 brk = None
             lines += L
     if brk:   # matched, but the book's equation was not recognised as 'syr.'
-        lines.append('\x0bBrockelmann' + (' p. %d' % brkp if brkp else '') + ':\x0c ↗ ' + brk)
+        lines.append('↗ ' + brk)
     for n in notes:
         n = clean_words(n)
         if len(n) > 2:
@@ -158,6 +162,7 @@ NOSRC = set("""lat lw np gr arab syr pers phl arm armen gen nom acc dat abl pl s
     franz ital deutsch neuarm altarm modernarm nr cf ib ibid etc bzw""".split())
 
 
+SRCW = set()     # set by build.py: abbreviations of Hübschmann's list without a period
 BIBLE = set("""Josua Richter Ruth Hiob Esther Judith Tobit Daniel Hosea Joel Amos Obadja Jona Micha Nahum
     Habakuk Zephanja Haggai Sacharja Maleachi Psalm Ps Sprüche Prediger Weisheit Sirach Baruch Matth
     Marcus Markus Lucas Lukas Johannes Röm Gal Eph Phil Kol Tit Philem Hebr Jak Apok Offenb Eznik Elische
@@ -175,7 +180,7 @@ def runs(t):
         q = '‘' in w or '’' in w
         nx = toks[i + 1] if i + 1 < len(toks) else ''
         longw = re.match(r'^\(?[A-ZÄÖÜ][a-zäöü]{3,}\.[,;)]?$', w) and not (w.endswith(',') or NUM.match(nx) or SMALL.match(nx) or ABBR.match(nx))
-        if not inrun and not q and w.strip('(,') in BIBLE and NUM.match(nx):
+        if not inrun and not q and (w.strip('(,;') in SRCW or w.strip('(,') in BIBLE and NUM.match(nx)):
             if txt or not out:
                 out.append([' '.join(txt), []]); txt = []
             out[-1][1].append(w); inrun = True; continue
@@ -199,6 +204,29 @@ def runs(t):
     return res
 
 
+ABBRS = {}       # set by build.py: Hübschmann's abbreviations {abbr: expansion}
+
+
+_ARX = None
+_NORM = {}
+
+
+def abbr_mark(b):
+    """mark the book's abbreviations in a source run: \uE07A abbr \uE07B (title from the list);
+    spaces after periods are optional (A. M. = A.M.)"""
+    global _ARX, _NORM
+    if not ABBRS: return b
+    if _ARX is None:
+        keys = sorted(ABBRS, key=len, reverse=True)
+        alt = '|'.join(re.sub(r'\\\.(?:\\ )?', r'\\.\\s?', re.escape(k)) for k in keys)
+        _ARX = re.compile(r'(?<![\w.])(' + alt + r')(?![\w])')
+        _NORM = {re.sub(r'\s', '', k): k for k in keys}
+    def f(m):
+        k = _NORM.get(re.sub(r'\s', '', m.group(1)), m.group(1))
+        return '\uE07A' + k + '\uE070' + m.group(1) + '\uE07B' if k != m.group(1) else '\uE07A' + k + '\uE07B'
+    return _ARX.sub(f, b)
+
+
 def layout(t, lab=''):
     """text with sources -> lines: text line, then its sources as a grey line (as b-brk loci)"""
     t = QUOTE.sub(lambda m: '‘' + m.group(1).strip() + '’', t)
@@ -211,7 +239,7 @@ def layout(t, lab=''):
         elif lab and first:
             lines.append('\x02' + lab + '\x03'); first = False
         if b:
-            lines.append('\x0b' + b + '\x0c')
+            lines.append('\x0b' + abbr_mark(b) + '\x0c')
     if lab and first:
         lines.append('\x02' + lab + '\x03')
     return lines

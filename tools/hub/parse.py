@@ -66,6 +66,17 @@ def main(d, out):
             if cur is not None and cur['sec'] == sec:
                 cur['raw'] += '\n' + s
     if cur: ents.append(cur)
+    # numbers: the OCR number wins when the next article confirms it (n+1..n+3);
+    # otherwise (a misread like 280 for 250) count on from the previous article
+    for i, e in enumerate(ents):
+        if e['n'] == e['n_ocr']: continue
+        nx = ents[i + 1] if i + 1 < len(ents) else None
+        if nx and nx['sec'] == e['sec'] and 1 <= nx['n_ocr'] - e['n_ocr'] <= 3:
+            e['n'] = e['n_ocr']
+    for i in range(1, len(ents)):
+        a, b = ents[i - 1], ents[i]
+        if a['sec'] == b['sec'] and b['n'] <= a['n'] and b['n'] != b['n_ocr']:
+            b['n'] = a['n'] + 1
     for e in ents:
         raw = e['raw']; flat = ' '.join(raw.split())
         toks = flat.split()

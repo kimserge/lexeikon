@@ -6,11 +6,21 @@ OCR LexEikôn: Tesseract (`hye+deu+grc+lat+syr`, для сирийского р�
 напечатаны еврейским квадратным письмом).
 
 ## Сборка
+    python3 tools/hub/merge.py tools/hub/src/ocr1 tools/hub/src/ocr0 tools/hub/src/ocr2 tools/hub/src/ocr
     python3 tools/hub/parse.py tools/hub/src/ocr tools/hub/src/entries.json
     python3 tools/hub/syrmatch.py tools/hub/src/entries.json data/brk.json tools/hub/src/syr.json
     python3 tools/hub/build.py        # data/hub.json, data/hub-struct.json
     python3 tools/hub/rdf.py          # data/lod/hub.ttl
 
+- Три чтения страницы: `src/ocr1` — Tesseract hye+deu+grc+lat+syr (+heb в сирийском разделе),
+  хорош для армянского и раскладки; `src/ocr0` — текстовый слой archive.org (Google OCR), хорош для
+  греческого и сокращений; `src/ocr2` — Tesseract по моделям письменностей Latin+Greek+Hebrew, хорош
+  для транскрипции со знаками (Šušan, maľam) и еврейского. `merge.py` сводит их по словам в `src/ocr`.
+  `src/syr.json` — лучшее из сопоставления по сведённому тексту и по `ocr1`.
+- Сокращения книги (Vorbemerkungen B, с. 3–8) разбираются `abbr.py` из `ocr1` и лежат в `data/hub.json`
+  (`abbr`); в строках источников они размечены `\uE07Aсокр.\uE07B` (как грамматические пометы Чакчака)
+  и показывают расшифровку при наведении и нажатии: Leb. d. Väter = Leben der heiligen Väter …
+  Сокращения без точки (Michael, Eznik, Koriun) тоже начинают строку источников.
 - Заголовок: армянское слово из OCR, сверенное со словниками армянских словарей LexEikôn
   (`src/armlex.json`) и с транслитерацией Хюбшмана (`hwfix.py`). Статус в `hub-struct.json`:
   `lex` найдено в словнике, `fixed` исправлено, `ocr` не проверено, `translit` армянское не
@@ -31,7 +41,7 @@ OCR LexEikôn: Tesseract (`hye+deu+grc+lat+syr`, для сирийского р�
 4. Происхождение: каждое уравнение `= syr. …`, `= np. …`, `gr. …` — своей строкой, язык в «кружке»;
    его источники тоже отдельной серой строкой.
    Для сирийского, найденного у Брокельмана, мусор OCR еврейской формы заменяется заголовком
-   Брокельмана, в конце серым `Brockelmann p. N`.
+   Брокельмана, следующей строкой ссылка `↗ слово` (открывает статью Брокельмана), без страницы.
 5. Рассуждение книги (`Vgl. …`, `Das Wort fehlt …`, `— …`) — серым (`\x0e…\x0f`).
 6. Раздел и номер книги серым: `Syrische Wörter 34`.
 7. Последняя строка: страница с фрагментом скана (`\x0bp. 304\x0c\x12h0330:…\x13`), перед ней пустая.
@@ -40,3 +50,8 @@ OCR LexEikôn: Tesseract (`hye+deu+grc+lat+syr`, для сирийского р�
 OntoLex-Lemon + lemonEty: `ontolex:LexicalEntry` (`xcl`), `hub:transliteration`, значение
 `skos:definition` @de, `hub:section`, `hub:number`, `hub:scan`; `ety:Etymology` с `rdfs:comment`
 (уравнение книги), `hub:sourceLanguage`, для сирийского `ety:etySource` → статья `brk`.
+
+- Армянское слово в транскрипции внутри статьи: сначала армянским письмом, потом транскрипция
+  курсивом (`\uE0B4…\uE0B5`): `մերհեմ *merhem*`. Слово распознаётся как армянское, если транскрипция
+  даёт слово армянских словников LexEikôn или стоит перед глоссой ‘…’; немецкие слова и служебные
+  (hat, war, wird …) исключаются.

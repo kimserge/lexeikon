@@ -97,6 +97,9 @@ def main():
     S = {(r['sec'], r['n']): r for r in json.load(open(os.path.join(HERE, 'src', 'syr.json')))}
     F = Fixer(json.load(open(os.path.join(HERE, 'src', 'armlex.json'))))
     import card as C
+    import abbr as AB
+    C.ABBRS = AB.parse(os.path.join(HERE, 'src', 'ocr1'))   # the list reads best in pass 1
+    C.SRCW = {k for k in C.ABBRS if not k.endswith('.') and ' ' not in k and len(k) > 3}
     C.ARMW = (tr2arm, F.W, set(json.load(open(os.path.join(HERE, 'src', 'german.json')))))
     out = []; struct = []
     for k, e in enumerate(E):
@@ -126,7 +129,7 @@ def main():
         struct.append(dict(hw=hw, hw_status=st, arm_ocr=e['arm'], tr=e['tr'], sec=e['sec'],
                            n=e['n'], page=page, pdf_page=e['pdf_page'], gloss=e.get('gloss', ''),
                            eq=e.get('eq', ''), scan=[x for x in fr.split(';') if x], text=[l for l in lines if l and not l.startswith('\x0b')], brk=(s['cands'][0]['hw'] if s and s['conf'] in ('high', 'medium') and s['cands'] else None)))
-    d = dict(id='b-hub', name='Hübschmann, Armenische Etymologie (1897)', lang='hy', entries=out)
+    d = dict(id='b-hub', name='Hübschmann, Armenische Etymologie (1897)', lang='hy', abbr=C.ABBRS, entries=out)
     json.dump(d, open(os.path.join(ROOT, 'data', 'hub.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(struct, open(os.path.join(ROOT, 'data', 'hub-struct.json'), 'w'), ensure_ascii=False, indent=0)
     from collections import Counter
