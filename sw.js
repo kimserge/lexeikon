@@ -7,7 +7,6 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url),font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if(u.origin!==location.origin&&!font)return;
-  if(u.origin===location.origin&&u.pathname.includes('/v1.64/'))return;
   /* общая клавиатура (ekb.js / ekb.css) — всегда из сети: её берёт и ColLexEikôn, старая копия из кэша ломала его */
   if(u.origin===location.origin&&/\/ekb\.(js|css)$/.test(u.pathname))return;
   if(u.origin===location.origin&&(u.pathname.includes('/data/u/')||u.pathname.endsWith('/data/builtins.json')||/\/(v2|v3|v4|t4-a985fa|col)\//.test(u.pathname)))return;
