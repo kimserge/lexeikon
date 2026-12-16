@@ -134,6 +134,10 @@ def main():
             k = lat_norm(w)
             if len(k) >= 2 and (k not in REG[p] or marks(w) > marks(REG[p][k])):
                 REG[p][k] = w
+    yf = os.path.join(HERE, 'src', 'syrvisual.json')
+    SYV = json.load(open(yf)) if os.path.exists(yf) else {}
+    vf = os.path.join(HERE, 'src', 'hwvisual.json')
+    VIS = json.load(open(vf)) if os.path.exists(vf) else {'headwords': {}, 'not_articles': []}
     cf = os.path.join(HERE, 'src', 'hwcrop.json')
     CROP = json.load(open(cf)) if os.path.exists(cf) else {}
     out = []; struct = []
@@ -172,8 +176,17 @@ def main():
         if st in ('ocr', 'tr-gen', 'tr-lex', 'fixed') and cr:
             c2 = crop_pick(cr, e['raw'], F.W)
             if c2: hw, st = c2
+        # read by eye from crops of the scan (tools/hub/src/hwvisual.json): final
+        kk = '%s%d' % (e['sec'], e['n'])
+        if kk in VIS['not_articles']:
+            continue
+        if kk in VIS['headwords']:
+            hw, st = VIS['headwords'][kk], 'visual'
         s = S.get((e['sec'], e['n']))
         bm = s['cands'][0] if s and s['conf'] in ('high', 'medium') and s['cands'] else None
+        sv = SYV.get(str(e['n'])) if e['sec'] == 'SW' else None     # read by eye from the scan
+        if sv:
+            bm = {'hw': sv['brk'] or sv['syr'], 'page': sv.get('page') if sv['brk'] else None}
         lines = card(hw, e['raw'], bm['hw'] if bm else None, bm.get('page') if bm else None, t if not e['arm'] else None)
         page = e['page'] if e['page'] else e['pdf_page'] - OFF
         fr = frag(e, nxt)
@@ -184,7 +197,7 @@ def main():
         out.append([hw, hw + '\n' + '\n'.join(lines)])
         struct.append(dict(hw=hw, hw_status=st, arm_ocr=e['arm'], tr=e.get('tr_reg') or e['tr'], sec=e['sec'],
                            n=e['n'], page=page, pdf_page=e['pdf_page'], gloss=e.get('gloss', ''),
-                           eq=e.get('eq', ''), scan=[x for x in fr.split(';') if x], text=[l for l in lines if l and not l.startswith('\x0b')], brk=(s['cands'][0]['hw'] if s and s['conf'] in ('high', 'medium') and s['cands'] else None)))
+                           eq=e.get('eq', ''), scan=[x for x in fr.split(';') if x], text=[l for l in lines if l and not l.startswith('\x0b')], brk=(bm['hw'] if bm else None)))
     d = dict(id='b-hub', name='Hübschmann, Armenische Etymologie (1897)', lang='hy', abbr=C.ABBRS, entries=out)
     json.dump(d, open(os.path.join(ROOT, 'data', 'hub.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(struct, open(os.path.join(ROOT, 'data', 'hub-struct.json'), 'w'), ensure_ascii=False, indent=0)
