@@ -182,6 +182,8 @@ def main():
             continue
         if kk in VIS['headwords']:
             hw, st = VIS['headwords'][kk], 'visual'
+        if e['sec'] not in ('PN', 'SN', 'GN') and hw[:1].isupper():   # common words in lower case
+            hw = hw[:1].lower() + hw[1:]
         s = S.get((e['sec'], e['n']))
         bm = s['cands'][0] if s and s['conf'] in ('high', 'medium') and s['cands'] else None
         sv = SYV.get(str(e['n'])) if e['sec'] == 'SW' else None     # read by eye from the scan

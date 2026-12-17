@@ -1,0 +1,288 @@
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://kimserge.github.io/lexeikon/lod/shil> a lime:Lexicon ;
+  lime:language "xcl" ;
+  dct:language <http://lexvo.org/id/iso639-3/xcl> , <http://lexvo.org/id/iso639-3/kat> ;
+  dct:title "ძველი სომხური ენის გრამატიკა ქრესტომათიითა და ლექსიკონით: ლექსიკონი (выборка, с. 263)" ;
+  dct:creator "ი. შილაკაძე (I. Shilakadze)" ;
+  dct:publisher "Тбилиси: Издательство Тбилисского университета, 1975" ;
+  dct:rights "© Издательство Тбилисского университета. Выборка (первая страница словаря); полный текст не публикуется." ;
+  dct:source <https://dspace.nplg.gov.ge/handle/1234/372064> ;
+  lime:lexicalEntries 39 ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/Աբրահամ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ագահ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ագահութիւն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ագանել> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ագանել-2> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ագարակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ագուցանել> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ագուցէք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ագռաւ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատագունդ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատանալ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատանի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատեալ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատել> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատեցաւ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատեցուցանել> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազատորեար> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազգ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազգական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազգաց> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազգի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազգին> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազգն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազդ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազդել> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազն> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազնիւ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ազնուական> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/աթաբակ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/աթաբակի> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/աթոռ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ալեր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ալիւր> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ալիք> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ախտ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ած> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ա՛ծ> ;
+  lime:entry <https://kimserge.github.io/lexeikon/lod/shil/e/ա՛ծասիրաց> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/Աբրահամ> a ontolex:LexicalEntry ;
+  rdfs:label "Աբրահամ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "Աբրահամ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "აბრაამი (კაცის სახ.)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ագահ> a ontolex:LexicalEntry ;
+  rdfs:label "ագահ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ագահ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ზს. გაუმაძღარი"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ագահութիւն> a ontolex:LexicalEntry ;
+  rdfs:label "ագահութիւն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ագահութիւն"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "გაუმაძღრობა"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ագանել> a ontolex:LexicalEntry ;
+  rdfs:label "ագանել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ագանել"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ჩაცმა (25)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ագանել-2> a ontolex:LexicalEntry ;
+  rdfs:label "ագանել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ագանել"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ღამის გათევა"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ագարակ> a ontolex:LexicalEntry ;
+  rdfs:label "ագարակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ագարակ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "დასამუშავებელი ადგილი, ველი, ყანა"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ագուցանել> a ontolex:LexicalEntry ;
+  rdfs:label "ագուցանել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ագուցանել"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ჩაცმევა"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ագուցէք> a ontolex:LexicalEntry ;
+  rdfs:label "ագուցէք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ագուցէք"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ագռաւ> a ontolex:LexicalEntry ;
+  rdfs:label "ագռաւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ագռաւ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ყვავი"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատ> a ontolex:LexicalEntry ;
+  rdfs:label "ազատ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "თავისუფალი, აზატი; აზნაური"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատագունդ> a ontolex:LexicalEntry ;
+  rdfs:label "ազատագունդ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատագունդ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ბ), -գնդի, -գնդաւ თავისუფალთა კრებული, აზნაურთა ჯარი, გუნდი"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատանալ> a ontolex:LexicalEntry ;
+  rdfs:label "ազատանալ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատանալ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "გათავისუფლება, თავისუფლად გახდომა"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատանի> a ontolex:LexicalEntry ;
+  rdfs:label "ազատանի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատանի"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "კრებ. თავისუფალნი, თავისუფალთა კრებული, აზნაურობა"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատեալ> a ontolex:LexicalEntry ;
+  rdfs:label "ազատեալ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատեալ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "გათავისუფლებული"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատել> a ontolex:LexicalEntry ;
+  rdfs:label "ազատել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատել"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "გათავისუფლება, გამოხსნა"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատեցաւ> a ontolex:LexicalEntry ;
+  rdfs:label "ազատեցաւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատեցաւ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատեցուցանել> a ontolex:LexicalEntry ;
+  rdfs:label "ազատեցուցանել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատեցուցանել"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "გათავისუფლება"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազատորեար> a ontolex:LexicalEntry ;
+  rdfs:label "ազատորեար"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազատորեար"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ბ), -տորերոյ თავისუფალთა, აზნაურთა კრებული, აზნაურობა (107)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազգ> a ontolex:LexicalEntry ;
+  rdfs:label "ազգ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազգ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ნათესავი, გვარი, ტომი, თესლი"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազգական> a ontolex:LexicalEntry ;
+  rdfs:label "ազգական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազգական"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ა), -ի, -աւ მეგვარე, სისხლით ნათესავი, მონათესავე; გვაროვნული, ტომობრივი"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազգաց> a ontolex:LexicalEntry ;
+  rdfs:label "ազգաց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազգաց"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազգի> a ontolex:LexicalEntry ;
+  rdfs:label "ազգի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազգի"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազգին> a ontolex:LexicalEntry ;
+  rdfs:label "ազգին"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազգին"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազգն> a ontolex:LexicalEntry ;
+  rdfs:label "ազգն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազգն"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազդ> a ontolex:LexicalEntry ;
+  rdfs:label "ազդ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազդ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "უბრუნვ. უწყება, ცნობა, შეტყობა; მიხვედრა, გრძნობა. იხმარება მხოლოდ გამოთქმებში: ~ լինել შეტყობა, გაგება, მიხვედრა; ~ առնել || ~ տալ გაგებინება, შეტყობინება (109; 174)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազդել> a ontolex:LexicalEntry ;
+  rdfs:label "ազդել"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազդել"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "უწყება, შეტყობა; მიხვედრა, გრძნობა, განცდა"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազն> a ontolex:LexicalEntry ;
+  rdfs:label "ազն"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազն"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "გვარი, ტომი, ხალხი (37)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազնիւ> a ontolex:LexicalEntry ;
+  rdfs:label "ազնիւ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազնիւ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "პატიოსანი, კეთილი (8; 21)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ազնուական> a ontolex:LexicalEntry ;
+  rdfs:label "ազնուական"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ազնուական"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ა), -ի, -աւ კეთილშობილი, რჩეული, საპატიო (პიროვნება) (8)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/աթաբակ> a ontolex:LexicalEntry ;
+  rdfs:label "աթաբակ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "աթաբակ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ათაბაგი, ათაბეგი"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/աթաբակի> a ontolex:LexicalEntry ;
+  rdfs:label "աթաբակի"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "աթաբակի"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/աթոռ> a ontolex:LexicalEntry ;
+  rdfs:label "աթոռ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "աթոռ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ტახტი (მეფის, ან მაღალი სასულიერო პირის საჯდომი); საერთოდ: სკამი, სავარძელი; საყდარი"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ալեր> a ontolex:LexicalEntry ;
+  rdfs:label "ալեր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ալեր"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ալիւր> a ontolex:LexicalEntry ;
+  rdfs:label "ալիւր"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ալիւր"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ფქვილი (59)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ալիք> a ontolex:LexicalEntry ;
+  rdfs:label "ալիք"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ալիք"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ტალღა (108)"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ախտ> a ontolex:LexicalEntry ;
+  rdfs:label "ախտ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ախտ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "სენი, სნეულება; უძლურება"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ած> a ontolex:LexicalEntry ;
+  rdfs:label "ած"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ած"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ա՛ծ> a ontolex:LexicalEntry ;
+  rdfs:label "ա՛ծ"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ա՛ծ"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  ontolex:sense [ a ontolex:LexicalSense ; skos:definition "ա՛ծ 42₁₂ = աստուած"@ka ] .
+
+<https://kimserge.github.io/lexeikon/lod/shil/e/ա՛ծասիրաց> a ontolex:LexicalEntry ;
+  rdfs:label "ա՛ծասիրաց"@xcl ;
+  ontolex:canonicalForm [ a ontolex:Form ; ontolex:writtenRep "ա՛ծասիրաց"@xcl ] ;
+  dct:bibliographicCitation "Шилакадзе 1975, с. 263" ;
+  rdfs:seeAlso <https://kimserge.github.io/lexeikon/lod/shil/e/> .
