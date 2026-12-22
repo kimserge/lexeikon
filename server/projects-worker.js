@@ -221,11 +221,13 @@ export default {
       if (request.method === 'POST' && P[0] === 'logout') { await db.prepare('DELETE FROM sessions WHERE token=?1').bind(tok).run(); return reply({ ok: true }); }
       const admin = isAdmin(env, user);
       // ---- dictionaries for signed-in users only (stored gzipped in the private repository kimserge/collexeikon, lexeikon/*) ----
+      //   GET /priv/agwb.json — Sarjveladze–Fähnrich AGWB, admin only (removed from the site at the heirs' request, 22.12.2026)
       //   GET /priv/nbhl.json  — ՆԲՀԼ for the app (tools/nbhl/build.py);  GET /priv/nbhl.ttl — the same as OntoLex RDF (tools/nbhl/rdf.py)
       if (request.method === 'GET' && P[0] === 'priv') {
         const PRIV = { 'nbhl.json': ['lexeikon/nbhl.json.gz', 'application/json; charset=utf-8'], 'nbhl.ttl': ['lexeikon/nbhl.ttl.gz', 'text/turtle; charset=utf-8'],
-          'graf.json': ['lexeikon/graf.json.gz', 'application/json; charset=utf-8'], 'syr-lem.json': ['lexeikon/syr-lem.json.gz', 'application/json; charset=utf-8'], 'graf.ttl': ['lexeikon/graf.ttl.gz', 'text/turtle; charset=utf-8'] };
+          'graf.json': ['lexeikon/graf.json.gz', 'application/json; charset=utf-8'], 'agwb.json': ['lexeikon/agwb.json.gz', 'application/json; charset=utf-8'], 'syr-lem.json': ['lexeikon/syr-lem.json.gz', 'application/json; charset=utf-8'], 'graf.ttl': ['lexeikon/graf.ttl.gz', 'text/turtle; charset=utf-8'] };
         //   GET /priv/graf.json, /priv/graf.ttl — Graf 1954 (© CSCO) in full; GET /priv/graf-scan/fNNN.webp — its page images pp. 4–120
+        if (P[1] === 'agwb.json' && !admin) return reply({ error: 'forbidden' }, 403);   // AGWB: the admin only
         const f = P[1] === 'graf-scan' && /^f\d{3}\.webp$/.test(P[2] || '') ? ['lexeikon/graf-scan/' + P[2], 'image/webp'] : PRIV[P[1]];
         if (!f) return reply({ error: 'not found' }, 404);
         const r = await fetch('https://api.github.com/repos/' + COLREPO + '/contents/' + f[0], { headers: { Authorization: 'Bearer ' + (env.COL_GITHUB_TOKEN || env.GITHUB_TOKEN),

@@ -147,7 +147,7 @@ def entry_ttl(e):
         pg, r = sg.split(':'); x0, y0, x1, y1 = [int(v) * 1.2 for v in r.split(',')]
         t.append(f'  tch:scan <https://kimserge.github.io/lexeikon/data/tch-scan/{pg}.webp'
                  f'#xywh={round(x0)},{round(y0)},{round(x1 - x0)},{round(y1 - y0)}> ;')
-    for kd in ('kac', 'agwb'):
+    for kd in ('kac',):   # no links to AGWB (removed from the site, 22.12.2026)
         for h in e.get('check', {}).get(kd, []):
             t.append(f'  rdfs:seeAlso {iri(key(h), base=LOD + "/" + kd)} ;')
     for x in e.get('xrefs', []):

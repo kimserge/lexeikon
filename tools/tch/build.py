@@ -234,7 +234,9 @@ def card(b, lang):
     return '\n'.join(out)
 
 
-# ---------- proofreading against b-kac and b-agwb ----------
+# ---------- proofreading against b-kac (and b-agwb, only where data/agwb.json is present locally) ----------
+# AGWB (Sarjveladze–Fähnrich) was removed from the site on 22.12.2026 at the request of the authors' heirs.
+REFK = tuple(k for k in ('kac', 'agwb', 'ka') if os.path.exists(os.path.join(DATA, k + '.json')))
 def norm(w):
     w = unicodedata.normalize('NFC', w).replace('უ\u0302', 'ვ').replace('ჳ', 'ვ').replace('ჲ', 'ი').replace('ჱ', 'ეი').replace('ჵ', 'ო')
     return w.replace('-', '')
@@ -249,7 +251,7 @@ def agwb_key(h):
 
 def refs():
     R = {}
-    for k in ('kac', 'agwb', 'ka'):
+    for k in REFK:
         E = json.load(open(os.path.join(DATA, k + '.json'), encoding='utf-8'))['entries']
         hw = {}
         for e in E:
@@ -259,13 +261,13 @@ def refs():
         for e in E:
             toks.update(agwb_key(w) if k == 'agwb' else norm(w) for w in KA.findall(e[0] + ' ' + (e[1] or '')))
         R[k] = (hw, toks)
-    R['_all'] = sorted(set().union(*(R[k][1] for k in ('kac', 'agwb', 'ka'))))
+    R['_all'] = sorted(set().union(*(R[k][1] for k in REFK)))
     return R
 
 
 def check(e, R):
     cands = [norm(w) for w in [e['lemma']] + e.get('variants', [])]
-    res = {k: [h for c in cands for h in R[k][0].get(c, [])] for k in ('kac', 'agwb')}
+    res = {k: [h for c in cands for h in R[k][0].get(c, [])] for k in REFK if k != 'ka'}
     res['unknown'] = []
     words = set()
     for w in KA.findall(e.get('header', '')):
@@ -280,7 +282,7 @@ def check(e, R):
             words.add(d['ka'])
     for w in sorted(words):
         n = norm(w)
-        if not any(n in R[k][1] or n in R[k][0] for k in ('kac', 'agwb', 'ka')):
+        if not any(n in R[k][1] or n in R[k][0] for k in REFK):
             res['unknown'].append(w)
             near = difflib.get_close_matches(n, [t for t in R['_all'] if t[:2] == n[:2]], 2, 0.85)
             if near:
@@ -361,7 +363,7 @@ def main(argv):
         entries.append([b['hw'], ru, None, {'pair': ['Ru', 'Fr'], 'de': fr, 'bo': bo}])
         model.append(e)
         c = e['check']
-        report.append(f"{b['hw']:<18} kac:{'+' if c['kac'] else '−'}  agwb:{'+' if c['agwb'] else '−'}"
+        report.append(f"{b['hw']:<18} kac:{'+' if c['kac'] else '−'}  agwb:{'+' if c.get('agwb') else '−'}"
                       + (f"  ? {', '.join(w + ('≈' + '/'.join(c['near'][w]) if w in c.get('near', {}) else '') for w in c['unknown'])}"
                          if c['unknown'] else ''))
     if dry:

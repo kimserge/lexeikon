@@ -8,7 +8,7 @@ let I={};const setI=()=>{I={kbd:_t('kbd'),kbClose:_t('kbClose'),space:_t('space'
 const lname=l=>(_t('L')||{})[l]||l;
 
 const appStart=(()=>{
-const VER='1.70';
+const VER='1.71';
 const LEX='https://kimserge.github.io/lexeikon/data/';
 const API='https://lexeikon-projects.revsergeykim.workers.dev';
 const RTL=new Set(['syr','ar','he']);
@@ -36,7 +36,7 @@ function dirOf(t){const d=(META&&META.dir||'').toLowerCase();if(d==='ltr'||d==='
 const DREG={
  syr:[['syr','LS','Lexidion Syriacum',1],['psm','PSm','Payne Smith, Compendious Syriac Dictionary',1],['brk','Brk','Brockelmann, Lexicon Syriacum',1],['gis','Gis','Gismondi, Glossarium',1],['cos','Cos','Costaz',0],['jas','Jas','Jastrow (17 МБ)',0]],
  gez:[['dil','Dil','Dillmann, Lexicon Linguae Aethiopicae',1],['gez','Chr','Dillmann, Chrestomathia: glossarium',1],['rai','Rai','Raineri, Dizionario geʿez–italiano',0]],
- ka:[['ka','Ser','Серебряков, Древнегрузинско-русский словарь',1],['agwb','AGWB','Gippert, AGWB',1],['kac','Chub','Чубинашвили 1887',0],['tch','Tch','Чубинов 1840 (16 МБ)',0]],
+ ka:[['ka','Ser','Серебряков, Древнегрузинско-русский словарь',1],['agwb','AGWB','Sarjveladze, Fähnrich, Altgeorgisch-deutsches Wörterbuch',1],['kac','Chub','Чубинашвили 1887',0],['tch','Tch','Чубинов 1840 (16 МБ)',0]],
  grc:[['ml','LSi','Liddell–Scott, Intermediate',1],['grc','Dvor','Дворецкий (19 МБ)',0],['bailly','Bailly','Bailly, Abrégé',0]],
  hy:[['hy','Bed','Bedrossian',1],['mis','Misk','Miskgian',1],['kun','Kün','Künzle',1],['hyf','Calfa','Calfa',0],['ciak','Ciak','Ciakciak',0]],
  cop:[['crum','Crum','Crum, Coptic Dictionary',1],['ccl','CCL','Comprehensive Coptic Lexicon',1]],
@@ -287,7 +287,10 @@ function kn(s,L=lang){s=String(s??'').replace(/^\d+\./,'').normalize('NFC');
     case 'he':return s.replace(/[֑-ׇ]/g,'').replace(/[^א-ת]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]);
     case 'ar':return s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^ء-ي]/g,'');
     default:return s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}]/gu,'')}}
-async function getDict(id){if(DICT[id])return DICT[id];const d=await mget(LEX+id+'.json');if(!d||!d.entries)return DICT[id]={id,E:[],ix:new Map(),bad:true};
+/* словари только для вошедших (не в открытом репозитории): с сервера, /priv/ID.json */
+const PRIVD=new Set(['agwb']);
+const privGet=id=>MC['priv:'+id]||(MC['priv:'+id]=fetch(API+'/priv/'+id+'.json',{headers:{Authorization:'Bearer '+ls.get('cl_sess','')}}).then(r=>r.ok?r.json():null).catch(()=>null));
+async function getDict(id){if(DICT[id])return DICT[id];const d=await (PRIVD.has(id)?privGet(id):mget(LEX+id+'.json'));if(!d||!d.entries)return DICT[id]={id,E:[],ix:new Map(),bad:true};
   const ix=new Map(),ix8=new Map(),L=d.lang||lang;d.entries.forEach((e,i)=>{for(const h of String(e[0]).split(/\s*[,/]\s*/)){const k=kn(h,L);if(!k)continue;(ix.get(k)||ix.set(k,[]).get(k)).push(i);if(L==='gez'){const k8=GEZ8(k);(ix8.get(k8)||ix8.set(k8,[]).get(k8)).push(i)}}});
   return DICT[id]={id,L,E:d.entries,ix,ix8}}
 const dOn=()=>{const def=(DREG[lang]||[]).filter(d=>d[3]).map(d=>d[0]);return new Set(ls.get('cl_dicts2_'+lang,def))};
