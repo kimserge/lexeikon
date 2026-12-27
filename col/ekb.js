@@ -13,8 +13,8 @@ const COARSE=matchMedia('(pointer: coarse)').matches;let mkbL='tr',kbLang='tr',g
 const KBL={
  tr:['Translit',['q w e r t y u i o p','a s d f g h j k l ł','z x c v b n m ʒ ə'],'ʾ ʿ',0,'tr2','š̱'],
  tr2:['Translit',['̄ ̈ ̌ ̇ ̣ ̱ ́ ̀ ̂ ̆','̃ ̊ ̧ ̨ ̋ ̑ ̥ ̮ ̰ ̤ ̭ ̦','ʰ ʷ ð þ ŋ ɣ χ ħ ʃ ɛ ɔ θ'],'',0,'tr','ab'],
- syr:['ܣܘܪܝܝܐ',['ܐ ܒ ܓ ܕ ܗ ܘ ܙ ܚ \u070F','ܛ ܝ ܟ ܠ ܡ ܢ ܣ','ܥ ܦ ܨ ܩ ܪ ܫ ܬ'],'\u0730 \u0733 \u0736 \u073A \u073D',1,'syr2','ܐܳ'],
- syr2:['ܣܘܪܝܝܐ',['\u0730 \u0731 \u0732 \u0733 \u0734 \u0735 \u0736 \u0737 \u0738 \u0739 \u0303 \u0330','\u073A \u073B \u073C \u073D \u073E \u073F \u0740 \u0741 \u0742 \u0308 \u0331','܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉ \u0304'],'',1,'syr','ܐ'],
+ syr:['ܣܘܪܝܝܐ',['ܐ ܒ ܓ ܕ ܗ ܘ ܙ ܚ \u070F','ܛ ܝ ܟ ܠ ܡ ܢ ܣ','ܥ ܦ ܨ ܩ ܪ ܫ ܬ \u0307'],'\u0730 \u0733 \u0736 \u073A \u073D',1,'syr2','ܐܳ'],
+ syr2:['ܣܘܪܝܝܐ',['\u0730 \u0731 \u0732 \u0733 \u0734 \u0735 \u0736 \u0737 \u0738 \u0739 \u0303 \u0330','\u073A \u073B \u073C \u073D \u073E \u073F \u0740 \u0741 \u0742 \u0308 \u0307 \u0323 \u0331','܀ ܁ ܂ ܃ ܄ ܅ ܆ ܇ ܈ ܉ \u0304'],'',1,'syr','ܐ'],
  gez:['ግዕዝ',['ሀ ለ ሐ መ ሠ ረ ሰ ቀ ቈ በ','ተ ኀ ኈ ነ አ ከ ኰ ወ ዐ ዘ የ','ደ ገ ጐ ጠ ጰ ጸ ፀ ፈ ፐ'],'',0,'gez2','ቡ'],
  gez2:['ግዕዝ',['@forms','፡ ። ፣ ፤ ፥ ፦ ፧ ፨','፩ ፪ ፫ ፬ ፭ ፮ ፯ ፰ ፱ ፲'],'',0,'gez','ሀለ'],
  ka:['ქართული',['ა ბ გ დ ე ვ ზ თ ი კ ლ','მ ნ ო პ ჟ რ ს ტ უ ფ ქ','ღ ყ შ ჩ ც ძ წ ჭ ხ ჯ ჰ'],'',0,'ka2','Ⴀ'],
@@ -62,7 +62,7 @@ function kbType(c){const q=KQ();c=KDIA[c]||c;if(kMark(c)){const a=q.selectionSta
 function kbBack(){const q=KQ(),a=q.selectionStart??q.value.length,b=q.selectionEnd??a;if(a!==b||!a){backspace();return}const d=[...q.value.slice(0,a).normalize('NFD')];d.pop();const pre=d.join('').normalize('NFC');q.value=pre+q.value.slice(a);q.setSelectionRange(pre.length,pre.length);kDeb()}
 const PK={
  he:{')':'א','(':'ע',a:'א',b:'ב',g:'ג',d:'ד',h:'ה',v:'ו',z:'ז',x:'ח',y:'ט',i:'י',k:'כ',l:'ל',m:'מ',n:'נ',s:'ס',e:'ע',p:'פ',c:'צ',q:'ק',r:'ר',w:'ש',t:'ת',j:'י',u:'ו',o:'ע',f:'פ'},
- syr:{')':'ܐ',"'":'ܐ','(':'ܥ','"':'ܥ',b:'ܒ',g:'ܓ',d:'ܕ',h:'ܗ',w:'ܘ',z:'ܙ',x:'ܚ',T:'ܛ',y:'ܝ',k:'ܟ',l:'ܠ',m:'ܡ',n:'ܢ',s:'ܣ',S:'ܫ',p:'ܦ',c:'ܨ',q:'ܩ',r:'ܪ',t:'ܬ',v:'ܫ',f:'ܦ',a:'\u0730',A:'\u0733',o:'\u0733',e:'\u0736',i:'\u073A',u:'\u073D',j:'\u0304','-':'\u0331',':':'\u0308','=':'\u070F','~':'\u0303','_':'\u0330'},
+ syr:{')':'ܐ',"'":'ܐ','(':'ܥ','"':'ܥ',b:'ܒ',g:'ܓ',d:'ܕ',h:'ܗ',w:'ܘ',z:'ܙ',x:'ܚ',T:'ܛ',y:'ܝ',k:'ܟ',l:'ܠ',m:'ܡ',n:'ܢ',s:'ܣ',S:'ܫ',p:'ܦ',c:'ܨ',q:'ܩ',r:'ܪ',t:'ܬ',v:'ܫ',f:'ܦ',a:'\u0730',A:'\u0733',o:'\u0733',e:'\u0736',i:'\u073A',u:'\u073D',j:'\u0304','-':'\u0331',':':'\u0308','=':'\u070F','~':'\u0303','_':'\u0330','`':'\u0307'},
  ar:{')':'ا','(':'ع',a:'ا',b:'ب',t:'ت',T:'ث',j:'ج',x:'ح',X:'خ',d:'د',D:'ذ',r:'ر',z:'ز',s:'س',S:'ش',c:'ص',C:'ض',y:'ط',Y:'ظ',g:'غ',f:'ف',q:'ق',k:'ك',l:'ل',m:'م',n:'ن',h:'ه',w:'و',W:'ؤ',i:'ي',"'":'ء',I:'ئ',A:'ى',H:'ة',e:'ع',u:'و',o:'ع',v:'و',p:'ب'},
  ka:{a:'ა',b:'ბ',g:'გ',d:'დ',e:'ე',v:'ვ',z:'ზ',T:'თ',i:'ი',k:'კ',l:'ლ',m:'მ',n:'ნ',o:'ო',p:'პ',J:'ჟ',r:'რ',s:'ს',t:'ტ',u:'უ',f:'ფ',q:'ქ',R:'ღ',y:'ყ',S:'შ',C:'ჩ',c:'ც',Z:'ძ',w:'წ',W:'ჭ',x:'ხ',j:'ჯ',h:'ჰ'},
  hy:{a:'ա',b:'բ',g:'գ',d:'դ',e:'ե',E:'է',z:'զ',Z:'ժ',y:'յ',Y:'ը',i:'ի',l:'լ',L:'ղ',x:'խ',c:'ծ',C:'ց',k:'կ',K:'ք',h:'հ',D:'ձ',m:'մ',n:'ն',s:'ս',S:'շ',o:'ո',O:'օ',q:'չ',Q:'ճ',p:'պ',P:'փ',j:'ջ',R:'ռ',r:'ր',v:'վ',t:'տ',T:'թ',w:'ւ',f:'ֆ'},
@@ -309,7 +309,7 @@ $('#mkb').addEventListener('click',e=>{if(Date.now()-mkbT<800)return;mkbAct(e.ta
 const ARW=d=>`<button type="button" class="mvb" data-a="mv" data-d="${d}" aria-label="${d==='L'?'←':'→'}">${d==='L'?'◀':'▶'}</button>`;
 function mkbTop(){return `<div class="mtop"><button type="button" class="mvb ue" data-a="undo" aria-label="↶"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="mvb ue brt${mkbBr?' on':''}" data-a="brt" aria-label="{ }">{ }</button><span class="sep"></span><span class="mvs">${ARW('L')}${ARW('R')}</span><span class="sep"></span><button type="button" class="mvb ue" data-a="enter" aria-label="↵"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 5v7a3 3 0 0 1-3 3H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m9 11-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lnk" data-a="hide">${esc(I.kbClose)}</button></div>`}
 const kbFld=x=>!!(x&&x.matches&&x.matches(EKB.sel)&&KBL[x.lang]);
-const EKBV='1.41';
+const EKBV='1.42';
 const kbTop=()=>`<span>${esc(I.kbd)} · ${esc(lname(kBase(kbLang)==='tr'?'tr':kBase(kbLang)))} <small style="opacity:.45">kb ${EKBV}${EKB.syrRow||EKB.gezRow?'':' · no-top'}</small></span><button type="button" class="lnk" data-kx="1">${esc(I.kbClose)}</button>`;
 function kbOpen(x){KT=x;const l=x.lang;if(kBase(kbLang)!==l){kbLang=l;gezBase=null}$('#kbp').hidden=false;$('#kbh').innerHTML=kbTop();renderKb();markKb();kbScroll()}
 function kbOff(){$('#kbp').hidden=true;markKb()}
