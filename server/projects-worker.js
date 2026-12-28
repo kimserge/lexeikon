@@ -224,7 +224,8 @@ export default {
       //   GET /priv/agwb.json — Sarjveladze–Fähnrich AGWB, admin only (removed from the site at the heirs' request, 22.12.2026)
       //   GET /priv/nbhl.json  — ՆԲՀԼ for the app (tools/nbhl/build.py);  GET /priv/nbhl.ttl — the same as OntoLex RDF (tools/nbhl/rdf.py)
       if (request.method === 'GET' && P[0] === 'priv') {
-        const PRIV = { 'nbhl.json': ['lexeikon/nbhl.json.gz', 'application/json; charset=utf-8'], 'nbhl.ttl': ['lexeikon/nbhl.ttl.gz', 'text/turtle; charset=utf-8'],
+        const PRIV = { 'lsj.json': ['lexeikon/lsj.json.gz', 'application/json; charset=utf-8'],   // Liddell–Scott–Jones (tools/dsl/lsj2json.py)
+          'nbhl.json': ['lexeikon/nbhl.json.gz', 'application/json; charset=utf-8'], 'nbhl.ttl': ['lexeikon/nbhl.ttl.gz', 'text/turtle; charset=utf-8'],
           'graf.json': ['lexeikon/graf.json.gz', 'application/json; charset=utf-8'], 'agwb.json': ['lexeikon/agwb.json.gz', 'application/json; charset=utf-8'], 'syr-lem.json': ['lexeikon/syr-lem.json.gz', 'application/json; charset=utf-8'], 'graf.ttl': ['lexeikon/graf.ttl.gz', 'text/turtle; charset=utf-8'],
           'psm.json': ['lexeikon/psm.json.gz', 'application/json; charset=utf-8'],
           'ths.json': ['lexeikon/ths.json.gz', 'application/json; charset=utf-8'], 'ths.ttl': ['lexeikon/ths.ttl.gz', 'text/turtle; charset=utf-8'] };
