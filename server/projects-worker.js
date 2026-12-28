@@ -225,10 +225,13 @@ export default {
       //   GET /priv/nbhl.json  — ՆԲՀԼ for the app (tools/nbhl/build.py);  GET /priv/nbhl.ttl — the same as OntoLex RDF (tools/nbhl/rdf.py)
       if (request.method === 'GET' && P[0] === 'priv') {
         const PRIV = { 'nbhl.json': ['lexeikon/nbhl.json.gz', 'application/json; charset=utf-8'], 'nbhl.ttl': ['lexeikon/nbhl.ttl.gz', 'text/turtle; charset=utf-8'],
-          'graf.json': ['lexeikon/graf.json.gz', 'application/json; charset=utf-8'], 'agwb.json': ['lexeikon/agwb.json.gz', 'application/json; charset=utf-8'], 'syr-lem.json': ['lexeikon/syr-lem.json.gz', 'application/json; charset=utf-8'], 'graf.ttl': ['lexeikon/graf.ttl.gz', 'text/turtle; charset=utf-8'] };
+          'graf.json': ['lexeikon/graf.json.gz', 'application/json; charset=utf-8'], 'agwb.json': ['lexeikon/agwb.json.gz', 'application/json; charset=utf-8'], 'syr-lem.json': ['lexeikon/syr-lem.json.gz', 'application/json; charset=utf-8'], 'graf.ttl': ['lexeikon/graf.ttl.gz', 'text/turtle; charset=utf-8'],
+          'psm.json': ['lexeikon/psm.json.gz', 'application/json; charset=utf-8'] };
         //   GET /priv/graf.json, /priv/graf.ttl — Graf 1954 (© CSCO) in full; GET /priv/graf-scan/fNNN.webp — its page images pp. 4–120
         if (P[1] === 'agwb.json' && !admin) return reply({ error: 'forbidden' }, 403);   // AGWB: the admin only
-        const f = P[1] === 'graf-scan' && /^f\d{3}\.webp$/.test(P[2] || '') ? ['lexeikon/graf-scan/' + P[2], 'image/webp'] : PRIV[P[1]];
+        //   GET /priv/psm.json — Payne Smith with the pages not yet proofread (tools/psm/split.py); GET /priv/psm-scan/pNNNN.webp — their page images
+        const f = P[1] === 'graf-scan' && /^f\d{3}\.webp$/.test(P[2] || '') ? ['lexeikon/graf-scan/' + P[2], 'image/webp']
+          : P[1] === 'psm-scan' && /^p\d{4}\.webp$/.test(P[2] || '') ? ['lexeikon/psm-scan/' + P[2], 'image/webp'] : PRIV[P[1]];
         if (!f) return reply({ error: 'not found' }, 404);
         const r = await fetch('https://api.github.com/repos/' + COLREPO + '/contents/' + f[0], { headers: { Authorization: 'Bearer ' + (env.COL_GITHUB_TOKEN || env.GITHUB_TOKEN),
           'User-Agent': 'lexeikon', 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github.raw' } });

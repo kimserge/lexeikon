@@ -1057,7 +1057,7 @@ async function loadUserDicts(){
   try{const r=await fetch(PAPI+'/dicts',{headers:{Authorization:'Bearer '+a.token}});if(!r.ok)return;const L=await r.json();
     for(const d of L){if(!d.entries||!d.entries.length)continue;dicts=dicts.filter(x=>(x.base||x.id)!==d.id);dicts.push(...userSplit(d,100,true))}refresh()}catch(e){}}
 const DZA='[\\u0600-\\u06ff\\u0750-\\u077f\\ufb50-\\ufdff\\ufe70-\\ufeff]+';const PRIVK=new Set(['nbhl','agwb']),ADMK=new Set(['agwb']); /* from the Worker, /priv/K.json: PRIVK only for signed-in users, ADMK only for the admin (the Worker answers 403 to others) */
-const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','dozy','jas','nbhl','hub','shil'],BVER=1349;const LAZY={nbhl:'hy',jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={nbhl:54196,jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
+const BUILTIN=['syr','brk','cos','ka','kac','tch','agwb','grc','ml','dil','gez','la','hy','mis','ccl','che','graf','kun','psm','heb','hyf','dyach','lane','bailly','bar','crum','srz','torot','ciak','gis','dozy','jas','nbhl','hub','shil'],BVER=1350;const LAZY={nbhl:'hy',jas:'he',lane:'ar',bailly:'grc',bar:'ar',crum:'cop',srz:'cu'},LAZYN={nbhl:54196,jas:32512,srz:40046,crum:5802,lane:49211,bailly:57186,bar:37976};let lazyBusy=false;
 const latExtra=()=>({en:'laen',de:'lade',it:'laen',fr:'lafr'})[UIL];
 const BHID=new Set(),BNOS=new Set();
 async function loadBCfg(){try{const C=await (await fetch('data/builtins.json',{cache:'no-store'})).json();
@@ -1076,12 +1076,12 @@ async function loadBuiltins0(){if(!SIGNED()){SYRT=null;SYRL.clear();try{localSto
   const gone=LS.get('gone',[]);
   for(const k of [...BUILTIN,latExtra()].filter(Boolean)){
     const id='b-'+k;const drop=async()=>{if(dicts.some(d=>d.id===id)){dicts=dicts.filter(d=>d.id!==id);try{await idb.del(id)}catch(e){}refresh()}};if(PRIVK.has(k)&&!SIGNED()){await drop();continue}
-    if(gone.includes(id)||!ADMK.has(k)&&dicts.some(d=>d.id===id&&d.v===BVER&&(k!=='graf'||!!d.gfull===SIGNED())))continue;if(LAZY[k]&&!dicts.some(d=>d.id===id&&!d.stub)&&!dicts.some(d=>d.lang===LAZY[k]&&!off.has(d.id))){if(!dicts.some(d=>d.id===id)){off.add(id);dicts.push({id,lang:LAZY[k],entries:[],demo:true,stub:true,cnt:LAZYN[k],created:BUILTIN.indexOf(k)});dicts.sort((a,b)=>a.created-b.created)}continue}
+    if(gone.includes(id)||!ADMK.has(k)&&dicts.some(d=>d.id===id&&d.v===BVER&&(k!=='graf'||!!d.gfull===SIGNED())&&(k!=='psm'||!!d.pfull===SIGNED())))continue;if(LAZY[k]&&!dicts.some(d=>d.id===id&&!d.stub)&&!dicts.some(d=>d.lang===LAZY[k]&&!off.has(d.id))){if(!dicts.some(d=>d.id===id)){off.add(id);dicts.push({id,lang:LAZY[k],entries:[],demo:true,stub:true,cnt:LAZYN[k],created:BUILTIN.indexOf(k)});dicts.sort((a,b)=>a.created-b.created)}continue}
     try{setSync(I.loading);
       const R=await (PRIVK.has(k)?privFetch(k+'.json'):fetch('data/'+k+'.json',{cache:'reload'}));if(!R.ok){if(PRIVK.has(k))await drop();continue}const d=await R.json();
       if(!Array.isArray(d.entries))continue;
       if(!PRIVK.has(k))try{const r=await fetch('data/fix/'+k+'.json',{cache:'reload'});if(r.ok)applyFix(d,await r.json())}catch(e){}
-      if(k==='graf')await grafLoad(d);
+      if(k==='graf')await grafLoad(d);if(k==='psm')await psmLoad(d);
       d.demo=true;d.v=BVER;d.created=BUILTIN.includes(k)?BUILTIN.indexOf(k):7.5;dicts=dicts.filter(x=>x.id!==d.id);dicts.push(d);dicts.sort((a,b)=>a.created-b.created);
       await idb.put(d);refresh();
     }catch(e){}
@@ -1515,9 +1515,15 @@ if(!SIGNED())INTERIM.add('b-graf');
 const GIMG={};
 async function grafLoad(d){if(SIGNED()){try{const r=await privFetch('graf.json');if(r.ok){const F=await r.json();if(F&&F.entries&&F.entries.length>d.entries.length){d.entries=F.entries;d.gfull=true;d.gauth=true;d.gpart=false;INTERIM.delete('b-graf');d._rng=null;d.hk=d.gk=null;return d}}}catch(e){}}
   d.gfull=false;return grafGate(d)}
+/* Payne Smith: pages not yet proofread, for signed-in users (GET /priv/psm.json, /priv/psm-scan/pNNNN.webp; tools/psm/split.py) */
+const PSM_OPEN=n=>n<=33||(n>=98&&n<=118)||(n>=553&&n<=561);
+async function psmLoad(d){if(SIGNED()){try{const r=await privFetch('psm.json');if(r.ok){const F=await r.json();if(F&&F.entries&&F.entries.length>d.entries.length){d.entries=F.entries;d._rng=null;d.hk=d.gk=null}d.pfull=true}}catch(e){}}return d}
+function psmGate(d){d.entries=d.entries.filter(e=>{const m=/\x0bp\. (\d+)/.exec(String(e[1]));return m&&PSM_OPEN(+m[1])});d.pfull=false;d._rng=null;d.hk=d.gk=null}
+async function psmImg(img){const m=/psm-scan\/(p(\d{4}))\.webp/.exec(img.getAttribute('src')||'');if(!m||PSM_OPEN(+m[2])||img.dataset.gx)return;img.dataset.gx=1;img.removeAttribute('src');
+  if(!GIMG[m[1]]){try{const r=await privFetch('psm-scan/'+m[1]+'.webp');if(!r.ok)return;GIMG[m[1]]=URL.createObjectURL(await r.blob())}catch(e){return}}img.src=GIMG[m[1]]}
 async function grafImg(img){const m=/graf-scan\/(f(\d{3}))\.webp/.exec(img.getAttribute('src')||'');if(!m||+m[2]<=GRAF_OPEN||img.dataset.gx)return;img.dataset.gx=1;img.removeAttribute('src');
   if(!GIMG[m[1]]){try{const r=await privFetch('graf-scan/'+m[1]+'.webp');if(!r.ok)return;GIMG[m[1]]=URL.createObjectURL(await r.blob())}catch(e){return}}img.src=GIMG[m[1]]}
-new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.querySelectorAll)(n.matches&&n.matches('img')?[n]:[...n.querySelectorAll('img[src*="graf-scan/"]')]).forEach(grafImg)}).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.querySelectorAll)(n.matches&&n.matches('img')?[n]:[...n.querySelectorAll('img[src*="graf-scan/"],img[src*="psm-scan/"]')]).forEach(i=>{grafImg(i);psmImg(i)})}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('.grdf');if(!a)return;e.preventDefault();e.stopPropagation();try{const r=await privFetch('graf.ttl');if(!r.ok)return;const u=URL.createObjectURL(await r.blob()),x=document.createElement('a');x.href=u;x.download='graf.ttl';document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){}},true);
 const RANGE={'b-gis':['ܐ','ܬܐܬܐ',3,67],'b-dozy':['آتوا','بعى',1,100],'b-psm':['ܕܪܓܐ','ܘܝ'],'b-brk':[['ܐ','ܬܬܘܪܐ',1,839],['ܫܡܫ','ܡܫܦܥܢܐ',789,796]],'b-kun':['ա','ածեաց'],'b-che':['ا','يون'],'b-cos':['ܫܡܫ','ܫܢܕ',374,374],'b-mis':['ա','աքաղաղ'],'b-ciak':['Ա','Թագակալ',1,555]};
 const ADDPG={'b-che':[485]};
@@ -2259,7 +2265,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)ne
 (async()=>{
   await idb.open();
   dicts=((await idb.all())||[]).sort((a,b)=>a.created-b.created);
-  dicts.forEach(d=>{if(d.id==='b-graf'&&d.gauth!==SIGNED()&&!SIGNED())grafGate(d)});
+  dicts.forEach(d=>{if(d.id==='b-graf'&&d.gauth!==SIGNED()&&!SIGNED())grafGate(d)});dicts.forEach(d=>{if(d.id==='b-psm'&&d.pfull&&!SIGNED())psmGate(d)});
   for(const id of ['b-are','b-rai'])if(dicts.some(d=>d.id===id)){dicts=dicts.filter(d=>d.id!==id);try{await idb.del(id)}catch(e){}}
   applyLang();$('#uil').addEventListener('change',e=>{UIL=e.target.value;LS.set('ui',UIL);LS.set('tlm',null);document.body.dataset.tl=tlDef();applyLang();renderTrSec();refresh();laIdx=null;if(UIL!=='de')gerLoad();loadBuiltins().then(()=>{setSync('');refresh()})});
   renderTrSec();$('#trsec').addEventListener('change',e=>{const L=e.target.dataset.tl;if(!L)return;trCfg[L]=e.target.value;LS.set('trcfg',trCfg);renderTrSec();applyLang();renderKb();search()});
